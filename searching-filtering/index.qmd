@@ -213,7 +213,7 @@ Read the mode displayed beside the results:
 - **Anywhere (slower)** finds text inside words as well.
 - A **CIDR block** uses address/block matching and explains whether a result lies inside the requested network or is a broader block around it.
 
-The UI can refang supported input such as `hxxps` or `[.]`; review its **Read as** explanation.
+Review **Read as** to see how Value Intelligence interprets your query. See the [refanging rules](../using-the-system/index.qmd#indicator-extraction) for supported forms such as `hxxps` and `[.]`.
 These conveniences do not guarantee that a different search page or API parameter will interpret the same input in the same way.
 
 ![Searching 192.0.2.0/24 activates the CIDR interpretation and labels the network relationship of each candidate. The results also include other accessible documentation fixtures.](figures/misp3-values-cidr.png)

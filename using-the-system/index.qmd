@@ -143,6 +143,61 @@ Use each row's edit control to correct an interpretation, and remove material th
 Treat import output as suggestions. A valid-looking hash or address does not establish provenance, relevance, or permission to share it.
 For the complete exercise, see [Create an Event Based on a Report](../create-event-report/index.qmd#freetext-import-tool).
 
+### Refanging and defanging indicators {#indicator-defanging}
+
+Defanging changes an indicator's spelling to reduce accidental activation when it is copied or shared.
+Refanging turns a supported spelling back into a value MISP can validate, extract, or look up.
+The rules below describe MISP 3.0. [MISP source revision](https://github.com/MISP/MISP/tree/57b79fc02733fa00055b79e52836c4c92cf32c6e)
+
+#### Saving an attribute
+
+MISP trims the input and applies these replacements in order according to the selected attribute type, before type-specific normalization and validation. [Core refanging rules](https://github.com/MISP/MISP/blob/57b79fc02733fa00055b79e52836c4c92cf32c6e/app/Lib/Tools/ComplexTypeTool.php#L6-L28)
+
+::: {.table-responsive}
+
+| Input | Replacement | Attribute types |
+|---|---|---|
+| `hxxp`, `hxtp`, `htxp`, `meow`, `h[tt]p` at the start of the value | `http`. The prefix match ignores case and leaves any following `s` or `S` as entered. | `url`, `link` |
+| `[.]`, `[dot]`, `(dot)` | `.` | `url`, `link`, `ip-src`, `ip-dst`, `domain`, `hostname`, domain/IP pairs, `email`, `email-src`, `email-dst` |
+| `[hxxp://]` | `http://` | `url`, `link` |
+| `[@]`, `[at]` | `@` | `email`, `email-src`, `email-dst` |
+| `[:]` | `:` | `url`, `link` |
+
+:::
+
+The last four rows match the spelling as shown, including letter case, anywhere in the value. The type for domain/IP pairs is `domain|ip`.
+For example, MISP processes the `url` value `hxxps[:]//example[.]org/path` as `https://example.org/path`, and the `email-src` value `contact[at]example[.]org` as `contact@example.org`.
+Your instance may apply additional [import regular expressions](../administration/index.qmd#admin-ingestion-controls).
+If the spelling from the source matters, record it in the attribute's contextual comment or in the event report.
+
+#### Extracting or looking up a value {#indicator-extraction}
+
+**Freetext Import**, parsed freetext and CSV feeds, and Value Intelligence's **Extract from text** apply the same replacements during type detection, when the attribute type is still unknown.
+The parser also strips trailing periods and removes square brackets around a single ASCII character, as in `[a]` becoming `a`.
+Freetext parsing can split spaced forms such as `example (dot) org` into separate tokens. Review the proposed values and types before using them. [Core extraction rules](https://github.com/MISP/MISP/blob/57b79fc02733fa00055b79e52836c4c92cf32c6e/app/Lib/Tools/ComplexTypeTool.php#L471-L486)
+
+In [Value Intelligence](../value-intelligence/index.qmd#value-intelligence-lookup), **Look up** accepts additional forms for a single value or a list. **Search** also interprets these forms in its query.
+Square brackets, parentheses, or braces can surround `.`, `dot`, `@`, `at`, `:`, or `colon`, with optional spaces inside and around the delimiters.
+Bare `dot` and `at` also work when surrounded by spaces between parts of a value. These extra forms ignore letter case.
+For example, `contact at example DOT org` becomes `contact@example.org`, and `hxxps (colon) //example.org/path` becomes `https://example.org/path`. [Value Intelligence refanging rules](https://github.com/MISP/MISP/blob/57b79fc02733fa00055b79e52836c4c92cf32c6e/app/Lib/Tools/ValueIntelligence/ValueInputTool.php#L124-L142)
+
+#### Reading an alert email
+
+When they include attribute details, the default plain-text event and contact alert emails render standalone and object attributes using these replacements. [Default alert template](https://github.com/MISP/MISP/blob/57b79fc02733fa00055b79e52836c4c92cf32c6e/app/View/Emails/text/alert.ctp#L17-L63)
+
+::: {.table-responsive}
+
+| Attribute types | Email rendering |
+|---|---|
+| `url`, `uri` | Replaces `http` with `hxxp` anywhere in the value, ignoring case, and replaces each `.` with `[.]`. For example, `https://example.org/http.html` becomes `hxxps://example[.]org/hxxp[.]html`. |
+| `email-src`, `email-dst`, `whois-registrant-email`, `dns-soa-email`, `email-reply-to` | Replaces `@` with `[at]`. |
+| `hostname`, `domain`, `ip-src`, `ip-dst`, domain/IP pairs | Replaces `.` with `[.]`. |
+
+:::
+
+The default template displays other types, including `link` and `email`, as stored. Custom templates can behave differently.
+To recover the exact stored value from a notification, open the event in MISP and read the attribute there.
+
 ## Adding context to your data
 
 <a id="tagging"></a>
