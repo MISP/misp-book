@@ -1,5 +1,8 @@
 ---
 title: "Requirements"
+format:
+  html:
+    resources: [capacity-estimate.py]
 ---
 
 # MISP Instance requirements
@@ -33,33 +36,76 @@ Use the selected revision's [`app/composer.json`](https://github.com/MISP/MISP/b
 See [Updating Python Dependencies](../updating-python/index.qmd) for dependency management.
 For host setup and upgrades, see [Install MISP 3.0 on Ubuntu](../install-ubuntu/index.qmd) and [Upgrade MISP 2.5 to 3.0](../upgrade-2-5-to-3-0/index.qmd).
 
-## The biggie
+## What drives capacity {#the-biggie}
 
-Having millions of events with millions of attributes (indicators) will eventually result in sub-par performance.
-Ideally you have millions of attributes and thousands of events. But this also depends on how you ingest the data.
-With millions of attributes a bottleneck could be the correlation engine.
-Especially if you have many duplicates in your events. (Use the feed matrix to see if feeds are massively overlapping)
+Estimate for the volume of events, attributes, attachments, and logs you expect to retain.
+Include the number of attributes per event, overlap between sources, and correlation workload.
+For CPU and memory, estimate how many analysts and API clients use the instance at the same time, and which sync, feed, or export jobs overlap with them.
+Use the project site's deployment figures as reference points and measure the workload you expect to serve. [Sizing your MISP instance](https://www.misp-project.org/sizing-your-misp-instance/)
 
-# Sizing your MISP instance
+# Sizing your MISP instance {#sizing-your-misp-instance}
 
-Sizing a MISP instance highly depends on how the instance will be used. The number of users, data ingested, data points used, number of events, number of correlations and API usage are all parameters which should be considered while sizing your instance.
+## Choose a deployment layout {#sizing-layouts}
 
-From a hardware perspective, MISP's requirements are quite humble, a web server with 2+ cores and 8-16 GB of memory should be plenty, though more is always better, of course. A lot of it depends on the data set and the number of users you are dealing with.
+::: {.table-responsive}
 
-Some considerations for what might affect your requirements:
+| Use case | Starting layout | What to measure |
+|---|---|---|
+| Training or evaluation | Run the web application, workers, database, and Redis on one host or VM. [Quick Start](../quick-start/index.qmd#start-misp-with-docker) | Confirm that the exercise fits in memory and that import and lookup finish within the expected time. |
+| Internal team or sharing endpoint | Start with one host for the core services. If database I/O competes with web requests or jobs, evaluate moving the database to its own host on a low-latency network. | Test analyst searches and API calls during your busiest feed refresh, sync, or export. |
+| Community hub with sustained sync or API traffic | Budget database storage and memory separately. Evaluate dedicated database, Redis, or worker resources when those services compete for capacity. | Test the expected retained data and concurrent traffic. Track database latency, Redis memory, and job backlog through an ingest or export peak. |
 
-- How highly correlating your data is (correlations are generally memory and computation intensive), if you have a high correlation ratio, consider either lowering this with better management of the data (correlate flag on attributes) or by increasing the memory and CPU available;
-- Number of samples and attachments directly affect the disk usage;
-- Concurrent user counts affect the memory usage and CPU utilisation, especially if you have a list of API users querying MISP frequently;
-- Number of remote feeds and servers cached and kept in memory will also increase the memory requirements of the system;
-- The amount of logging / activity / longevity of the server can increase the disk requirements both on the database as well as the local log file stash;
+:::
 
-To give some indications of some of the operational servers:
+For a community deciding between a shared hub, independently operated member instances, or a mix, use the project guide to choose the sharing topology before measuring each instance. [Community deployment models](https://www.misp-project.org/guidelines-for-building-and-federated-cybersecurity-information-sharing-communities/#deployment-models)
 
-- 16GB memory and 2 vcpus are quite common for smaller sharing hubs and end-point MISPs;
-- large sharing communities (such as the CIRCL private sector community) use 128 GB of memory with 32 physical CPU cores on modern Xeon CPUs;
-- A mid-sized sharing community can comfortably run on 8GB of memory with 4 vcpus while serving over a thousand users;
-- The training instances we use, run on a meager 2GB of memory and a single vcpu (though we would not recommend using this for anything besides trainings / experimentation);
+## Measure a representative workload {#sizing-measurement}
+
+Use a pilot with the same MISP release, database engine, and intended correlation and caching settings.
+Include a representative mix of event sizes and attachments and the expected number of active clients and sync peers.
+Run the busiest expected combination of interactive requests and background jobs after caches have warmed.
+Check response times and whether the job queues drain in time for the next run. If the pilot is saturated or misses those goals, adjust capacity or tune the bottleneck and repeat the test.
+Measure the peak CPU use in busy core equivalents and peak RAM use on each host or resource pool, including its database cache, Redis, workers, and system overhead.
+
+For storage, record current usage and average daily net growth for each relevant filesystem under the intended retention policy.
+Allow additional space for temporary work such as backups, database maintenance, and upgrades on the filesystems they use.
+Use the project guide to diagnose storage, database, or PHP bottlenecks, and check each setting against the MISP release and database in use. [MISP performance tuning](https://www.misp-project.org/misp-performance-tuning/)
+
+## Estimate capacity from your measurements {#capacity-estimate}
+
+Choose the percentage of capacity you want to keep free at the measured or projected peak.
+Compute the storage peak as current used space plus daily net growth times the number of days planned, plus additional maintenance space.
+Use zero daily growth if retention keeps storage steady or the measured footprint is shrinking.
+For CPU, RAM, and storage, divide each peak by `1 − headroom percent / 100` and round up to the next whole unit when needed.
+Apply the calculation separately to hosts or resource pools and to each filesystem that can fill independently.
+
+::: {.content-visible when-format="html" unless-format="epub"}
+
+Download [capacity-estimate.py](capacity-estimate.py) and run it with Python 3 from the directory where you saved it.
+
+:::
+
+::: {.content-hidden when-format="html" unless-format="epub"}
+
+The estimator is available from the [MISP Book source](https://github.com/MISP/misp-book/blob/main/requirements/capacity-estimate.py).
+
+:::
+
+For example, a pilot with a peak of 3.2 busy cores and 11.5 GiB of RAM, 120 GiB currently on disk, 0.8 GiB/day of growth over 90 days, and 30 GiB of maintenance space gives these estimates with 25% headroom.
+
+```bash
+python3 capacity-estimate.py --peak-cpu 3.2 --peak-ram-gib 11.5 \
+  --used-storage-gib 120 --daily-growth-gib 0.8 --days 90 \
+  --maintenance-gib 30 --headroom-percent 25
+```
+
+```text
+CPU cores: 5
+RAM: 16 GiB
+Storage: 296 GiB
+```
+
+These estimates apply to the workload and hardware tested. Retest the resulting allocation against your response-time and job-completion goals.
 
 ## Database
 
@@ -68,4 +114,5 @@ The storage layout also affects free space and latency during an upgrade. See [d
 
 ## Feed caching
 
-Feed caching using RAM to store elements from the feeds enabled and cached. As an example, if you use the default available feeds, you can use up to 1.2Gb of memory if all feeds are enabled.
+Feed and peer caches consume Redis memory according to the sources and values you cache.
+Measure Redis with the selected caches populated and the usual jobs running. [Managing Feeds](../managing-feeds/index.qmd#feeds)
