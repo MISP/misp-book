@@ -40,6 +40,11 @@ other supported controls supplement the account's permissions. It is distinct fr
 password, a CustomAuth external key and a remote peer's configuration. See
 [authentication keys](administration/index.qmd#admin-authentication).
 
+### Attribute {#glossary-attribute}
+
+A typed value recorded in an event, as a standalone attribute or as a relation within a MISP object.
+Its category and other fields describe the context, intended use, and audience. [General Concepts](general-concepts/index.qmd#event-observation-terms)
+
 ### Cache {#glossary-cache}
 
 A stored representation used to accelerate lookup or avoid repeating a fetch. Feed/remote-data
@@ -94,6 +99,11 @@ The audience/sharing scope of a supported record. Event, child-record, analyst-d
 scopes have their own rules; tags and publication do not override them. Child inheritance uses
 stored value **5**, while sharing-group distribution needs an actual group. See
 [distribution boundaries](sharing/index.qmd#distribution-mechanisms).
+
+### Event {#glossary-event}
+
+A MISP record that groups attributes, objects, and other context about a source report or investigation.
+It carries its own title, date, distribution, and publication state. [General Concepts](general-concepts/index.qmd#event-observation-terms)
 
 <a id="event-report"></a>
 
