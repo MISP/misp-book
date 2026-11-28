@@ -424,7 +424,7 @@ that both application paths work.
 
 :::
 
-Use **Administration → Jobs** for job history, status, messages and progress. Distinguish the
+Use **Administration → System jobs → Jobs** for job history, status, messages and progress. Distinguish the
 SQL job ID from its background process UUID. A successful enqueue is not a completed job, and
 a completed process does not prove a remote peer accepted every requested change.
 
@@ -472,7 +472,9 @@ and Supervisor logs as well as the MISP Jobs page.
 
 ### Schedule recurring tasks {#admin-scheduled-tasks}
 
-Open **Administration → Scheduled Tasks**. The 3.0 form supports an interval in **seconds,
+MISP 2.5.18 introduced the current Task Scheduler. The form here shows MISP 3.0. [MISP 2.5.18 release notes](https://github.com/MISP/MISP/releases/tag/v2.5.18)
+
+Open **Administration → System jobs → Scheduled Tasks**. The 3.0 form supports an interval in **seconds,
 minutes, hours or days**, a next execution date/time, an enabled flag and a user context.
 This is an interval scheduler, not a general cron-expression editor. A blank next execution
 can make a task due immediately; configure it deliberately before enabling it.
@@ -483,6 +485,7 @@ Supported families include server pull/push/cache, feed fetch/cache, ad-hoc work
 push, periodic summaries and supported Admin actions. Admin tasks also include external-user
 validity checks and a separate **block invalid users** operation; reporting and disabling
 accounts have different consequences.
+For a complete example, see [Schedule a recurring pull](../first-synchronization/index.qmd#schedule-recurring-pull).
 
 Verify the selected user's permissions, scheduler health, next execution, last job result and
 retry/overlap behaviour. A definition-update task is different from a database upgrade. For a

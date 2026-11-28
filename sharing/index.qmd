@@ -86,6 +86,7 @@ A pull is initiated from the receiving instance, manually or on a schedule. The 
 the source instance determines what it can read. This can include community data and, for an
 account in the event's owning organisation, organisation-only data. Pull rules and synchronization
 eligibility still apply; it is not an unrestricted copy of everything visible in the UI.
+See [Schedule a recurring pull](../first-synchronization/index.qmd#schedule-recurring-pull) to configure and verify a task for one peer.
 
 The normal full synchronization workflow selects published events. An event's unpublished state
 is **not an access-control setting**: local community access depends on distribution and the
