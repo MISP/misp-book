@@ -118,6 +118,7 @@ book:
         - translation/index.qmd
         - faq/index.qmd
         - dev-faq/index.qmd
+        - contributing-development/index.qmd
         - user-stories/index.qmd
         - user-personas/index.qmd
   appendices:

@@ -28,6 +28,7 @@ Read the branch's [contribution guide](https://github.com/MISP/MISP/blob/3.0_wip
 [code of conduct](https://github.com/MISP/MISP/blob/3.0_wip/code_of_conduct.md).
 Use the appropriate repository's issue/PR template. For confidential vulnerability reporting,
 follow the [security policy](https://github.com/MISP/MISP/security/policy).
+For a walkthrough from proposal to pull request, see [Contributing to MISP Development](../contributing-development/index.qmd).
 
 For a local development checkout:
 
