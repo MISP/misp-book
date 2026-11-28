@@ -167,7 +167,7 @@ MISP trims the input and applies these replacements in order according to the se
 
 The last four rows match the spelling as shown, including letter case, anywhere in the value. The type for domain/IP pairs is `domain|ip`.
 For example, MISP processes the `url` value `hxxps[:]//example[.]org/path` as `https://example.org/path`, and the `email-src` value `contact[at]example[.]org` as `contact@example.org`.
-Your instance may apply additional [import regular expressions](../administration/index.qmd#import-regexp).
+Your instance may apply additional [import regular expressions](../administration/index.qmd#admin-ingestion-controls).
 If the spelling from the source matters, record it in the attribute's contextual comment or in the event report.
 
 #### Extracting or looking up a value {#indicator-extraction}
