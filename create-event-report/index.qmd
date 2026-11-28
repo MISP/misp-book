@@ -100,6 +100,7 @@ Then choose **Create attributes**.
 
 The parser's suggestion is not an assessment of maliciousness.
 If a value is misclassified, select a valid type or add it manually. Do not append a slash or otherwise change the observed value to force recognition.
+For input copied from defanged reports, see the [refanging rules](../using-the-system/index.qmd#indicator-extraction).
 Record the known observation window, `09:00–09:15 UTC`, in **First seen / Last seen** when reviewing the attributes.
 
 ## Keep file properties together
