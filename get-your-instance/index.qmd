@@ -41,3 +41,4 @@ Whichever method you choose, keep the instance updated (see the
 [FAQ](../faq/index.qmd) and [updating the Python libraries](../updating-python/index.qmd)),
 and review the [requirements](../requirements/index.qmd) chapter for the supported
 software versions.
+For production planning, see [Sizing your MISP instance](../requirements/index.qmd#sizing-your-misp-instance) for deployment layouts and a capacity estimate based on measured workloads.
