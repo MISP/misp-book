@@ -213,6 +213,9 @@ The scheduled pull shown here was verified on MISP 3.0 commit [`57b79fc`](https:
 On the receiving instance, confirm that **Events → Pull** is on for the saved peer and that a manual **Pull all** returned the expected batch under the saved rules.
 Check that background jobs are enabled and that the scheduler and a `default` queue worker are running. [Background jobs and workers](../administration/index.qmd#admin-background-jobs)
 
+On the source, make a harmless edit to an approved test event that matched the manual pull and publish it again.
+Confirm that the receiver still shows the previous revision so you can identify what the scheduled pull transferred.
+
 1. As a site administrator, open **Administration → System jobs → Scheduled Tasks** and choose **Add scheduled task**.
 2. Choose **Server** as the type, **Pull** as the action, and the name of the peer in **Server**.
    Choose **Full** in **Technique** to apply the saved pull rules, as in the manual pilot.
@@ -226,7 +229,8 @@ Check that background jobs are enabled and that the scheduler and a `default` qu
 ![A paused hourly pull for one saved peer, ready for review in the MISP 3.0 Add scheduled task form.](figures/scheduled-pull-form.png){fig-alt="The form has type Server, action Pull, server Pilot source, technique Full, an hourly interval, an explicit first execution, and Enabled off."}
 
 When ready, open the task's row actions and choose **Enable**. Check **Next execution** on the Scheduled Tasks page.
-After the first run, check **Status**, use **View logs** or [Administration → System jobs → Jobs](../administration/index.qmd#admin-background-jobs) for the pull result, and confirm the expected events arrived and the excluded example stayed out.
+After the first run, check **Status** and use **View logs** or [Administration → System jobs → Jobs](../administration/index.qmd#admin-background-jobs) for the pull result.
+On the receiver, confirm that the specific edit arrived on the event with the same UUID and that the excluded example stayed out.
 The scheduler queues the task, and the `default` worker performs the pull.
 Use **Disable** in the row actions to pause future runs during maintenance.
 
