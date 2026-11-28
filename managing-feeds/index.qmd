@@ -195,11 +195,9 @@ Review a sample result after any rule change.
 
 ### Importing feed definitions {#importing-feeds}
 
-Open the menu beside **Add Feed** and choose **Import JSON** (`/feeds/importFeeds`) to add
-metadata from another instance. This does not import its
-cached contents or events. Review URLs and headers, and remap local IDs such as `event_id`,
-`orgc_id`, `sharing_group_id`, `tag_id` and any tag-collection reference. Numeric IDs are not
-portable identities across instances.
+Open the menu beside **Add Feed** and choose **Import JSON** to register feed definitions in bulk.
+New entries start with ingestion and caching disabled. Review URLs and headers, then apply local settings such as the creator organization, target event, distribution, and tag collection before enabling a feed.
+For request examples, see [Register one feed definition](../automation/index.qmd#api-add-feed) and [Register feed definitions in bulk](../automation/index.qmd#api-import-feed-definitions).
 
 ### Analyse feed overlap {#analyze-feed-overlap}
 

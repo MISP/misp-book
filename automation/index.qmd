@@ -643,7 +643,86 @@ Never copy an old URL recipe that embeds an authentication key.
 
 ### Automate feed operations {#api-feed-operations}
 
-Feed administration requires a site administrator. Typical operations are:
+Feed administration requires a site administrator. Use a key that allows writes with the [`misp_api` helper](#api-first-request).
+
+#### Register one feed definition {#api-add-feed}
+
+Choose a [supported source format](../managing-feeds/index.qmd#source-formats) for your own source.
+Save the following as `feed.json`, replacing the example URL with one your MISP instance can reach.
+This registers a network CSV feed with indicator values in the first column, ingestion and caching disabled, and organization-only distribution.
+
+```json
+{
+  "Feed": {
+    "name": "Training CSV",
+    "provider": "Training",
+    "url": "https://feeds.example.org/training.csv",
+    "input_source": "network",
+    "source_format": "csv",
+    "settings": {"csv": {"value": "1", "delimiter": ","}},
+    "enabled": false,
+    "caching_enabled": false,
+    "fixed_event": false,
+    "distribution": 0,
+    "override_ids": true,
+    "publish": false
+  }
+}
+```
+
+```bash
+misp_api POST /feeds/add --data @feed.json
+```
+
+Read `Feed.id` in the response and use it in later requests.
+For example, enable caching on the definition and verify both flags before running a cache refresh.
+
+```bash
+FEED_ID=123  # Replace with the returned Feed.id.
+misp_api PUT "/feeds/edit/${FEED_ID}" --data '{"Feed":{"caching_enabled":true}}'
+misp_api GET "/feeds/view/${FEED_ID}"
+```
+
+#### Register feed definitions in bulk {#api-import-feed-definitions}
+
+In MISP 3.0, `POST /feeds/importFeeds` accepts a JSON array with one `Feed` object per definition.
+Save the array as `feeds.json` and substitute your source URLs.
+
+```json
+[
+  {
+    "Feed": {
+      "name": "Training observables",
+      "provider": "Training",
+      "url": "https://feeds.example.org/observables.txt",
+      "source_format": "freetext",
+      "override_ids": true,
+      "publish": false
+    }
+  },
+  {
+    "Feed": {
+      "name": "Training event feed",
+      "provider": "Training",
+      "url": "https://feeds.example.org/events",
+      "source_format": "misp",
+      "publish": false
+    }
+  }
+]
+```
+
+```bash
+misp_api POST /feeds/importFeeds --data @feeds.json
+misp_api GET /feeds/index
+```
+
+The bulk request registers metadata. New feeds start with ingestion and caching disabled.
+MISP skips URLs already registered when the request starts and preserves the saved definitions.
+Read the response message for added and failed entries, then find each definition by URL in the feed list.
+Bulk import accepts a subset of fields. Apply and verify instance-specific settings such as distribution, creator organization, and target event before enabling a feed. [MISP 3.0 bulk import implementation](https://github.com/MISP/MISP/blob/57b79fc02733fa00055b79e52836c4c92cf32c6e/app/Model/Feed.php#L2071-L2116)
+
+#### Cache or fetch a registered feed
 
 ::: {.table-responsive}
 

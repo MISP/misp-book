@@ -171,7 +171,8 @@ and use each script's `--help` before running it. Examples can create, delete, p
 data; inspect the intended action and account scope first.
 See [Propose a tool using PyMISP](../contributing-development/index.qmd#development-pymisp) to share an example or propose a client change.
 
-For generating a native MISP feed, use the upstream feed-generator tooling and review the
+Use `PyMISP.add_feed()` with a `MISPFeed` object to register a source. See [feed registration via the API](../automation/index.qmd#api-add-feed) for the fields in a worked example.
+For generating a native MISP feed, use the [upstream feed generator](https://github.com/MISP/PyMISP/tree/main/examples/feed-generator) and review the
 exported distribution and source set. To consume one, configure a [MISP feed](../managing-feeds/index.qmd)
 and its import policy. Avoid an unbounded loop that downloads an entire public manifest and
 blindly calls `add_event`: source publication, audience, duplicates and attachments need handling.
