@@ -1,0 +1,59 @@
+{
+  "misp_version": "3.0.0",
+  "repository": "https://github.com/MISP/MISP",
+  "branch": "3.0_wip",
+  "commit": "57b79fc02733fa00055b79e52836c4c92cf32c6e",
+  "theme": "Overmind, light",
+  "runtime_image": "ghcr.io/misp/misp-docker/misp-core@sha256:03c0b1d0b9e2e3c8261b987e9e911e8efec139d0ece4337285e5175b68817a31",
+  "runtime_note": "Two isolated instances run the pinned MISP checkout with the official container PHP runtime and Composer dependencies.",
+  "capture_method": "Chromium via Playwright. Modal and viewport screenshots from the running MISP interface. No retouching or annotations.",
+  "fixture": {
+    "peer_name": "Pilot source",
+    "data": "Synthetic published events on two local instances. The saved pull rules admit one event UUID and exclude a control event.",
+    "execution_user": "Local site administrator on the receiver",
+    "remote_authentication": "Dedicated Sync user on the source",
+    "workers": [
+      "Supervisor-managed scheduler_worker",
+      "Supervisor-managed default queue worker"
+    ],
+    "manual_full_pull_verified": true,
+    "saved_paused_through_ui": true,
+    "enabled_through_ui": true,
+    "completed_after_scheduled_time": true,
+    "view_logs_opened": true,
+    "run": {
+      "task_id": "2",
+      "server_id": "1",
+      "type": "Server",
+      "action": "Pull",
+      "technique": "Full",
+      "interval_seconds": 3600,
+      "planned_first_run": 1795892540,
+      "last_run_at": 1795892544,
+      "next_execution_time": 1795896140,
+      "job_id": "3",
+      "job_status": "Completed",
+      "job_message": "Pull completed. 1 events pulled, 0 events could not be pulled, 0 proposals pulled, 0 sightings pulled, 0 clusters pulled, 0 analyst data pulled, 0 collections pulled.",
+      "source_revision_updated": true,
+      "out_of_scope_event_absent": true
+    }
+  },
+  "screenshots": [
+    {
+      "file": "first-synchronization/figures/scheduled-pull-form.png",
+      "subject": "Add scheduled task with one peer and Full selected, saved paused after this capture",
+      "captured_at": "2026-11-28T19:01:30.821677+00:00",
+      "width": 1140,
+      "height": 1122,
+      "sha256": "8a1631bc1f296b7cbe76c9a31d5544009cd6b3fb3be28c8faadca0865f823c1e"
+    },
+    {
+      "file": "first-synchronization/figures/scheduled-pull-result.png",
+      "subject": "Completed hourly pull with View logs visible in the task row actions",
+      "captured_at": "2026-11-28T19:03:10.235562+00:00",
+      "width": 1440,
+      "height": 570,
+      "sha256": "abe33d0e8a1f905033419a14d814c22c87c570f3f8556bea59eafc063f5d0698"
+    }
+  ]
+}

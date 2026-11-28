@@ -11,7 +11,7 @@ Start by inspecting what the remote sync account can see, then agree on a first 
 ::: {.callout-note}
 This chapter follows the light Overmind interface in MISP 3.0.0 from the [`3.0_wip` development branch](https://github.com/MISP/MISP/tree/3.0_wip).
 The receiver uses a **site administrator** account to manage the connection and a dedicated **Sync user** account issued on the source to authenticate to it.
-Screenshots use synthetic events on MISP commit [`357030cc`](https://github.com/MISP/MISP/commit/357030ccb6a70b388a3bab6798854eb50dc2588a).
+The server and rule screenshots use synthetic events on MISP commit [`357030cc`](https://github.com/MISP/MISP/commit/357030ccb6a70b388a3bab6798854eb50dc2588a).
 :::
 
 <!-- Screenshot provenance: ../assets/first-synchronization-screenshots.json. -->
@@ -202,6 +202,36 @@ Watch worker progress, database and disk use, and the source's response times.
 Event candidate counts cover events.
 Enable additional data types separately after verifying the pilot and checking each type’s sharing scope.
 
-Once you have backfilled the agreed history, save the steady-state rules and [schedule synchronization](../administration/index.qmd#automating-certain-console-tasks).
+Once you have backfilled the agreed history, save the steady-state rules and schedule the recurring pull below.
 Keep a record of the chosen scope and the last verified batch so you can recover from a missed run.
 Changing a rule or disabling the connection does not recall events already transferred.
+
+### Schedule a recurring pull {#schedule-recurring-pull}
+
+The scheduled pull shown here was verified on MISP 3.0 commit [`57b79fc`](https://github.com/MISP/MISP/commit/57b79fc02733fa00055b79e52836c4c92cf32c6e) with two isolated instances and synthetic events. [Capture record](../assets/scheduled-pull-screenshots.json)
+
+On the receiving instance, confirm that **Events → Pull** is on for the saved peer and that a manual **Pull all** returned the expected batch under the saved rules.
+Check that background jobs are enabled and that the scheduler and a `default` queue worker are running. [Background jobs and workers](../administration/index.qmd#admin-background-jobs)
+
+On the source, make a harmless edit to an approved test event that matched the manual pull and publish it again.
+Confirm that the receiver still shows the previous revision so you can identify what the scheduled pull transferred.
+
+1. As a site administrator, open **Administration → System jobs → Scheduled Tasks** and choose **Add scheduled task**.
+2. Choose **Server** as the type, **Pull** as the action, and the name of the peer in **Server**.
+   Choose **Full** in **Technique** to apply the saved pull rules, as in the manual pilot.
+3. In **Schedule**, enter **1** in **Runs every** and choose **hour(s)** in **Period** for an hourly pull.
+   Set the **Next execution date** and **Next execution time** using the server clock shown on the form.
+   Set an explicit first run before enabling the task. A blank date makes the task due as soon as the scheduler picks it up.
+4. In **User**, choose the local account that should run the task and confirm it can perform the pull.
+   MISP authenticates to the peer with the credentials already stored on the server connection.
+   Turn **Enabled** off to save a paused task for review, then choose **Add task**.
+
+![A paused hourly pull for one saved peer, ready for review in the MISP 3.0 Add scheduled task form.](figures/scheduled-pull-form.png){fig-alt="The form has type Server, action Pull, server Pilot source, technique Full, an hourly interval, an explicit first execution, and Enabled off."}
+
+When ready, open the task's row actions and choose **Enable**. Check **Next execution** on the Scheduled Tasks page.
+After the first run, check **Status** and use **View logs** or [Administration → System jobs → Jobs](../administration/index.qmd#admin-background-jobs) for the pull result.
+On the receiver, confirm that the specific edit arrived on the event with the same UUID and that the excluded example stayed out.
+The scheduler queues the task, and the `default` worker performs the pull.
+Use **Disable** in the row actions to pause future runs during maintenance.
+
+![The Scheduled Tasks list after the pilot pull completes, with the next execution time and the View logs action.](figures/scheduled-pull-result.png){fig-alt="Scheduled Tasks shows the enabled hourly pull with a Completed status and the next execution time. View logs is visible in the row actions menu."}
