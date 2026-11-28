@@ -118,6 +118,7 @@ Language corrections are welcome from all contributors.
 For a book translation, open an issue to agree on the language, publication format, and how it will track source updates; translating the application interface is a separate activity covered in [MISP and Internationalization](../translation/index.qmd).
 
 Changes to MISP code, object templates, taxonomies, galaxies, warninglists, or modules belong in their own repositories and follow those projects' contribution instructions.
+See [Contributing to MISP Development](../contributing-development/index.qmd) for the workflow for core, library, and PyMISP proposals.
 The book can explain the resulting behavior and link to it; see [MISP Objects](../misp-objects/index.qmd), [Taxonomies](../taxonomy/index.qmd), [Galaxies](../galaxy/index.qmd), [Warninglists](../warninglists/index.qmd), and [MISP Modules](../modules/index.qmd) for the relevant context.
 
 ## Style, attribution, and community {#contribution-credit}

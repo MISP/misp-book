@@ -28,6 +28,7 @@ Read the branch's [contribution guide](https://github.com/MISP/MISP/blob/3.0_wip
 [code of conduct](https://github.com/MISP/MISP/blob/3.0_wip/code_of_conduct.md).
 Use the appropriate repository's issue/PR template. For confidential vulnerability reporting,
 follow the [security policy](https://github.com/MISP/MISP/security/policy).
+For a walkthrough from proposal to pull request, see [Contributing to MISP Development](../contributing-development/index.qmd).
 
 For a local development checkout:
 
@@ -38,11 +39,9 @@ git rev-parse HEAD
 git submodule status
 ```
 
-Follow the branch's
-[Docker development guide](https://github.com/MISP/MISP/blob/3.0_wip/docs/dev/docker-dev-environment.md)
-to run that working copy with the required services. A container's bundled application is not
-automatically your checkout: inspect the bind mounts and version. Keep synthetic fixtures in a
-separate development database.
+Follow [Run your MISP checkout locally](../contributing-development/index.qmd#development-checkout)
+to build the MISP 3.0 images and run your working copy with the required services. Verify the
+bind mounts and version, and keep synthetic fixtures in a separate development database.
 
 <a id="about-the-codebase"></a>
 

@@ -169,6 +169,7 @@ payloads. A collection reference or note does not bypass the visibility of its s
 Browse the maintained [examples directory](https://github.com/MISP/PyMISP/tree/main/examples)
 and use each script's `--help` before running it. Examples can create, delete, publish or export
 data; inspect the intended action and account scope first.
+See [Propose a tool using PyMISP](../contributing-development/index.qmd#development-pymisp) to share an example or propose a client change.
 
 For generating a native MISP feed, use the upstream feed-generator tooling and review the
 exported distribution and source set. To consume one, configure a [MISP feed](../managing-feeds/index.qmd)

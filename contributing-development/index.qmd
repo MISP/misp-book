@@ -1,0 +1,101 @@
+---
+title: "Contributing to MISP Development"
+---
+
+Start with a concrete use case and a small example that reviewers can share.
+Search the relevant project's issues and pull requests before proposing a change. Use an issue to discuss the design when adding a core type or making a change that affects several components.
+
+## Choose the repository and base branch {#development-repository}
+
+Propose changes to attribute types, validation, the web interface, or the server API in [MISP/MISP](https://github.com/MISP/MISP).
+Target `develop` for ordinary 2.x fixes and features. The stable `2.5` branch takes urgent hotfixes outside the release cycle. Target `3.0_wip` for work specific to MISP 3.0. Confirm the target with maintainers if the change spans release lines. [Upstream contribution workflow](https://github.com/MISP/MISP/blob/3.0_wip/docs/dev/docker-dev-environment.md#9-contributing-the-change-back)
+
+Propose Python client changes and reusable examples in [MISP/PyMISP](https://github.com/MISP/PyMISP).
+For an import, enrichment, export, or workflow module, follow the [MISP Modules contribution guide](../modules/index.qmd#modules-development).
+Object templates, taxonomies, galaxies, and warninglists have their own repositories. See [Propose a shared definition](#development-definitions).
+
+## Run your MISP checkout locally {#development-checkout}
+
+For a core change targeting MISP 3.0, fork MISP on GitHub. Replace `YOUR-ACCOUNT` with your GitHub account and create a topic branch from the current upstream branch.
+
+```bash
+git clone https://github.com/YOUR-ACCOUNT/MISP.git
+cd MISP
+git remote add upstream https://github.com/MISP/MISP.git
+git fetch upstream 3.0_wip
+git switch --no-track -c feature/describe-the-change upstream/3.0_wip
+git submodule update --init --recursive
+git rev-parse HEAD
+git submodule status
+```
+
+Use a fresh development database and synthetic events. Clone the MISP 3.0 Docker branch alongside your application checkout.
+
+```bash
+cd ..
+git clone --branch misp-3.0_wip https://github.com/MISP/misp-docker.git
+cd misp-docker
+cp template.env .env
+```
+
+Keep `CORE_TAG=3.0_wip` in `.env`. Set `CORE_COMMIT` to the upstream commit printed by `git rev-parse HEAD` above to build the same revision as your starting checkout. Configure the local URL and credentials as described in [Quick Start](../quick-start/index.qmd#prepare-the-configuration).
+The `misp-core` image contains its own source tree. Use the upstream guide's Compose override to bind-mount the directories you are changing so that the running stack uses your edits. [Docker development guide](https://github.com/MISP/MISP/blob/3.0_wip/docs/dev/docker-dev-environment.md#3-map-your-working-copy-into-the-container)
+
+Build the MISP 3.0 images locally and start the stack. The published default images are for 2.5. [MISP 3.0 Early Access](https://www.misp-project.org/2026/10/16/misp.3.0-early-access.html/#trying-the-early-access)
+
+```bash
+docker compose build
+docker compose up -d
+docker compose ps
+```
+
+From `misp-docker/`, verify that the file you are editing is the file the container reads. Repeat the comparison after an edit so matching checkout and image versions cannot mask a missing mount.
+
+```bash
+docker compose exec -T misp-core cat /var/www/MISP/app/Model/MispAttribute.php \
+  | cmp ../MISP/app/Model/MispAttribute.php -
+```
+
+Reproduce the behavior through the UI or API before editing and repeat the same steps after editing. For request errors, inspect the application log from `misp-docker/`.
+
+```bash
+docker compose exec -T misp-core tail -n 50 /var/www/MISP/app/tmp/logs/error.log
+```
+
+For startup errors, use `docker compose logs --tail=50 misp-core`. The upstream guide also covers `DEBUG=1` and Xdebug for a local stack. Keep debug output and test credentials private. [Debugging a Docker checkout](https://github.com/MISP/MISP/blob/3.0_wip/docs/dev/docker-dev-environment.md#6-xdebug)
+
+## Propose a new core attribute type {#development-attribute-type}
+
+Check the [current category and type reference](../categories-and-types/index.qmd#types-selection) and the installed `GET /attributes/describeTypes` response. If the observation groups fields for one entity, check the [object template catalogue](../misp-objects/index.qmd#objects-selection) for an existing representation.
+For a new core type, describe the observation, why the existing types fall short, and how analysts expect to search, correlate, or export it. Include valid and invalid sample values, expected normalization, allowed categories, and the default category and IDS flag (`to_ids`).
+
+In MISP 3.0, start with `generateTypeDefinitions()` and `generateCategoryDefinitions()` in `app/Model/MispAttribute.php`. Follow value normalization and validation into `app/Lib/Tools/AttributeValidationTool.php` and add focused test cases for any new rules. [Core model](https://github.com/MISP/MISP/blob/3.0_wip/app/Model/MispAttribute.php) · [Validation tests](https://github.com/MISP/MISP/blob/3.0_wip/app/Test/AttributeValidationToolTest.php)
+
+On the development instance, verify the Add Attribute form, expected defaults in `GET /attributes/describeTypes`, and the stored value returned after a REST save. Exercise a rejected value or category as well. Check compatibility with the PyMISP clients, sync peers, and exporters that are expected to consume the type, and describe any limits in the PR.
+
+Discuss companion updates with maintainers, including the core `describeTypes.json` snapshot, the client's bundled metadata, and the book. For a book reference update, follow the [data-model regeneration instructions](../categories-and-types/index.qmd#types-reference-source). [Core metadata generation](https://github.com/MISP/MISP/blob/3.0_wip/app/Console/Command/AdminShell.php) · [PyMISP bundled metadata](https://github.com/MISP/PyMISP/blob/main/pymisp/data/describeTypes.json)
+
+## Propose a shared definition {#development-definitions}
+
+Search the repository for an existing entry to extend. Explain what the definition represents, who can reuse it, and where the data came from. Include sources and redistribution terms when the contribution uses external data.
+
+- **Object template.** Define the fields for one entity in `objects/<name>/definition.json`. Use existing attribute types, document required relations and multiplicity, and validate a minimal object and one with optional fields. Load the template into a test instance and inspect the saved JSON. [Author a template](../misp-objects/index.qmd#objects-authoring) · [MISP/misp-objects](https://github.com/MISP/misp-objects)
+- **Taxonomy.** Define a tagging vocabulary in `<namespace>/machinetag.json`. Explain the meaning of the predicates and values. Import it on the test instance and verify that the intended machine tags can be enabled and applied. [Taxonomy authoring](../taxonomy/index.qmd#taxonomy-authoring) · [MISP/misp-taxonomies](https://github.com/MISP/misp-taxonomies)
+- **Galaxy.** Add a cluster to the appropriate `clusters/<type>.json`, or add the matching galaxy and cluster collection when introducing a new galaxy type. Provide stable UUIDs, sources or aliases where relevant, and valid relationship targets. Check that MISP imports the definitions and that the resulting cluster can be attached. [Galaxy authoring](../galaxy/index.qmd#galaxy-definition-updates) · [MISP/misp-galaxy](https://github.com/MISP/misp-galaxy)
+- **Warninglist.** Explain the potential false positive the list helps analysts recognize and how entries will stay current. Define the match mode and applicable attribute types in `lists/<name>/list.json`. Test a value that should match and one that should miss. For externally maintained data, include how the list is obtained or regenerated. [Warninglist management](../warninglists/index.qmd#warninglists-management) · [MISP/misp-warninglists](https://github.com/MISP/misp-warninglists)
+
+Follow the target repository's schema and validation workflow. For updates, preserve stable identifiers and follow the repository's versioning rules. In the PR, record which validation you ran and what happened when you imported the definition into MISP.
+
+## Propose a tool using PyMISP {#development-pymisp}
+
+State who needs the tool, what it consumes, what it produces, and whether it writes to MISP. For example, a read-only tool could take an event UUID and summarize the visible attributes by type. Provide a small synthetic input and its expected output so reviewers can try it.
+
+Use the [PyMISP examples](../pymisp/index.qmd#pymisp-examples) as a starting point. Propose a reusable example or client library change in PyMISP. For a standalone integration, share its repository and usage instructions when asking for feedback. Document dependencies and supported MISP and PyMISP versions. Accept the instance URL and API key through local configuration and describe the permissions needed for the operation.
+
+For a read-only tool, test a visible fixture and the missing or inaccessible case with the intended user role. For a tool that writes records, use a disposable instance and exercise a repeated run to check for duplicates or other unintended changes. To change PyMISP itself, use its development environment and test commands. [PyMISP development setup and tests](https://github.com/MISP/PyMISP#install-the-latest-version-from-repo-from-development-purposes)
+
+## Open the pull request and update the guide {#development-review}
+
+Commit the focused change, push the topic branch to your fork, and choose the correct upstream repository and base branch when opening the pull request. Link the issue and include the use case, expected behavior, tested versions or commits, checks you ran, and relevant compatibility limits. Use the [Developer FAQ's testing guidance](../dev-faq/index.qmd#developer-testing) to select checks for core changes.
+
+When users need new instructions or examples, open a related PR against `main` in `MISP/misp-book` and link it to the implementation PR. Follow [How to Contribute](../contributing/index.qmd#contribution-local) to edit the `.qmd` files and render the book.
