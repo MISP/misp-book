@@ -2,6 +2,17 @@
 title: "General Concepts"
 ---
 
+### Events, attributes, observables, and indicators {#event-observation-terms}
+
+- **Event.** A MISP record that groups observations and context about an incident, investigation, or source report. An event can be published and shared. [Event lifecycle](../using-the-system/index.qmd#the-event-lifecycle)
+- **Attribute.** A record of a typed value in an event, on its own or as part of an object. The type describes the value and its role, and the category places it in context. [Attribute fields](../categories-and-types/index.qmd#attribute-categories-vs-types)
+- **Observable.** Something seen in the evidence, such as an address, a file, or a network connection. Record a single value as an attribute or use an object to group related properties of the observation. [Observable](../glossary.qmd#glossary-observable)
+- **Indicator.** An observable or pattern selected to help detect or investigate activity. Evidence and context determine whether it is useful for that purpose. [Indicators](../glossary.qmd#glossary-indicators)
+
+For example, a training gateway records an outbound connection to `192.0.2.80`. Create an event for the exercise and record that destination as an `ip-dst` attribute in **Network activity**. Leave **For IDS** off for the training data. For a value assessed as suitable for detection, **For IDS** (`to_ids`) marks the attribute for detection-oriented selection, subject to export settings. [Worked report exercise](../create-event-report/index.qmd#adding-attributes) · [IDS flag](../glossary.qmd#glossary-ids-flag)
+
+The same basic event, attribute, and `to_ids` model applies to MISP 2.4. The linked exercise shows the MISP 3.0 interface. [MISP 2.4 attribute model](https://github.com/MISP/MISP/blob/4e510cfb105cc2b7e8708ed23b7e55f564388315/app/Model/Attribute.php)
+
 ### Admins and Site Admins
 There are two types of admins in MISP: Admins (also referred to as org admins) and Site Admins. Whilst the former can only do some limited administration of users of his/her own organisation, site admins have access to all of the features and data of the system. They are in charge of making sure that the system runs correctly and the maintenance of MISP.
 
