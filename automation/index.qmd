@@ -683,6 +683,9 @@ misp_api PUT "/feeds/edit/${FEED_ID}" --data '{"Feed":{"caching_enabled":true}}'
 misp_api GET "/feeds/view/${FEED_ID}"
 ```
 
+For Python clients, pass a `MISPFeed` object to `PyMISP.add_feed()` to register one source.
+To produce native MISP feed files, use the upstream feed generator. [PyMISP client method](https://github.com/MISP/PyMISP/blob/e929887bd93b79c8bcfa869fe1046d99afd545fa/pymisp/api.py#L2036-L2049) · [Native feed generator](https://github.com/MISP/PyMISP/tree/main/examples/feed-generator)
+
 #### Register feed definitions in bulk {#api-import-feed-definitions}
 
 In MISP 3.0, `POST /feeds/importFeeds` accepts a JSON array with one `Feed` object per definition.
