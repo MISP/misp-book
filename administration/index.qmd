@@ -417,7 +417,7 @@ that both application paths work.
 |---|---|
 | `default`{.text-wrap .text-break} | General background processing, including non-blocking workflows. |
 | `email`{.text-wrap .text-break} | Notification and alert delivery. |
-| `cache`{.text-wrap .text-break} | Feed/export and other cache work. |
+| `cache`{.text-wrap .text-break} | Queue available for dedicated cache work. The Feeds page sends its `cache_feeds` jobs to `default`. |
 | `prio`{.text-wrap .text-break} | Higher-priority work such as user-requested publication. |
 | `update`{.text-wrap .text-break} | Database/data-model update jobs; do not start competing update workers. |
 | `scheduler`{.text-wrap .text-break} | Discovers due recurring tasks and queues their work. It is not an ordinary indicator-processing queue. |
