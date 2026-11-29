@@ -553,7 +553,8 @@ For the MISP 3.0 Docker Compose deployment, run these from the directory contain
 docker compose ps -a
 docker compose logs --since 30m --tail 100 misp-nginx misp-core
 docker compose logs --since 30m --tail 100 db redis
-docker compose exec -T misp-core tail -n 100 /var/www/MISP/app/tmp/logs/error.log
+docker compose exec -T misp-core \
+  tail -n 100 /var/www/MISP/app/tmp/logs/error.log
 ```
 
 Use `docker compose config --services` to confirm names if your Compose file differs. The
