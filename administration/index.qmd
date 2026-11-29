@@ -508,6 +508,61 @@ than modifying the scheduler's internal tables.
 
 ## Use logs for diagnosis {#admin-logs}
 
+### Troubleshoot by symptom {#admin-troubleshooting}
+
+Record when the problem occurred, including the time zone, and note the affected URL or action.
+For a background operation, record the job ID and the queue. If you can sign in as a site
+administrator, check **Administration → Server Settings & Maintenance → System health** for
+the affected component. If MISP is unavailable, start with the host or container logs below.
+
+::: {.table-responsive}
+
+| Symptom | Where to look and what to check |
+|---|---|
+| The installer exits before MISP starts | Find the first failure in the installer log. Check the OS release and PHP version/extensions against the [installation guide](../get-your-instance/index.qmd#choosing-a-deployment-method) for your platform. |
+| The site is unreachable or returns 502/503 | Check the reverse proxy or web server error log, then check whether the application and its PHP runtime are running. In Compose, check `misp-nginx` and `misp-core`. |
+| Login redirects to `localhost` or HTTPS fails | Check `MISP.baseurl`, the public hostname and scheme seen by the client, the proxy configuration and the certificate chain. If the TLS handshake fails, start at the TLS terminator. See [wrong redirects](../faq/index.qmd#faq-baseurl) and [certificate trust](../faq/index.qmd#faq-tls). |
+| A page or API request returns 500 | Match the timestamp and route in the web server or proxy log to MISP's `app/tmp/logs/error.log`. Check PHP's error output if the request failed before MISP could log it. |
+| A job stays queued or fails | Open **Administration → System jobs → Jobs**. Read the job message, then check whether a worker is consuming that queue and inspect its output. See [worker diagnostics](#admin-worker-commands). |
+| Publication succeeds but notification mail is missing | Check the `email` queue and the mail transport logs. Check the recipient's alert and encryption settings and any per-user publication filter. See [mail failures](../faq/index.qmd#faq-mail). |
+| A feed fetch fails or an event fails to synchronize | Read the job result first. For a feed, check the source URL, format and connectivity from the MISP runtime. For synchronization, check the peer, event publication, distribution and filters. See [Fetching feeds](../managing-feeds/index.qmd#fetching-feeds) and [synchronization troubleshooting](../sharing/index.qmd#troubleshooting). |
+| Redis or misp-modules is unreachable | Check **System health → Redis** or **Services** and the affected service's logs. Verify the configured address and connectivity from the application or worker that reports the error. See [service connections](../faq/index.qmd#faq-service-connections). |
+| An upgrade fails or reports a missing table or column | Check the application error and database service logs. Inspect the installed code revision and [migration status and schema diagnostics](#admin-database) before retrying the upgrade. |
+
+:::
+
+### Read host and container logs {#admin-runtime-logs}
+
+On a source installation, use the actual install path, virtual host log and service names.
+For example, on Ubuntu with the [book's installer](../install-ubuntu/index.qmd#ubuntu-install-run):
+
+```bash
+sudo tail -n 100 /var/www/MISP/app/tmp/logs/error.log
+sudo tail -n 100 /var/log/apache2/misp.local_error.log
+sudo journalctl --since '30 minutes ago' --no-pager \
+  -u apache2 -u mariadb -u redis-server -u supervisor
+```
+
+For an installer failure, check `/var/log/misp_install.log`. For a worker failure, check the
+stdout and stderr files configured in Supervisor. On systems that use a separate PHP-FPM
+service, inspect its configured error log or journal as well.
+
+For the MISP 3.0 Docker Compose deployment, run these from the directory containing the Compose file:
+
+```bash
+docker compose ps -a
+docker compose logs --since 30m --tail 100 misp-nginx misp-core
+docker compose logs --since 30m --tail 100 db redis
+docker compose exec -T misp-core tail -n 100 /var/www/MISP/app/tmp/logs/error.log
+```
+
+Use `docker compose config --services` to confirm names if your Compose file differs. The
+[standard 3.0 Compose file](https://github.com/MISP/misp-docker/blob/misp-3.0_wip/docker-compose.yml)
+mounts the application log directory at `./logs/`, so you can read `./logs/error.log` from the
+host even when `misp-core` is stopped, if the file exists.
+
+### Choose the MISP log view {#admin-log-views}
+
 The top **Logs** menu separates application, audit, access and search views. Read the layer
 that can answer the question:
 
@@ -532,10 +587,11 @@ field or failed credential is safe to export. Failed web/API authentication comm
 collection; trusted proxy handling affects the recorded source address.
 
 For an incident, retain a time window, request/job identifier, route and sanitized error.
-MISP application logs are normally under `app/tmp/logs/`; worker/web-server/container log
-locations depend on deployment. Avoid posting settings reports, authenticated request bodies,
-API keys or raw SQL dumps to a public issue. Use the [MISP issue tracker](https://github.com/MISP/MISP/issues)
-and [support resources](https://www.misp-project.org/support/) with a reproducible, sanitized report.
+Include the MISP version or commit, deployment method and reproduction steps when seeking
+help. Review excerpts for API keys, credentials, request bodies and private event data before
+sharing them. Installer and container startup logs can contain credentials. Use the
+[MISP issue tracker](https://github.com/MISP/MISP/issues) and
+[support resources](https://www.misp-project.org/support/) with a sanitized report.
 
 For Redis failures, compare the configured host, address family, port, authentication, database
 and namespace from the **web and worker contexts**. For missing database fields, compare code,

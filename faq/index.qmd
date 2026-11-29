@@ -60,10 +60,10 @@ example with mail/providers disabled is not expected to be a healthy production 
 
 ![The actual 3.0 health overview groups configuration and service checks. This documentation instance deliberately leaves optional services disabled.](figures/misp3-health-overview.png)
 
-Use [logs](../administration/index.qmd#admin-logs), worker/queue health and deployment metrics
-alongside application checks. Track disk usage, database growth, job failures, response times,
-backup/restore checks and certificate expiry. A responsive login page does not prove jobs are
-running or the instance can synchronize.
+Use the [troubleshooting reference](../administration/index.qmd#admin-troubleshooting) to choose
+logs and first checks for a specific symptom. Track disk usage, database growth, job failures,
+response times, backup/restore checks and certificate expiry. Check jobs and synchronization
+independently of the login page.
 
 ![Diagnose the failing layer, test a scoped change and verify its effect before applying it operationally.](figures/diagnose-before-changing.svg)
 

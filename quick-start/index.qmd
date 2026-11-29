@@ -84,6 +84,8 @@ docker compose logs --follow misp-core
 Press **Ctrl+C** to stop following the logs; the containers keep running.
 Once initialization finishes, open **http://localhost** on the Docker host, or the address you configured in `BASE_URL`.
 If the page is not available yet, check `docker compose ps` and the logs before trying again.
+See [host and container logs](../administration/index.qmd#admin-runtime-logs) for commands to
+inspect the web server, application, database and Redis.
 The [upstream troubleshooting guide](https://github.com/MISP/misp-docker/tree/misp-3.0_wip#troubleshooting) covers common startup problems.
 
 The application branch moves over time.
