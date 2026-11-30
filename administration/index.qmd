@@ -267,6 +267,49 @@ container environment or mounted file must be changed at that source so it survi
   time, memory and any attachment backend limits. Use the web PHP runtime's configuration;
   changing CLI PHP alone does not change uploads.
 
+### Store PHP sessions in Valkey or Redis {#admin-php-sessions}
+
+MISP 3.0 recommends **Valkey or Redis for browser sessions**. Keep `Session.defaults` set to
+`php` so MISP uses the web PHP runtime's session handler. The phpredis handler is named `redis`
+for both servers. The **Logged-in users** dashboard widget reads sessions through this handler
+and requires a compatible connection to the session store.
+
+**Official Docker deployment.** The `redis` service runs Valkey. The `misp-core` entrypoint
+configures PHP-FPM sessions from `REDIS_HOST`, `REDIS_PORT` and the Redis authentication settings.
+Keep `PHP_SESSION_DEFAULTS=php` and configure the connection in `.env`.
+Use a URL-safe `REDIS_PASSWORD`, such as a hexadecimal password generated with
+`openssl rand -hex 32`. Enter the generated value directly in `.env`. Compose gives that value
+to Valkey, and the current PHP entrypoint inserts it into the `auth` query parameter as-is.
+Characters such as `&`, `+`, `%` and spaces can cause PHP to read a different password and
+break browser logins.
+[Compose configuration](https://github.com/MISP/misp-docker/blob/misp-3.0_wip/docker-compose.yml) ·
+[PHP-FPM configuration](https://github.com/MISP/misp-docker/blob/misp-3.0_wip/core/files/entrypoint_fpm.sh)
+
+**Host installation.** The [Ubuntu installer](../install-ubuntu/index.qmd#ubuntu-install-run)
+already configures phpredis for Apache. On a manual install, enable the phpredis extension for
+the PHP version serving MISP and edit that runtime's INI configuration. Use the PHP-FPM
+configuration for FPM or the Apache PHP configuration for `mod_php`. For example, to connect to
+a loopback service using password authentication for the default user:
+
+```ini
+session.save_handler = redis
+session.save_path = "tcp://127.0.0.1:6379?auth=ENCODED_PASSWORD"
+```
+
+Replace the address and `ENCODED_PASSWORD` with the session server's address and URL-encoded
+password. Protect the file containing the credential. For a remote service, protect the
+connection in transit and use the syntax supported by your phpredis version. Test the dashboard
+widget separately when using a custom endpoint or authentication setup.
+[phpredis session options](https://github.com/phpredis/phpredis#php-session-handler)
+
+Changing the store can sign out existing users. After reloading the web PHP runtime, sign in
+as a site administrator in a private browser window. Open **Administration → Server Settings
+& Maintenance → System health → Services** and look for `php_redis` in the **PHP sessions** row.
+Navigate to a second authenticated page to confirm PHP can write and read the session. If login
+fails, check the PHP error log and the session server's address and credentials. The **Redis**
+health page checks MISP's application connections for jobs and caches. Check their credentials
+separately if they use the same service.
+
 <a id="errors-about-fields-or-tables"></a>
 
 ### Check the database and MISP 3.0 migrations {#admin-database}

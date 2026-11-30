@@ -72,9 +72,12 @@ Before starting MISP, open `.env` in your editor and review these settings:
 | `ADMIN_EMAIL` | Set the initial administrator's email address. If left empty, it defaults to `admin@admin.test`. |
 | `ADMIN_PASSWORD` | Set a unique, strong administrator password. If left empty, it defaults to `admin`. |
 | `ADMIN_ORG` | Set your organization's name. |
+| `REDIS_PASSWORD` | Set a URL-safe password for the bundled Valkey service. Generate a hexadecimal value with `openssl rand -hex 32` and put that value in `.env`. |
 
 Uncomment `DISABLE_PRINTING_PLAINTEXT_CREDENTIALS` and set it to `true` to keep the administrator password and API key out of initialization logs.
 Keep `.env` private: it contains credentials.
+The official Compose deployment configures PHP-FPM to store browser sessions in its Valkey service.
+To check the effective handler after startup, see [PHP session storage](../administration/index.qmd#admin-php-sessions).
 The default Compose configuration publishes web ports **80** and **443** on the host; make sure they are available.
 For a different port, consult the `NGINX_HTTP_PORT` and `NGINX_HTTPS_PORT` settings in `template.env` and update `BASE_URL` to match.
 

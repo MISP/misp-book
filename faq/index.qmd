@@ -143,13 +143,12 @@ an authenticated browser request into an unlocked endpoint to suppress the sympt
 
 <a id="i-have-many-users-or-api-accesses-whats-the-best-php-session-handler"></a>
 
-### Should I change the session handler for API traffic? {#faq-sessions}
+### Which PHP session handler should I use? {#faq-sessions}
 
-Inspect the deployment's PHP/CakePHP session configuration, locking, storage availability and
-expiry. Redis-backed sessions can be appropriate, but this is distinct from the job/cache Redis
-connections. Apply the supported deployment configuration to the correct PHP runtime, including
-authentication/TLS where needed, and test browser logins and concurrent requests. Do not copy
-an incomplete `session.save_path` example into production or flush Redis as a general login fix.
+Use the [recommended Valkey or Redis handler for PHP sessions](../administration/index.qmd#admin-php-sessions).
+The PHP `files` handler can serialize concurrent requests that use the same browser session.
+When investigating slow API traffic, check how the client authenticates. API-key clients can
+authenticate without a browser session.
 
 <a id="specific-questions"></a>
 <a id="usage-questions"></a>
