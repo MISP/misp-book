@@ -72,6 +72,7 @@ Before starting MISP, open `.env` in your editor and review these settings:
 | `ADMIN_EMAIL` | Set the initial administrator's email address. If left empty, it defaults to `admin@admin.test`. |
 | `ADMIN_PASSWORD` | Set a unique, strong administrator password. If left empty, it defaults to `admin`. |
 | `ADMIN_ORG` | Set your organization's name. |
+| `REDIS_PASSWORD` | Set a URL-safe password for the bundled Valkey service. Generate a hexadecimal value with `openssl rand -hex 32` and put that value in `.env`. |
 
 Uncomment `DISABLE_PRINTING_PLAINTEXT_CREDENTIALS` and set it to `true` to keep the administrator password and API key out of initialization logs.
 Keep `.env` private: it contains credentials.

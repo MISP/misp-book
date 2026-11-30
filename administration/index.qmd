@@ -277,6 +277,11 @@ and requires a compatible connection to the session store.
 **Official Docker deployment.** The `redis` service runs Valkey. The `misp-core` entrypoint
 configures PHP-FPM sessions from `REDIS_HOST`, `REDIS_PORT` and the Redis authentication settings.
 Keep `PHP_SESSION_DEFAULTS=php` and configure the connection in `.env`.
+Use a URL-safe `REDIS_PASSWORD`, such as a hexadecimal password generated with
+`openssl rand -hex 32`. Enter the generated value directly in `.env`. Compose gives that value
+to Valkey, and the current PHP entrypoint inserts it into the `auth` query parameter as-is.
+Characters such as `&`, `+`, `%` and spaces can cause PHP to read a different password and
+break browser logins.
 [Compose configuration](https://github.com/MISP/misp-docker/blob/misp-3.0_wip/docker-compose.yml) ·
 [PHP-FPM configuration](https://github.com/MISP/misp-docker/blob/misp-3.0_wip/core/files/entrypoint_fpm.sh)
 
