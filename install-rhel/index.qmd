@@ -88,6 +88,7 @@ Install Composer with the verified installer procedure and make its executable a
 Use the signed or checksum-verified download procedure from Composer. [Composer installation and verification](https://getcomposer.org/download/)
 
 Clone the latest `3.0_wip` branch and the submodules selected by that branch.
+If HTTPS egress requires a proxy, [test Git access as `apache`](../updating-python/index.qmd#outbound-update-proxy) before cloning.
 
 ```bash
 sudo install -d -o apache -g apache -m 0755 /var/www/MISP
@@ -221,6 +222,7 @@ The database boolean permits the web runtime to access MariaDB.
 The network boolean permits web requests to reach Redis or Valkey and the Supervisor API over TCP, and also permits other outbound web-process connections.
 Apply your site's network policy to the services MISP should access.
 For access errors, inspect SELinux denials and the labeled paths. [Red Hat SELinux documentation](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/using_selinux/index)
+If a web update reports `Permission denied` in `.git`, check `ls -ldZ /var/www/MISP/.git` for ownership and context and `sudo ausearch -m AVC -ts recent` for a matching denial.
 
 Use the distribution's Apache PHP-FPM configuration and the `apache` PHP-FPM pool.
 In `/etc/httpd/conf.d/ssl.conf`, replace the example TLS virtual host block with the following and keep the global TLS settings, including `Listen 443 https`.
