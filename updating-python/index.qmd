@@ -37,6 +37,61 @@ The book uses a development checkout to describe 3.0 features. Do not switch a p
 instance to `3.0_wip` just to match a screenshot. Select and test the intended application/ref,
 read its upgrade requirements and retain a compatible rollback/restore set.
 
+### Deploy or update behind an outbound HTTP proxy {#outbound-update-proxy}
+
+An instance can reach a sync peer and still fail to download an update.
+On MISP 3.0, the online version check uses MISP's HTTP client, while **Update MISP** starts Git to pull the checkout and fetch its submodules.[^update-proxy-paths]
+Configure and test the client that makes each request.
+For a reverse proxy serving incoming browser and API requests, see the [public URL and HTTPS settings](../faq/index.qmd#faq-baseurl).
+
+**MISP sync and feeds.** On a source installation, set the CLI-only `Proxy.host` and `Proxy.port` to the forward proxy's hostname and port.
+The following example uses the book's RHEL installation. Substitute your proxy's hostname and port.
+
+```bash
+sudo -u apache /var/www/MISP/app/Console/cake Admin setSetting Proxy.host proxy.example.org
+sudo -u apache /var/www/MISP/app/Console/cake Admin setSetting Proxy.port 3128
+```
+
+If the proxy requires authentication, configure `Proxy.method`, `Proxy.user` and `Proxy.password` through your protected deployment configuration.
+Under **Server Settings & Maintenance → System health → Services**, the proxy check requests `https://www.github.com/`.
+An egress policy may allow a sync peer while blocking that diagnostic destination.
+Use the [connection test for the intended peer](../sharing/index.qmd#test-connection) and check its [Skip proxy setting](../sharing/index.qmd#sync-misc-settings).[^update-proxy-settings]
+
+**Git clones, pulls and submodules.** For HTTPS remotes, set Git's `http.proxy` in the configuration read by the account performing the update.
+For example, a site administrator can add this credential-free entry to `/etc/gitconfig` on a dedicated MISP host.
+It applies to all Git users on the host for HTTPS URLs on `github.com`, including matching submodule URLs.
+Add entries for other Git hosts as needed.[^update-proxy-git]
+
+```ini
+[http "https://github.com/"]
+    proxy = http://proxy.example.org:3128
+```
+
+From an existing checkout, test the configured remote as the update account (`apache` here) before starting an update.
+Use the branch your deployment tracks.
+
+```bash
+sudo -H -u apache env GIT_TERMINAL_PROMPT=0 timeout 30s \
+  git -C /var/www/MISP ls-remote --exit-code origin refs/heads/3.0_wip
+```
+
+Success prints a commit ID and the branch ref without changing the checkout.
+For an initial clone, omit `-C /var/www/MISP` and replace `origin` with the HTTPS repository URL.
+If Git reports HTTP 407, check the proxy credentials available to that account.
+For a certificate error, check the CA trust used by Git, including your organization's CA if the proxy inspects TLS.
+If only the web action fails, compare PHP-FPM's environment and permissions with the shell test.
+An explicit `Permission denied` on `.git/index.lock` or `.git/FETCH_HEAD` indicates a local write failure.
+On [RHEL](../install-rhel/index.qmd#rhel-install-web), retain the read-only SELinux labels on application code and use the deployment's maintenance account and context to update the checkout.
+
+**Packages and container images.** Composer, pip and the OS package manager each need proxy and CA settings in the environment that installs dependencies.
+In the MISP 3.0 Compose deployment, `PROXY_ENABLE=true`, `PROXY_HOST` and `PROXY_PORT` configure MISP's application proxy.
+For `docker compose pull`, configure the Docker daemon's registry access on the host.[^update-proxy-docker]
+
+[^update-proxy-paths]: MISP `3.0_wip` [online version check](https://github.com/MISP/MISP/blob/0937af592837d3fc21ba44f223c752667378f28b/app/Model/Server.php#L4491-L4514) and [Git commands used by the updater](https://github.com/MISP/MISP/blob/0937af592837d3fc21ba44f223c752667378f28b/app/Model/Server.php#L4752-L4786).
+[^update-proxy-settings]: MISP [CLI-only proxy settings](https://github.com/MISP/MISP/blob/0937af592837d3fc21ba44f223c752667378f28b/app/Model/Server.php#L6852-L6898), [HTTP client proxy selection](https://github.com/MISP/MISP/blob/0937af592837d3fc21ba44f223c752667378f28b/app/Lib/Tools/SyncTool.php#L116-L120) and [proxy diagnostic](https://github.com/MISP/MISP/blob/0937af592837d3fc21ba44f223c752667378f28b/app/Model/Server.php#L3931-L3951).
+[^update-proxy-git]: The [Git HTTP configuration reference](https://github.com/git/git/blob/master/Documentation/config/http.adoc) describes `http.proxy` and URL matching.
+[^update-proxy-docker]: [MISP 3.0 Compose proxy settings](https://github.com/MISP/misp-docker/blob/da395fbadb6e034ff3ea16ddb0004d3c9c06da66/template.env#L281-L288) and [Docker daemon proxy configuration](https://docs.docker.com/engine/daemon/proxy/).
+
 ## Inventory before changing packages {#python-inventory}
 
 In **Administration → Server Settings & Maintenance**, use **Version & updates** for the

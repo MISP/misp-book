@@ -399,6 +399,10 @@ server broad write access. An old `app/composer.json` pathspec or missing `Event
 not a reason to ignore a current failure or downgrade to a 2.4 release. Capture the current
 command/error and check repository/dependency/schema consistency.
 
+If the update stalls behind a proxy, [test the HTTPS remote as the update account](../updating-python/index.qmd#outbound-update-proxy).
+A successful version check tests MISP's HTTP client, while the source update uses Git.
+If the browser reports a “black-holed” request when you confirm the update, follow the [form submission checks](#faq-csrf).
+
 OS/PHP/Python/database/Redis upgrades have their own compatibility and restart requirements.
 Preserve configuration and data, use supported dependencies, and verify workers, integrations
 and backups afterwards. A successful repository update alone does not establish a healthy instance.
