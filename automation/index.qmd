@@ -469,7 +469,7 @@ attributes does not create an object automatically.
 | Operation | Endpoint and body |
 |---|---|
 | Fetch an event | `GET /events/view/{uuid}`{.text-wrap .text-break} |
-| Update event metadata | `POST /events/edit/{uuid}`{.text-wrap .text-break} with an `Event`{.text-wrap .text-break} envelope. |
+| [Update event metadata](#api-edit-event) | `POST /events/edit/{uuid}`{.text-wrap .text-break} with an `Event`{.text-wrap .text-break} envelope. |
 | Update an attribute | `POST /attributes/edit/{uuid}`{.text-wrap .text-break} with an `Attribute`{.text-wrap .text-break} envelope. |
 | Attach an event tag | `POST /events/addTag`{.text-wrap .text-break} with `{"event":"EVENT_UUID","tag":"tlp:clear"}`{.text-wrap .text-break}. |
 | Remove an event tag | `POST /events/removeTag`{.text-wrap .text-break} with the event and tag identifiers. |
@@ -484,6 +484,38 @@ attributes does not create an object automatically.
 Fetch the response and confirm the saved state. Do not retry an ambiguous create blindly:
 after a timeout, query the UUID or reconcile before adding another copy. Publication is a separate
 workflow decision; none of the training examples requires publishing an event.
+
+#### Edit an existing event {#api-edit-event}
+
+To change the `info` field on the [private, unpublished exercise event](#api-create-event), use the [`misp_api` helper](#api-first-request), `jq`, and a write-enabled key for an account allowed to edit that event.
+The edit URL accepts a local event ID or UUID.
+Use the UUID returned at creation in both the URL and the JSON body so the edit keeps the same event identity.
+
+```bash
+read -r -p 'UUID of the exercise event: ' event_uuid
+misp_api GET "/events/view/$event_uuid" | jq '.Event | {uuid, info, timestamp}'
+
+new_info='Integration exercise: reviewed observations'
+body=$(jq -n --arg uuid "$event_uuid" --arg info "$new_info" \
+  '{Event: {uuid: $uuid, info: $info}}')
+misp_api POST "/events/edit/$event_uuid" --data "$body" | jq -er '.Event.uuid'
+
+misp_api GET "/events/view/$event_uuid" |
+  jq -e --arg uuid "$event_uuid" --arg info "$new_info" \
+    '.Event | select(.uuid == $uuid and .info == $info) | {uuid, info, timestamp}'
+```
+
+The last request prints the original UUID, the revised description and the stored modification time.
+For omitted `analysis`, `threat_level_id`, `info`, `distribution`, and `date`, MISP keeps the stored values.
+Existing attributes and objects remain in place when their arrays are omitted.
+An important exception is `published`, which defaults to false on edit.
+
+For an ordinary REST edit, `Event.timestamp` is optional.
+If omitted, MISP uses the server’s current Unix time in seconds and skips the comparison with the stored timestamp.
+If supplied, it must be **strictly newer** than the stored event timestamp.
+Posting the timestamp from the first GET back unchanged produces “Event in the request not newer than the local copy.”
+If another edit may have occurred, fetch the event again and reconcile the changes before retrying.
+[MISP 3.0 edit action](https://github.com/MISP/MISP/blob/99ebee729702c560528f9788953719bda68aa1c1/app/Controller/EventsController.php#L6214-L6294) · [Event model timestamp, field and child handling](https://github.com/MISP/MISP/blob/99ebee729702c560528f9788953719bda68aa1c1/app/Model/Event.php#L8605-L8800)
 
 <a id="discussion-api"></a>
 
