@@ -643,6 +643,72 @@ submodule and migration state first. Clear caches only when the diagnosis calls 
 expired sessions through the applicable maintenance tool for the configured session backend;
 do not remove active sessions or run unrelated SQL cleanup as a first response.
 
+### Export MISP logs to syslog and check their priority {#admin-syslog}
+
+On Linux, a site administrator can enable `Security.syslog` in **Server Settings & Maintenance** to send application and enabled audit records to the local syslog service.
+MISP uses facility `local0` for authentication, event changes and other activity.
+Set `Security.syslog_ident` to a recognizable tag such as `misp` so the receiver can distinguish these records from other applications using `local0`.
+The exporter also writes to standard error by default.
+Set `Security.syslog_to_stderr` to `false` if you only want its syslog copy.[^admin-syslog-settings]
+
+The table gives the severity and the numeric syslog priority (PRI) for facility `local0` on `3.0_wip`.
+
+::: {.table-responsive}
+
+| Source and action | Severity (PRI) |
+|---|---|
+| Application log, `error` | `err` (131) |
+| Application log, `warning`, `change_pw`, `login_fail`, `version_warning`, `auth_fail` | `warning` (132) |
+| Application log, other exported actions such as `add` or `login` | `info` (134) |
+| New audit log (`MISP.log_new_audit` enabled), including event edits and tag changes | `info` (134) |
+
+:::
+
+The application log skips the `request` action during syslog export.
+Enabling `Security.syslog_json_format` changes the application message body to JSON.
+The new audit log sends the action and optional title as text.
+The syslog header carries the priority in either format.[^admin-syslog-actions]
+
+Older deployments can differ.
+The RHEL 7 report in issue #250 describes routine messages at `debug`, while the reviewed `3.0_wip` exporter uses `info`.
+Some 3.0 revisions also write a separate `local0.notice` (PRI 133) for user actions such as logout, through a legacy path that uses the default tag and can run even when `Security.syslog` is off.[^admin-syslog-history]
+
+**Route and test a record.**
+On a RHEL or Ubuntu host running rsyslog, check which rules and drop-in directories `/etc/rsyslog.conf` includes.
+The selector `local0.info` includes INFO and more severe messages, `local0.=info` selects INFO alone, and `local0.*` includes DEBUG as well.
+A rule for `authpriv.*` alone misses the MISP records above.[^admin-syslog-selectors]
+
+For example, with the MISP tag set to `misp`, place the following in an included file such as `/etc/rsyslog.d/30-misp.conf`, before any rule that discards these messages.
+It writes all severities for that facility and tag to a dedicated file and includes the numeric PRI on each line.
+
+```text
+template(name="MispAuditLine" type="string"
+         string="%timereported:::date-rfc3339% pri=%pri% %syslogtag% %msg%\n")
+if ($syslogfacility-text == "local0" and $programname == "misp") then {
+    action(type="omfile" file="/var/log/misp-audit.log"
+           fileCreateMode="0640" template="MispAuditLine")
+}
+```
+
+On a systemd host, validate the configuration before restarting rsyslog, then send a labeled probe from the environment that runs MISP.
+
+```bash
+sudo rsyslogd -N1 && sudo systemctl restart rsyslog
+logger -p local0.info -t misp 'MISP syslog routing test'
+sudo grep -F 'MISP syslog routing test' /var/log/misp-audit.log | tail -1
+```
+
+The matching line should contain `pri=134`.
+Then edit the title of an unpublished test event and look for the edit at the corresponding time in both the MISP log view and the receiver.
+If only the probe arrives, check the MISP settings, tag and access to the local syslog socket from the PHP runtime, especially inside a container.
+If neither record arrives, check the rsyslog input, rule order and destination permissions.
+Event titles and log changes can contain private data, so restrict access to the destination and configure rotation.
+
+[^admin-syslog-settings]: MISP 3.0 [syslog settings and defaults](https://github.com/MISP/MISP/blob/0937af592837d3fc21ba44f223c752667378f28b/app/Model/Server.php#L7026-L7057) and [facility, tag and stderr options](https://github.com/MISP/MISP/blob/0937af592837d3fc21ba44f223c752667378f28b/app/Plugin/SysLog/Lib/SysLog.php#L42-L49).
+[^admin-syslog-actions]: MISP 3.0 [application action groups](https://github.com/MISP/MISP/blob/0937af592837d3fc21ba44f223c752667378f28b/app/Model/Log.php#L6-L16), [application export](https://github.com/MISP/MISP/blob/0937af592837d3fc21ba44f223c752667378f28b/app/Model/Log.php#L393-L451) and [new audit export](https://github.com/MISP/MISP/blob/0937af592837d3fc21ba44f223c752667378f28b/app/Model/AuditLog.php#L271-L296). For the numeric PRI, see [RFC 5424, section 6.2.1](https://www.rfc-editor.org/rfc/rfc5424#section-6.2.1).
+[^admin-syslog-history]: [Original RHEL 7 report](https://github.com/MISP/misp-book/issues/250), [additional user-action writer in the reviewed revision](https://github.com/MISP/MISP/blob/0937af592837d3fc21ba44f223c752667378f28b/app/Model/User.php#L1410-L1416) and [MISP change to remove the duplicate NOTICE](https://github.com/MISP/MISP/pull/11336).
+[^admin-syslog-selectors]: The [rsyslog filter reference](https://docs.rsyslog.com/doc/configuration/filters.html#selectors) describes facility and severity selectors, thresholds and exact matches.
+
 <a id="misp-backup"></a>
 <a id="misp-restore"></a>
 
