@@ -75,6 +75,8 @@ Before starting MISP, open `.env` in your editor and review these settings:
 
 Uncomment `DISABLE_PRINTING_PLAINTEXT_CREDENTIALS` and set it to `true` to keep the administrator password and API key out of initialization logs.
 Keep `.env` private: it contains credentials.
+The official Compose deployment configures PHP-FPM to store browser sessions in its Valkey service.
+To check the effective handler after startup, see [PHP session storage](../administration/index.qmd#admin-php-sessions).
 The default Compose configuration publishes web ports **80** and **443** on the host; make sure they are available.
 For a different port, consult the `NGINX_HTTP_PORT` and `NGINX_HTTPS_PORT` settings in `template.env` and update `BASE_URL` to match.
 
