@@ -5,19 +5,39 @@ format:
     lightbox: true
 ---
 
-Get a MISP instance running with Docker, sign in, and create your first event.
-This walkthrough builds MISP 3.0 locally using the official [misp-docker early-access branch](https://github.com/MISP/misp-docker/tree/misp-3.0_wip).
-If you already have access to an instance, skip to [Sign in to MISP](#sign-in-to-misp).
+Use an existing MISP 3.0 account to create, find, and export a practice event.
+If you need a test instance, [start MISP with Docker](#start-misp-with-docker).
 
 ::: {.callout-note}
 The screenshots show MISP **3.0.0** from the development branch [`3.0_wip`](https://github.com/MISP/MISP/tree/3.0_wip), using fictional data.
-The [MISP 3.0 early-access instructions](https://misp.github.io/misp-website/2026/10/16/misp.3.0-early-access.html/) use the Docker branch **`misp-3.0_wip`**, which builds the application from **`3.0_wip`**.
-No pre-built images are published for this early-access deployment; build them locally as shown below.
 :::
 
 <!-- Screenshot source commits and capture details: screenshots.json -->
 
+<a id="tldr"></a>
+<a id="common-actions-at-a-glance"></a>
+
+## Your first event {#your-first-event}
+
+Sign in with your usual MISP account. You need permission to create events and attributes.
+If **Add Event** is missing, ask your administrator which account or training instance to use.
+An event groups the observations and context for one investigation. Keep this practice event unpublished.
+
+1. **[Create an event](#create-an-event).** Open **Data points → Events → Add Event**. In **Event Info**, enter `Quick-start exercise: suspicious email investigation`.
+   Set **Distribution** to **Your organisation only**, use today's date, set **Analysis level** to **Initial** and **Threat level** to **Undefined**, then select **Create Event Entry**.
+2. **[Add an attribute](#describe-event).** On the event's **Attributes** tab, select **Add Attribute**. Choose **Network activity** as the category and `domain` as the type.
+   Enter `example.org`, select **Inherit event** for distribution, and turn off **For IDS**. Add a comment such as `Fictional example for training`, then save.
+3. **[Find your event](#browsing-events).** Return to **Data points → Events** and search for `Quick-start exercise`.
+   Open your event and check that `example.org` appears on its **Attributes** tab.
+4. **[Export the event](#export-events-for-log-search).** Open **All actions → Download as** and select **MISP JSON (metadata + all attributes)**.
+   Open the downloaded file to confirm it contains the event title and the example value.
+
+To practice adding context, try [tagging the event](#tags-and-taglist) or follow the [guided report exercise](../create-event-report/index.qmd).
+
 ## Start MISP with Docker
+
+The [MISP 3.0 early-access instructions](https://misp.github.io/misp-website/2026/10/16/misp.3.0-early-access.html/) use the Docker branch **`misp-3.0_wip`**, which builds the application from **`3.0_wip`**.
+Build the images locally for this early-access deployment.
 
 ### Prerequisites
 
@@ -111,7 +131,7 @@ For an existing instance, use the credentials supplied by your administrator.
 Accept the terms of use and set a new password if prompted.
 See [First run of the system](../user-management/index.qmd#first-run-of-the-system) for the account setup screens.
 
-Using the initial administrator account, open **Administration → Server Settings & Maintenance → Version & updates** and confirm that the running server reports **MISP 3.0** before continuing with the interface walkthrough.
+If you set up the instance, use the initial administrator account to check **Administration → Server Settings & Maintenance → Version & updates** and confirm the server reports **MISP 3.0**.
 
 <a id="tasks-to-do-after-first-start"></a>
 
@@ -127,9 +147,8 @@ Using the initial administrator account, open **Administration → Server Settin
 4. **Choose your tags and feeds.** [Enable a taxonomy](#enable-a-taxonomy), such as `tlp`, so analysts can label information consistently.
    Then [enable a feed](#enable-and-fetch-a-feed) relevant to your work.
    Start with caching for correlation; fetch events only when you want to import them into your instance.
-5. **Create a small test event.** Follow [Create an Event](#create-an-event) below, choose **Your organisation only** as the distribution, and add a harmless example indicator such as `example.org`.
-   Keep illustrative indicators out of detection exports by clearing **for Intrusion Detection System** (`to_ids`).
-   Review the event's tags and distribution before publishing or sharing it; see [distribution guidance](../best-practices/index.qmd#setting-distribution).
+5. **Create a small test event.** Follow [Your first event](#your-first-event) with the account you plan to use for analysis.
+   Review the [distribution guidance](../best-practices/index.qmd#setting-distribution) before publishing real events.
 
 ## Password Policy
 
@@ -152,14 +171,6 @@ If `ADMIN_PASSWORD` is set in `.env`, update it too so a later container start d
 For a host installation, run the same Cake command directly as the web server user, using the path to your MISP installation.
 
 {{< pagebreak >}}
-
-<a id="tldr"></a>
-
-## Common actions at a glance
-
-- [Create an event](#create-an-event) to group the indicators and context for one investigation.
-- [Browse events](#browsing-events) to find existing intelligence and related reports.
-- [Export indicators](#export-events-for-log-search) in a format your analysis or detection tools can consume.
 
 ## Create an Event
 
@@ -276,7 +287,7 @@ Open an event by selecting its ID or title.
 
 ## Export Events for Log Search
 
-From an event, expand the action panel with **Show all actions** and select **Download as**.
+From an event, expand the action panel with **All actions** and select **Download as**.
 Choose the format required by your tool; **MISP JSON** is a useful starting point for exchanging the event with its metadata and attributes.
 The download dialog also offers XML, CSV, and detection-oriented formats, with options that vary by format.
 

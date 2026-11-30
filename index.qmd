@@ -31,7 +31,7 @@ The [historical appendix](history/index.qmd) follows MISP from its 2011 origins 
 ::: {.guide-links}
 [**Set up MISP** Install and configure your own instance.](get-your-instance/index.qmd){.guide-link}
 
-[**Start sharing** Create your first event and add threat intelligence.](quick-start/index.qmd){.guide-link}
+[**Create your first event** Practice adding and finding threat intelligence.](quick-start/index.qmd#your-first-event){.guide-link}
 
 [**Automate your workflow** Connect your tools with the MISP API.](automation/index.qmd){.guide-link}
 :::
