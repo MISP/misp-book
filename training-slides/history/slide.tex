@@ -1,0 +1,204 @@
+% Based on MISP Training's themes/misp-template.tex. See ../README.md.
+\documentclass{beamer}
+\usetheme[numbering=progressbar]{misp}
+
+\ifdefined\MISPTrainerNotes
+    \usepackage{pgfpages}
+    \setbeameroption{show notes on second screen=right}
+\fi
+
+\title{A Community History of MISP}
+\subtitle{MISP 3.0 series -- From CyDefSIG to MISP 3 Early Access}
+\author{MISP Book Training Companion}
+\institute{MISP Project \\ \url{https://www.misp-project.org/}}
+\date{2011--2026}
+
+\begin{document}
+
+\begin{frame}[t,plain]
+    \titlepage
+    \note{\textbf{Opening (1 minute).}
+        This is a 20--25 minute module for analysts, administrators, and sharing-community leads.
+        No running instance is needed. Ask where the audience first encountered MISP.
+        Use their answers to introduce the challenge of sharing observations in forms another team can use.
+        The book chapter covers history through 15 November 2026.}
+\end{frame}
+
+\begin{frame}{The problem started with email and PDFs}
+    \begin{itemize}
+        \item In May 2011, Christophe Vandeplas began a CakePHP prototype called \textbf{CyDefSIG} (Cyber Defence Signatures).
+        \item The goal was to turn indicators buried in email and PDFs into data machines could use.
+        \item Belgian Defence began using it in August 2011. NATO took an interest the following year.
+    \end{itemize}
+    \note{\textbf{Opening example (2 minutes).}
+        Imagine receiving a PDF with three domains and a file hash. Ask what the next analyst needs.
+        Guide the discussion toward searchable values, their types, and enough source context to judge them.
+        Vandeplas demonstrated the prototype at Belgian Defence in July 2011.
+        NATO heard a presentation in January 2012, and NATO staff contributed to development.}
+\end{frame}
+
+\begin{frame}{An operational prototype became a shared project}
+    \begin{itemize}
+        \item The early team chose the \textbf{Affero GPL}. Alex Vandurme proposed the name \textbf{Malware Information Sharing Project}.
+        \item In January 2013, Andras Iklody became the main full-time developer, initially at NATO.
+        \item Alexandre Dulaunoy invited Iklody to continue that work at \textbf{CIRCL}. CERT-EU and other response teams helped widen adoption.
+    \end{itemize}
+    \note{\textbf{Founding account (2 minutes).}
+        Vandeplas began the prototype, NATO and its developers helped build it, and CIRCL gave development an institutional home.
+        Explain where the name came from. The project now supports incidents, fraud, vulnerabilities,
+        and other kinds of intelligence alongside malware analysis.}
+\end{frame}
+
+\begin{frame}{Milestones in the MISP ecosystem}
+    \centering
+    \begin{tikzpicture}
+        \draw[mispBlue,line width=1.3pt] (0,0) -- (0,-5.1);
+        \foreach \y/\when/\milestone in {
+            0/{2011--13}/{CyDefSIG becomes MISP},
+            1.02/{2016}/{Internet-Drafts and Galaxy},
+            2.04/{2017}/{Objects and reusable templates},
+            3.06/{2019}/{MISP Standard initiative},
+            4.08/{2024--26}/{MISP 2.5 modernizes the platform},
+            5.1/{Oct. 2026}/{MISP 3 Early Access}}
+        {
+            \fill[mispTeal] (0,-\y) circle (2.6pt);
+            \node[anchor=east,text=mispNavy,font=\bfseries] at (-0.3,-\y) {\when};
+            \node[anchor=west,text=mispInk] at (0.28,-\y) {\milestone};
+        }
+    \end{tikzpicture}
+    \note{\textbf{Timeline (2 minutes).}
+        Teams gained shared context in 2016, a way to model related attributes together in 2017,
+        and a dedicated standards effort in 2019. Galaxy appeared in 2.4.56 and objects in 2.4.80.
+        Point to the 2024--26 marker for the 2.5 series and the October 2026 marker for the next generation's early access.}
+\end{frame}
+
+\begin{frame}{CIRCL stewardship and independent communities}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{.47\textwidth}
+            \begin{block}{CIRCL}
+                Maintains the software, supports contributors, and brings experience from running sharing communities.
+            \end{block}
+        \end{column}
+        \begin{column}{.47\textwidth}
+            \begin{block}{Participating organizations}
+                Run their own instances, choose sharing partners and audiences, and build integrations around public formats.
+            \end{block}
+        \end{column}
+    \end{columns}
+    \medskip
+    \centering
+    \textbf{Shared formats and synchronization connect independent operators.}
+    \note{\textbf{Stewardship (2 minutes).}
+        Expand CIRCL as Computer Incident Response Center Luxembourg.
+        The European Commission OSOR case study describes the transition from early Belgian Defence and NATO involvement to CIRCL leadership.
+        Ask who decides whether an event may cross an organization's boundary.
+        Use the answer to introduce distribution policy and trust relationships as choices each operator makes.}
+\end{frame}
+
+\begin{frame}{Four reusable parts of the MISP ecosystem}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{.47\textwidth}
+            \begin{block}{Taxonomies}
+                Classify information with shared labels for handling, confidence, or source assessment.
+            \end{block}
+        \end{column}
+        \begin{column}{.47\textwidth}
+            \begin{block}{Galaxy}
+                Add reusable context about actors, tools, techniques, and their relationships.
+            \end{block}
+        \end{column}
+    \end{columns}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{.47\textwidth}
+            \begin{block}{Objects}
+                Group related fields, such as a file name and its hash, with a reusable template.
+            \end{block}
+        \end{column}
+        \begin{column}{.47\textwidth}
+            \begin{block}{Modules}
+                Run enrichment, import, export, and workflow operations.
+            \end{block}
+        \end{column}
+    \end{columns}
+    \note{\textbf{Ecosystem (3 minutes).}
+        Use a suspicious-email report as a running example. A confidence label comes from a taxonomy.
+        A purported actor association can point to a Galaxy cluster. A file name and hash belong in a file object.
+        A module can parse a source or enrich a value. Give attendees a moment to articulate when each applies.
+        These projects have separate repositories and can evolve alongside the core application.}
+\end{frame}
+
+\begin{frame}{Public specifications let other tools participate}
+    \begin{itemize}
+        \item The 2016 Internet-Drafts documented the core exchange and taxonomy formats.
+        \item The \textbf{MISP Standard} initiative gave the specifications a dedicated home in 2019.
+        \item Public specifications describe events, object templates, taxonomies, galaxies, and sightings for other implementers.
+    \end{itemize}
+    \begin{block}{Why it matters}
+        A partner can preserve the meaning of shared intelligence in its own tools.
+    \end{block}
+    \note{\textbf{Interoperability (2 minutes).}
+        The application gives analysts workflows for producing and reviewing intelligence.
+        A specification describes how to represent it for exchange.
+        Ask which information must survive export for a partner to interpret a value.
+        Listen for type, context, provenance, and applicable sharing information.
+        The reading slide links to the published specifications.}
+\end{frame}
+
+\begin{frame}{Operational experience shapes the project}
+    \begin{itemize}
+        \item Analysts and operators contribute through bug reports, training, documentation, and operational feedback.
+        \item Maintainers and contributors improve shared knowledge through object templates, taxonomies, and Galaxy relationships.
+        \item The EU-supported \textbf{MISP-NG} project connected development, community growth, and practical training.
+    \end{itemize}
+    \note{\textbf{Community and funding (2 minutes).}
+        Ask what contribution someone could make after a workshop.
+        They could report a confusing screen, suggest a missing field in an object template, or improve a worked example.
+        MISP-NG received Connecting Europe Facility support under project 2016-LU-IA-0098.
+        The 2.5.2 release account records how hack.lu and CTI Summit discussions informed development.
+        The core software uses AGPLv3. Companion code and content follow their own published terms.}
+\end{frame}
+
+\begin{frame}{MISP 3 reached community testing in October 2026}
+    \begin{itemize}
+        \item On \textbf{16 October}, the project announced MISP 3 Early Access online.
+        \item The project presented MISP 3 at the 20th edition of hack.lu in Luxembourg, held on \textbf{20--23 October}.
+        \item Overmind, Value Intelligence, Analyst Profiles, and persistent investigation graphs connected observations to analysis and investigation.
+    \end{itemize}
+    \begin{block}{Early access}
+        The milestone invited community evaluation and feedback ahead of a final release.
+    \end{block}
+    \note{\textbf{Recent history (2 minutes).}
+        Distinguish the online announcement from the conference presentation.
+        The project emphasized continuity with APIs and synchronization partners as it introduced new analyst workflows.
+        Refer participants to the current book and release status before making deployment decisions.}
+\end{frame}
+
+\begin{frame}{Share a suspicious-email report}
+    A partner sends you a PDF with a suspicious domain, a file name and hash, and a tentative actor attribution.
+    \medskip
+    \begin{enumerate}
+        \item Which values and source details would you record?
+        \item Where would you put the file fields, confidence label, and actor context?
+        \item What determines who can receive the result?
+    \end{enumerate}
+    \note{\textbf{Pair exercise (4 minutes).}
+        Give pairs two minutes and use the next two to compare answers. Record the domain as a typed attribute.
+        Group the file name and hash in a file object. Retain the report source and a confidence assessment.
+        A Galaxy cluster can represent actor context, with the tentative nature of the link documented.
+        Apply the community's handling and distribution policy before sharing.
+        For a live follow-on, use the book's Create an Event Based on a Report exercise.}
+\end{frame}
+
+\begin{frame}{Reading and follow-on practice}
+    \begin{itemize}
+        \item \href{https://www.circl.lu/doc/misp/history/}{MISP Book history chapter} and the \href{https://www.misp-project.org/who/}{project founding account}
+        \item \href{https://www.misp-project.org/governance/}{MISP governance} and the \href{https://www.misp-standard.org/standards/}{published specifications}
+        \item \href{https://www.misp-project.org/2026/10/16/misp.3.0-early-access.html/}{MISP 3 Early Access announcement}
+        \item \href{https://www.circl.lu/doc/misp/create-event-report/}{Create an Event Based on a Report} in the MISP Book
+    \end{itemize}
+    \note{\textbf{Closing (1 minute).}
+        Ask each participant to identify one piece of context that would make their team's intelligence easier for a partner to reuse.
+        Share the history chapter for its dated references and the report exercise for a practical transition into MISP.}
+\end{frame}
+
+\end{document}

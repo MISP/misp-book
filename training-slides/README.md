@@ -1,0 +1,67 @@
+# MISP Book training slides
+
+These short modules accompany the MISP User Guide for the **MISP 3.0 series**.
+Each topic has a classroom deck and a trainer edition with presenter notes on
+the right.
+
+| Topic | Lesson | Material |
+|---|---|---|
+| MISP community history | 20–25 minutes, including a pair discussion. Trace how MISP grew from a prototype into a community and standards ecosystem. No MISP instance is needed. | [Slides](history/misp-history.pdf) · [Trainer PDF](history/misp-history-trainer.pdf) · [LaTeX source](history/slide.tex) · [Book chapter](../history/index.qmd) |
+
+## Build all decks
+
+Install TeX Live with `latexmk`, pdfLaTeX, Beamer, TikZ, `adjustbox`, Fira Sans,
+and Fira Mono. On Debian, the relevant packages are `latexmk`,
+`texlive-latex-recommended`, `texlive-latex-extra`, `texlive-pictures`, and
+`texlive-fonts-extra`.
+
+From the root of your `misp-book` checkout, place a copy of the MISP Training
+theme next to the repository. The commit below is the version used for the
+included PDFs.
+
+```bash
+git clone --filter=blob:none --sparse https://github.com/MISP/misp-training.git ../misp-training
+git -C ../misp-training sparse-checkout set themes
+git -C ../misp-training checkout --detach b93884a7e2cefbeebdee0521e19638bca6962ed2
+```
+
+Run the build from the root of `misp-book`.
+
+```bash
+./training-slides/build.sh
+```
+
+If `misp-training` is checked out elsewhere, set `MISP_TRAINING_THEMES` to its
+`themes/` directory when running the script.
+
+```bash
+MISP_TRAINING_THEMES=/path/to/misp-training/themes ./training-slides/build.sh
+```
+
+All decks go into `training-slides/build/pdf/`. Each topic directory supplies
+the name. For `history`, `misp-history.pdf` is for projection and
+`misp-history-trainer.pdf` adds timings, questions, and discussion cues. Use
+the trainer edition as a reference or on a presenter display that understands
+Beamer's side-by-side pages. The script refreshes the generated PDF collection
+after every successful build.
+
+To update the catalog's downloadable history PDFs after reviewing the build,
+run these commands from the root of `misp-book`.
+
+```bash
+cp training-slides/build/pdf/misp-history{,-trainer}.pdf training-slides/history/
+```
+
+## Add a topic
+
+Create a directory under `training-slides/` named after the corresponding book
+chapter. Use `slide.tex` for the shared Beamer source, with `\note{}` entries
+next to their frames, and `trainer.tex` to enable the note layout. The build
+script picks up the new directory automatically. Update the two downloadable
+PDFs in the topic directory and add a catalog entry with the duration,
+prerequisites, and chapter link.
+
+The decks adapt the [MISP Training Beamer template](https://github.com/MISP/misp-training/blob/b93884a7e2cefbeebdee0521e19638bca6962ed2/themes/misp-template.tex).
+The upstream [theme and attribution notes](https://github.com/MISP/misp-training/blob/b93884a7e2cefbeebdee0521e19638bca6962ed2/themes/README.md#assets-and-attribution)
+cover the GPL-3.0-or-later theme code and the MISP Project's CC-BY logo.
+Deck content follows the book's dual license described in the [repository README](../README.md#contributing).
