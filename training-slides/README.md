@@ -1,8 +1,8 @@
 # MISP Book training slides
 
 These short modules accompany the MISP User Guide for the **MISP 3.0 series**.
-Each topic has a classroom deck and a trainer edition with presenter notes on
-the right.
+Slides use a **16:9** aspect ratio. Each topic has a classroom deck and a
+trainer edition with presenter notes to the right of each slide.
 
 | Topic | Lesson | Material |
 |---|---|---|
@@ -60,11 +60,12 @@ cp training-slides/build/pdf/misp-history{,-trainer}.pdf training-slides/history
 ## Add a topic
 
 Create a directory under `training-slides/` named after the corresponding book
-chapter. Use `slide.tex` for the shared Beamer source, with `\note{}` entries
-next to their frames, and `trainer.tex` to enable the note layout. The build
-script picks up the new directory automatically. Update the two downloadable
-PDFs in the topic directory and add a catalog entry with the duration,
-prerequisites, and chapter link.
+chapter. Start `slide.tex` with `\documentclass{misp-book-slides}` to inherit
+the 16:9 default. Add `\note{}` entries next to their frames and use
+`trainer.tex` to enable the note layout. The build script picks up the new
+directory automatically. Update the two downloadable PDFs in the topic
+directory and add a catalog entry with the duration, prerequisites, and chapter
+link.
 
 The decks adapt the [MISP Training Beamer template](https://github.com/MISP/misp-training/blob/b93884a7e2cefbeebdee0521e19638bca6962ed2/themes/misp-template.tex).
 The upstream [theme and attribution notes](https://github.com/MISP/misp-training/blob/b93884a7e2cefbeebdee0521e19638bca6962ed2/themes/README.md#assets-and-attribution)
