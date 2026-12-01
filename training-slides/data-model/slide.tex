@@ -1,0 +1,307 @@
+% Based on MISP Training's Beamer template. Diagrams adapt the book's Data Model Overview.
+\documentclass{beamer}
+\usetheme[numbering=progressbar]{misp}
+\usetikzlibrary{arrows.meta,positioning}
+
+\setbeamerfont{footnote}{size=\scriptsize}
+\setbeamertemplate{footnote}{\noindent\raggedright\insertfootnotetext\par}
+\newcommand{\sourcefootnote}[1]{\footnotetext[0]{#1}}
+\newcommand{\uiscreenshot}[2][]{%
+    \includegraphics[width=\linewidth,height=.54\textheight,keepaspectratio,#1]{../../#2}%
+}
+\tikzset{
+    model box/.style={draw=mispTeal,fill=mispBlue!8,rounded corners=3pt,
+        align=center,inner sep=6pt,font=\small},
+    model focus/.style={model box,draw=mispNavy,fill=mispNavy,text=white},
+    model link/.style={-{Stealth[length=2mm]},draw=mispTeal,thick},
+    model match/.style={draw=mispTeal,thick,dashed}
+}
+
+\ifdefined\MISPTrainerNotes
+    \usepackage{pgfpages}
+    \setbeameroption{show notes on second screen=right}
+\fi
+
+\title{The MISP Data Model}
+\subtitle{MISP 3.0 series -- From observations to shared intelligence}
+\author{MISP Book Training Companion}
+\institute{MISP Project \\ \url{https://www.misp-project.org/}}
+\date{}
+
+\begin{document}
+
+\begin{frame}[t,plain]
+    \titlepage
+    \sourcefootnote{\hypersetup{urlcolor=mispCyan}\href{https://www.circl.lu/doc/misp/data-model/}{MISP Book data model overview}}
+    \note{\textbf{Opening (1 minute).}
+        Allow 30--35 minutes for analysts who are new to MISP. No instance is needed.
+        Keep the book's fictional phishing report in mind as you move from observations to a shared record.
+        The diagrams use its reserved values. The screenshots come from several documented MISP 3.0 fixtures.}
+\end{frame}
+
+\begin{frame}{Four questions to ask about any MISP record}
+    \centering
+    \begin{tikzpicture}
+        \node[model box,text width=4.2cm,minimum height=2.15cm] (structure) {\textbf{Structure}\\ What was observed?\\ \footnotesize Events, attributes,\\ objects, reports};
+        \node[model box,text width=4.2cm,minimum height=2.15cm,right=6mm of structure] (context) {\textbf{Context}\\ What gives it meaning?\\ \footnotesize Tags, taxonomies,\\ galaxy clusters};
+        \node[model box,text width=4.2cm,minimum height=2.15cm,below=5mm of structure] (analysis) {\textbf{Analysis and feedback}\\ What is the assessment?\\ \footnotesize Analyst Data,\\ sightings, proposals};
+        \node[model box,text width=4.2cm,minimum height=2.15cm,below=5mm of context] (sharing) {\textbf{Sharing}\\ Who can receive it?\\ \footnotesize Distribution and\\ sharing groups};
+    \end{tikzpicture}
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/data-model/\#model-four-parts}{Four views of the model in the MISP Book}}
+    \note{\textbf{Orientation (2 minutes).}
+        Use the four questions as a checklist throughout the module. A valid domain is only a starting point.
+        A recipient also needs to know what it represents, when it was observed, how confident the analyst is, and whether it can be shared.}
+\end{frame}
+
+\begin{frame}{An event groups evidence and its narrative}
+    \centering
+    \begin{tikzpicture}
+        \node[model focus,text width=5.8cm] (event) {\textbf{Event}\\ Fictional phishing investigation};
+        \node[model box,text width=3.45cm,below=12mm of event] (object) {\textbf{Object}\\ \texttt{domain-ip}};
+        \node[model box,text width=2.45cm,left=4mm of object] (attr) {\textbf{Attribute}\\ Standalone URL};
+        \node[model box,text width=2.45cm,right=4mm of object] (report) {\textbf{Event Report}\\ Markdown narrative};
+        \node[model box,text width=4.5cm,below=6mm of object] (fields) {\texttt{domain} \; \texttt{login.example}\\ \texttt{ip} \; \texttt{192.0.2.10}};
+        \draw[model link] (event.south) -- (object.north);
+        \draw[model link] (event.south west) -- (attr.north);
+        \draw[model link] (event.south east) -- (report.north);
+        \draw[model link] (object.south) -- (fields.north);
+    \end{tikzpicture}
+    \par\medskip\small Each field in the object is an attribute with its own UUID.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/data-model/\#model-event}{Event anatomy in the MISP Book}}
+    \note{\textbf{Event anatomy (2 minutes).}
+        Keep an event coherently scoped to an incident, investigation, campaign, or report. The diagram shows containment.
+        The object groups two observed fields, each stored as its own attribute. The field relation named ip uses the ip-dst attribute type.
+        Point out that the report explains the investigation and can refer to the structured evidence.}
+\end{frame}
+
+\begin{frame}{Find the pieces on the event page}
+    \centering
+    \uiscreenshot[trim={0 545bp 0 0},clip]{using-the-system/figures/misp3-event-overview.png}
+    \par\medskip\raggedright
+    \textbf{General} summarizes the event. Open \textbf{Objects}, \textbf{Attributes}, or \textbf{Reports} to inspect each kind of evidence.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/using-the-system/\#the-event-view}{Event view and original capture}}
+    \note{\textbf{Read the event (2 minutes).}
+        Point to the training event title, status and tabs. If demonstrating live, stay on an organization-only test event.
+        The title describes the investigation, and the UUID follows the record across instances. The numerical ID is local.
+        The creating and owning organizations can differ after synchronization.}
+\end{frame}
+
+\begin{frame}{An attribute gives a value a type and context}
+    \centering
+    \uiscreenshot[trim={0 635bp 0 0},clip]{using-the-system/figures/misp3-add-attribute.png}
+    \par\medskip\raggedright
+    \begin{itemize}
+        \item \textbf{Type} says what the value is. \textbf{Category} places it in investigative context.
+        \item Record source, comments, and first or last seen times when known. \textbf{For IDS} records intended detection use.
+    \end{itemize}
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/categories-and-types/}{Categories and Types} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/using-the-system/\#add-attribute}{Attribute form and original capture}}
+    \note{\textbf{Attributes (2 minutes).}
+        The screenshot shows a source URL entered as a link under External analysis. It is context, so the example keeps For IDS off.
+        In the phishing investigation, type domain describes login.example and Network activity describes its investigative context.
+        Treat detection intent, assessed confidence, current relevance, and visibility as separate decisions.}
+\end{frame}
+
+\begin{frame}{Templates define the shape of an observation}
+    \centering
+    \uiscreenshot{misp-objects/figures/misp3-object-form.png}
+    \par\medskip\raggedright
+    An \textbf{object template} names related fields and their constraints. An \textbf{object instance} holds the observed values.
+    An \textbf{event template} can reuse object templates to guide intake for a whole event.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/misp-objects/}{Object templates and original capture} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/event-templates/\#templates-scope}{Event versus object templates}}
+    \note{\textbf{Objects (2 minutes).}
+        The draft ip-port example groups a destination address and port in one observation. Each field is a typed attribute.
+        The template UUID and version identify the definition. The object and its component attributes each have their own UUIDs.
+        An event template defines a reusable intake flow and creates new records when filled in.}
+\end{frame}
+
+\begin{frame}{Event Reports explain what the evidence means}
+    \centering
+    \uiscreenshot[trim={0 45bp 355bp 330bp},clip]{event-reports/figures/misp3-report-view.png}
+    \par\medskip\raggedright
+    Write the narrative in Markdown and reference existing attributes and objects. Review the report's own distribution before sharing.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/event-reports/}{Event Reports and original capture}}
+    \note{\textbf{Narrative (2 minutes).}
+        Point out the source and observation sections and the linked source URL, hostname, and file object in the original capture.
+        Keep observation and assessment distinct in the narrative. A reference in Markdown points to evidence. Object references record explicit relationships.
+        Review sensitive free text and the report's audience alongside the structured records.}
+\end{frame}
+
+\begin{frame}{Taxonomies classify. Galaxy clusters add context.}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{.48\textwidth}
+            \textbf{Taxonomy}\\
+            Shared tags such as \texttt{tlp:amber} express a defined classification.
+            \par\medskip
+            \uiscreenshot[trim={0 493bp 610bp 0},clip]{taxonomy/figures/misp3-taxonomy-picker.png}
+        \end{column}
+        \begin{column}{.48\textwidth}
+            \textbf{Galaxy cluster}\\
+            A knowledge entry about a technique, tool, or actor, with metadata and relationships.
+            \par\medskip
+            \uiscreenshot[trim={0 493bp 610bp 0},clip]{galaxy/figures/misp3-cluster-picker.png}
+        \end{column}
+    \end{columns}
+    \medskip
+    Choose event or attribute scope. A TLP label communicates handling expectations.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/taxonomy/}{Taxonomies and tag picker} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/galaxy/}{Galaxies and cluster picker}}
+    \note{\textbf{Context (2 minutes).}
+        A free tag is a locally chosen label. A taxonomy supplies a shared vocabulary, and a galaxy organizes knowledge entries called clusters.
+        Attaching a cluster through its tag adds context or an assessment. It does not prove attribution.
+        Discuss event versus attribute scope and local versus shareable attachments. Configure the intended audience separately from TLP.}
+\end{frame}
+
+\begin{frame}{Two occurrences can share one value}
+    \centering
+    \begin{tikzpicture}
+        \node[model box,text width=3.65cm] (a) {\textbf{Event A}\\ Attribute UUID A\\ \texttt{login.example}};
+        \node[model box,text width=3.65cm,right=8mm of a] (b) {\textbf{Event B}\\ Attribute UUID B\\ \texttt{login.example}};
+        \path (a.south) -- (b.south) coordinate[midway] (midpoint);
+        \node[model focus,text width=5.15cm,below=8mm of midpoint] (value) {\textbf{MISP 3.0 shared value}\\ SHA-256 address of the stored value};
+        \draw[model link] (a.south) -- (value.north west);
+        \draw[model link] (b.south) -- (value.north east);
+    \end{tikzpicture}
+    \par\medskip\raggedright
+    Each occurrence keeps its own UUID, timestamps, context, and access rules.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/data-model/\#model-identity}{Record and value identity} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/value-intelligence/\#value-intelligence-occurrences}{Inspect occurrences in Value Intelligence}}
+    \note{\textbf{Identity (2 minutes).}
+        Explain that the same domain in two events remains two observations. Numeric IDs are local. Element UUIDs identify occurrences across instances.
+        MISP 3.0 addresses the stored component value by SHA-256. A value-level annotation can apply across occurrences without granting access to private ones.}
+\end{frame}
+
+\begin{frame}{Choose the link that expresses your evidence}
+    \centering
+    \begin{tikzpicture}
+        \node[model box,text width=2.6cm] (email) {\textbf{Email object}};
+        \node[model box,text width=2.6cm,right=29mm of email] (file) {\textbf{File object}};
+        \draw[model link] (email) -- node[above,font=\footnotesize] {includes} (file);
+        \node[font=\footnotesize,above=2mm of email.north west,anchor=south west] {\textbf{Object reference declared by an analyst}};
+
+        \node[model box,text width=2.6cm,below=14mm of email] (attrA) {\textbf{Domain in event A}};
+        \node[model box,text width=2.6cm,below=14mm of file] (attrB) {\textbf{Domain in event B}};
+        \draw[model match] (attrA) -- node[above,font=\footnotesize] {matching value} (attrB);
+        \node[font=\footnotesize,above=2mm of attrA.north west,anchor=south west] {\textbf{Correlation computed by MISP}};
+    \end{tikzpicture}
+    \par\medskip\raggedright
+    Object references record direction. A correlation gives you a pivot to investigate.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/data-model/\#model-links}{Explicit references and computed matches} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/correlation/}{Correlation rules and limits}}
+    \note{\textbf{Links (2 minutes).}
+        An object reference starts at an object and targets an object or attribute by UUID. The relation ip is a field name inside an object.
+        Correlation matches eligible values according to the engine and settings. Shared infrastructure and noise can also yield matches.
+        Analyst Data Relationships connect supported analysis targets. Galaxy-cluster relationships connect knowledge entries.}
+\end{frame}
+
+\begin{frame}{Analyst Data preserves reasoning alongside evidence}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{.53\textwidth}
+            \begin{itemize}
+                \item \textbf{Note} records explanation or caveats.
+                \item \textbf{Opinion} records an agreement score and reasoning.
+                \item \textbf{Relationship} makes a directed, labeled assertion.
+            \end{itemize}
+            \medskip
+            Attach the analysis to the relevant element or, where supported, a shared value.
+        \end{column}
+        \begin{column}{.43\textwidth}
+            \uiscreenshot[height=.69\textheight]{analyst-data/figures/misp3-event-assessment.png}
+        \end{column}
+    \end{columns}
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/analyst-data/\#the-three-types}{Analyst Data types} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/analyst-data/\#working-with-analyst-data-in-the-ui}{Assessment card and original capture}}
+    \note{\textbf{Assessment (2 minutes).}
+        Point out the caveat, neutral Opinion, and Relationship on the training card. The source observation remains intact.
+        Each annotation has an author, UUID, and distribution. Scope an annotation to one occurrence or to the value across observations.
+        Review the annotation's own audience before sharing.}
+\end{frame}
+
+\begin{frame}{Sightings and proposals capture two kinds of feedback}
+    \centering
+    \uiscreenshot{sightings/figures/misp3-sighting-journal.png}
+    \par\medskip\raggedright
+    \textbf{Sightings} record an observation, false-positive report, or expiration with time and source.
+    A \textbf{proposal} offers an attribute change for the event owner to review.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/sightings/}{Sightings and original capture} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/using-the-system/\#proposing-changes-to-another-organisations-event}{Attribute proposals}}
+    \note{\textbf{Feedback (2 minutes).}
+        Point out the simulated observations and false-positive report in the journal. Seeing a value is evidence of an observation.
+        A proposal suggests an addition, modification, or deletion to an attribute. The owner reviews it before the source record changes.}
+\end{frame}
+
+\begin{frame}{Warninglists and notice lists help analysts review data}
+    \begin{block}{Warninglists evaluate the value}
+        An enabled list matches values under its matching rules. Review the hit in context before using the value in detection or exports.
+    \end{block}
+    \begin{block}{Notice lists guide choices in the attribute form}
+        Category and type can trigger a message about handling or collection. Read it alongside your policy.
+    \end{block}
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/warninglists/\#warninglists-matching}{Warninglist matching} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/noticelists/\#noticelists-triggers}{Notice triggers}}
+    \note{\textbf{Review prompts (2 minutes).}
+        A warning may identify a common or ambiguous value. Discuss whether it has investigative value in the specific case.
+        Notice lists display information for supported category and type selections. Operational enforcement comes from configured intake or export controls.}
+\end{frame}
+
+\begin{frame}{Distribution sets the audience}
+    \centering
+    \begin{tikzpicture}
+        \node[model focus,text width=7.6cm] (event) {\textbf{Event distribution}\\ Sets the containing audience};
+        \node[model box,text width=7.6cm,below=6mm of event] (children) {\textbf{Objects, attributes, and Event Reports}\\ Inherit where supported or restrict access within the event's limits};
+        \node[model box,text width=7.6cm,below=6mm of children] (notes) {\textbf{Analyst Data}\\ Check the annotation's own distribution};
+        \draw[model link] (event) -- (children);
+    \end{tikzpicture}
+    \par\medskip\raggedright
+    \textbf{Publication} advances the workflow. Authorized readers can already see an unpublished event.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/data-model/\#model-sharing}{Audience and sharing} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/sharing/\#sharing-groups}{Sharing groups}}
+    \note{\textbf{Sharing (2 minutes).}
+        A sharing group defines a particular audience at the selected distribution. Verify what a real recipient can read or receive.
+        Check permissions, synchronization and export settings, report prose, and separately distributed annotations.
+        TLP expresses handling expectations. Publishing can trigger delivery or notifications depending on configuration.}
+\end{frame}
+
+\begin{frame}{Extended events and collections organize related work}
+    \centering
+    \uiscreenshot[trim={0 95bp 0 0},clip]{collections/figures/misp3-collection.png}
+    \par\medskip\raggedright
+    \textbf{Extended event.} Add related evidence in a new event with its own audience.
+    \textbf{Collection.} Gather records, values, and objects for an investigation.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/extended-events/}{Extended Events} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/collections/}{Collections and original capture}}
+    \note{\textbf{Related work (2 minutes).}
+        An extension links a new event to a parent by \texttt{extends\_uuid} and keeps its own identity, ownership, and audience.
+        Existing record references in a collection retain target access checks. Stored value text and standalone object contents can travel with the collection.
+        Membership groups research material. Record conclusions in Analyst Data or a report.}
+\end{frame}
+
+\begin{frame}{Model a fictional phishing report from start to finish}
+    \begin{enumerate}
+        \item Scope an event and choose the audience.
+        \item Record \texttt{login.example} and \texttt{192.0.2.10} as a \texttt{domain-ip} object. Record the source, timing, and any separate URL.
+        \item Explain the evidence in an Event Report. Tag at the right scope and record uncertainty in a Note.
+        \item Review sightings and matches. Confirm detection intent and the recipient's view before sharing.
+    \end{enumerate}
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/data-model/\#model-example}{Worked example in the MISP Book} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/create-event-report/}{Create an Event Based on a Report}}
+    \note{\textbf{Walkthrough (3 minutes).}
+        Use this as a trainer-led recap. Ask which fields record evidence, which express an assessment, and which change the audience.
+        The reserved values explain representation. Leave For IDS off if demonstrating with them on a training instance.
+        Point readers to the book exercise for a complete show-and-tell.}
+\end{frame}
+
+\begin{frame}{Where to go next}
+    \begin{itemize}
+        \item \href{https://www.circl.lu/doc/misp/data-model/}{Data Model Overview} for the full map and relationships.
+        \item \href{https://www.circl.lu/doc/misp/create-event-report/}{Create an Event Based on a Report} for a guided exercise.
+        \item \href{https://www.circl.lu/doc/misp/value-intelligence/}{Value Intelligence} to investigate across occurrences in MISP 3.0.
+        \item \href{https://www.misp-standard.org/standards/}{MISP Standards} for interchange specifications.
+    \end{itemize}
+    \note{\textbf{Close (1 minute).}
+        Return to the four questions about structure, context, analysis, and audience. Share the book links for deeper instruction.
+        The deck adapts the book's diagrams, which credit the original Team CIRCL training material. The screenshots link to their original chapters.}
+\end{frame}
+
+\end{document}
