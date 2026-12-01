@@ -29,7 +29,7 @@ He demonstrated it at Belgian Defence in July; official use there followed in Au
 
 NATO took an interest, with a presentation in January 2012 and development support from NATO staff.
 During this early collaboration, the participants chose the **Affero GPL** for public release.
-**Alex Vandurme** proposed the name **Malware Information Sharing Project**, or MISP.
+**Alex Vandurme** proposed the name **Malware Information Sharing Platform**, or MISP.
 
 In January 2013, **Andras Iklody** became the main full-time developer of MISP, initially at NATO.
 A decisive step came when **Alexandre Dulaunoy** met Iklody and proposed that he work full-time on the project at **CIRCL**.

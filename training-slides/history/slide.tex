@@ -1,5 +1,5 @@
 % Based on MISP Training's themes/misp-template.tex. See ../README.md.
-\documentclass{beamer}
+\documentclass[aspectratio=169]{beamer}
 \usetheme[numbering=progressbar]{misp}
 
 \setbeamerfont{footnote}{size=\scriptsize}
@@ -12,7 +12,7 @@
 \fi
 
 \title{A Community History of MISP}
-\subtitle{MISP 3.0 series -- From CyDefSIG to MISP 3 Early Access}
+\subtitle{MISP 3.0 series -- From CyDefSIG to MISP 3.0}
 \author{MISP Book Training Companion}
 \institute{MISP Project \\ \url{https://www.misp-project.org/}}
 \date{2011--2026}
@@ -48,7 +48,7 @@
 
 \begin{frame}{An operational prototype became a shared project}
     \begin{itemize}
-        \item The early team chose the \textbf{Affero GPL}. Alex Vandurme proposed the name \textbf{Malware Information Sharing Project}.
+        \item The early team chose the \textbf{Affero GPL}. Alex Vandurme proposed the name \textbf{Malware Information Sharing Platform}.
         \item In January 2013, Andras Iklody became the main full-time developer, initially at NATO.
         \item Alexandre Dulaunoy invited Iklody to continue that work at \textbf{CIRCL}. CERT-EU and other response teams helped widen adoption.
     \end{itemize}
@@ -56,8 +56,7 @@
         \href{https://www.misp-project.org/who/}{Project founding account}}
     \note{\textbf{Founding account (2 minutes).}
         Vandeplas began the prototype, NATO and its developers helped build it, and CIRCL gave development an institutional home.
-        Explain where the name came from. The project now supports incidents, fraud, vulnerabilities,
-        and other kinds of intelligence alongside malware analysis.}
+        Today MISP supports incidents, fraud, vulnerabilities, and other kinds of intelligence alongside malware analysis.}
 \end{frame}
 
 \begin{frame}{Milestones in the MISP ecosystem}
@@ -70,7 +69,7 @@
             2.04/{2017}/{Objects and reusable templates},
             3.06/{2019}/{MISP Standard initiative},
             4.08/{2024--26}/{MISP 2.5 modernizes the platform},
-            5.1/{Oct. 2026}/{MISP 3 Early Access}}
+            5.1/{Oct. 2026}/{MISP 3.0 reaches community testing}}
         {
             \fill[mispTeal] (0,-\y) circle (2.6pt);
             \node[anchor=east,text=mispNavy,font=\bfseries] at (-0.3,-\y) {\when};
@@ -81,7 +80,7 @@
     \note{\textbf{Timeline (2 minutes).}
         Teams gained shared context in 2016, a way to model related attributes together in 2017,
         and a dedicated standards effort in 2019. Galaxy appeared in 2.4.56 and objects in 2.4.80.
-        Point to the 2024--26 marker for the 2.5 series and the October 2026 marker for the next generation's early access.}
+        Point to the 2024--26 marker for the 2.5 series and the October 2026 marker for MISP 3.0 community testing.}
 \end{frame}
 
 \begin{frame}{CIRCL stewardship and independent communities}
@@ -168,7 +167,7 @@
         \item \textbf{2011.} CyDefSIG structured indicators for machine use.
         \item \textbf{2016.} Public Internet-Drafts documented the core exchange and taxonomy formats.
         \item \textbf{2019.} The MISP Standard initiative gave the specifications a dedicated home.
-        \item \textbf{2026.} MISP 3 Early Access emphasized continuity with existing APIs and synchronization partners.
+        \item \textbf{2026.} MISP 3.0 emphasized continuity with existing APIs and synchronization partners.
     \end{itemize}
     \begin{block}{A stable core for exchange}
         Events and typed attributes appear in both the first public core draft and the current specification.
@@ -206,16 +205,18 @@
 \begin{frame}{Where MISP standards work happens}
     \begin{itemize}
         \item The \textbf{MISP Standard Committee} maintains open specifications based on formats used by MISP.
-        \item The \textbf{IETF Datatracker} hosts individual Internet-Drafts, such as MispQL, for public review.
+        \item The \textbf{IETF Datatracker} archives individual Internet-Drafts for the MISP Object Template and Galaxy formats.
         \item \textbf{OASIS CTI} maintains STIX. MISP exchanges STIX data and contributes STIX 2.1 extensions.
         \item \textbf{Other practices} guide handling and sharing, including NATO classification markings and FIRST's Traffic Light Protocol.
     \end{itemize}
     \sourcefootnote{\href{https://www.misp-standard.org/committee/}{MISP Standard Committee} \enspace\textbullet\enspace
-        \href{https://datatracker.ietf.org/doc/draft-dulaunoy-mispql/}{MispQL Internet-Draft} \enspace\textbullet\enspace
+        \href{https://datatracker.ietf.org/doc/draft-dulaunoy-misp-object-template-format/}{Object Template draft} \enspace\textbullet\enspace
+        \href{https://datatracker.ietf.org/doc/draft-dulaunoy-misp-galaxy-format/}{Galaxy draft} \enspace\textbullet\enspace
         \href{https://github.com/oasis-open/cti-stix-common-objects/tree/main/extension-definition-specifications/misp-5ec}{MISP STIX extensions}}
     \note{\textbf{Standards and interoperability (2 minutes).}
         Use the governance diagram to show how formats used in the software inform the public MISP specifications.
-        Describe MispQL as an individual submission available for review on the IETF Datatracker.
+        The object template and galaxy drafts were individual submissions. The Datatracker keeps them available as historical references.
+        Find the current specifications on the MISP Standard site.
         OASIS maintains STIX and publishes the MISP extensions in its Common Object Repository.
         NATO markings and FIRST's Traffic Light Protocol are examples of taxonomies that help communities communicate handling rules.}
 \end{frame}
