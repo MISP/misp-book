@@ -8,10 +8,11 @@ trainer edition with presenter notes to the right of each slide.
 |---|---|---|
 | MISP community history | 20–25 minutes. Trace MISP's origins in the response to targeted attacks and see how community input, project governance, and open standards shape it. No MISP instance is needed. | [Slides](history/misp-history.pdf) · [Trainer PDF](history/misp-history-trainer.pdf) · [LaTeX source](history/slide.tex) · [Book chapter](../history/index.qmd) |
 | MISP data model | 40–45 minutes. Follow a fictional phishing report from its first observations through assessment, publication, and synchronization. No MISP instance is needed. | [Slides](data-model/misp-data-model.pdf) · [Trainer PDF](data-model/misp-data-model-trainer.pdf) · [LaTeX source](data-model/slide.tex) · [Data Model Overview](../data-model/index.qmd) · [General Concepts](../general-concepts/index.qmd) |
+| Using the System | 40–45 minutes. Create, populate, review, and publish an event using the book's fictional sign-in report. Present from the screenshots or demonstrate on a training instance. | [Slides](using-the-system/misp-using-the-system.pdf) · [Trainer PDF](using-the-system/misp-using-the-system-trainer.pdf) · [LaTeX source](using-the-system/slide.tex) · [Book chapter](../using-the-system/index.qmd) |
 
-The data model deck adapts the book's diagrams and reuses screenshots of its
-MISP 3.0 training fixtures. Slide footnotes identify the original chapters,
-where you can see full screenshots and capture details.
+The data model and Using the System decks adapt the book's diagrams and reuse
+screenshots of its MISP 3.0 training fixtures. Slide footnotes identify the
+original chapters, where you can see full screenshots and capture details.
 
 ## Build all decks
 

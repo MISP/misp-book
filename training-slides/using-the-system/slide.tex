@@ -1,0 +1,407 @@
+% Based on MISP Training's Beamer template. Screenshots and scenario come from the MISP Book.
+\documentclass{misp-book-slides}
+\usetheme[numbering=progressbar]{misp}
+\usetikzlibrary{arrows.meta,positioning}
+
+\setbeamerfont{footnote}{size=\scriptsize}
+\setbeamertemplate{footnote}{\noindent\raggedright\insertfootnotetext\par}
+\newcommand{\sourcefootnote}[1]{\footnotetext[0]{#1}}
+\newcommand{\uiscreenshot}[2][]{%
+    \includegraphics[width=\linewidth,height=.58\textheight,keepaspectratio,#1]{../../#2}%
+}
+\tikzset{
+    workflow step/.style={draw=mispTeal,fill=mispBlue!8,rounded corners=3pt,
+        align=center,inner sep=5pt,font=\small},
+    workflow arrow/.style={-{Stealth[length=2mm]},draw=mispTeal,thick}
+}
+
+\ifdefined\MISPTrainerNotes
+    \usepackage{pgfpages}
+    \setbeameroption{show notes on second screen=right}
+\fi
+
+\title{Using the System}
+\subtitle{MISP 3.0 series -- From a source report to a reviewed event}
+\author{MISP Book Training Companion}
+\institute{MISP Project \\ \url{https://www.misp-project.org/}}
+\date{}
+
+\begin{document}
+
+\begin{frame}[t,plain]
+    \titlepage
+    \sourcefootnote{\hypersetup{urlcolor=mispCyan}\href{https://www.circl.lu/doc/misp/using-the-system/}{Using the System} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/create-event-report/}{Worked report exercise}}
+    \note{\textbf{Opening (1 minute).}
+        Allow 40--45 minutes for analysts who know basic MISP terms. The walkthrough works from screenshots.
+        If demonstrating live, use an isolated training instance and an account that can create and edit events.
+        Controls vary by role, ownership, and enabled features. Use an organization-only event, reserve the sample values for training, and keep For IDS off.}
+\end{frame}
+
+\begin{frame}{Follow one report through the event lifecycle}
+    \centering
+    \begin{tikzpicture}[node distance=4mm]
+        \node[workflow step,text width=2.2cm,minimum height=1.35cm] (create) {\textbf{Create}\\ Set the audience};
+        \node[workflow step,text width=2.2cm,minimum height=1.35cm,right=of create] (record) {\textbf{Populate}\\ Record evidence};
+        \node[workflow step,text width=2.2cm,minimum height=1.35cm,right=of record] (assess) {\textbf{Assess}\\ Add context};
+        \node[workflow step,text width=2.2cm,minimum height=1.35cm,right=of assess] (review) {\textbf{Collaborate}\\ Review changes};
+        \node[workflow step,text width=2.2cm,minimum height=1.35cm,right=of review] (publish) {\textbf{Publish}\\ Verify the result};
+        \draw[workflow arrow] (create) -- (record);
+        \draw[workflow arrow] (record) -- (assess);
+        \draw[workflow arrow] (assess) -- (review);
+        \draw[workflow arrow] (review) -- (publish);
+    \end{tikzpicture}
+    \par\bigskip\raggedright
+    A training gateway saw a browser connect to \texttt{signin.example.org} through \texttt{192.0.2.80}.
+    Record the connection and the source. Credential theft remains unverified.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/using-the-system/\#the-event-lifecycle}{Event lifecycle} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/create-event-report/\#the-source-report}{Fictional source report}}
+    \note{\textbf{Scenario (2 minutes).}
+        Read the observation window from the worked example, 09:00 to 09:15 UTC. Ask learners what the gateway actually observed.
+        The arrows show the team's working sequence. The event's stored publication flag and its Analysis level serve separate purposes.
+        The exercise stays inside the training organization, including during any demonstration of the publication control.}
+\end{frame}
+
+\begin{frame}{Create an organization-only event}
+    \centering
+    \uiscreenshot[trim={0 68bp 0 280bp},clip]{using-the-system/figures/misp3-create-event.png}
+    \par\medskip\raggedright
+    Open \textbf{Data points \(\rightarrow\) Events \(\rightarrow\) Add event}.
+    Set a specific title and date, choose \textbf{Your organisation only}, and start at \textbf{Initial} with threat level \textbf{Undefined}.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/using-the-system/\#creating-an-event}{Event form and field reference}}
+    \note{\textbf{Create (2 minutes).}
+        Point out Distribution, Analysis level, Threat level, and Event date. In this example, the date is the report's date.
+        Enter the title in Event Info above the controls shown here.
+        Leave Extends empty for this event. Use its UUID when referring to it across tools or instances.
+        Save the audience deliberately. Authorized readers can already see an unpublished event according to distribution and instance policy.
+        The Events page also offers More actions, then From template, for recurring intake.}
+\end{frame}
+
+\begin{frame}{Use tabs and actions to work on the event}
+    \centering
+    \uiscreenshot[trim={0 545bp 0 0},clip]{using-the-system/figures/misp3-event-overview.png}
+    \par\medskip\raggedright
+    Start in \textbf{General} to check context and distribution. Open \textbf{Objects}, \textbf{Attributes}, or \textbf{Reports} to inspect evidence.
+    Use the action card or search \textbf{All actions} for the next operation.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/using-the-system/\#the-event-view}{Event view and original capture} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/using-the-system/\#content-toggles}{Tab reference}}
+    \note{\textbf{Orientation (2 minutes).}
+        Use the populated view as a preview of the finished draft. Show the tabs and action card.
+        Point to the event's numeric ID and UUID. Explain where to check details, publication state, and History after editing.
+        The Attributes tab shows standalone records. Expand an object in Objects to see the attributes inside it.}
+\end{frame}
+
+\begin{frame}{Add the source as an attribute}
+    \centering
+    \uiscreenshot[trim={0 515bp 0 0},clip]{using-the-system/figures/misp3-add-attribute.png}
+    \par\medskip\raggedright
+    In \textbf{Attributes \(\rightarrow\) Add attribute}, use \textbf{External analysis} and type \texttt{link}.
+    Give the source a short comment, keep \textbf{Inherit event}, and leave \textbf{For IDS} off.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/using-the-system/\#add-attribute}{Attribute form and original capture} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/create-event-report/\#adding-attributes}{Source attribute in the exercise}}
+    \note{\textbf{Structured evidence (2 minutes).}
+        Use the fictional source URL shown in the capture as a reference. There is no need to visit it.
+        Explain the role of category, type, value, and comment. On the observed hostname, use First seen and Last seen for the gateway's observation window.
+        The correlation control governs matching. For IDS records detection intent separately. Batch import is useful for lists with one category and type.}
+\end{frame}
+
+\begin{frame}{Attach the notes and group file properties}
+    \begin{columns}[c,onlytextwidth]
+        \begin{column}{.48\textwidth}
+            \uiscreenshot[trim={0 498bp 495bp 0},clip]{using-the-system/figures/misp3-attachment.png}
+        \end{column}
+        \begin{column}{.48\textwidth}
+            \uiscreenshot[trim={0 65bp 495bp 555bp},clip]{using-the-system/figures/misp3-attachment.png}
+        \end{column}
+    \end{columns}
+    \medskip
+    Choose \textbf{Attach} for the harmless notes file. Leave \textbf{Malware sample} off and select \textbf{Generic file}.
+    Inspect the resulting object, its attributes, and their distribution.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/using-the-system/\#add-attachment}{Attachment form and original capture} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/using-the-system/\#add-object}{Object templates}}
+    \note{\textbf{Objects and attachments (2 minutes).}
+        The exercise uses a plain text file, signin-notes.txt. Point out the file name, template, and sample switch.
+        The Object shortcut is useful when you already know the related properties and want to fill the template directly.
+        If extraction is enabled, inspect the generated properties and detection flags. Use your organization's handling process for suspicious samples.}
+\end{frame}
+
+\begin{frame}{Review each freetext import suggestion}
+    \centering
+    \uiscreenshot[trim={0 0 0 294bp},clip]{create-event-report/figures/misp3-freetext-review.png}
+    \par\medskip\raggedright
+    Run \textbf{Import \(\rightarrow\) Freetext Import}. Check each detected type and inherit the event's audience.
+    Turn \textbf{IDS} off for the exercise rows before choosing \textbf{Create attributes}.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/using-the-system/\#freetext-import-tool}{Import choices} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/create-event-report/\#freetext-import-tool}{Review table and worked import}}
+    \note{\textbf{Import review (3 minutes).}
+        Compare the hostname, URL, and IP rows. A parser can recognize an address. The gateway evidence tells us it was the destination.
+        Ask learners which type or comment they would correct and how they would remove a stray value.
+        The exercise expects hostname, url, and ip-dst. Enabled import modules vary by instance.}
+\end{frame}
+
+\begin{frame}{Recognize defanged spelling and check the stored value}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{.47\textwidth}
+            \begin{block}{In a report or alert}
+                \texttt{signin[.]example[.]org} is a defanged hostname.
+                This spelling reduces accidental activation while sharing text.
+            \end{block}
+        \end{column}
+        \begin{column}{.47\textwidth}
+            \begin{block}{In the MISP attribute}
+                MISP can refang supported input to \texttt{signin.example.org}.
+                Check the saved type and value against the source.
+            \end{block}
+        \end{column}
+    \end{columns}
+    \medskip
+    Preserve the original spelling in a comment or report when that detail matters.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/using-the-system/\#indicator-defanging}{Refanging, extraction, and alert rendering}}
+    \note{\textbf{Value normalization (2 minutes).}
+        Ask what could happen when the source uses spaces or an uncommon spelling. Compare the parser's suggested tokens against the input.
+        Explain that attribute saving, extraction, and value lookup support different inputs. Check the chapter for the tested rules.
+        Alert templates can defang the rendered notification. Open the attribute in MISP if exact stored text matters.}
+\end{frame}
+
+\begin{frame}{Write the narrative in an Event Report}
+    \centering
+    \uiscreenshot[trim={0 45bp 355bp 330bp},clip]{event-reports/figures/misp3-report-view.png}
+    \par\medskip\raggedright
+    Use \textbf{Report} to summarize the source, observations, assessment, and next steps.
+    Reference the existing attributes and file object in the Markdown report.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/event-reports/}{Report workflow and original capture}}
+    \note{\textbf{Narrative (2 minutes).}
+        Point to the source reference and the observed host. Follow a rendered reference to connect the sentence with its structured evidence.
+        Record the time window and the limits of the observation. Credential theft remains unverified in this case.
+        Check the report's own distribution, especially when the free text contains details more sensitive than the structured values.}
+\end{frame}
+
+\begin{frame}{Mark handling and record your assessment}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{.47\textwidth}
+            \begin{block}{General \(\rightarrow\) Context}
+                Use \textbf{Tags} for handling, confidence, or provenance. Use \textbf{Galaxy} for relevant knowledge such as a technique.
+                Apply each label at event or attribute scope.
+            \end{block}
+        \end{column}
+        \begin{column}{.47\textwidth}
+            \begin{block}{Assessment}
+                Add a \textbf{Note} for the limits of the gateway evidence.
+                Use an \textbf{Opinion} for an assessment and a \textbf{Relationship} for a directed assertion.
+            \end{block}
+        \end{column}
+    \end{columns}
+    \medskip
+    Use TLP 2.0 for handling. Set audience through distribution, including on Analyst Data.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/using-the-system/\#tagging}{Tags and galaxies} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/analyst-data/}{Analyst Data}}
+    \note{\textbf{Context and assessment (2 minutes).}
+        Ask which context applies to the whole event and which to a specific observation.
+        Local tags help local workflows. Review propagation and export settings for shareable tags. A tag collection applies a bundle of labels.
+        Attach the caveat to the occurrence if it concerns one source and time window. Use a value-level annotation when the claim applies across occurrences.}
+\end{frame}
+
+\begin{frame}{Check provenance and freshness before using a value}
+    \begin{block}{Review enrichment}
+        Available services depend on the instance. Check which data the service receives and inspect the source of each proposed addition.
+    \end{block}
+    \begin{block}{Interpret decaying scores}
+        Mapped attribute types can receive time-sensitive scores. Check the consumer's filters and the attribute's \textbf{For IDS} setting separately.
+    \end{block}
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/using-the-system/\#enrichment}{Enrichment} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/using-the-system/\#decaying-scores}{Decaying scores}}
+    \note{\textbf{Enrichment and decay (2 minutes).}
+        Ask which additional source could validate the observed connection. Use a hypothetical service result during training.
+        An available lookup or generated suggestion still needs review. A low score does not clear the IDS flag.
+        Value Intelligence and analyst profiles add value-level context with different semantics from a decaying-model score.}
+\end{frame}
+
+\begin{frame}{Find the right record and inspect its matches}
+    \begin{itemize}
+        \item Open \textbf{Data points \(\rightarrow\) Events} and filter by title, date, tag, or publication state to find a case.
+        \item Use \textbf{Data points \(\rightarrow\) Attributes} for occurrences across accessible events. Use \textbf{Value Intelligence} to review a value across occurrences.
+        \item From the event's \textbf{Correlation} tab or \textbf{Pivot Explorer}, follow a shared value and compare source and observation times.
+    \end{itemize}
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/using-the-system/\#browsing-and-searching}{Browsing and searching} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/using-the-system/\#pivoting-and-related-events}{Pivoting and related events}}
+    \note{\textbf{Find and pivot (2 minutes).}
+        Ask learners where they would look for the case title, a particular host occurrence, and evidence about the host across events.
+        Inside an event, use the active tab's Filters to narrow its scope. Inspect the matching attribute before drawing a conclusion about related events.
+        Compare Seen, Modified, and Created in Timeline when the distinction matters. Save useful research to the active workspace where available.}
+\end{frame}
+
+\begin{frame}{Choose the collaboration action that fits}
+    \begin{itemize}
+        \item \textbf{Sighting} records another observation, a false-positive report, or an expiration with date and source.
+        \item \textbf{Proposal} asks the creator organization to change an attribute. Use \textbf{Analyst Data} when adding a caveat or assessment.
+        \item \textbf{Extend} with the parent event UUID for a separately owned contribution.
+        \item Use \textbf{Contact Reporter} for a question. Use \textbf{Delegate Publishing} to request an ownership handover where authorized.
+    \end{itemize}
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/using-the-system/\#collaborating-on-events}{Collaboration actions} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/using-the-system/\#extending-events}{Extending events}}
+    \note{\textbf{Collaborate (2 minutes).}
+        Test the distinctions with the sign-in case. A second observation goes in Sighting details. A correction to someone else's comment is a proposal.
+        A separately owned investigation can extend the original, with its own distribution and publication. Use event discussion for coordination where enabled.
+        Delegation requires acceptance by the recipient. Check the event's audience and contents before requesting a handover.}
+\end{frame}
+
+\begin{frame}{Review a proposal and check what changed}
+    \centering
+    \uiscreenshot[trim={0 15bp 0 427bp},clip]{using-the-system/figures/misp3-proposal.png}
+    \par\medskip\raggedright
+    In an attribute's row actions, choose \textbf{Propose change} and explain the correction.
+    The creator organization can accept or discard it. Acceptance applies the edit and leaves the event unpublished.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/using-the-system/\#propose-a-change-to-an-event-that-belongs-to-another-organisation}{Proposal form and original capture} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/using-the-system/\#proposal-review-sequence}{Proposal review sequence}}
+    \note{\textbf{Proposal review (2 minutes).}
+        The capture uses an accessible example to show a comment correction. Keep the main training event organization-only.
+        Ask who has authority to accept and republish. Check the source attribute after the decision. A discarded proposal leaves the source attribute as it was.
+        Confirm receipt when a proposal travels between instances. Delivery depends on synchronization and proposal settings.}
+\end{frame}
+
+\begin{frame}{Review the audience before sharing}
+    \begin{columns}[c,onlytextwidth]
+        \begin{column}{.51\textwidth}
+            \begin{itemize}
+                \item Keep this exercise \textbf{Your organisation only}.
+                \item For a real partner handoff, check the selected \textbf{Sharing group}, including organizations and servers.
+                \item Review inherited distribution and exceptions on evidence, reports, and analysis.
+            \end{itemize}
+        \end{column}
+        \begin{column}{.45\textwidth}
+            \centering
+            \uiscreenshot[trim={0 72bp 345bp 606bp},clip,height=.72\textheight]{using-the-system/figures/misp3-sharing-group.png}
+        \end{column}
+    \end{columns}
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/using-the-system/\#create-and-manage-sharing-groups}{Sharing group editor and membership checks}}
+    \note{\textbf{Audience (2 minutes).}
+        Point to the example editor. With permission, open Sync, Sharing Groups, then List Sharing Groups to inspect membership.
+        Review active state, roaming, and any all-organizations option before selecting a group. For real data, check the view as an intended recipient.
+        A marking communicates handling expectations. The distribution controls determine access.}
+\end{frame}
+
+\begin{frame}{Hand the draft to an authorized publisher}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{.47\textwidth}
+            \begin{block}{Author}
+                Send the draft's UUID through the team's agreed channel.
+                Identify what needs review and resolve requested corrections.
+            \end{block}
+        \end{column}
+        \begin{column}{.47\textwidth}
+            \begin{block}{Reviewer or publisher}
+                Check the evidence, source, confidence, IDS flags, handling, and recipients.
+                Publish when the reviewed version is ready and your role permits it.
+            \end{block}
+        \end{column}
+    \end{columns}
+    \medskip
+    The review handoff is a team procedure. Check event access and publication permission before the exercise.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/using-the-system/\#publication-review-handoff}{Publication review handoff} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/best-practices/\#before-you-publish}{Pre-publication checklist}}
+    \note{\textbf{Review handoff (2 minutes).}
+        Assign the author and reviewer roles to two learners. Ask what the reviewer would check before approving the gateway report.
+        The handoff happens outside the event publication flag. Some deployments can enforce creator and publisher separation.
+        Keep the exercise audience unchanged and keep For IDS off.}
+\end{frame}
+
+\begin{frame}{Publish and choose whether to notify}
+    \begin{columns}[c,onlytextwidth]
+        \begin{column}{.53\textwidth}
+            \begin{enumerate}
+                \item Select \textbf{Publish} on the reviewed event and check the listed destinations.
+                \item Leave \textbf{Send notification email} off for \textbf{Publish}. Turn it on for \textbf{Publish \& notify}.
+                \item Confirm and check the event's publication state. Verify peer receipt or job results when expected.
+            \end{enumerate}
+        \end{column}
+        \begin{column}{.43\textwidth}
+            \centering
+            \uiscreenshot[height=.71\textheight]{using-the-system/figures/misp3-publish.png}
+        \end{column}
+    \end{columns}
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/using-the-system/\#publication-outcome}{Publication confirmation and original capture}}
+    \note{\textbf{Publish (2 minutes).}
+        Show the dialog using the training capture. Ask which action requests email and who could receive it.
+        Email is for eligible subscribers with access and depends on instance and notification settings.
+        Publication can trigger configured synchronization for eligible data. Publication state, recipient access, and actual delivery each need a check.}
+\end{frame}
+
+\begin{frame}{Check publication state again after an edit}
+    \centering
+    \begin{tikzpicture}
+        \node[workflow step,text width=2.7cm,minimum height=1.45cm] (draft) {\textbf{Unpublished}};
+        \node[workflow step,text width=2.7cm,minimum height=1.45cm,right=6.9cm of draft] (published) {\textbf{Published}};
+        \draw[workflow arrow] ([yshift=3.5mm]draft.east) -- node[above,font=\small] {Publish the reviewed version} ([yshift=3.5mm]published.west);
+        \draw[workflow arrow] ([yshift=-3.5mm]published.west) -- node[below,font=\small] {Unpublish or edit event content} ([yshift=-3.5mm]draft.east);
+    \end{tikzpicture}
+    \par\bigskip\raggedright
+    Review the changed record and its audience. Republish approved changes when needed.
+    Previously shared copies can remain after unpublishing.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/using-the-system/\#the-event-lifecycle}{Publication state diagram} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/using-the-system/\#publication-questions}{Publication questions}}
+    \note{\textbf{Maintenance (2 minutes).}
+        A normal content edit or accepted proposal can return the event to unpublished. Check what the specific action did.
+        A separately stored Note or sighting behaves differently from an edit to the source event. Publish Sightings can synchronize new sightings on an already published event.
+        If a correction concerns data already sent, use the team's partner notification and withdrawal procedures as appropriate.}
+\end{frame}
+
+\begin{frame}{Choose a delivery route and inspect the result}
+    \begin{block}{One event}
+        Open \textbf{All actions \(\rightarrow\) Download as} and choose a supported format.
+    \end{block}
+    \begin{block}{Repeatable exports}
+        Use a scoped key and a tested \texttt{/events/restSearch} or \texttt{/attributes/restSearch} query with explicit format and filters.
+    \end{block}
+    \begin{block}{Instance-to-instance sharing}
+        Check the configured peer, sync account, push or pull rules, and the receiving view.
+    \end{block}
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/using-the-system/\#exporting-data}{Exports} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/using-the-system/\#rest-api}{REST API} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/sharing/}{Sharing and synchronization}}
+    \note{\textbf{Delivery (2 minutes).}
+        Ask how learners would check what actually went to a consumer. Inspect the result with recipient permissions and the intended filters.
+        Publication, IDS flags, tags, warninglists, and decay filters can affect exports. Check how the receiving tool interprets the chosen format.
+        The classroom example uses no credentials and needs no export or remote peer.}
+\end{frame}
+
+\begin{frame}{Set up multi-factor authentication for your account}
+    \begin{enumerate}
+        \item Open \textbf{My Profile \(\rightarrow\) General \(\rightarrow\) Security \& access \(\rightarrow\) Set up}.
+        \item Enroll your authenticator, verify a code, and store the single-use paper tokens securely.
+        \item At sign-in, enter the requested authenticator code or an unused recovery token after your password.
+    \end{enumerate}
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/using-the-system/\#using-totphotp-multi-factor-authentication}{Using TOTP/HOTP} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/user-management/\#multi-factor-authentication}{Enrollment and recovery}}
+    \note{\textbf{Account security (1 minute).}
+        This is a reference for the built-in TOTP or HOTP flow. An external identity provider or email OTP may present a different flow.
+        If access is lost, ask an authorized administrator to reset enrollment. Keep authentication secrets and recovery tokens out of support screenshots.}
+\end{frame}
+
+\begin{frame}{Review the training event as a colleague}
+    \begin{enumerate}
+        \item Find the source link, the observed hostname and time window, and the notes file.
+        \item Locate the report's assessment and explain what the evidence supports.
+        \item Check the event and report audience, the IDS flags, and who could publish under your team's procedure.
+        \item Describe how you would verify publication and any expected delivery.
+    \end{enumerate}
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/create-event-report/}{Full sign-in report exercise} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/best-practices/\#before-you-publish}{Pre-publication checklist}}
+    \note{\textbf{Recap (3 minutes).}
+        Have one learner play the author and another the reviewer. Ask the reviewer to locate the source and justify a publication decision.
+        Expected findings include the 09:00 to 09:15 UTC window, an observed connection, and no evidence of credential theft.
+        The event stays organization-only and For IDS stays off. Learners can answer from the captures or repeat the full book exercise on a training instance.}
+\end{frame}
+
+\begin{frame}{Keep the workflow references handy}
+    \begin{itemize}
+        \item \href{https://www.circl.lu/doc/misp/using-the-system/}{Using the System} for the event workflow and current UI.
+        \item \href{https://www.circl.lu/doc/misp/create-event-report/}{Create an Event Based on a Report} to repeat the example.
+        \item \href{https://www.circl.lu/doc/misp/searching-filtering/}{Searching and Filtering Intelligence} for working with a larger dataset.
+        \item \href{https://www.circl.lu/doc/misp/data-model/}{Data Model Overview} for how records and relationships fit together.
+    \end{itemize}
+    \note{\textbf{Close (1 minute).}
+        Ask each learner to name the next action they would take when receiving a report.
+        Point out that the slide footnotes lead to the full book screenshots and procedures.}
+\end{frame}
+
+\end{document}
