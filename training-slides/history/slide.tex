@@ -23,24 +23,26 @@
     \titlepage
     \sourcefootnote{\hypersetup{urlcolor=mispCyan}\href{https://www.circl.lu/doc/misp/history/}{MISP Book history chapter}}
     \note{\textbf{Opening (1 minute).}
-        This is a 20--25 minute module for analysts, administrators, and sharing-community leads.
+        This is a roughly 20-minute module for analysts, administrators, and sharing-community leads.
         No running instance is needed. Ask where the audience first encountered MISP.
-        Use their answers to introduce the challenge of sharing observations in forms another team can use.
+        Use their answers to introduce the need to share actionable intelligence quickly during targeted attacks.
         The book chapter covers history through 15 November 2026.}
 \end{frame}
 
-\begin{frame}{The problem started with email and PDFs}
+\begin{frame}{Targeted attacks made faster sharing urgent}
     \begin{itemize}
+        \item Advanced persistent threat (APT) campaigns targeted organizations in the Benelux.
+        \item Response teams needed to share indicators and analysis quickly so partners could act and avoid duplicating work.
         \item In May 2011, Christophe Vandeplas began a CakePHP prototype called \textbf{CyDefSIG} (Cyber Defence Signatures).
-        \item The goal was to turn indicators buried in email and PDFs into data machines could use.
-        \item Belgian Defence began using it in August 2011. NATO took an interest the following year.
     \end{itemize}
     \sourcefootnote{\href{https://www.circl.lu/doc/misp/history/\#history-origins}{Origins in the MISP Book} \enspace\textbullet\enspace
-        \href{https://www.misp-project.org/who/}{Project founding account}}
-    \note{\textbf{Opening example (2 minutes).}
-        Imagine receiving a PDF with three domains and a file hash. Ask what the next analyst needs.
-        Guide the discussion toward searchable values, their types, and enough source context to judge them.
-        Vandeplas demonstrated the prototype at Belgian Defence in July 2011.
+        \href{https://www.misp-project.org/misp-training/0-misp-introduction-to-information-sharing.pdf\#page=3}{Early MISP use case} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/pub/press/20140522/}{CIRCL launch announcement}}
+    \note{\textbf{Origins (2 minutes).}
+        Explain why speed mattered when different teams were investigating related activity.
+        Sharing indicators with context let partners use each other's findings and spend less time analyzing the same malware.
+        Indicators often arrived in email and PDFs. CyDefSIG made them easier for tools to process.
+        Vandeplas demonstrated the prototype at Belgian Defence in July 2011, and official use followed in August.
         NATO heard a presentation in January 2012, and NATO staff contributed to development.}
 \end{frame}
 
@@ -134,7 +136,7 @@
     \end{columns}
     \sourcefootnote{\href{https://www.circl.lu/doc/misp/history/\#history-building-blocks}{The MISP ecosystem in the book}}
     \note{\textbf{Ecosystem (3 minutes).}
-        Use a suspicious-email report as a running example. A confidence label comes from a taxonomy.
+        Use an incident report as an example. A confidence label comes from a taxonomy.
         A purported actor association can point to a Galaxy cluster. A file name and hash belong in a file object.
         A module can parse a source or enrich a value. Give attendees a moment to articulate when each applies.
         These projects have separate repositories and can evolve alongside the core application.}
@@ -213,33 +215,15 @@
         Refer participants to the current book and release status before making deployment decisions.}
 \end{frame}
 
-\begin{frame}{Share a suspicious-email report}
-    A partner sends you a PDF with a suspicious domain, a file name and hash, and a tentative actor attribution.
-    \medskip
-    \begin{enumerate}
-        \item Which values and source details would you record?
-        \item Where would you put the file fields, confidence label, and actor context?
-        \item What determines who can receive the result?
-    \end{enumerate}
-    \sourcefootnote{\href{https://www.circl.lu/doc/misp/create-event-report/}{Create an Event Based on a Report in the MISP Book}}
-    \note{\textbf{Pair exercise (4 minutes).}
-        Give pairs two minutes and use the next two to compare answers. Record the domain as a typed attribute.
-        Group the file name and hash in a file object. Retain the report source and a confidence assessment.
-        A Galaxy cluster can represent actor context, with the tentative nature of the link documented.
-        Apply the community's handling and distribution policy before sharing.
-        For a live follow-on, use the book's Create an Event Based on a Report exercise.}
-\end{frame}
-
-\begin{frame}{Reading and follow-on practice}
+\begin{frame}{Further reading}
     \begin{itemize}
         \item \href{https://www.circl.lu/doc/misp/history/}{MISP Book history chapter} and the \href{https://www.misp-project.org/who/}{project founding account}
         \item \href{https://www.misp-project.org/governance/}{MISP governance} and the \href{https://www.misp-standard.org/standards/}{published specifications}
         \item \href{https://www.misp-project.org/2026/10/16/misp.3.0-early-access.html/}{MISP 3 Early Access announcement}
-        \item \href{https://www.circl.lu/doc/misp/create-event-report/}{Create an Event Based on a Report} in the MISP Book
     \end{itemize}
     \note{\textbf{Closing (1 minute).}
-        Ask each participant to identify one piece of context that would make their team's intelligence easier for a partner to reuse.
-        Share the history chapter for its dated references and the report exercise for a practical transition into MISP.}
+        Return to why MISP started. Teams facing related threats needed to share intelligence quickly in a form that partners could use.
+        Point participants to the history chapter for the full chronology and sources.}
 \end{frame}
 
 \end{document}
