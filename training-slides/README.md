@@ -7,6 +7,11 @@ the right.
 | Topic | Lesson | Material |
 |---|---|---|
 | MISP community history | 20–25 minutes. Trace MISP's origins in the response to targeted attacks and see how community input, project governance, and open standards shape it. No MISP instance is needed. | [Slides](history/misp-history.pdf) · [Trainer PDF](history/misp-history-trainer.pdf) · [LaTeX source](history/slide.tex) · [Book chapter](../history/index.qmd) |
+| MISP data model | 30–35 minutes. Follow a fictional phishing investigation through evidence, context, assessment, and sharing. No MISP instance is needed. | [Slides](data-model/misp-data-model.pdf) · [Trainer PDF](data-model/misp-data-model-trainer.pdf) · [LaTeX source](data-model/slide.tex) · [Book chapter](../data-model/index.qmd) |
+
+The data model deck adapts the book's diagrams and reuses screenshots of its
+MISP 3.0 training fixtures. Slide footnotes identify the original chapters,
+where you can see full screenshots and capture details.
 
 ## Build all decks
 
