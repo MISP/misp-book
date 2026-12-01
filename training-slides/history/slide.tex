@@ -2,6 +2,10 @@
 \documentclass{beamer}
 \usetheme[numbering=progressbar]{misp}
 
+\setbeamerfont{footnote}{size=\scriptsize}
+\setbeamertemplate{footnote}{\noindent\raggedright\insertfootnotetext\par}
+\newcommand{\sourcefootnote}[1]{\footnotetext[0]{#1}}
+
 \ifdefined\MISPTrainerNotes
     \usepackage{pgfpages}
     \setbeameroption{show notes on second screen=right}
@@ -17,6 +21,7 @@
 
 \begin{frame}[t,plain]
     \titlepage
+    \sourcefootnote{\hypersetup{urlcolor=mispCyan}\href{https://www.circl.lu/doc/misp/history/}{MISP Book history chapter}}
     \note{\textbf{Opening (1 minute).}
         This is a 20--25 minute module for analysts, administrators, and sharing-community leads.
         No running instance is needed. Ask where the audience first encountered MISP.
@@ -30,6 +35,8 @@
         \item The goal was to turn indicators buried in email and PDFs into data machines could use.
         \item Belgian Defence began using it in August 2011. NATO took an interest the following year.
     \end{itemize}
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/history/\#history-origins}{Origins in the MISP Book} \enspace\textbullet\enspace
+        \href{https://www.misp-project.org/who/}{Project founding account}}
     \note{\textbf{Opening example (2 minutes).}
         Imagine receiving a PDF with three domains and a file hash. Ask what the next analyst needs.
         Guide the discussion toward searchable values, their types, and enough source context to judge them.
@@ -43,6 +50,8 @@
         \item In January 2013, Andras Iklody became the main full-time developer, initially at NATO.
         \item Alexandre Dulaunoy invited Iklody to continue that work at \textbf{CIRCL}. CERT-EU and other response teams helped widen adoption.
     \end{itemize}
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/history/\#history-origins}{Origins in the MISP Book} \enspace\textbullet\enspace
+        \href{https://www.misp-project.org/who/}{Project founding account}}
     \note{\textbf{Founding account (2 minutes).}
         Vandeplas began the prototype, NATO and its developers helped build it, and CIRCL gave development an institutional home.
         Explain where the name came from. The project now supports incidents, fraud, vulnerabilities,
@@ -66,6 +75,7 @@
             \node[anchor=west,text=mispInk] at (0.28,-\y) {\milestone};
         }
     \end{tikzpicture}
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/history/\#history-milestones}{Milestones and dated release references}}
     \note{\textbf{Timeline (2 minutes).}
         Teams gained shared context in 2016, a way to model related attributes together in 2017,
         and a dedicated standards effort in 2019. Galaxy appeared in 2.4.56 and objects in 2.4.80.
@@ -88,6 +98,8 @@
     \medskip
     \centering
     \textbf{Shared formats and synchronization connect independent operators.}
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/history/\#history-stewardship}{CIRCL stewardship in the MISP Book} \enspace\textbullet\enspace
+        \href{https://interoperable-europe.ec.europa.eu/collection/open-source-observatory-osor/document/case-study-misp}{European Commission case study}}
     \note{\textbf{Stewardship (2 minutes).}
         Expand CIRCL as Computer Incident Response Center Luxembourg.
         The European Commission OSOR case study describes the transition from early Belgian Defence and NATO involvement to CIRCL leadership.
@@ -120,6 +132,7 @@
             \end{block}
         \end{column}
     \end{columns}
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/history/\#history-building-blocks}{The MISP ecosystem in the book}}
     \note{\textbf{Ecosystem (3 minutes).}
         Use a suspicious-email report as a running example. A confidence label comes from a taxonomy.
         A purported actor association can point to a Galaxy cluster. A file name and hash belong in a file object.
@@ -127,21 +140,44 @@
         These projects have separate repositories and can evolve alongside the core application.}
 \end{frame}
 
-\begin{frame}{Public specifications let other tools participate}
+\begin{frame}{Fifteen years of continuity in structured sharing}
     \begin{itemize}
-        \item The 2016 Internet-Drafts documented the core exchange and taxonomy formats.
-        \item The \textbf{MISP Standard} initiative gave the specifications a dedicated home in 2019.
-        \item Public specifications describe events, object templates, taxonomies, galaxies, and sightings for other implementers.
+        \item \textbf{2011.} CyDefSIG structured indicators for machine use.
+        \item \textbf{2016.} Public Internet-Drafts documented the core exchange and taxonomy formats.
+        \item \textbf{2019.} The MISP Standard initiative gave the specifications a dedicated home.
+        \item \textbf{2026.} MISP 3 Early Access emphasized continuity with existing APIs and synchronization partners.
     \end{itemize}
-    \begin{block}{Why it matters}
-        A partner can preserve the meaning of shared intelligence in its own tools.
+    \begin{block}{A stable core for exchange}
+        Events and typed attributes appear in both the first public core draft and the current specification.
     \end{block}
-    \note{\textbf{Interoperability (2 minutes).}
-        The application gives analysts workflows for producing and reviewing intelligence.
-        A specification describes how to represent it for exchange.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/history/\#history-standards}{Standards history in the MISP Book} \enspace\textbullet\enspace
+        \href{https://www.ietf.org/archive/id/draft-dulaunoy-misp-core-format-00.txt}{2016 core draft} \enspace\textbullet\enspace
+        \href{https://www.misp-standard.org/rfc/misp-standard-core.html}{Current core specification}}
+    \note{\textbf{Continuity (2 minutes).}
+        Count the fifteen years from the 2011 prototype through 2026.
+        The first public drafts date to 2016, and the standards initiative began in 2019.
+        Open the two core-format links to show how events and attributes carry forward as the specifications evolve.
+        The MISP 3 announcement describes continuity with existing APIs and synchronization partners.}
+\end{frame}
+
+\begin{frame}{Keep the standard open and the data portable}
+    \begin{itemize}
+        \item \textbf{Publish the formats.} Anyone can implement and reuse the MISP specifications.
+        \item \textbf{Protect interoperability.} Preserve meaning and compatibility across tools as formats evolve.
+        \item \textbf{Review changes in the open.} Operators and implementers can propose and review changes.
+    \end{itemize}
+    \begin{block}{Independence for sharing communities}
+        Partners can exchange events and their context using tools they choose.
+    \end{block}
+    \sourcefootnote{\href{https://www.misp-standard.org/standards/}{Published MISP specifications} \enspace\textbullet\enspace
+        \href{https://www.misp-standard.org/committee/}{Committee charter} \enspace\textbullet\enspace
+        \href{https://github.com/MISP/misp-rfc}{Specification sources}}
+    \note{\textbf{Open standards (2 minutes).}
+        The application gives analysts workflows for producing and reviewing intelligence. Public specifications let other tools participate.
+        Examples include events, taxonomies, object templates, galaxies, and sightings.
         Ask which information must survive export for a partner to interpret a value.
         Listen for type, context, provenance, and applicable sharing information.
-        The reading slide links to the published specifications.}
+        Explain how open review lets implementers raise compatibility issues before a format changes.}
 \end{frame}
 
 \begin{frame}{Operational experience shapes the project}
@@ -150,6 +186,8 @@
         \item Maintainers and contributors improve shared knowledge through object templates, taxonomies, and Galaxy relationships.
         \item The EU-supported \textbf{MISP-NG} project connected development, community growth, and practical training.
     \end{itemize}
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/history/\#history-community}{Community contributions in the MISP Book} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/projects/eu/misp-ng/}{CIRCL MISP-NG project}}
     \note{\textbf{Community and funding (2 minutes).}
         Ask what contribution someone could make after a workshop.
         They could report a confusing screen, suggest a missing field in an object template, or improve a worked example.
@@ -167,6 +205,8 @@
     \begin{block}{Early access}
         The milestone invited community evaluation and feedback ahead of a final release.
     \end{block}
+    \sourcefootnote{\href{https://www.misp-project.org/2026/10/16/misp.3.0-early-access.html/}{MISP 3 Early Access announcement} \enspace\textbullet\enspace
+        \href{https://hack.lu/blog/hack.lu-2026-agenda-is-live/}{hack.lu conference agenda}}
     \note{\textbf{Recent history (2 minutes).}
         Distinguish the online announcement from the conference presentation.
         The project emphasized continuity with APIs and synchronization partners as it introduced new analyst workflows.
@@ -181,6 +221,7 @@
         \item Where would you put the file fields, confidence label, and actor context?
         \item What determines who can receive the result?
     \end{enumerate}
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/create-event-report/}{Create an Event Based on a Report in the MISP Book}}
     \note{\textbf{Pair exercise (4 minutes).}
         Give pairs two minutes and use the next two to compare answers. Record the domain as a typed attribute.
         Group the file name and hash in a file object. Retain the report source and a confidence assessment.

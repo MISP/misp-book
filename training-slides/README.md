@@ -6,7 +6,7 @@ the right.
 
 | Topic | Lesson | Material |
 |---|---|---|
-| MISP community history | 20–25 minutes, including a pair discussion. Trace how MISP grew from a prototype into a community and standards ecosystem. No MISP instance is needed. | [Slides](history/misp-history.pdf) · [Trainer PDF](history/misp-history-trainer.pdf) · [LaTeX source](history/slide.tex) · [Book chapter](../history/index.qmd) |
+| MISP community history | 20–25 minutes, including a pair discussion. Trace 15 years of structured sharing and learn how open standards keep shared intelligence portable. No MISP instance is needed. | [Slides](history/misp-history.pdf) · [Trainer PDF](history/misp-history-trainer.pdf) · [LaTeX source](history/slide.tex) · [Book chapter](../history/index.qmd) |
 
 ## Build all decks
 
