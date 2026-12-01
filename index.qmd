@@ -42,6 +42,10 @@ The [historical appendix](history/index.qmd) follows MISP from its 2011 origins 
 
 To help improve this guide, see [How to Contribute](contributing/index.qmd) at the end of the book, followed by the [Acknowledgements](acknowledgements/index.qmd).
 
+## Training materials {#training-materials}
+
+Find classroom slides, trainer editions with presenter notes, and links to the corresponding MISP 3.0 chapters in the [MISP Book training catalog](https://github.com/MISP/misp-book/blob/main/training-slides/README.md).
+
 ## Format
 
 The MISP book is available in [HTML](https://www.circl.lu/doc/misp/), [PDF](https://www.circl.lu/doc/misp/book.pdf), and [ePub](https://www.circl.lu/doc/misp/book.epub).
