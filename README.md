@@ -25,6 +25,7 @@ open a pull request without installing anything.
 | `glossary.qmd` | Glossary (rendered as an appendix) |
 | `assets/` | Logo, favicon and `misp.scss` theme |
 | `_freeze/` | **Committed** output of executable code cells (keeps CI hermetic) |
+| [`training-slides/`](training-slides/README.md) | Beamer decks and presenter notes for teaching book topics |
 
 ## Building locally
 
