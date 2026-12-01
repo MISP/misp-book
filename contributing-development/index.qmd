@@ -4,6 +4,7 @@ title: "Contributing to MISP Development"
 
 Start with a concrete use case and a small example that reviewers can share.
 Search the relevant project's issues and pull requests before proposing a change. Use an issue to discuss the design when adding a core type or making a change that affects several components.
+See [how the project makes decisions](../history/index.qmd#history-governance) for who reviews significant changes and where maintainers record decisions.
 
 ## Choose the repository and base branch {#development-repository}
 

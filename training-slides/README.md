@@ -6,7 +6,7 @@ the right.
 
 | Topic | Lesson | Material |
 |---|---|---|
-| MISP community history | About 20 minutes. Trace MISP's origins in the response to targeted attacks and learn how open standards keep shared intelligence portable. No MISP instance is needed. | [Slides](history/misp-history.pdf) · [Trainer PDF](history/misp-history-trainer.pdf) · [LaTeX source](history/slide.tex) · [Book chapter](../history/index.qmd) |
+| MISP community history | 20–25 minutes. Trace MISP's origins in the response to targeted attacks and see how community input, project governance, and open standards shape it. No MISP instance is needed. | [Slides](history/misp-history.pdf) · [Trainer PDF](history/misp-history-trainer.pdf) · [LaTeX source](history/slide.tex) · [Book chapter](../history/index.qmd) |
 
 ## Build all decks
 

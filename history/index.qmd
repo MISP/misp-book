@@ -66,8 +66,8 @@ The European Commission's [2026 OSOR case study](https://interoperable-europe.ec
 CIRCL is part of the Luxembourg House of Cybersecurity and also operates sharing communities, bringing operational experience back into development.
 
 This sustained public-interest stewardship matters because an intelligence-sharing capability needs maintenance across funding cycles, staff changes and changing threats.
-The project's [governance model](https://www.misp-project.org/governance/) describes how the core team gathers operational needs and prioritizes work across communities.
-CIRCL's support, other public funding and contributions from organizations and individuals help sustain that work; the [sponsors page](https://www.misp-project.org/thanks/) records the wider support network.
+CIRCL's national funding, European Union and international co-funding, and private partnerships help sustain that work.
+Funded work follows the project's public review, contribution, and licensing rules. [Funding and sustainability](https://github.com/MISP/MISP/blob/HEAD/FUNDING.md) · [Project sponsors](https://www.misp-project.org/thanks/)
 
 Autonomy comes from combining that stewardship with freedoms that remain available to everyone using the project.
 An organization can operate its own instance, decide its sharing relationships, inspect the code, develop integrations and retain its data in documented formats.
@@ -78,15 +78,26 @@ These choices reduce dependence on any one supplier or exclusive service and all
 CIRCL provides a durable center of expertise while the code, formats and reusable knowledge remain available to a much wider set of implementers, operators and contributors.
 Maintaining this autonomy also means investing in documentation, training, review and new maintainers, so that knowledge of the system can be shared as readily as its source code.
 
+### How the project makes decisions {#history-governance}
+
+For significant changes to MISP core, contributors describe the need, alternatives, and effects on users and compatibility in a public issue.
+Maintainers invite feedback from affected users and contributors, address significant objections, and seek consensus.
+A maintainer records the decision and rationale in the issue or pull request.
+The lead developer makes the final decision when consensus cannot be reached.
+Other MISP repositories may have their own maintainers and contribution requirements. [MISP core governance policy](https://github.com/MISP/MISP/blob/HEAD/GOVERNANCE.md)
+
+The core team draws on bug reports and requests from GitHub issues, community chat, user groups, training, and the annual MISP Summit.
+Cyber exercises also produce ideas and patches. For [Locked Shields 2019](https://www.misp-project.org/2019/04/25/misp.2.4.106.released.html/), the project added a script to connect the player teams' MISP instances.
+The core team uses this feedback to prioritize the [public roadmap](https://github.com/MISP/MISP/blob/HEAD/ROADMAP.md) by impact across communities and reviews experimental features as it considers future work. [Project governance and roadmap diagram](https://www.misp-project.org/governance/)
+
 ## A community that builds both tools and knowledge {#history-community}
 
 MISP's community contributes through many kinds of work: incident-response experience, bug reports, security research, code review, translations, documentation, training and the maintenance of shared vocabularies and datasets.
 A new object template or a corrected Galaxy relationship can help many organizations without requiring a new core feature.
 An operator who explains a difficult deployment or an analyst who reports a confusing workflow contributes to the same engineering process.
 
-The [governance model](https://www.misp-project.org/governance/) explicitly draws input from user groups, GitHub discussions, training and community gatherings.
-The [November 2024 release account](https://www.misp-project.org/2024/11/19/MISP.2.5.2.released.html/) provides a concrete example: discussions at hack.lu and the CTI Summit informed subsequent development work.
-Conferences, summits and hackathons are therefore part of how operational needs become software and shared practice.
+Conferences, summits, and hackathons also help turn operational needs into development work.
+The [November 2024 release account](https://www.misp-project.org/2024/11/19/MISP.2.5.2.released.html/) documents how discussions at hack.lu and the CTI Summit informed MISP 2.5.2.
 
 **[MISP-NG](https://www.circl.lu/projects/eu/misp-ng/)** helped extend the ecosystem to meet the needs of a wider range of users across Europe.
 Supported by the European Union's **Connecting Europe Facility (CEF)** under [project 2016-LU-IA-0098](https://www.circl.lu/services/training-initiative/), it combined development with community expansion and practical training.
@@ -104,6 +115,7 @@ They complement one another: repository commits cannot record every useful conve
 
 The early decision to publish under the Affero GPL established a deliberate commitment to collaborative development and reuse.
 The core [MISP software](https://github.com/MISP/MISP) is released under the GNU AGPLv3.
+Core contributors retain copyright in their work and license their contributions under AGPLv3. [CLA-free contribution model](https://github.com/MISP/MISP/blob/HEAD/GOVERNANCE.md#cla-free-contribution-model)
 The wider ecosystem uses repository-specific software and content licenses; shared data, client libraries and documentation need not have the same license as the core application.
 Their published terms are part of what makes reuse possible across organizations and tools.
 
@@ -162,9 +174,15 @@ The application implements useful workflows; documented formats let other softwa
 The [2016 Internet-Draft announcement](https://www.misp-project.org/2016/10/21/MISP-Internet-Drafts-Published.html/) describes an implementation-led approach: real uses and working code informed the specifications, with integrator feedback helping refine them.
 
 The [MISP Standard initiative](https://www.misp-standard.org/about/) developed a dedicated structure in 2019 to sustain that work.
-Its [published specifications](https://www.misp-standard.org/standards/) describe the core exchange format, object templates, taxonomies, galaxies and sightings, and also address threat-actor naming.
+The MISP Standard Committee maintains [public specifications](https://www.misp-standard.org/standards/) for the core exchange format, object templates, taxonomies, galaxies, and sightings, and also addresses threat-actor naming.
 The [misp-rfc repository](https://github.com/MISP/misp-rfc) holds specification sources and Internet-Drafts intended to support other implementations.
 The [committee charter](https://www.misp-standard.org/committee/) describes open participation, proposals, review and publication.
+
+Other standards and communities play distinct roles.
+
+- **IETF.** Contributors submit individual Internet-Drafts, such as [MispQL](https://datatracker.ietf.org/doc/draft-dulaunoy-mispql/), through the Internet Engineering Task Force Datatracker for public review.
+- **OASIS CTI.** The [Cyber Threat Intelligence Technical Committee](https://oasis-open.github.io/cti-documentation/) maintains STIX. MISP exchanges STIX through [misp-stix](https://github.com/MISP/misp-stix), and the OASIS Common Object Repository publishes the [MISP Extensions for STIX 2.1](https://github.com/oasis-open/cti-stix-common-objects/tree/main/extension-definition-specifications/misp-5ec).
+- **Defense and other sharing practices.** Communities use taxonomies such as [NATO classification markings](https://www.misp-project.org/datamodels/#taxonomy-nato) and [FIRST's Traffic Light Protocol](https://www.misp-project.org/datamodels/#taxonomy-tlp) to label information for handling and sharing.
 
 This separation is important for autonomy.
 A community can reuse a vocabulary, an object model or an exchange format without adopting every part of the MISP application.

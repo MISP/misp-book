@@ -11,7 +11,21 @@
     {
       "id": "governance",
       "url": "https://www.misp-project.org/governance/",
-      "supports": "Community input, prioritization, CIRCL resources and funding."
+      "snapshot": "https://github.com/MISP/misp-website/blob/16685c6b92f8b150d4f21bc0138c7fb0b251ceae/content/governance.md",
+      "reviewed_on": "2026-12-01",
+      "supports": "Core decision-making, community and cyber exercise input, the roadmap, standards relationships, and CIRCL funding."
+    },
+    {
+      "id": "core-governance",
+      "url": "https://github.com/MISP/MISP/blob/HEAD/GOVERNANCE.md",
+      "reviewed_on": "2026-12-01",
+      "supports": "Core policy scope, consensus, lead developer decisions, public rationale, and the CLA-free contribution model."
+    },
+    {
+      "id": "core-funding",
+      "url": "https://github.com/MISP/MISP/blob/HEAD/FUNDING.md",
+      "reviewed_on": "2026-12-01",
+      "supports": "Diversified funding and the governance and licensing rules for funded work."
     },
     {
       "id": "circl",

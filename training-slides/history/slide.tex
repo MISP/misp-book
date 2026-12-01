@@ -23,7 +23,7 @@
     \titlepage
     \sourcefootnote{\hypersetup{urlcolor=mispCyan}\href{https://www.circl.lu/doc/misp/history/}{MISP Book history chapter}}
     \note{\textbf{Opening (1 minute).}
-        This is a roughly 20-minute module for analysts, administrators, and sharing-community leads.
+        This is a 20--25 minute module for analysts, administrators, and sharing-community leads.
         No running instance is needed. Ask where the audience first encountered MISP.
         Use their answers to introduce the need to share actionable intelligence quickly during targeted attacks.
         The book chapter covers history through 15 November 2026.}
@@ -105,8 +105,29 @@
     \note{\textbf{Stewardship (2 minutes).}
         Expand CIRCL as Computer Incident Response Center Luxembourg.
         The European Commission OSOR case study describes the transition from early Belgian Defence and NATO involvement to CIRCL leadership.
+        CIRCL provides public funding and operational resources. Funded work follows the same review and licensing rules.
+        The EU-supported MISP-NG project connected software development, community growth, and practical training.
         Ask who decides whether an event may cross an organization's boundary.
         Use the answer to introduce distribution policy and trust relationships as choices each operator makes.}
+\end{frame}
+
+\begin{frame}{How MISP core makes decisions}
+    \begin{block}{Community input}
+        GitHub issues, chat, user groups, training, the MISP Summit, and cyber exercises inform the public roadmap.
+    \end{block}
+    \begin{block}{Roadmap and review}
+        The core team prioritizes work by impact across communities and reviews experimental features. Maintainers seek consensus on significant changes.
+    \end{block}
+    \begin{block}{Decision and rationale}
+        The lead developer decides when consensus cannot be reached. The decision and rationale go in the issue or pull request.
+    \end{block}
+    \sourcefootnote{\href{https://www.misp-project.org/governance/}{Governance overview and flowchart} \enspace\textbullet\enspace
+        \href{https://github.com/MISP/MISP/blob/HEAD/GOVERNANCE.md}{Core governance policy}}
+    \note{\textbf{Governance (2 minutes).}
+        For a significant core change, start with an issue that explains the need, alternatives, and effects.
+        Maintainers invite feedback from affected users and contributors and record the rationale.
+        Cyber exercises can lead directly to patches. Locked Shields 2019 prompted a script to connect the player teams' MISP instances.
+        Companion repositories may have their own maintainers and contribution requirements.}
 \end{frame}
 
 \begin{frame}{Four reusable parts of the MISP ecosystem}
@@ -182,20 +203,21 @@
         Explain how open review lets implementers raise compatibility issues before a format changes.}
 \end{frame}
 
-\begin{frame}{Operational experience shapes the project}
+\begin{frame}{Where MISP standards work happens}
     \begin{itemize}
-        \item Analysts and operators contribute through bug reports, training, documentation, and operational feedback.
-        \item Maintainers and contributors improve shared knowledge through object templates, taxonomies, and Galaxy relationships.
-        \item The EU-supported \textbf{MISP-NG} project connected development, community growth, and practical training.
+        \item The \textbf{MISP Standard Committee} maintains open specifications based on formats used by MISP.
+        \item The \textbf{IETF Datatracker} hosts individual Internet-Drafts, such as MispQL, for public review.
+        \item \textbf{OASIS CTI} maintains STIX. MISP exchanges STIX data and contributes STIX 2.1 extensions.
+        \item \textbf{Other practices} guide handling and sharing, including NATO classification markings and FIRST's Traffic Light Protocol.
     \end{itemize}
-    \sourcefootnote{\href{https://www.circl.lu/doc/misp/history/\#history-community}{Community contributions in the MISP Book} \enspace\textbullet\enspace
-        \href{https://www.circl.lu/projects/eu/misp-ng/}{CIRCL MISP-NG project}}
-    \note{\textbf{Community and funding (2 minutes).}
-        Ask what contribution someone could make after a workshop.
-        They could report a confusing screen, suggest a missing field in an object template, or improve a worked example.
-        MISP-NG received Connecting Europe Facility support under project 2016-LU-IA-0098.
-        The 2.5.2 release account records how hack.lu and CTI Summit discussions informed development.
-        The core software uses AGPLv3. Companion code and content follow their own published terms.}
+    \sourcefootnote{\href{https://www.misp-standard.org/committee/}{MISP Standard Committee} \enspace\textbullet\enspace
+        \href{https://datatracker.ietf.org/doc/draft-dulaunoy-mispql/}{MispQL Internet-Draft} \enspace\textbullet\enspace
+        \href{https://github.com/oasis-open/cti-stix-common-objects/tree/main/extension-definition-specifications/misp-5ec}{MISP STIX extensions}}
+    \note{\textbf{Standards and interoperability (2 minutes).}
+        Use the governance diagram to show how formats used in the software inform the public MISP specifications.
+        Describe MispQL as an individual submission available for review on the IETF Datatracker.
+        OASIS maintains STIX and publishes the MISP extensions in its Common Object Repository.
+        NATO markings and FIRST's Traffic Light Protocol are examples of taxonomies that help communities communicate handling rules.}
 \end{frame}
 
 \begin{frame}{MISP 3 reached community testing in October 2026}
