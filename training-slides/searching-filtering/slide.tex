@@ -1,0 +1,351 @@
+% Based on MISP Training's Beamer template. The examples and screenshots come from the MISP Book.
+\documentclass{misp-book-slides}
+\usetheme[numbering=progressbar]{misp}
+
+\setbeamerfont{footnote}{size=\scriptsize}
+\setbeamertemplate{footnote}{\noindent\raggedright\insertfootnotetext\par}
+\newcommand{\sourcefootnote}[1]{\footnotetext[0]{#1}}
+\newcommand{\searchscreenshot}[2][]{%
+    \includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio,#1]{../../searching-filtering/figures/#2.png}%
+}
+
+\ifdefined\MISPTrainerNotes
+    \usepackage{pgfpages}
+    \setbeameroption{show notes on second screen=right}
+\fi
+
+\title{Searching and Filtering Intelligence}
+\subtitle{MISP 3.0 series -- From a search question to a verified result}
+\author{MISP Book Training Companion}
+\institute{MISP Project \\ \url{https://www.misp-project.org/}}
+\date{}
+
+\begin{document}
+
+\begin{frame}[t,plain]
+    \titlepage
+    \sourcefootnote{\hypersetup{urlcolor=mispCyan}\href{https://www.circl.lu/doc/misp/searching-filtering/}{Searching and Filtering Intelligence in the MISP Book}}
+    \note{\textbf{Opening (1 minute).}
+        Allow 40--45 minutes for learners familiar with events and attributes. You can teach the module from the screenshots.
+        For a live demonstration, prepare the chapter's synthetic events on a training instance. Keep them organization-only and unpublished, with IDS off.
+        The screenshots show MISP 3.0.0 on the development branch. Roles, visibility, and features can affect the controls and results.}
+\end{frame}
+
+\begin{frame}{Choose the result you need}
+    \renewcommand{\arraystretch}{1.35}
+    \begin{tabular}{@{}p{4.2cm}p{9cm}@{}}
+        \textbf{Start in Data points} & \textbf{What comes back} \\ \hline
+        Events & Events matching the title or identifier. \\
+        Attributes & Attribute occurrences, including object properties. \\
+        Objects & Entities with their properties grouped together. \\
+        Value Intelligence & Distinct values and their accessible context. \\
+        Event Reports \(\rightarrow\) Index & Reports that match by name or content. \\
+    \end{tabular}
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/searching-filtering/\#search-choose}{Choose the right search}}
+    \note{\textbf{Search scope (2 minutes).}
+        Ask what learners want back when they know a report title, a hostname, or a sentence from a report.
+        The same text can occur in different record types. A count of rows is a count for the selected index and active filters.
+        A search field can use different matching rules from the field on another page.}
+\end{frame}
+
+\begin{frame}{Start with three fictional events and one lead}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{.31\textwidth}
+            \begin{block}{Search guide A}
+                Email report with a URL object and a separate MISP report.
+            \end{block}
+        \end{column}
+        \begin{column}{.31\textwidth}
+            \begin{block}{Search guide B}
+                Gateway follow-up with the same URL in a second object and a second report. The event is tagged deferred.
+            \end{block}
+        \end{column}
+        \begin{column}{.31\textwidth}
+            \begin{block}{Search guide C}
+                A comment quotes the full URL. This event has no URL object.
+            \end{block}
+        \end{column}
+    \end{columns}
+    \medskip
+    The shared lead is \texttt{portal.search-review.example}. Both reports contain the marker \texttt{SEARCH-GUIDE-001}.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/searching-filtering/\#search-exercise}{Exercise data and setup}}
+    \note{\textbf{Exercise setup (2 minutes).}
+        Point out why C is a control. It contains the same URL text as A and B, but it does not record a URL observation.
+        B also carries an exclusion tag on its URL attribute. That label is separate from the event's deferred tag.
+        The chapter provides the full values, tags, observation windows, and setup. Local event IDs can differ from the screenshots.}
+\end{frame}
+
+\begin{frame}{Find the three events by title}
+    \centering
+    \searchscreenshot[trim={0 478bp 0 219bp},clip]{misp3-events-search}
+    \par\medskip\raggedright
+    Open \textbf{Data points \(\rightarrow\) Events}. Search for \texttt{Search guide} to find A, B, and C.
+    Use an exact ID or UUID when the title is ambiguous.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/searching-filtering/\#search-events}{Event search and original capture}}
+    \note{\textbf{Event search (2 minutes).}
+        Point out the count, titles, creator, and publication state. Open a row if its provenance or audience matters.
+        The event search matches event information or an identifier. Use Attributes or Reports to search their content.
+        The Filters menu also offers creator, galaxy, distribution, publication, and time where available.}
+\end{frame}
+
+\begin{frame}{Require both tags with All of}
+    \begin{columns}[c,onlytextwidth]
+        \begin{column}{.48\textwidth}
+            In \textbf{Filters \(\rightarrow\) Tag}, include \texttt{documentation-search-guide} and \texttt{search-review:new}.
+            \par\medskip
+            Choose \textbf{All of} to require both. \textbf{Any of} accepts either tag and would keep C in this exercise.
+            \par\medskip
+            Apply the picker and check that A and B remain.
+        \end{column}
+        \begin{column}{.48\textwidth}
+            \centering
+            \searchscreenshot[height=.75\textheight]{misp3-tag-all}
+        \end{column}
+    \end{columns}
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/searching-filtering/\#combine-included-tags-then-exclude-an-event-label}{Tag picker and original capture}}
+    \note{\textbf{Include tags (2 minutes).}
+        Ask learners to predict Any of and All of before revealing the results. All three events carry the first tag, and only A and B carry the second.
+        Show the picker's Esc apply hint and confirm the resulting Tag (all of) chip. Other pickers have their own apply behavior.
+        Event searches can also find events through attribute tags. Here the queue uses labels set at event scope.}
+\end{frame}
+
+\begin{frame}{Exclude deferred events and read the chips}
+    \centering
+    \searchscreenshot[trim={0 536bp 0 221bp},clip]{misp3-events-exclude}
+    \par\medskip\raggedright
+    Keep the two included tags. Reopen \textbf{Tag} and exclude \texttt{search-review:deferred}.
+    The active chips explain why only A remains.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/searching-filtering/\#combine-included-tags-then-exclude-an-event-label}{Event tag exclusion and original capture}}
+    \note{\textbf{Exclude an event (2 minutes).}
+        Compare the title search chip, the two included tags, and the exclusion chip. Point to the single remaining row.
+        Excluding the attribute-only search-review:exclude label in this Events fixture did not remove B. Ask which label represents the whole-event queue.
+        Removing a chip broadens the current selection. It does not change any record or tag.}
+\end{frame}
+
+\begin{frame}{Select the event clock that answers the question}
+    \begin{columns}[c,onlytextwidth]
+        \begin{column}{.51\textwidth}
+            \begin{itemize}
+                \item \textbf{Changed} selects by modification time. A recently changed event can have an older event date.
+                \item \textbf{Published} selects by publication time. These draft events have never been published.
+                \item The event date describes the incident or report. Use an API date interval to filter it.
+            \end{itemize}
+        \end{column}
+        \begin{column}{.45\textwidth}
+            \centering
+            \searchscreenshot[trim={1005bp 420bp 30bp 424bp},clip,height=.69\textheight]{misp3-events-time}
+        \end{column}
+    \end{columns}
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/searching-filtering/\#read-the-time-field-before-selecting-a-period}{Event clocks and original capture}}
+    \note{\textbf{Event time (2 minutes).}
+        The records were entered on November 8. Their event dates are November 1, 3, and 6.
+        Ask which filter would identify cases edited today and which would identify cases published today.
+        For an API event-date interval, point learners to from and to.}
+\end{frame}
+
+\begin{frame}{Narrow occurrences to the URL type}
+    \centering
+    \searchscreenshot[trim={0 550bp 145bp 157bp},clip]{misp3-attributes-url}
+    \par\medskip\raggedright
+    In \textbf{Data points \(\rightarrow\) Attributes}, searching the hostname yields seven occurrences.
+    Choose \textbf{Filters \(\rightarrow\) Type \(\rightarrow\) \texttt{url}}, then \textbf{Apply}. Only A's and B's URL attributes remain.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/searching-filtering/\#search-attributes}{Attribute types and original capture}}
+    \note{\textbf{Occurrence search (2 minutes).}
+        Count the seven original occurrences. A and B each contribute a URL, a hostname property, and a standalone domain. C contributes its quoted comment.
+        The Type chip removes the comment even though it quotes the exact URL. The global index includes properties inside objects.
+        IDS filters read the stored flag. Choosing IDS: Yes would remove every exercise attribute.}
+\end{frame}
+
+\begin{frame}{Exclude one occurrence and keep its source event}
+    \centering
+    \searchscreenshot[trim={0 574bp 145bp 157bp},clip]{misp3-attributes-exclude}
+    \par\medskip\raggedright
+    Keep the hostname search and the URL type. Under \textbf{Tags}, exclude \texttt{search-review:exclude}.
+    A's URL remains. B's event and its other attributes are still available.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/searching-filtering/\#exclude-an-occurrence-without-losing-the-source-context}{Occurrence exclusion and original capture}}
+    \note{\textbf{Occurrence tags (2 minutes).}
+        In the fixture only B's URL attribute carries this tag. Ask learners to compare this result with the event deferred exclusion.
+        The global Attributes index can also match event tags. Inspect where a tag is attached before interpreting the result.
+        Remove the exclusion chip and confirm that the pair of URL occurrences returns before testing the next search.}
+\end{frame}
+
+\begin{frame}{Search inside a word when the start is missing}
+    \centering
+    \searchscreenshot[trim={0 550bp 145bp 157bp},clip]{misp3-attributes-contains}
+    \par\medskip\raggedright
+    With \textbf{Type} set to \texttt{url}, search for \texttt{ortal.search-review.example}.
+    Word-start matching finds no fixture URLs. Select \textbf{Search inside words too} and both return.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/searching-filtering/\#word-starts-and-text-inside-a-word}{Matching modes and original capture}}
+    \note{\textbf{Matching modes (2 minutes).}
+        Have learners spot the missing p. Point to the notice describing the active mode rather than asking them to memorize a general grammar.
+        Inside-word search can examine more data. Narrow it by a known type or other relevant filter.
+        Use the reverse link to restore word-start matching. Check API value semantics separately.}
+\end{frame}
+
+\begin{frame}{Find an object by a complete child value}
+    \centering
+    \searchscreenshot[trim={0 390bp 0 176bp},clip]{misp3-objects-expanded}
+    \par\medskip\raggedright
+    In \textbf{Data points \(\rightarrow\) Objects}, enter \texttt{portal.search-review.example}.
+    Expand a matching URL object with \textbf{Show its attributes} to inspect its URL and host fields together.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/searching-filtering/\#search-objects}{Object lookup and original capture}}
+    \note{\textbf{Object search (2 minutes).}
+        Expect two objects. The shortened query portal did not find them in this checked lookup.
+        Template and Relation can narrow the results. With Relation set to host, the search value must belong to a matching host property.
+        Use Open in event to see the source. The screenshot has an additional Modified: 24h filter from the next exercise.}
+\end{frame}
+
+\begin{frame}{Separate object edits from observation times}
+    \begin{columns}[c,onlytextwidth]
+        \begin{column}{.49\textwidth}
+            \begin{itemize}
+                \item \textbf{Modified} follows record changes.
+                \item \textbf{First seen} and \textbf{Last seen} follow observation times.
+                \item \textbf{Modified \(\rightarrow\) 24h} finds both objects in the capture. Their observed times are still November 1 and 3.
+            \end{itemize}
+        \end{column}
+        \begin{column}{.47\textwidth}
+            \centering
+            \searchscreenshot[trim={954bp 423bp 76bp 368bp},clip,height=.70\textheight]{misp3-objects-time}
+        \end{column}
+    \end{columns}
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/searching-filtering/\#separate-object-modification-and-observation-times}{Object time picker and original capture}}
+    \note{\textbf{Object time (2 minutes).}
+        The picker applies its selections when closed. Reopen it and clear an earlier clock if you want to replace a condition.
+        Several clock conditions constrain the search together. Check the resulting chips and count.
+        The book records a custom range limitation on the checked development revision. Use the verified preset here, or an explicit API observation interval where supported.}
+\end{frame}
+
+\begin{frame}{Keep event-local filters in their tab}
+    \centering
+    \searchscreenshot[trim={0 394bp 0 90bp},clip]{misp3-event-attribute-filters}
+    \par\medskip\raggedright
+    Open A, then \textbf{Attributes \(\rightarrow\) Filters}. This tab shows A's standalone attributes.
+    Open \textbf{Objects} for the URL object's properties.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/searching-filtering/\#filtering-inside-one-event-has-a-different-scope}{Event-local filters and original capture}}
+    \note{\textbf{Event-local scope (2 minutes).}
+        Compare this tab with the global Attributes index, which includes object properties across events.
+        Related events, Feed hits, Shared more narrowly, and proposal or deleted controls are examples of what this tab can expose.
+        First or last seen here tests field presence. Use Timeline or a suitable global or API time filter for an observation period.}
+\end{frame}
+
+\begin{frame}{Find distinct texts in Value Intelligence}
+    \centering
+    \searchscreenshot[trim={0 404bp 0 255bp},clip]{misp3-values-results}
+    \par\medskip\raggedright
+    In \textbf{Data points \(\rightarrow\) Value Intelligence}, choose \textbf{Search} and enter the hostname.
+    The two rows represent the hostname and the full URL. Use \textbf{Open} to inspect accessible occurrences.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/searching-filtering/\#search-values}{Distinct value search and original capture}}
+    \note{\textbf{Value search (2 minutes).}
+        Compare the two distinct texts with the two typed URL occurrences. The counts coincide but refer to different things.
+        A value row can summarize multiple occurrences and types. Open the row to review the individual sources your account can access.
+        Use Look up for values already known and Extract from text for candidates in prose.}
+\end{frame}
+
+\begin{frame}{Check how Value Intelligence reads a network}
+    \centering
+    \searchscreenshot[trim={0 398bp 0 255bp},clip]{misp3-values-cidr}
+    \par\medskip\raggedright
+    Search for the documentation network \texttt{192.0.2.0/24}. Read the mode and the network relationship shown for each result.
+    The list can include other accessible data beyond the three exercise events.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/searching-filtering/\#search-values}{Value search modes and CIDR capture}}
+    \note{\textbf{Query interpretation (2 minutes).}
+        Show the CIDR match notice. Distinguish an address or block inside the requested network from a broader block that contains it.
+        Point to Read as for normalized input. Ordinary words can use word-start, short terms can use value-prefix, and Anywhere can match inside words.
+        Describe this as a search of stored records. It makes no contact with the example destinations.}
+\end{frame}
+
+\begin{frame}{Find the lead in report prose}
+    \centering
+    \searchscreenshot[trim={0 585bp 0 100bp},clip]{misp3-reports-search}
+    \par\medskip\raggedright
+    Open \textbf{Data points \(\rightarrow\) Event Reports \(\rightarrow\) Index} and search for \texttt{SEARCH-GUIDE-001}.
+    Both reports match because their content contains the marker.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/searching-filtering/\#search-reports}{Report name and content search with original capture}}
+    \note{\textbf{Narrative search (2 minutes).}
+        Open one of the source reports and inspect its source event and audience. The marker is in the prose of both named reports.
+        A narrative can quote a benign or unconfirmed example. Treat a match as a lead to review.
+        Inside one event, the Reports tab searches that event's own report set.}
+\end{frame}
+
+\begin{frame}{Diagnose an empty list from the active chips}
+    \centering
+    \searchscreenshot[trim={0 473bp 0 211bp},clip]{misp3-events-empty}
+    \par\medskip\raggedright
+    Add \textbf{Published: Published} to the earlier one-event result.
+    A disappears because the exercise events are unpublished. Remove that one chip to get A back.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/searching-filtering/\#search-preserve}{Empty result, reset, and original capture}}
+    \note{\textbf{Troubleshooting (2 minutes).}
+        Ask learners which condition explains the empty list before revealing the caption.
+        Check page or tab scope, matching mode, tag logic, clock, publication and IDS filters, then account access.
+        Read any result caps or pagination before concluding what is present. Clear all removes the current page's filters when you need a fresh start.}
+\end{frame}
+
+\begin{frame}{Save the search criteria and verify the result}
+    \begin{block}{Top-level index}
+        Reopen the filtered URL and confirm that it restores the intended chips. Save a bookmark if it reproduces the selection.
+    \end{block}
+    \begin{block}{Event tab}
+        The parent event URL can omit the tab's filters. Record the criteria separately or save an explicit API query.
+    \end{block}
+    \medskip
+    A bookmark preserves a route. Access and the current data still determine the results.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/searching-filtering/\#search-preserve}{Preserve a search} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/general-layout/\#bookmarks-and-your-homepage}{Bookmarks}}
+    \note{\textbf{Repeatability (2 minutes).}
+        Open the filtered URL in a second tab using the same account. Compare the chips and scope.
+        Ask what could differ for a colleague with different access or after an event is updated.
+        Record the index, query text, matching mode, chips, and clock when the exact filter matters.}
+\end{frame}
+
+\begin{frame}[fragile]{Repeat the typed URL search with REST}
+    \textbf{POST} \texttt{/attributes/restSearch} with the complete value and explicit filters.
+    \begingroup\footnotesize
+\begin{verbatim}
+{
+  "returnFormat": "json", "type": "url", "to_ids": false,
+  "value":
+    "https://portal.search-review.example/signin?case=SEARCH-GUIDE-001",
+  "tags": {
+    "AND": ["documentation-search-guide", "search-review:new"],
+    "NOT": ["search-review:exclude"]
+  },
+  "includeEventUuid": true, "limit": 100, "page": 1
+}
+\end{verbatim}
+    \endgroup
+    Expect A's URL occurrence with the exercise account. Use \texttt{/events/restSearch} for whole events.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/searching-filtering/\#search-api}{Tested queries and API time filters}}
+    \note{\textbf{API bridge (2 minutes).}
+        Explain the complete URL, type filter, explicit IDS state, and occurrence exclusion. Attribute and event queries exclude different tags in this exercise.
+        Use a scoped key and the documented API helper on a training instance. The slide contains only the payload and no credential.
+        Check the endpoint's matching rules, account visibility, and later pages. Preserve the UUIDs when comparing returned records.}
+\end{frame}
+
+\begin{frame}{Choose a search and explain its count}
+    \begin{enumerate}
+        \item Open the whole-event review queue for the new exercise records, excluding deferred work.
+        \item Find the two typed URL occurrences. Then exclude the tagged occurrence and explain which event still holds it.
+        \item Find unique values linked to the hostname and reports mentioning the case marker. Explain why the two counts refer to different things.
+        \item Add the publication condition that empties the queue, then restore the previous result.
+    \end{enumerate}
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/searching-filtering/\#search-exercise}{Full exercise setup and walkthrough}}
+    \note{\textbf{Recap (3 minutes).}
+        Ask learners to name the index, query, filter scope, and expected count before opening the capture or running the search.
+        Expected results are event A in the queue, two URL occurrences before the attribute exclusion and A's after it, two distinct texts, and two reports.
+        The publication filter gives zero. Remove its chip to restore A. The screenshots are enough to run this as a discussion.}
+\end{frame}
+
+\begin{frame}{Keep the search references handy}
+    \begin{itemize}
+        \item \href{https://www.circl.lu/doc/misp/searching-filtering/}{Searching and Filtering Intelligence} for the full exercise and screenshots.
+        \item \href{https://www.circl.lu/doc/misp/value-intelligence/}{Value Intelligence} to review occurrences and context.
+        \item \href{https://www.circl.lu/doc/misp/pivoting/}{Pivoting} to follow a match and assess the evidence behind it.
+        \item \href{https://www.circl.lu/doc/misp/automation/\#api-search-filters}{Automation and API} for selection, time filters, and response shapes.
+    \end{itemize}
+    \note{\textbf{Close (1 minute).}
+        Ask learners to name the first thing they will check the next time a search returns nothing.
+        Point them to the chapter for fixture setup, current UI limitations, and the complete event and attribute queries.}
+\end{frame}
+
+\end{document}

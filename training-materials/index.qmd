@@ -24,6 +24,13 @@ Present from the screenshots or demonstrate on a training instance.
 
 [Using the System slides (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/using-the-system/misp-using-the-system.pdf) · [Using the System trainer edition (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/using-the-system/misp-using-the-system-trainer.pdf) · [Using the System chapter](../using-the-system/index.qmd) · [Worked report exercise](../create-event-report/index.qmd)
 
+## Searching and Filtering Intelligence {#training-searching-filtering}
+
+**40–45 minutes.** Use three fictional events to search across events, attributes, objects, values, and reports. Practice reading filters and reproducing a selection.
+Familiarity with events and attributes helps.
+
+[Searching and Filtering slides (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/searching-filtering/misp-searching-filtering.pdf) · [Searching and Filtering trainer edition (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/searching-filtering/misp-searching-filtering-trainer.pdf) · [Searching and Filtering Intelligence chapter](../searching-filtering/index.qmd)
+
 ## LaTeX source and builds {#training-slide-sources}
 
 Find the LaTeX sources and build instructions in the [training-slides directory](https://github.com/MISP/misp-book/tree/main/training-slides).
