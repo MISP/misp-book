@@ -19,10 +19,10 @@ Use the 16:9 classroom slides for projection and the trainer PDFs for timings, d
 
 ## Using the System {#training-using-the-system}
 
-**40–45 minutes.** Use the book's fictional sign-in report to create an event, record evidence, collaborate, publish, and inspect the available export formats.
+**55–60 minutes.** Learn the MISP interface, then use the book's fictional sign-in report to create an event, record evidence, collaborate, publish, and inspect the available export formats.
 Present from the screenshots or demonstrate on a training instance.
 
-[Using the System slides (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/using-the-system/misp-using-the-system.pdf) · [Using the System trainer edition (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/using-the-system/misp-using-the-system-trainer.pdf) · [Using the System chapter](../using-the-system/index.qmd) · [Worked report exercise](../create-event-report/index.qmd)
+[Using the System slides (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/using-the-system/misp-using-the-system.pdf) · [Using the System trainer edition (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/using-the-system/misp-using-the-system-trainer.pdf) · [General Layout](../general-layout/index.qmd) · [Using the System chapter](../using-the-system/index.qmd) · [Worked report exercise](../create-event-report/index.qmd)
 
 ## Searching and Filtering Intelligence {#training-searching-filtering}
 

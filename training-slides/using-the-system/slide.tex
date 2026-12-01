@@ -21,7 +21,7 @@
 \fi
 
 \title{Using the System}
-\subtitle{MISP 3.0 series -- From a source report to a reviewed event}
+\subtitle{MISP 3.0 series -- From finding your way to publishing an event}
 \author{MISP Book Training Companion}
 \institute{MISP Project \\ \url{https://www.misp-project.org/}}
 \date{}
@@ -30,12 +30,174 @@
 
 \begin{frame}[t,plain]
     \titlepage
-    \sourcefootnote{\hypersetup{urlcolor=mispCyan}\href{https://www.circl.lu/doc/misp/using-the-system/}{Using the System} \enspace\textbullet\enspace
+    \sourcefootnote{\hypersetup{urlcolor=mispCyan}\href{https://www.circl.lu/doc/misp/general-layout/}{General Layout} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/using-the-system/}{Using the System} \enspace\textbullet\enspace
         \href{https://www.circl.lu/doc/misp/create-event-report/}{Worked report exercise}}
     \note{\textbf{Opening (1 minute).}
-        Allow 40--45 minutes for analysts who know basic MISP terms. The walkthrough works from screenshots.
+        Allow 55--60 minutes for analysts who know basic MISP terms. The walkthrough works from screenshots.
+        Start by finding the main menus, page controls, and side panels. Then use them to follow the sign-in report exercise.
         If demonstrating live, use an isolated training instance and an account that can create and edit events.
         Controls vary by role, ownership, and enabled features. Use an organization-only event, reserve the sample values for training, and keep For IDS off.}
+\end{frame}
+
+\begin{frame}{General Layout of MISP 3.0}
+    \textbf{Regular user}
+    \par
+    \uiscreenshot[trim={0 0 510bp 0},clip]{general-layout/figures/misp3-navigation-user.png}
+    \par\smallskip
+    \textbf{Site administrator}
+    \par
+    \uiscreenshot[trim={0 0 510bp 0},clip]{general-layout/figures/misp3-navigation-admin.png}
+    \par\medskip
+    \begin{columns}[c,onlytextwidth]
+        \begin{column}{.36\textwidth}
+            \uiscreenshot[trim={1164bp 0 0 0},clip]{general-layout/figures/misp3-navigation-user.png}
+        \end{column}
+        \begin{column}{.60\textwidth}
+            The logo opens your homepage. The right side opens your workspace, news, bookmarks, and account menu.
+        \end{column}
+    \end{columns}
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/general-layout/\#the-top-bar}{Top bar, account roles, and original captures}}
+    \note{\textbf{General layout (2 minutes).}
+        Point out the Administration menu on the second bar. Explain why Sync or Logs can still appear for some regular users.
+        Role, instance settings, and theme affect the menus. The account's organization, distribution, and sharing groups affect record visibility.
+        Show the currently selected menu and point out the news icon. News is announcements from this instance.}
+\end{frame}
+
+\begin{frame}{Start analysis in Data points and find context in Data models}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{.48\textwidth}
+            \centering
+            \textbf{Data points}
+            \par\smallskip
+            \uiscreenshot[trim={0 110bp 0 0},clip,height=.51\textheight]{general-layout/figures/misp3-datapoints-menu.png}
+            \par\smallskip\raggedright
+            Open \textbf{Events} to start the exercise. Use Attributes, Objects, and Value Intelligence to inspect evidence.
+        \end{column}
+        \begin{column}{.48\textwidth}
+            \centering
+            \textbf{Data models}
+            \par\smallskip
+            \uiscreenshot[height=.51\textheight]{general-layout/figures/misp3-datamodels-menu.png}
+            \par\smallskip\raggedright
+            Find tags, taxonomies, galaxies, templates, and \textbf{Filters \& Lists}.
+        \end{column}
+    \end{columns}
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/general-layout/\#main-navigation}{Main navigation} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/general-layout/\#data-models}{Data models and original capture}}
+    \note{\textbf{Analyst menus (2 minutes).}
+        Ask where learners would find an event and where they would look up a taxonomy.
+        Data points also leads to collections, reports, analyst data, and proposals. In Data models, open Filters and Lists for warninglists or noticelists.
+        Some entries open submenus. Use Tags and Taxonomies, then List Taxonomies as an example.}
+\end{frame}
+
+\begin{frame}{Find sharing, administration, and reference tools}
+    \begin{columns}[c,onlytextwidth]
+        \begin{column}{.64\textwidth}
+            \begin{itemize}
+                \item \textbf{Sync} opens servers, feeds, and sharing groups.
+                \item \textbf{Administration} opens permitted user and instance tools.
+                \item \textbf{Logs} lists the log views available to your role.
+                \item \textbf{API} opens Open API, REST Client, and automation guidance.
+                \item \textbf{Resources} opens the User Guide and Categories \& Types.
+            \end{itemize}
+        \end{column}
+        \begin{column}{.32\textwidth}
+            \centering
+            \textbf{Sync menu}
+            \par\smallskip
+            \uiscreenshot{general-layout/figures/misp3-sync-menu.png}
+        \end{column}
+    \end{columns}
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/general-layout/\#main-navigation}{Main menu reference} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/general-layout/\#sync}{Sync menu and original capture}}
+    \note{\textbf{Sharing and reference menus (2 minutes).}
+        Point to Sharing Groups in the screenshot. The event review later uses that menu to verify the audience.
+        Organization admins manage their own organization. Site admins have instance-wide tools such as Server Settings and Maintenance.
+        Logs and enabled integrations depend on access and configuration. The REST Client uses the signed-in account's permissions.}
+\end{frame}
+
+\begin{frame}{Use page controls to work with the Events list}
+    \centering
+    \uiscreenshot[trim={0 99bp 0 41bp},clip,height=.63\textheight]{general-layout/figures/misp3-page-controls.png}
+    \par\medskip\raggedright
+    Use search and \textbf{Filters} to narrow the list. Read the result count, then sort or page through the rows.
+    Choose \textbf{Add Event} when you are ready to start the exercise.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/general-layout/\#page-level-controls}{Page controls and original capture} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/searching-filtering/}{Searching and Filtering Intelligence}}
+    \note{\textbf{Page controls (2 minutes).}
+        Point out the page heading, main action, search field, Filters, result count, columns, and pagination.
+        Ask learners where they would search for an existing event and where they would create one.
+        An index lists accessible records. The event page uses tabs and its own action card, which appear later in the walkthrough.}
+\end{frame}
+
+\begin{frame}{Find account actions on desktop and mobile}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{.47\textwidth}
+            \centering
+            \textbf{Account menu}
+            \par\smallskip
+            \uiscreenshot[height=.51\textheight]{general-layout/figures/misp3-account-menu.png}
+            \par\smallskip\raggedright
+            Open the menu under your name for \textbf{My Profile}, available themes, the tutorial, or sign-out.
+        \end{column}
+        \begin{column}{.47\textwidth}
+            \centering
+            \textbf{Smaller screens}
+            \par\smallskip
+            \uiscreenshot[trim={0 293bp 0 0},clip,height=.51\textheight]{general-layout/figures/misp3-mobile-navigation.png}
+            \par\smallskip\raggedright
+            Use \textbf{Menu} to expand the main navigation. The same role and access rules apply.
+        \end{column}
+    \end{columns}
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/general-layout/\#your-account}{Your account} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/general-layout/\#smaller-screens-and-keyboard-access}{Mobile navigation and keyboard access}}
+    \note{\textbf{Account and mobile navigation (2 minutes).}
+        Show Replay the tutorial and point to My Profile, where learners will find account settings and authentication controls.
+        On a narrow screen, expand Menu. Introduce the on-page shortcut helper for controls relevant to the current view.
+        Appearance options such as dark mode depend on the theme.}
+\end{frame}
+
+\begin{frame}{Bookmark the Events page or make it your homepage}
+    \begin{columns}[c,onlytextwidth]
+        \begin{column}{.49\textwidth}
+            \begin{itemize}
+                \item Open the \textbf{Bookmarks} panel using the star.
+                \item Choose \textbf{Bookmark this page}. Review the name, URL, and visibility before saving.
+                \item \textbf{Set as homepage} changes where the MISP logo takes your account.
+            \end{itemize}
+        \end{column}
+        \begin{column}{.47\textwidth}
+            \centering
+            \uiscreenshot[height=.71\textheight]{general-layout/figures/misp3-bookmarks-panel.png}
+        \end{column}
+    \end{columns}
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/general-layout/\#bookmarks-and-your-homepage}{Bookmarks and homepage controls}}
+    \note{\textbf{Bookmarks (1 minute).}
+        Point to the private Events bookmark. Where permitted, a bookmark can be shared with your organization.
+        The side panels sit alongside the current page. Use the panel controls to adjust or close it.}
+\end{frame}
+
+\begin{frame}{Keep a collection open as your workspace}
+    \begin{columns}[c,onlytextwidth]
+        \begin{column}{.52\textwidth}
+            \begin{itemize}
+                \item In \textbf{Overmind}, the workspace is the collection selected for your current work.
+                \item Open the workspace chip in the top bar. Choose a collection you can edit.
+                \item Check the active collection before you select \textbf{Add to workspace}.
+            \end{itemize}
+        \end{column}
+        \begin{column}{.43\textwidth}
+            \centering
+            \uiscreenshot[trim={0 522bp 0 0},clip,height=.78\textheight]{general-layout/figures/misp3-workspace-panel.png}
+        \end{column}
+    \end{columns}
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/general-layout/\#workspaces}{Workspace controls and original capture} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/collections/\#collection-working-view}{Collections working view}}
+    \note{\textbf{Workspace (2 minutes).}
+        Point to the active collection name and its graph. The selected collection follows your account across tabs and keeps its own distribution.
+        Add to workspace writes into that collection. Saving a graph or layout preserves the working view separately.
+        Return to Data points, then Events to start the report exercise.}
 \end{frame}
 
 \begin{frame}{Follow one report through the event lifecycle}
@@ -432,6 +594,7 @@
 
 \begin{frame}{Keep the workflow references handy}
     \begin{itemize}
+        \item \href{https://www.circl.lu/doc/misp/general-layout/}{General Layout} for navigation, page controls, and side panels.
         \item \href{https://www.circl.lu/doc/misp/using-the-system/}{Using the System} for the event workflow and current UI.
         \item \href{https://www.circl.lu/doc/misp/create-event-report/}{Create an Event Based on a Report} to repeat the example.
         \item \href{https://www.circl.lu/doc/misp/searching-filtering/}{Searching and Filtering Intelligence} for working with a larger dataset.
