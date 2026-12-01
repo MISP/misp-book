@@ -1,0 +1,52 @@
+{
+  "misp_version": "3.0.0",
+  "repository": "https://github.com/MISP/MISP",
+  "branch": "3.0_wip",
+  "commit": "99ebee729702c560528f9788953719bda68aa1c1",
+  "theme": "Overmind, light",
+  "misp_modules_version": "3.1.3",
+  "enabled_export_modules_for_capture": [
+    "cef_export",
+    "liteexport"
+  ],
+  "fixture": "Unpublished, organisation-only Training exercise: suspicious sign-in report (event 4)",
+  "role": "Site administrator",
+  "capture_method": "Chromium via Playwright. A viewport clip for the filtered action and DOM screenshots of the same download modal before and after scrolling. No export was run.",
+  "viewport": {
+    "width": 1440,
+    "height": 1050,
+    "scale": 1
+  },
+  "screenshots": [
+    {
+      "file": "using-the-system/figures/misp3-download-action.png",
+      "description": "All actions filtered to Download as on the fictional sign-in event.",
+      "captured_at": "2026-12-01T13:56:23.005830+00:00",
+      "image_size": {
+        "width": 334,
+        "height": 148
+      },
+      "sha256": "9a1aee878b10cfeace03cadacca93f9c8df51ee9b0521ee0c26908ff034f067b"
+    },
+    {
+      "file": "using-the-system/figures/misp3-download-formats.png",
+      "description": "Top of the Download event chooser with built-in MISP JSON, MISP XML, and XLSX options.",
+      "captured_at": "2026-12-01T13:56:23.461829+00:00",
+      "image_size": {
+        "width": 500,
+        "height": 518
+      },
+      "sha256": "ac75eb9cd3b48579926b70f719ec7d269e63bddba7da263663a01fbceb6310b8"
+    },
+    {
+      "file": "using-the-system/figures/misp3-download-modules.png",
+      "description": "The same chooser after scrolling to the enabled Cef Export and Liteexport rows.",
+      "captured_at": "2026-12-01T13:56:23.592016+00:00",
+      "image_size": {
+        "width": 500,
+        "height": 518
+      },
+      "sha256": "be2e1d72d78f3cee48138835df3634e1c464fc0a875b2342c254d8d850636591"
+    }
+  ]
+}

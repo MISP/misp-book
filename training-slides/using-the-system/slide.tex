@@ -345,10 +345,48 @@
         If a correction concerns data already sent, use the team's partner notification and withdrawal procedures as appropriate.}
 \end{frame}
 
+\begin{frame}{Open Download as and review the built-in formats}
+    \begin{columns}[c,onlytextwidth]
+        \begin{column}{.49\textwidth}
+            Open the event's \textbf{All actions} control and select \textbf{Download as}.
+            \par\medskip
+            \uiscreenshot[width=.90\linewidth]{using-the-system/figures/misp3-download-action.png}
+            \par\medskip
+            Review the built-in format and its options. For MISP JSON, check whether you want to encode attachments.
+        \end{column}
+        \begin{column}{.47\textwidth}
+            \centering
+            \uiscreenshot[height=.77\textheight]{using-the-system/figures/misp3-download-formats.png}
+        \end{column}
+    \end{columns}
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/using-the-system/\#exporting-data}{Event export and original captures}}
+    \note{\textbf{Built-in exports (1 minute).}
+        Point to the filtered action and then to the top of the Download event dialog. Ask which option controls attachment inclusion.
+        This unpublished example has an XLSX row that ignores the IDS flag. Read the label and options for the format before selecting it.}
+\end{frame}
+
+\begin{frame}{Scroll to find enabled export modules}
+    \begin{columns}[c,onlytextwidth]
+        \begin{column}{.49\textwidth}
+            \begin{itemize}
+                \item In \textbf{Download event}, scroll past the built-in formats.
+                \item \textbf{Cef Export} and \textbf{Liteexport} come from \texttt{misp-modules} in this example.
+                \item The rows depend on which export modules are available to your organization and enabled on this MISP instance.
+            \end{itemize}
+        \end{column}
+        \begin{column}{.47\textwidth}
+            \centering
+            \uiscreenshot[height=.77\textheight]{using-the-system/figures/misp3-download-modules.png}
+        \end{column}
+    \end{columns}
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/using-the-system/\#exporting-data}{Scrolled chooser and original capture} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/modules/\#modules-configuration}{Export module settings}}
+    \note{\textbf{Module exports (1 minute).}
+        Stay in the same chooser and point to the last two rows. A missing row can reflect the service, instance configuration, or organization restrictions.
+        Ask which output the recipient needs and what the module can represent. The captures stop before selecting any download.}
+\end{frame}
+
 \begin{frame}{Choose a delivery route and inspect the result}
-    \begin{block}{One event}
-        Open \textbf{All actions \(\rightarrow\) Download as} and choose a supported format.
-    \end{block}
     \begin{block}{Repeatable exports}
         Use a scoped key and a tested \texttt{/events/restSearch} or \texttt{/attributes/restSearch} query with explicit format and filters.
     \end{block}

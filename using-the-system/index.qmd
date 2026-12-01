@@ -476,7 +476,17 @@ See [Sharing & Synchronisation](../sharing/index.qmd) for server configuration.
 ## Exporting data
 
 Use **All actions → Download as** for a single-event export.
-The chooser lists formats and enabled export modules available on your instance.
+In **Download event**, review the built-in formats and options, such as **Encode Attachments** for MISP JSON.
+
+![The top of the MISP 3.0 Download event chooser shows built-in MISP JSON, MISP XML, and XLSX options.](figures/misp3-download-formats.png)
+
+Scroll down in the same chooser to see export modules available to your organization.
+The example shows **Cef Export** and **Liteexport**. Available rows depend on the module service and the [instance's export module settings](../modules/index.qmd#modules-configuration).
+
+![The same chooser scrolled down to the enabled Cef Export and Liteexport module rows.](figures/misp3-download-modules.png)
+
+<!-- Capture source, fixture and image hashes: ../assets/using-misp-export-screenshots.json -->
+
 For bulk exports, use `/events/restSearch` or `/attributes/restSearch` with an explicit format and tested filters.
 
 Check distribution, publication filters, tags, IDS eligibility, and any decay or warninglist filtering required by the consumer.
