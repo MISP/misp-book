@@ -9,7 +9,7 @@ if [[ ! -f "$theme_dir/beamerthememisp.sty" ]]; then
     exit 1
 fi
 theme_dir=$(cd -- "$theme_dir" && pwd -P)
-export TEXINPUTS="$theme_dir:${TEXINPUTS:-}:"
+export TEXINPUTS="$slides_dir:$theme_dir:${TEXINPUTS:-}:"
 
 decks=("$slides_dir"/*/slide.tex)
 if ((${#decks[@]} == 0)); then
