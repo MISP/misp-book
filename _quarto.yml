@@ -125,6 +125,7 @@ book:
     - appendices/index.qmd
     - history/index.qmd
     - what-misp-can-do/index.qmd
+    - training-materials/index.qmd
     - glossary.qmd
     - contributing/index.qmd
     - acknowledgements/index.qmd

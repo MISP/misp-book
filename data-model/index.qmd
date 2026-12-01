@@ -14,7 +14,7 @@ This overview introduces how those pieces fit together before the detailed chapt
 It adapts the [MISP / Team CIRCL data-model training overview](https://github.com/MISP/misp-training/tree/b93884a7e2cefbeebdee0521e19638bca6962ed2/a.11.a-misp-data-model-overview), including its TikZ diagrams, to the MISP 3.0 model used in this book.
 The diagrams show common relationships, rather than a complete database schema or an import format.
 
-Trainers can use the [MISP 3.0 data model slides and presenter notes](https://github.com/MISP/misp-book/tree/main/training-slides/data-model) alongside this chapter.
+Trainers can use the [MISP 3.0 data model slides and presenter notes](../training-materials/index.qmd#training-data-model) alongside this chapter.
 
 ## Read the model in four parts {#model-four-parts}
 
