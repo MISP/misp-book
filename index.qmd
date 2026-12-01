@@ -44,7 +44,7 @@ To help improve this guide, see [How to Contribute](contributing/index.qmd) at t
 
 ## Training materials {#training-materials}
 
-Find classroom slides, trainer editions with presenter notes, and links to the corresponding MISP 3.0 chapters in the [MISP Book training catalog](https://github.com/MISP/misp-book/blob/main/training-slides/README.md).
+Find classroom slides, trainer editions with presenter notes, and links to the corresponding MISP 3.0 chapters in the [Training Materials appendix](training-materials/index.qmd).
 
 ## Format
 

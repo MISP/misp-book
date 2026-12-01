@@ -10,7 +10,7 @@ Its scope grew from malware indicators to intelligence about incidents, vulnerab
 That stewardship gives the project continuity, while open source, shared formats and distributed operation preserve the ability of organizations to run, adapt and connect their own systems.
 The history concerns people and institutions as much as releases: the software became useful because communities contributed their knowledge and experience alongside code.
 
-Trainers can use the [history deck and presenter notes](https://github.com/MISP/misp-book/tree/main/training-slides/history) alongside this chapter.
+Trainers can use the [history deck and presenter notes](../training-materials/index.qmd#training-history) alongside this chapter.
 
 ::: {.callout-note}
 This appendix covers the history through **15 November 2026**.

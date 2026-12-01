@@ -1,0 +1,29 @@
+---
+title: "Training Materials"
+---
+
+These modules accompany the **MISP 3.0** User Guide and can be taught without a live instance.
+Use the 16:9 classroom slides for projection and the trainer PDFs for timings, discussion prompts, and presenter notes beside each slide.
+
+## MISP community history {#training-history}
+
+**20–25 minutes.** Trace MISP's origins in the response to targeted attacks and see how community input, project governance, and open standards shape it.
+
+[History slides (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/history/misp-history.pdf) · [History trainer edition (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/history/misp-history-trainer.pdf) · [History chapter](../history/index.qmd)
+
+## MISP data model {#training-data-model}
+
+**40–45 minutes.** Follow a fictional phishing report from its first observations through assessment, publication, and synchronization.
+
+[Data model slides (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/data-model/misp-data-model.pdf) · [Data model trainer edition (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/data-model/misp-data-model-trainer.pdf) · [Data Model Overview](../data-model/index.qmd) · [General Concepts](../general-concepts/index.qmd)
+
+## Using the System {#training-using-the-system}
+
+**40–45 minutes.** Use the book's fictional sign-in report to create an event, record evidence, collaborate, publish, and inspect the available export formats.
+Present from the screenshots or demonstrate on a training instance.
+
+[Using the System slides (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/using-the-system/misp-using-the-system.pdf) · [Using the System trainer edition (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/using-the-system/misp-using-the-system-trainer.pdf) · [Using the System chapter](../using-the-system/index.qmd) · [Worked report exercise](../create-event-report/index.qmd)
+
+## LaTeX source and builds {#training-slide-sources}
+
+Find the LaTeX sources and build instructions in the [training-slides directory](https://github.com/MISP/misp-book/tree/main/training-slides).

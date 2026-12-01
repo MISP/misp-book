@@ -8,7 +8,7 @@ format:
 This chapter follows an analyst's daily workflow: create an event, record the evidence, add context, collaborate, and publish a reviewed result.
 Use the [report exercise](../create-event-report/index.qmd) for a guided example, or [Quick Start](../quick-start/index.qmd) for a first introduction.
 
-Trainers can use the [Using the System slides and presenter notes](https://github.com/MISP/misp-book/tree/main/training-slides/using-the-system) alongside this chapter.
+Trainers can use the [Using the System slides and presenter notes](../training-materials/index.qmd#training-using-the-system) alongside this chapter.
 
 ::: {.callout-note}
 The instructions and screenshots use MISP **3.0.0** from the [`3.0_wip`](https://github.com/MISP/MISP/tree/3.0_wip) development branch, in light mode.
