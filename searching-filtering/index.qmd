@@ -9,6 +9,8 @@ Start a search by deciding what you want back: events, individual attribute occu
 Then narrow the results by the fields that answer your question.
 The same text can appear in several records and types; a result count is not a count of independent observations or sources.
 
+Trainers can use the [Searching and Filtering slides and presenter notes](../training-materials/index.qmd#training-searching-filtering) alongside this chapter.
+
 ::: {.callout-note}
 This chapter follows MISP **3.0.0**, [`3.0_wip` commit `99ebee729`](https://github.com/MISP/MISP/commit/99ebee729702c560528f9788953719bda68aa1c1).
 Screenshots show the real UI with constructed, organization-only, unpublished events and IDS disabled on every exercise attribute.
