@@ -1,0 +1,67 @@
+{
+  "misp_version": "3.0.0",
+  "repository": "https://github.com/MISP/MISP",
+  "branch": "3.0_wip",
+  "commit": "99ebee729702c560528f9788953719bda68aa1c1",
+  "interface": "Overmind",
+  "role": "User",
+  "capture_method": "Chromium viewport clips and a DOM-element capture of the native Add drawer at scale 1. Slide crops use the original captures.",
+  "viewport_px": [
+    1600,
+    1130
+  ],
+  "original_exercise": "assets/dashboard-screenshots.json",
+  "fixture": {
+    "source": "Fictional, pre-existing pivoting exercise events in the isolated lab.",
+    "visible_events_with_limit_three": [
+      "16",
+      "15",
+      "14"
+    ],
+    "published_only_events": []
+  },
+  "runtime_checks": {
+    "event_card_stream_gallery_matches": 1,
+    "alias_entered_through_advanced_in_add_form": true,
+    "two_copies_in_staged_layout": true,
+    "resized_first_tile_in_edit_mode": true,
+    "followed_event_link_in_separate_tab": true,
+    "discard_restored_original_tiles_and_order_after_reload": true,
+    "dashboard_settings_write_requests": 0
+  },
+  "screenshots": [
+    {
+      "file": "dashboards/figures/misp3-training-gallery-search.png",
+      "url": "/dashboards",
+      "description": "Event Card Stream isolated with the regular user gallery search.",
+      "captured_at": "2026-12-02T14:42:34.125475+00:00",
+      "dimensions_px": [
+        787,
+        475
+      ],
+      "sha256": "c20c0819852ff5b3dd5630a81518125a993858e2a0bc183201bc525e5fe23823"
+    },
+    {
+      "file": "dashboards/figures/misp3-training-event-card-config.png",
+      "url": "/dashboards",
+      "description": "Add form with publication off, limit three, a draft alias, and three event cards in the live preview.",
+      "captured_at": "2026-12-02T14:42:34.962009+00:00",
+      "dimensions_px": [
+        820,
+        1130
+      ],
+      "sha256": "97b1da1cdc829ab2c880c820bac2b4db9d016fb54deb0975af08d583faba884c"
+    },
+    {
+      "file": "dashboards/figures/misp3-training-two-streams.png",
+      "url": "/dashboards",
+      "description": "Resized draft preview showing three visible events and a second draft with no published matches.",
+      "captured_at": "2026-12-02T14:42:35.997265+00:00",
+      "dimensions_px": [
+        1600,
+        510
+      ],
+      "sha256": "180ce06431ebcdc18714e4dd2d8775c70b4ec78ea0557895c429956c96a9213e"
+    }
+  ]
+}
