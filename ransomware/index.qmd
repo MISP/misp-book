@@ -13,6 +13,8 @@ Use MISP to connect the things responders observed, the claims they still need t
 
 In **RWC-031**, the fictional organisation **Quarry Fabrication** finds file changes and a ransom note on a Windows endpoint. A monitoring source later reports a post attributed to the fictional **Example Granite** group. The impact, identity of the operator, extent of any data exposure and meaning of a listed payment address are separate questions.
 
+Use the [Handling a Ransomware Case slides and presenter notes](../training-materials/index.qmd#training-ransomware) to teach the case as a workshop.
+
 ::: {.callout-note}
 The exercises use fictional names, reserved domains, and an inert training ransom note. The screenshots show isolated MISP 3.0 Overmind on [`3.0_wip` commit `99ebee729`](https://github.com/MISP/MISP/commit/99ebee729702c560528f9788953719bda68aa1c1). The RansomLook previews run the [pinned misp-modules handlers](https://github.com/MISP/misp-modules/tree/df1c6596d6af3193d5e8ef92b8ffea5ab7d9be16/misp_modules/modules/expansion) against synthetic provider responses. The exercise makes no live RansomLook, leak-site, or blockchain query.
 
