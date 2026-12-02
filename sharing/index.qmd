@@ -9,15 +9,19 @@ MISP connects organisations that produce, analyse and use threat intelligence. S
 defined audience and a useful set of sources; add synchronization when you are ready to maintain
 that exchange. Receiving intelligence does not oblige you to publish your own investigations.
 
+Use the [Synchronization and Sharing slides and presenter notes](../training-materials/index.qmd#training-synchronization-sharing) for a workshop that starts with one pull and builds up to multi-peer sharing.
+
 ::: {.callout-note}
 This chapter follows MISP **3.0.0** from the [`3.0_wip`](https://github.com/MISP/MISP/tree/3.0_wip)
 development branch, using light mode. Controls depend on your role and enabled
 services. Select a screenshot or diagram to enlarge it.
-The server controls shown here were checked at commit
+The original server controls were checked at commit
 [`4dcd953d1`](https://github.com/MISP/MISP/commit/4dcd953d1b987c4ce7089c6b9d55237fa81835a8).
+The pull-only draft captures use commit [`99ebee729`](https://github.com/MISP/MISP/commit/99ebee729702c560528f9788953719bda68aa1c1).
 :::
 
 <!-- Screenshots and verification: ../assets/sharing-screenshots.json. Diagram sources: figures/*.mmd. -->
+<!-- Pull-only draft captures: ../assets/synchronization-training-screenshots.json. -->
 
 <a id="sharing--synchronisation"></a>
 
@@ -37,6 +41,22 @@ The server controls shown here were checked at commit
 <a id="synchronisation"></a>
 
 ## Synchronization {#sharing-synchronization}
+
+### Make your first pull with two instances {#sync-first-pull}
+
+Start with one connection. **Source A** supplies an approved event and **Receiver B** asks for it. To try the whole sequence with **Pull all**, use an isolated lab where A has exactly one published event eligible for the exercise. For an established peer, [preview and limit the first batch](../first-synchronization/index.qmd) before running a full pull.
+
+1. On A, prepare one fictional event with an attribute such as the domain `sync-example.example`. Leave **For IDS** off for the exercise. Agree on the intended audience, set distribution, and publish the event. In an isolated two-instance lab, **Connected communities** is a useful example because the copy on B arrives at **This community only** in the ordinary external pull path.
+2. On A, create a dedicated **Sync user** in the local organisation that represents Org B. Match Org B's UUID and issue a key on A. See [identities and credentials](#concept).
+3. On B, open **Sync → Servers & Feeds → Servers → Add Server**. Enter A's HTTPS base URL and a recognisable name. Select Org A as the remote host organisation and enter the key that A issued. Leave **Internal instance** off for an ordinary external connection.
+4. On B, open **What to synchronise**. Enable **Pull** on the **Events** row and leave the other switches off for this first exercise. Save the connection. In the server card, check **Connection Test** and **Sync User**. Use **Explore server** to inspect the event A makes available.
+5. On B, run **Pull all** for A on the isolated lab connection. Check the result or job and open the event on B. Match the event UUID, creator organisation, received distribution and expected attribute with A's copy.
+
+![The draft Add Server form on B identifies Training source A by name and shows its example HTTPS base URL.](figures/misp3-training-first-pull-general.png)
+
+![The draft connection uses only the Pull switch on the Events row.](figures/misp3-training-first-pull-switches.png)
+
+Add a second source as another server entry on B. Repeat the key, audience and first-event checks for that peer. If B will also share onward, agree on each outbound relationship and verify what the next recipient is allowed to receive.
 
 ### Identities and credentials {#concept}
 
