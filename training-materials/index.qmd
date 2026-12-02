@@ -61,6 +61,13 @@ Familiarity with MISP events and objects helps.
 
 [Geolocation slides (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/geolocation/misp-geolocation.pdf) · [Geolocation trainer edition (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/geolocation/misp-geolocation-trainer.pdf) · [Representing Geolocation and Movement chapter](../geolocation/index.qmd)
 
+## Synchronization and Sharing {#training-synchronization-sharing}
+
+**60–65 minutes.** Start by pulling one event between two MISP instances, then add a second peer. Use the same example to explain sharing groups, sync rules, scheduled pulls and troubleshooting.
+The first 20 minutes can stand alone as an introduction. Present from the screenshots or use isolated training instances with site administrator access.
+
+[Synchronization and Sharing slides (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/synchronization-sharing/misp-synchronization-sharing.pdf) · [Synchronization and Sharing trainer edition (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/synchronization-sharing/misp-synchronization-sharing-trainer.pdf) · [Synchronization and Sharing chapter](../sharing/index.qmd) · [First synchronization with a large instance](../first-synchronization/index.qmd)
+
 ## LaTeX source and builds {#training-slide-sources}
 
 Find the LaTeX sources and build instructions in the [training-slides directory](https://github.com/MISP/misp-book/tree/main/training-slides).

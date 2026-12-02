@@ -1,0 +1,42 @@
+{
+  "misp_version": "3.0.0",
+  "repository": "https://github.com/MISP/MISP",
+  "branch": "3.0_wip",
+  "commit": "99ebee729702c560528f9788953719bda68aa1c1",
+  "interface": "Overmind",
+  "role": "Site administrator",
+  "capture_method": "Chromium DOM-element captures of the native Add Server form at scale 1. Slide crops use the original captures.",
+  "viewport_px": [
+    1440,
+    1320
+  ],
+  "verification": "Filled the draft name and reserved URL, enabled only Events Pull, checked that the key field was empty, and discarded the draft. No server write was sent.",
+  "prior_runtime_exercises": [
+    "assets/first-synchronization-screenshots.json",
+    "assets/scheduled-pull-screenshots.json"
+  ],
+  "screenshots": [
+    {
+      "file": "sharing/figures/misp3-training-first-pull-general.png",
+      "url": "/servers/index",
+      "description": "Draft server identification with an example HTTPS URL and Internal instance off.",
+      "captured_at": "2026-12-02T20:30:07.190819+00:00",
+      "dimensions_px": [
+        1090,
+        262
+      ],
+      "sha256": "dbd4414994363e9b79f7a8b58313afd5e3733d3f5422701315b3c4a74a3e17bf"
+    },
+    {
+      "file": "sharing/figures/misp3-training-first-pull-switches.png",
+      "url": "/servers/index",
+      "description": "Draft What to synchronise section with only Events Pull enabled.",
+      "captured_at": "2026-12-02T20:30:07.817828+00:00",
+      "dimensions_px": [
+        1090,
+        511
+      ],
+      "sha256": "60c0031b0b80a44f589834301c4c05182caf4fd61212f003afead2e6f318dabf"
+    }
+  ]
+}
