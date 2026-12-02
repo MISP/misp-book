@@ -9,6 +9,8 @@ Value Intelligence answers a question that starts with an observable: **what doe
 Use it to investigate a URL from an alert, compare a domain's appearances in different events, enrich a hash, or review how an assessment changed over time.
 The event remains the source context; Value Intelligence brings those contexts together without merging them.
 
+Trainers can use the [Value Intelligence slides and presenter notes](../training-materials/index.qmd#training-value-intelligence) alongside this chapter.
+
 ::: {.callout-note}
 This chapter follows MISP **3.0.0**, [`3.0_wip` commit `99ebee729`](https://github.com/MISP/MISP/commit/99ebee729702c560528f9788953719bda68aa1c1).
 Screenshots show the real interface with fictional, organization-only, unpublished exercise events and IDS disabled on every exercise attribute.
@@ -18,6 +20,7 @@ Select a figure to enlarge it.
 :::
 
 <!-- Capture provenance and verification: ../assets/value-intelligence-screenshots.json -->
+<!-- Unseen-value training captures: ../assets/value-intelligence-training-screenshots.json -->
 
 ## Open intelligence for a value {#value-intelligence-lookup}
 
@@ -84,6 +87,35 @@ Three events from one organization do not establish three independent sources, a
 
 ![The overview brings together the three source contexts and the single reporting organization, alongside enrichment and assessment summaries.](figures/misp3-overview.png)
 
+## Continue when a lookup has no visible matches {#value-intelligence-new-value}
+
+After preparing the three exercise events above, compare the existing URL ending in `case=DOC-VALUE-001` with this fictional URL:
+
+```text
+https://portal-invoice.example/signin?case=DOC-VALUE-NEW
+```
+
+Paste the two full URLs on separate lines in **Look up** to triage them together. Open each row for its source context.
+
+![The two-value worklist lists the existing exercise URL and the URL with a new query parameter.](figures/misp3-vi-training-worklist.png)
+
+For a single lookup of the new URL, choose **Open intelligence**, then **Open the Value Intelligence anyway** when MISP reports that no accessible record contains the exact value.
+
+![The lookup reports no visible record for the exact URL and offers to open its Value Intelligence page.](figures/misp3-vi-training-unseen-lookup.png)
+
+![The new URL's overview shows zero accessible occurrences, events, organizations, and sightings.](figures/misp3-vi-training-unseen.png)
+
+Open **Enrichment**, select the local `extract_url_components` parser with type `url`, and run it as in the [enrichment exercise](#value-intelligence-enrichment).
+Expand the returned object and find the **in MISP** badge next to `portal-invoice.example` on the domain row.
+
+![The local parser returns the unseen URL's components. The in MISP badge on the domain row identifies an accessible value to look up next.](figures/misp3-vi-training-unseen-result.png)
+
+Copy that domain into **Look up** to investigate its three accessible occurrences.
+The parser reads the URL string locally. The domain match supplies a lead, while the full new URL still has zero accessible occurrences.
+Opening the value and running the parser creates no event. The organization can review its retained answer before deciding what evidence to save.
+
+![A separate lookup for the domain shows three accessible occurrences and their source events.](figures/misp3-vi-training-domain-pivot.png)
+
 ## Compare occurrences and correlate with other events {#value-intelligence-occurrences}
 
 Open **Occurrences** and inspect each event link, type, comment and observation window.
@@ -143,7 +175,7 @@ A profile cannot enable a module the instance does not offer.
 
 ![Before execution, the module pane states the input type, request format and timeout. Inspecting this pane has not asked the module.](figures/misp3-enrichment-question.png)
 
-![The real parser answer contains one URL object with eight attributes. The domain's in MISP badges provide pivots to existing accessible occurrences.](figures/misp3-enrichment-result.png)
+![The real parser answer contains one URL object with eight attributes. The in MISP badges mark matching values that the reader can look up.](figures/misp3-enrichment-result.png)
 
 Parsing does not contact the destination, resolve its current IP address or establish its reputation.
 The domain's **in MISP** badge means an accessible stored value matches; inspect its event and type context before calling that corroboration.
