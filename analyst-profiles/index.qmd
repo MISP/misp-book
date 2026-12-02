@@ -6,8 +6,10 @@ format:
 ---
 
 An analyst profile defines how MISP interprets the evidence behind a value: which signals matter, how strongly sources contribute, how long an assessment remains relevant, and which context and enrichment to offer first.
-Use a shipped profile as a starting point, then test any changes against examples from your own work.
 A profile is separate from your login account, role, and [decaying models](../decaying-models/index.qmd).
+
+**MISP's shipped analyst profiles are ready to use.** The general-purpose **default** already weighs independent reporting, sightings, warninglist evidence and recency, with safeguards for records that have little corroboration.
+For a more focused workflow, try a shipped preset such as **SOC Triage** or **Incident Response & Investigation**. Keep the shipped profile if it supports your decisions. Fork when you have a specific change to test on representative values.
 
 Trainers can use the [Analyst Profiles slides and presenter notes](../training-materials/index.qmd#training-analyst-profiles) alongside this chapter.
 
@@ -42,7 +44,7 @@ A profile overridden for you can still score other users.
 Use the owner, standing and version fields together: a high version number does not mean a profile fits your task better.
 
 The checked catalogue contains **default**, **SOC Triage**, **Incident Response & Investigation**, **Fraud & Abuse**, **Disinformation & Influence**, and **Risk & Reporting**.
-Read each description and its settings before choosing; these are starting points for different workflows, not a ranking of intelligence quality.
+Read each description and its settings to see which workflow it supports.
 Your installed catalogue and versions can change with MISP updates.
 
 ## Choose a shipped profile or make a copy {#profiles-choose}
@@ -182,8 +184,8 @@ In the captured default assessment, **signal strength is 24**, the stance reads 
 The original records were added on 8 November 2026; the profile has no independent corroboration to reset its clock, so that date anchors this example's lifetime.
 Your numbers can differ with visibility, date, configuration and data.
 
-Imagine your team wants a shorter review lifetime for URLs and a stronger penalty when only your own organization reports a value.
-These are exercise choices to test; they are not recommended universal settings.
+For this exercise, imagine your team wants a shorter review lifetime for URLs and a stronger penalty when only your own organization reports a value.
+The example edits teach you to preview and compare a specific policy change. Use the shipped settings for day-to-day work when they fit your needs.
 
 ### Preview a shorter lifetime
 
