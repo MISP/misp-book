@@ -107,6 +107,7 @@ For a single lookup of the new URL, choose **Open intelligence**, then **Open th
 
 Open **Enrichment**, select the local `extract_url_components` parser with type `url`, and run it as in the [enrichment exercise](#value-intelligence-enrichment).
 Expand the returned object and find the **in MISP** badge next to `portal-invoice.example` on the domain row.
+
 ![The local parser returns the unseen URL's components. The in MISP badge on the domain row identifies an accessible value to look up next.](figures/misp3-vi-training-unseen-result.png)
 
 Copy that domain into **Look up** to investigate its three accessible occurrences.
