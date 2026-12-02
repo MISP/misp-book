@@ -9,6 +9,8 @@ An analyst profile defines how MISP interprets the evidence behind a value: whic
 Use a shipped profile as a starting point, then test any changes against examples from your own work.
 A profile is separate from your login account, role, and [decaying models](../decaying-models/index.qmd).
 
+Trainers can use the [Analyst Profiles slides and presenter notes](../training-materials/index.qmd#training-analyst-profiles) alongside this chapter.
+
 ::: {.callout-note}
 This chapter follows MISP **3.0.0**, [`3.0_wip` commit `99ebee729`](https://github.com/MISP/MISP/commit/99ebee729702c560528f9788953719bda68aa1c1).
 Screenshots show the real interface with constructed, organization-only, unpublished intelligence and IDS disabled on the exercise attributes.
@@ -17,6 +19,7 @@ Controls depend on ownership, role and instance configuration. Select a figure t
 :::
 
 <!-- Source checks, screenshot provenance and cleanup: ../assets/analyst-profile-screenshots.json -->
+<!-- Additional read-only editor examples: ../assets/analyst-profile-training-screenshots.json -->
 
 ## Find the profile in force {#profiles-effective}
 
@@ -99,19 +102,71 @@ Use the help controls beside fields to understand the setting before changing it
 | Section | What to review |
 |---|---|
 | **Signals** | Which evidence contributes and its points or tuning parameters. Read the contribution on an actual value. |
-| **Thresholds** | How evidence becomes a stance or strength band, including safeguards for thin records. |
+| **Thresholds** | How evidence becomes a stance or strength band, including safeguards for thin records and conflict rules that can mark it contested. |
 | **Exclusions** | Which evidence or time windows the assessment sets aside. This is separate from deleting records or configuring correlation exclusions. |
 | **Sources & reputation** | Organization and module reliability grades, their multipliers, and interpretation of warninglist categories. |
 | **What counts as an attribution** | Which galaxy context counts as attribution and how it is prioritized. |
 | **Relevance** | The clock, lifetime buckets and type overrides, aging behavior, and handling of undated or multi-type values. |
 | **Enrichment** | Module declarations by input type, automatic reuse and the order of supported result visualizations. |
-| **What you look at first** | Which taxonomy and galaxy context appears first, including marking/context presentation. This does not attach missing tags or clusters. |
+| **What you look at first** | Whether the assessment is shown, which labels appear first, and which taxonomies appear in the event's markings area. |
 
 :::
 
 The **JSON** control offers the raw parameter document for reading or replacement.
 Prefer the typed controls for a first change. If replacing JSON, preserve unrelated settings and read validation errors before saving.
 A valid document still needs testing: it can encode rules inappropriate for your task.
+
+### Tune the signals, thresholds and conflict rules {#profiles-scoring-rules}
+
+In **Signals**, check which rules are enabled, the points and caps they apply, and any conditions such as how recent a sighting must be.
+For example, the independent-organisation signal awards weight for each corroborating source up to a cap.
+Use **How it works** on a rule and test a value to see how its contribution was calculated.
+Read the rule's axis. Some rules contribute to signal strength, while warninglist hits and false-positive evidence can also inform stance.
+
+![The default profile's Signals section lists the enabled state, points and per-signal tuning for the reporting rules.](figures/misp3-training-signals.png)
+
+In **Thresholds**, set the points for the medium and high signal-strength bands and the agreeing share needed for a clear stance.
+**Fine-tuning** includes a cap for records with few reporting or independent corroborating sources, optional caps by reporter grade, a minimum number of signals for the high band, and how much weight to give an old dispute.
+Test a strongly corroborated example and a record that almost reaches the next band to see what the thresholds do.
+
+![The Thresholds tab displays the signal-strength bands, stance threshold and fine-tuning controls.](figures/misp3-training-thresholds.png)
+
+Find **Conflict rules** under the same tab. Active rules can mark an otherwise clear reading **Contested** when two kinds of evidence disagree.
+In the shipped default, one rule checks for a known-infrastructure warninglist hit and at least three eligible organisations flagging the value for detection.
+The other checks for a false-positive list hit and at least two eligible organisations making a threat assertion, subject to the configured share.
+Follow the list and the reporting events to explain the contradiction. Use your team's escalation process to decide what action follows.
+
+![The two shipped conflict rules show the list categories and the minimum organisation counts that can make a reading contested.](figures/misp3-training-conflict-rules.png)
+
+### Decide which evidence to count {#profiles-exclusions}
+
+**Exclusions** can leave out immediate self-sightings, fold mirrored feeds by provider or URL, exclude feeds whose publisher already reports the value, or set aside your own organisation's contributions.
+The evidence window limits row-by-row work for very large values while the assessment still has whole-history counts.
+Open the assessment's **Not counted** explanation to check which rule applied, then open the source records to audit it.
+
+![The Exclusions section lists the default choices for sightings, feeds, the reader's organisation and the evidence window.](figures/misp3-training-exclusions.png)
+
+### Choose the relevance clock and lifetime {#profiles-relevance-clock}
+
+**Relevance** can measure from an independent confirmation, the latest sighting or the newest occurrence.
+Read the actual date used, especially when MISP falls back to a record date or gives an undated observation an assumed age.
+The lifetime settings include a default, buckets assigned to types, per-type overrides, and a rule for values stored under several types.
+The decay speed and aging cutoff determine when a reading starts to show as aging before expiry.
+Use the [worked example](#profiles-example) to compare a URL override and test both recent and historical values.
+
+### Choose which attribution and labels to show {#profiles-context-and-attribution}
+
+**What counts as an attribution** defines which galaxy types can contribute to the attribution signal, such as actor or campaign clusters.
+Use its galaxy list to distinguish an attribution claim from context such as sector.
+Verify the cluster and the record it was attached to before drawing a conclusion.
+
+![The shipped default lists the galaxies eligible to contribute to the attribution signal.](figures/misp3-training-attribution.png)
+
+**What you look at first** ranks existing taxonomy and galaxy context. Pinned labels get priority and can show an explicit absence, preferred labels come before unranked ones, and demoted labels come later.
+Use **Markings** for taxonomies you want shown beside distribution on the event view.
+Use **Show the assessment** to control whether value pages, the worklist and hover cards compute and display stance, strength and relevance for readers of this profile. Use the evidence tabs to inspect the records directly.
+
+![SOC Triage's display settings show the assessment switch, taxonomy and galaxy priorities, and the marking controls.](figures/misp3-training-context.png)
 
 ## Practical example: tune a personal review profile {#profiles-example}
 
@@ -192,6 +247,32 @@ A small pinned set helps catch unintended changes, but it does not measure perfo
 An enabled personal copy can therefore be compared with its own stored parameters while its editor contains unsaved changes.
 After saving, the same comparison can show no difference because that candidate is now in force.
 
+## Choose a profile for your team's workflow {#profiles-team-workflows}
+
+Start with the decision your team makes repeatedly, such as escalating an alert, connecting an old observation to an incident, or explaining why a source matters in a report.
+In **Data models → Analyst Profiles**, choose **Try it on a value** from a shipped profile's row menu, or open **View**, enter a value in **Try it on a value**, and choose **Compare**.
+Check the names in the **in force** and **candidate** columns, then inspect the dates and contributions behind any change.
+Use **default** as a reference when deciding which differences help.
+These are examples for a team pilot. Check the [shipped profile definitions](https://github.com/MISP/MISP/tree/99ebee729702c560528f9788953719bda68aa1c1/app/files/analyst-profiles) for this chapter's version and inspect what your instance actually offers.
+
+::: {.table-responsive}
+
+| Workflow | Starting profile | What to compare and how to use it |
+|---|---|---|
+| **SOC alert triage** | **SOC Triage** | Compare a recent observation, a documented false positive and an old match. The shipped URL lifetime is 21 days versus 60 in default. Use relevance to decide whether to seek a fresh sighting before escalating. Record the evidence that supports the escalation or closure. |
+| **CSIRT incident response** | **Incident Response & Investigation** | Compare an older file hash tied to a known case and a recent indicator with only one source. The shipped hash lifetime is longer than in default. Check whether the older link still warrants investigation, and cite the source event and its observation date in your handoff. |
+| **Fraud and abuse** | **Fraud & Abuse** | Compare a recently reused domain with a shared service linked to a confirmed false positive. Check the short domain relevance window and available fraud context. Seek fresh evidence and review collateral impact before asking for a block. |
+| **Threat intelligence and risk reporting** | **Risk & Reporting** | Compare a well-supported claim with an old or weakly sourced one. The profile keeps the default relevance settings and brings context such as estimative language and sector forward when those markings are present. Cite the source, scope, date and uncertainties for each claim. |
+| **Influence research** | **Disinformation & Influence** | Compare two records about a recurring narrative with different provenance. Check dates, source independence and relevant DISARM context before connecting reports across a longer window. |
+
+:::
+
+Pick a small set with known outcomes and write down what a better reading would help the team do.
+Record the effective profile and version, the value and accessible source records, and any change in stance, signal strength, relevance or context.
+Include a case where an unwanted priority change would cause extra work, such as a known shared service in an alert queue.
+Review the comparison together before setting an organization profile, and verify the result with a colleague whose account uses that scope.
+If you change how teams prioritize work, document the follow-up action separately in their runbook.
+
 ## Grade sources in the appropriate profile {#profiles-source-grades}
 
 Open **Sources & reputation** to review organization and enrichment-module grades.
@@ -218,13 +299,14 @@ Inspect the evidence and any disagreement the profile reports; a grade or list c
 The **Enrichment** section declares modules for particular attribute types.
 The editor distinguishes **Nothing**, **Pre-select, ready to run**, **Block, running is refused**, and **Auto, run it on its own**.
 Pre-selection alone sends no request. Block is enforced when a run is attempted.
-Automatic execution also requires the instance's **`Plugin.ValueIntelligence_enrichment_auto_run`{.text-wrap .text-break}** setting, which defaults to off.
+Automatic execution also requires the instance's **`Plugin.ValueIntelligence_enrichment_auto_run`{.text-wrap .text-break}** setting to allow the current reader. The options are **Off** (default), **Site administrators only**, and **On**.
 
 ![The enrichment editor identifies modules absent or disabled on this instance alongside their per-type declarations. A profile cannot make those capabilities available.](figures/misp3-enrichment.png)
 
 A profile can narrow the modules offered by the instance; it cannot enable an unavailable module, supply missing provider credentials or widen an organization restriction.
 Read the index's capability status and **Details** when a declaration cannot take effect.
-The hover-card capability is also reported separately; selecting a profile does not enable that instance feature.
+The site administrator's diagnostic view checks the modules requested by enabled profiles, required settings, credentials or organisation restrictions, recent run outcomes, and named taxonomies where applicable.
+Review the service, module or taxonomy before applying any offered instance-level fix. The index also shows the separate hover-card and automatic-enrichment capabilities.
 
 The reuse setting **`max_age_hours`** bounds automatic reuse of organization-local value answers.
 A deliberate manual refresh still asks again.
@@ -252,3 +334,8 @@ Withdrawing, disabling or deleting a selected profile can cause readers to fall 
 Keep a copy of the last reviewed export, the profile identity/version or revision, the test values and the reason for each policy change.
 Review forks after important shipped-profile updates: their frozen parameters do not receive those corrections automatically.
 For a rollback, reselect the reviewed shipped profile or restore a reviewed copy and verify the resolution banner and example assessments again.
+
+Site administrators can inspect **Shipped profiles** on the index and choose **Load** when definitions are available for import or update.
+Read the confirmation for any local edits it identifies. Export intentional local changes before loading a replacement.
+Use **Share with everyone** to offer an eligible profile for others to read, fork or choose. Use **Run on this instance** to change the fallback.
+Use **Stop using** to keep an owned copy for later. Before deleting a copy or withdrawing it from sharing, check the affected readers and review their next eligible scope.

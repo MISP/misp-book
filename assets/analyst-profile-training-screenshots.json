@@ -1,0 +1,83 @@
+{
+  "misp_version": "3.0.0",
+  "repository": "https://github.com/MISP/MISP",
+  "branch": "3.0_wip",
+  "commit": "99ebee729702c560528f9788953719bda68aa1c1",
+  "interface": "Overmind",
+  "role": "User",
+  "capture_method": "Chromium DOM-element captures of shipped profiles in View, at scale 1. Slide crops use the original captures.",
+  "viewport_px": [
+    1440,
+    1760
+  ],
+  "verification": "Opened the read-only sections for default and SOC Triage and expanded Thresholds fine-tuning. Observed the expected headings and settings, with no browser script errors or profile write requests.",
+  "original_exercise": "assets/analyst-profile-screenshots.json",
+  "screenshots": [
+    {
+      "file": "analyst-profiles/figures/misp3-training-signals.png",
+      "url": "/analystProfiles/view/1",
+      "description": "Default profile signal families, enabled rules, and point and tuning settings.",
+      "captured_at": "2026-12-02T10:48:19.428584+00:00",
+      "dimensions_px": [
+        1020,
+        1273
+      ],
+      "sha256": "0483ab3f96540cd2fb8046f44356df4292d203cc33e93f68987c0ad35c053a16"
+    },
+    {
+      "file": "analyst-profiles/figures/misp3-training-thresholds.png",
+      "url": "/analystProfiles/view/1#tab-thresholds",
+      "description": "Default profile thresholds, stance share, and expanded fine-tuning controls.",
+      "captured_at": "2026-12-02T10:48:20.026420+00:00",
+      "dimensions_px": [
+        1020,
+        1238
+      ],
+      "sha256": "292eb4ad6c8db552f709c63c9d15c35c0c189b75873fff294e36c81d69243f5c"
+    },
+    {
+      "file": "analyst-profiles/figures/misp3-training-conflict-rules.png",
+      "url": "/analystProfiles/view/1#tab-thresholds",
+      "description": "Default profile conflict rules nested in Thresholds.",
+      "captured_at": "2026-12-02T10:48:20.174703+00:00",
+      "dimensions_px": [
+        1020,
+        214
+      ],
+      "sha256": "2813a4f5ac0d7c374e99889b16ef1ee01872350ec7d6784398bf545d9d38739e"
+    },
+    {
+      "file": "analyst-profiles/figures/misp3-training-exclusions.png",
+      "url": "/analystProfiles/view/1#tab-exclusions",
+      "description": "Default profile exclusions and their scope and settings.",
+      "captured_at": "2026-12-02T10:48:20.660237+00:00",
+      "dimensions_px": [
+        1020,
+        346
+      ],
+      "sha256": "b4104e2b90f314eec892c402d86e6c7f193bc666b634e978754522d54cb3edca"
+    },
+    {
+      "file": "analyst-profiles/figures/misp3-training-attribution.png",
+      "url": "/analystProfiles/view/1#tab-galaxies",
+      "description": "Default profile galaxy types that can contribute to attribution.",
+      "captured_at": "2026-12-02T10:48:21.171611+00:00",
+      "dimensions_px": [
+        1020,
+        389
+      ],
+      "sha256": "82d23073c87593d4999632ec17e955e51048d83d0bfc34028b4a95702759d368"
+    },
+    {
+      "file": "analyst-profiles/figures/misp3-training-context.png",
+      "url": "/analystProfiles/view/6#tab-context",
+      "description": "SOC Triage assessment display, taxonomy and galaxy ranking, and event markings.",
+      "captured_at": "2026-12-02T10:48:22.392781+00:00",
+      "dimensions_px": [
+        1020,
+        834
+      ],
+      "sha256": "4cc7b6164185b0128fd2475004d47091923b066a573250cdbad551dc8e780349"
+    }
+  ]
+}
