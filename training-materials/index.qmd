@@ -68,6 +68,13 @@ The first 20 minutes can stand alone as an introduction. Present from the screen
 
 [Synchronization and Sharing slides (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/synchronization-sharing/misp-synchronization-sharing.pdf) · [Synchronization and Sharing trainer edition (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/synchronization-sharing/misp-synchronization-sharing-trainer.pdf) · [Synchronization and Sharing chapter](../sharing/index.qmd) · [First synchronization with a large instance](../first-synchronization/index.qmd)
 
+## Handling a Ransomware Case {#training-ransomware}
+
+**45–50 minutes.** Follow a fictional case through sample and ransom-note preservation, RansomLook enrichment, review of an exposure claim, and a Bitcoin testnet tracing exercise. Prepare a partner handoff with validated Sigma and YARA rules and named countermeasure owners.
+Familiarity with MISP events, objects, and distribution helps. Teach from the screenshots and inert files or use an isolated training instance.
+
+[Handling a Ransomware Case slides (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/ransomware/misp-ransomware.pdf) · [Handling a Ransomware Case trainer edition (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/ransomware/misp-ransomware-trainer.pdf) · [Handling a Ransomware Case chapter](../ransomware/index.qmd)
+
 ## LaTeX source and builds {#training-slide-sources}
 
 Find the LaTeX sources and build instructions in the [training-slides directory](https://github.com/MISP/misp-book/tree/main/training-slides).
