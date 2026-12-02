@@ -9,6 +9,8 @@ Geographic context can describe a reported place, an observed position, a journe
 Choose a representation that preserves what the source actually establishes: an IP geolocation estimate, for example, does not establish where a person or device was physically present.
 This use case imports a recorded walk, inspects its dataset and individual observations, and exports the original track for use in another geographic tool.
 
+Trainers can use the [geolocation slides and presenter notes](../training-materials/index.qmd#training-geolocation) alongside this chapter.
+
 ::: {.callout-note}
 The screenshots use MISP **3.0.0**, [`3.0_wip` commit `0aaeb964b`](https://github.com/MISP/MISP/commit/0aaeb964b4e2330d081d8b36050744df3ebe0819), with the Overmind light theme and a site administrator account.
 The GPX and GeoJSON handlers were checked at [misp-modules commit `47eb69eab`](https://github.com/MISP/misp-modules/commit/47eb69eab4ab1da6f6464992bd8e470e602ac800), using PyMISP 2.5.34.4.

@@ -31,6 +31,13 @@ Familiarity with events and attributes helps.
 
 [Searching and Filtering slides (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/searching-filtering/misp-searching-filtering.pdf) · [Searching and Filtering trainer edition (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/searching-filtering/misp-searching-filtering-trainer.pdf) · [Searching and Filtering Intelligence chapter](../searching-filtering/index.qmd)
 
+## Representing Geolocation and Movement {#training-geolocation}
+
+**40–45 minutes.** Use the public Morning Walk fixture to compare track, point, and area representations. Review a GPX import, compare the point and track maps, and verify a source-preserving export.
+Familiarity with MISP events and objects helps.
+
+[Geolocation slides (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/geolocation/misp-geolocation.pdf) · [Geolocation trainer edition (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/geolocation/misp-geolocation-trainer.pdf) · [Representing Geolocation and Movement chapter](../geolocation/index.qmd)
+
 ## LaTeX source and builds {#training-slide-sources}
 
 Find the LaTeX sources and build instructions in the [training-slides directory](https://github.com/MISP/misp-book/tree/main/training-slides).
