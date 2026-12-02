@@ -14,7 +14,15 @@ Use MISP to connect the things responders observed, the claims they still need t
 In **RWC-031**, the fictional organisation **Quarry Fabrication** finds file changes and a ransom note on a Windows endpoint. A monitoring source later reports a post attributed to the fictional **Example Granite** group. The impact, identity of the operator, extent of any data exposure and meaning of a listed payment address are separate questions.
 
 ::: {.callout-note}
-The exercises use fictional names, reserved domains, and an inert [training ransom note](examples/RWC-031-READ-ME.txt). The screenshots show isolated MISP 3.0 Overmind on [`3.0_wip` commit `99ebee729`](https://github.com/MISP/MISP/commit/99ebee729702c560528f9788953719bda68aa1c1). The RansomLook previews run the [pinned misp-modules handlers](https://github.com/MISP/misp-modules/tree/df1c6596d6af3193d5e8ef92b8ffea5ab7d9be16/misp_modules/modules/expansion) against synthetic provider responses. The exercise makes no live RansomLook, leak-site, or blockchain query. Select a figure to enlarge it.
+The exercises use fictional names, reserved domains, and an inert training ransom note. The screenshots show isolated MISP 3.0 Overmind on [`3.0_wip` commit `99ebee729`](https://github.com/MISP/MISP/commit/99ebee729702c560528f9788953719bda68aa1c1). The RansomLook previews run the [pinned misp-modules handlers](https://github.com/MISP/misp-modules/tree/df1c6596d6af3193d5e8ef92b8ffea5ab7d9be16/misp_modules/modules/expansion) against synthetic provider responses. The exercise makes no live RansomLook, leak-site, or blockchain query.
+
+::: {.content-visible when-format="html" unless-format="epub"}
+Download the [training ransom note](examples/RWC-031-READ-ME.txt){download="RWC-031-READ-ME.txt"}, the [YARA rule](examples/rwc031-note-marker.yar){download="rwc031-note-marker.yar"}, and the [Sigma rule](examples/rwc031-note-created.yml){download="rwc031-note-created.yml"}. Select a figure to enlarge it.
+:::
+
+::: {.content-hidden when-format="html" unless-format="epub"}
+Get the [note and rules from the book repository](https://github.com/MISP/misp-book/tree/main/ransomware/examples).
+:::
 :::
 
 <!-- Screenshot checks and fixture provenance: screenshots.json -->
@@ -114,7 +122,7 @@ Start from the destination observed in the original note or recorded by an autho
 
 ![The wallet enrichment review shows a coin-address result with a testnet-format address and fictional RansomLook association metadata, with IDS disabled.](figures/misp3-wallet-review.png)
 
-For the fictional trace, use two labelled Bitcoin **testnet** transactions and the payment destination `mipcBbFg9gMiCh81Kj8tqqdgoZub1ZJRfn`. The labels stand in for transaction IDs. All activity here and in the screenshots is authored exercise data.
+For the fictional trace, a partner supplies the practice destination `mipcBbFg9gMiCh81Kj8tqqdgoZub1ZJRfn`. Record the partner as the source. Use two labelled Bitcoin **testnet** transactions and record the labels in place of transaction IDs. All activity here and in the screenshots is authored exercise data.
 
 | Illustrative observation | Record and interpretation |
 |---|---|
@@ -131,8 +139,8 @@ Keep the restricted incident event as your evidence index. Prepare a separate pa
 
 | Rule | What the training rule detects | How to test |
 |---|---|---|
-| [YARA](examples/rwc031-note-marker.yar) | Two byte strings inside the inert training note. | Scan the supplied file, a changed copy with one marker removed, and known-good content. Expect a match on the supplied file only in this test. |
-| [Sigma](examples/rwc031-note-created.yml) | The specific training filename in a Windows file-event log's `TargetFilename`. | Convert with the receiving team's backend and field mapping. Compare a synthetic file-creation record for the exact path with a different filename. Check telemetry coverage and expected false positives before enabling an alert. |
+| YARA | Two byte strings inside the inert training note. | Scan the supplied file, a changed copy with one marker removed, and known-good content. Expect a match on the supplied file only in this test. |
+| Sigma | The specific training filename in a Windows file-event log's `TargetFilename`. | Convert with the receiving team's backend and field mapping. Compare a synthetic file-creation record for the exact path with a different filename. Check telemetry coverage and expected false positives before enabling an alert. |
 
 Add the approved content as `yara` and `sigma` attributes. For production rules include an owner, stable ID or revision, case/source reference, supported engine and telemetry, expected false positives, validation notes, and review or expiry date. The exact-byte hash and rule matches answer different questions. Rules in this exercise are for training. Record which production indicators are suitable for detection, set **For IDS** deliberately, and review downstream deployment separately.
 
