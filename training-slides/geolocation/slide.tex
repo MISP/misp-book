@@ -32,7 +32,7 @@
     \titlepage
     \sourcefootnote{\hypersetup{urlcolor=mispCyan}\href{https://www.circl.lu/doc/misp/geolocation/}{Representing Geolocation and Movement in the MISP Book}}
     \note{\textbf{Opening (1 minute).}
-        Allow 40--45 minutes for learners familiar with events and objects. Teach from the screenshots or use the chapter's public Morning Walk fixture on a training instance.
+        Allow 50--55 minutes for learners familiar with events and objects. Teach from the screenshots or use the chapter's public Morning Walk fixture on a training instance.
         The screenshots show MISP 3.0.0 on the development branch. Keep a live exercise organization-only and unpublished, with For IDS off.}
 \end{frame}
 
@@ -112,6 +112,71 @@
         An object reference can express what a place estimate describes. Coordinate equality alone does not establish a common entity. MISP correlation does not measure distance.}
 \end{frame}
 
+\begin{frame}{Four importers cover five geographic file formats}
+    \renewcommand{\arraystretch}{1.35}
+    \begin{tabular}{@{}p{2.65cm}p{3.35cm}p{7.1cm}@{}}
+        \textbf{Input} & \textbf{Handler} & \textbf{Linked observations} \\ \hline
+        GPX 1.0 or 1.1 & \texttt{gpx\_import} & Waypoints, route points, and track points. \\
+        GeoJSON & \texttt{geojson\_import} & Point and MultiPoint positions. \\
+        NMEA 0183 & \texttt{nmea\_import} & Valid GGA, RMC, and GLL fixes. \\
+        KML or KMZ & \texttt{kml\_import} & Points and nonempty \texttt{gx:Track} samples. \\
+    \end{tabular}
+    \par\medskip
+    All four retain the source file in a dataset object. GeoJSON lines and polygons stay in the dataset as geometry.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/geolocation/\#geo-file-modules}{Geographic file formats and module contracts}}
+    \note{\textbf{Supported imports (2 minutes).}
+        Explain that KML XML and KMZ archives share the same handler. KMZ assets remain with the preserved archive.
+        GeoJSON accepts a geometry, Feature, or FeatureCollection. The chapter covers how each handler interprets times and elevation.
+        Keep the templates available in MISP. Check the service's running catalogue for the actual handlers on the deployment.}
+\end{frame}
+
+\begin{frame}{Connect MISP to the Import module service}
+    {\small\textbf{Administration \(\rightarrow\) Server Settings \& Maintenance \(\rightarrow\) Integrations \(\rightarrow\) Import modules}\par}
+    \medskip\centering
+    \geoscreenshot[trim={0 0 407bp 0},clip,height=.49\textheight]{misp3-geo-import-service}
+    \par\medskip\raggedright
+    Enable the service and set its base URL and port. Check \texttt{GET /modules} for the required handlers.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/geolocation/\#geo-import-setup}{Geographic import setup and original capture} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/modules/\#modules-service-checks}{Module service checks}}
+    \note{\textbf{Connect the service (2 minutes).}
+        The installation guide covers starting misp-modules and installing handler dependencies. Run discovery from a host that can reach the service, and verify reachability from the MISP server.
+        The example runs the services in separate containers. The URL uses a reachable service name because localhost means the MISP container itself.
+        Point to the family settings Plugin.Import\_services\_enable, Plugin.Import\_services\_url, and Plugin.Import\_services\_port.}
+\end{frame}
+
+\begin{frame}{Enable each geographic importer}
+    \centering
+    \geoscreenshot[height=.65\textheight]{misp3-geo-import-handlers}
+    \par\medskip\raggedright
+    Switch on the needed handlers under \textbf{Import modules}. Open a training event and check that they appear in \textbf{Import from\ldots}.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/geolocation/\#geo-import-setup}{Importer switches and original capture} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/modules/\#modules-configuration}{Module family settings}}
+    \note{\textbf{Enable individual handlers (1 minute).}
+        The capture shows the four imports enabled for the training organization. Review organization restrictions for the session's account.
+        Enable export handlers separately under Export modules when needed. If a desired import is absent, check service discovery, the individual switch, and organization access.}
+\end{frame}
+
+\begin{frame}{Preview the module's result before saving it in MISP}
+    \centering
+    \begin{tikzpicture}[node distance=5mm]
+        \node[geo box,text width=2.7cm,minimum height=1.55cm] (input) {\textbf{Event action}\\ Choose file or text};
+        \node[geo box,text width=2.7cm,minimum height=1.55cm,right=of input] (module) {\textbf{Module service}\\ Parse with chosen handler};
+        \node[geo box,text width=2.7cm,minimum height=1.55cm,right=of module] (review) {\textbf{Import results}\\ Inspect the preview};
+        \node[geo box,text width=2.7cm,minimum height=1.55cm,right=of review] (save) {\textbf{Import}\\ Save results};
+        \draw[geo arrow] (input) -- (module);
+        \draw[geo arrow] (module) -- (review);
+        \draw[geo arrow] (review) -- (save);
+    \end{tikzpicture}
+    \par\bigskip\raggedright
+    MISP sends the input to the module service. The handler returns a dataset attachment and any linked observations for review in MISP.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/geolocation/\#geo-import-setup}{Geographic import setup} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/modules/\#modules-use}{Module entry points in MISP}}
+    \note{\textbf{Import flow (2 minutes).}
+        The service's GET /modules endpoint advertises handlers and inputs. The MISP server passes the chosen handler and base64-encoded data to POST /query.
+        Each geographic file importer runs locally on the module service. A direct module request returns a result without writing to the MISP event.
+        In the UI, review proposed objects, references, distribution, and For IDS before the final Import. Check the preview for warnings or errors.}
+\end{frame}
+
 \begin{frame}{One GPX file yields a dataset and 606 observations}
     \centering
     \begin{tikzpicture}
@@ -139,8 +204,7 @@
     \sourcefootnote{\href{https://www.circl.lu/doc/misp/geolocation/\#enable-the-handlers-and-review-the-results}{GPX upload and original capture} \enspace\textbullet\enspace
         \href{https://www.circl.lu/doc/misp/modules/\#modules-configuration}{Configure import and export modules}}
     \note{\textbf{Run the import (2 minutes).}
-        For a live demo, have a site administrator connect the module service and enable \texttt{gpx\_import} and \texttt{gpx\_export} in their respective integration settings.
-        Confirm the two identifiers in the running module catalogue. These handlers process the file locally and need no provider account.
+        Confirm that \texttt{gpx\_import} appears in the event dialog. It processes the file locally and needs no provider account.
         Use an organization-only event. The run opens a preview, with a separate final save.}
 \end{frame}
 
@@ -179,6 +243,20 @@
     \note{\textbf{Inspect the point (2 minutes).}
         Locate the latitude, longitude, reference-system field and date-time relations. The source reports an elevation of 135.8.
         The comment identifies track 1, segment 1, point 1. Ask which fields came from the point and which source context is still in the attachment.}
+\end{frame}
+
+\begin{frame}{Enable map display in the Geolocation settings}
+    \textbf{Administration \(\rightarrow\) Server Settings \& Maintenance \(\rightarrow\) Integrations \(\rightarrow\) Geolocation}
+    \par\medskip\centering
+    \geoscreenshot[trim={0 0 407bp 98bp},clip,height=.48\textheight]{misp3-geo-map-settings}
+    \par\medskip\raggedright
+    Enable \texttt{Plugin.Geolocation\_enabled}. Set \texttt{Plugin.Geolocation\_url} to the approved tile service's base URL.
+    Check \textbf{Show on map} on a saved object.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/geolocation/\#geo-map}{Map settings, supported objects, and original capture}}
+    \note{\textbf{Enable the map (2 minutes).}
+        The map setting controls display separately from import. In this build the default tile base is https://geo.circl.lu and the client appends the hot tile path.
+        Check that the selected tile service is approved and reachable from the learner's browser. The browser requests tiles for the viewed area.
+        Try a saved geolocation with coordinates or a GPX object with an attachment. Use the existing maps for a screenshot-only lesson.}
 \end{frame}
 
 \begin{frame}{Open the object map for a point or the whole track}
@@ -324,6 +402,45 @@
         Explain that the module inventory includes local databases and provider-backed modules. Check the running catalogue and what an external service receives.
         None of the lesson's screenshots came from a live provider query. A country value in another template or in text is still context.
         If two sources differ, keep their provenance and explain the assessment in a Note.}
+\end{frame}
+
+\begin{frame}{Run MMDB lookup from an IP attribute}
+    \begin{enumerate}
+        \item In \textbf{Integrations \(\rightarrow\) Enrichment modules}, connect and enable the Enrichment service, then switch on \texttt{mmdb\_lookup}.
+        \item Set \texttt{custom\_API} to an approved MMDB server when using your own service. Otherwise the module uses CIRCL's public \texttt{ip.circl.lu}.
+        \item In an event's \textbf{Attributes}, open an IP attribute's row menu, choose \textbf{Enrich}, and select \texttt{mmdb\_lookup}. Review the proposed objects before saving.
+    \end{enumerate}
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/geolocation/\#geo-enrichment}{IP geolocation modules} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/modules/\#modules-misp-attribute}{Single-attribute enrichment}}
+    \note{\textbf{MMDB lookup setup (2 minutes).}
+        Use a permitted address and service for a live lookup. The module sends the IP to an HTTP MMDB server. Local database modules such as geoip\_city read a file instead.
+        Set \texttt{db\_source\_filter} to select a database. The \texttt{max\_country\_info\_qt} setting caps country objects.
+        The pinned handler accepts ip-src, ip-dst, and their port pairs. For pairs it uses the IP portion of the value.}
+\end{frame}
+
+\begin{frame}{Read the database source, country estimate, and ASN}
+    \textbf{Synthetic example for \texttt{192.0.2.80}}
+    \par\medskip
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{.48\textwidth}
+            \begin{block}{Geolocation}
+                Example country (ZZ) with \textbf{country-average} coordinates. The text field records the database source and build.
+            \end{block}
+        \end{column}
+        \begin{column}{.48\textwidth}
+            \begin{block}{ASN when available}
+                AS64496 and its network organization, with database source and build.
+            \end{block}
+        \end{column}
+    \end{columns}
+    \medskip
+    Both results can link back to the input IP. Record the lookup time and treat any map marker as a country estimate.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/geolocation/\#geo-enrichment}{Geographic context from IP enrichment} \enspace\textbullet\enspace
+        \href{https://github.com/MISP/misp-modules/blob/84327b2c85062c048e7818c2d42cd8e19402f71b/misp_modules/modules/expansion/mmdb_lookup.py}{Pinned MMDB lookup handler}}
+    \note{\textbf{MMDB lookup interpretation (2 minutes).}
+        Use an example IP attribute such as 192.0.2.80 to discuss the shape of the result. The lesson does not query a public provider.
+        Compare the country-average marker with the measured point from Morning Walk. The marker alone cannot establish the location of a person or device.
+        An ASN provides network context. If sources disagree, retain their provenance and record the assessment in a Note.}
 \end{frame}
 
 \begin{frame}{Review the full file before sharing movement data}

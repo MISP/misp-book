@@ -33,7 +33,8 @@ Familiarity with events and attributes helps.
 
 ## Representing Geolocation and Movement {#training-geolocation}
 
-**40–45 minutes.** Use the public Morning Walk fixture to compare track, point, and area representations. Review a GPX import, compare the point and track maps, and verify a source-preserving export.
+**50–55 minutes.** Enable geographic import modules and map display, then use the public Morning Walk fixture to review a GPX import, compare point and track maps, and verify an export.
+Review how MMDB lookup adds country and network context to an IP attribute.
 Familiarity with MISP events and objects helps.
 
 [Geolocation slides (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/geolocation/misp-geolocation.pdf) · [Geolocation trainer edition (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/geolocation/misp-geolocation-trainer.pdf) · [Representing Geolocation and Movement chapter](../geolocation/index.qmd)

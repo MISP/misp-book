@@ -1,0 +1,56 @@
+{
+  "misp_version": "3.0.0",
+  "repository": "https://github.com/MISP/MISP",
+  "branch": "3.0_wip",
+  "commit": "99ebee729702c560528f9788953719bda68aa1c1",
+  "theme": "Overmind, light",
+  "misp_modules_commit": "84327b2c85062c048e7818c2d42cd8e19402f71b",
+  "enabled_import_modules_for_capture": [
+    "gpx_import",
+    "geojson_import",
+    "nmea_import",
+    "kml_import"
+  ],
+  "role": "Site administrator",
+  "capture_method": "Chromium via Playwright. DOM screenshots of server settings on the isolated training instance; the importer list is filtered to enabled modules. Modules were temporarily restricted to the training organization.",
+  "viewport": {
+    "width": 1440,
+    "height": 1130,
+    "scale": 1
+  },
+  "screenshots": [
+    {
+      "file": "geolocation/figures/misp3-geo-import-service.png",
+      "route": "/servers/serverSettings/import",
+      "description": "Import family switch, module service base URL and port.",
+      "captured_at": "2026-12-02T06:22:38.006181+00:00",
+      "image_size": {
+        "width": 1128,
+        "height": 243
+      },
+      "sha256": "c7b6027fe59f0f1226d825d0fae0e8f06be2e856d939d310783016aceb24f870"
+    },
+    {
+      "file": "geolocation/figures/misp3-geo-import-handlers.png",
+      "route": "/servers/serverSettings/import",
+      "description": "Only enabled filter showing the four geographic importers.",
+      "captured_at": "2026-12-02T06:22:38.808744+00:00",
+      "image_size": {
+        "width": 713,
+        "height": 253
+      },
+      "sha256": "fa8a5e19d86fba262c289540236445d1587ae92ffc5d3e972fac949d9a43641b"
+    },
+    {
+      "file": "geolocation/figures/misp3-geo-map-settings.png",
+      "route": "/servers/serverSettings/geolocation",
+      "description": "Geolocation enable switch and tile server base URL.",
+      "captured_at": "2026-12-02T06:22:39.281312+00:00",
+      "image_size": {
+        "width": 1128,
+        "height": 291
+      },
+      "sha256": "027ea8eadcb3c0fff7e578c68f3223315755188b67f82ac06e5f25a7daa3d53c"
+    }
+  ]
+}
