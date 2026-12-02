@@ -1,0 +1,415 @@
+% Based on MISP Training's Beamer template. Screenshots come from the MISP Book.
+\documentclass{misp-book-slides}
+\usetheme[numbering=progressbar]{misp}
+\usepackage{array}
+
+\setbeamerfont{footnote}{size=\scriptsize}
+\setbeamertemplate{footnote}{\noindent\raggedright\insertfootnotetext\par}
+\newcommand{\sourcefootnote}[1]{\footnotetext[0]{#1}}
+\newcommand{\boardlink}[2]{\href{https://www.circl.lu/doc/misp/dashboards/\##1}{#2}}
+\newcommand{\boardscreen}[2][]{%
+    \includegraphics[width=\linewidth,height=.60\textheight,keepaspectratio,#1]{../../dashboards/figures/misp3-#2.png}%
+}
+
+\ifdefined\MISPTrainerNotes
+    \usepackage{pgfpages}
+    \setbeameroption{show notes on second screen=right}
+\fi
+
+\title{Dashboards}
+\subtitle{MISP 3.0 series -- Build and explore a personal review board}
+\author{MISP Book Training Companion}
+\institute{MISP Project \\ \url{https://www.misp-project.org/}}
+\date{}
+
+\begin{document}
+
+\begin{frame}[t,plain]
+    \titlepage
+    \sourcefootnote{\hypersetup{urlcolor=mispCyan}\href{https://www.circl.lu/doc/misp/dashboards/}{Dashboards in the MISP Book}}
+    \note{\textbf{Opening (1 minute).}
+        Allow 50--55 minutes. Use a regular MISP account and the events it can already see. Presenters can use the screenshots for the entire session.
+        The screenshots show the built-in dashboard on MISP 3.0.0 Overmind, with fictional intelligence.
+        Ask what learners check repeatedly when they open MISP.}
+\end{frame}
+
+\begin{frame}{Give your dashboard a job}
+    \begin{block}{Review incoming events}
+        Keep a short stream of visible events and open one to check its evidence.
+    \end{block}
+    \begin{block}{Catch up on colleagues' work}
+        Put recent notes, opinions, and event reports next to the queue.
+    \end{block}
+    \begin{block}{Understand activity}
+        Read the question behind each total or chart. Follow the source before acting.
+    \end{block}
+    \sourcefootnote{\boardlink{dashboard-first-board}{Build a useful first dashboard}}
+    \note{\textbf{Decide before choosing widgets (2 minutes).}
+        Ask each learner for one question and one follow-up they regularly perform.
+        The tiles draw different scopes of data. Personalizing the board changes how the reader gets to that evidence.
+        This course uses the dashboard built into MISP. The book links to the separately deployed misp-dashboard integration.}
+\end{frame}
+
+\begin{frame}{Open your personal dashboard}
+    \centering
+    \boardscreen[trim={10bp 787bp 10bp 3bp},clip,height=.63\textheight]{overview}
+    \par\medskip\raggedright
+    Open \textbf{Data points \(\rightarrow\) Dashboard}.
+    MISP uses your saved layout, an accessible default template, or an empty board, in that order.
+    \sourcefootnote{\boardlink{dashboard-first-board}{Opening the dashboard and original capture}}
+    \note{\textbf{Find the workspace (2 minutes).}
+        Point to the dashboard heading, shared chips, refresh control, Edit layout, and More actions.
+        Show that learners may start with different boards. Even a deliberately saved empty layout counts as a personal choice.
+        A role determines which widgets and records a reader can use. The main exercise uses the ordinary reader's Event Card Stream.}
+\end{frame}
+
+\begin{frame}{Start a trial without changing event data}
+    \begin{enumerate}
+        \item Open the board under your account.
+        \item If you plan to keep changes, copy \textbf{More actions \(\rightarrow\) Export configuration} to a file.
+        \item Choose \textbf{Edit layout}. Configure temporary tiles in the Add form, then use layout controls in the grid.
+        \item Choose \textbf{Discard} to finish the trial, or \textbf{Save changes} to keep the new layout.
+    \end{enumerate}
+    \sourcefootnote{\boardlink{dashboard-personal-exercise}{Personal exercise} \enspace\textbullet\enspace
+        \boardlink{dashboard-templates}{Export a baseline}}
+    \note{\textbf{Set up the trial (2 minutes).}
+        No event creation, tags, publishing, external integration, or administrative role is needed for the two-stream exercise.
+        A board can be used even if you have no accessible events. The next steps still teach gallery search, configuration, layout, and recovery.
+        Explain the distinction between staging a new tile and saving settings on an existing tile.}
+\end{frame}
+
+\begin{frame}{Find Event Card Stream in the widget gallery}
+    \centering
+    \boardscreen[trim={0 119bp 0 0},clip,height=.64\textheight]{training-gallery-search}
+    \par\medskip\raggedright
+    Choose \textbf{Edit layout \(\rightarrow\) Add widget}. Search for \textbf{Event Card Stream}, read its description, and select it.
+    \sourcefootnote{\boardlink{dashboard-editing}{Gallery search and widget choices}}
+    \note{\textbf{Gallery search (2 minutes).}
+        The catalogue groups widgets by purpose, and installation and role determine the available choices.
+        Point out that the thumbnails illustrate renderers. Outcomes come from the later live preview.
+        Event Stream presents comparable event information in a table. Use it if it better suits the board.}
+\end{frame}
+
+\begin{frame}{Preview the first stream with your own accessible events}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{.43\textwidth}
+            \centering
+            \boardscreen[trim={8bp 61bp 472bp 584bp},clip,height=.62\textheight]{training-event-card-config}
+        \end{column}
+        \begin{column}{.53\textwidth}
+            \centering
+            \boardscreen[trim={360bp 718bp 10bp 51bp},clip,height=.62\textheight]{training-event-card-config}
+        \end{column}
+    \end{columns}
+    \medskip
+    Set \textbf{limit} to 3, leave \textbf{tags} blank and \textbf{published} off, and give the tile a name.
+    In this Add form, use \textbf{Advanced} with the key \texttt{alias}. Check the preview and choose \textbf{Save}.
+    \sourcefootnote{\boardlink{dashboard-personal-exercise}{First stream and original capture}}
+    \note{\textbf{Configure the first tile (3 minutes).}
+        Use Training - recent visible events as the alias value. The checked Add form takes it in Advanced. Existing tiles expose an alias field in Configure.
+        A small result limit makes it easier to follow the sources.
+        The preview queries the widget with the settings on screen. Visible results depend on account access and the widget's selection.
+        The Save button stages this new tile in the editing grid. The layout has its own Save changes button.}
+\end{frame}
+
+\begin{frame}{Add the same widget again and test one difference}
+    \centering
+    \boardscreen[trim={8bp 31bp 528bp 62bp},clip,height=.63\textheight]{training-two-streams}
+    \par\medskip\raggedright
+    Add another \textbf{Event Card Stream} as \emph{Training - published only}. Keep the same limit and turn \textbf{published} on.
+    Compare the event links in both tiles.
+    \sourcefootnote{\boardlink{dashboard-personal-exercise}{Two-stream exercise and original capture}}
+    \note{\textbf{Compare publication scopes (3 minutes).}
+        Off includes both published and unpublished events the reader may access. On requests only published records.
+        The training account saw three private synthetic events in the first tile and no published matches in the second.
+        On another board both might show the same latest events, or both may be empty. Check the underlying list and access before interpreting an empty tile.}
+\end{frame}
+
+\begin{frame}{Open a result and verify the source}
+    \begin{enumerate}
+        \item Select an event number on a card, or follow a recent note or event report.
+        \item Check the event's creator, publication state, and distribution.
+        \item Read values, comments, and analysis in context. Record the next step from the evidence you found.
+    \end{enumerate}
+    \par\medskip
+    If a tile is empty, check the event list or search using the same account.
+    \sourcefootnote{\boardlink{dashboard-first-board}{Review queue and source links} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/searching-filtering/}{Searching and Filtering Intelligence}}
+    \note{\textbf{Drill down (2 minutes).}
+        Ask learners which record they would inspect first and why.
+        In the workshop use event links for reading and return to the dashboard. Finish the trial or open links in another tab to retain staged edits.
+        Some widgets scan a limited recent candidate set. Use the event or value search for a wider investigation.}
+\end{frame}
+
+\begin{frame}{Arrange the board and decide whether to keep it}
+    \centering
+    \boardscreen[trim={0 44bp 0 0},clip,height=.62\textheight]{edit-layout}
+    \par\medskip\raggedright
+    Drag by a tile's heading and resize with its grid handle. Use the remove control on an unwanted tile.
+    Choose \textbf{Save changes} or \textbf{Discard}.
+    \sourcefootnote{\boardlink{dashboard-editing}{Layout editing and original capture}}
+    \note{\textbf{Arrange and reload (2 minutes).}
+        Make the most actionable widget easiest to see. Put notes or reports next to the queue if they are useful to the same decision.
+        Remove a draft tile and explain that it removes that placement on this board.
+        A saved layout persists after reload. Discard can ask for confirmation, and returns to the layout at the start of editing.}
+\end{frame}
+
+\begin{frame}{Know which Save button you used}
+    \renewcommand{\arraystretch}{1.45}
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.7cm} >{\raggedright\arraybackslash}p{8.3cm}@{}}
+        \textbf{Action} & \textbf{Effect} \\ \hline
+        Save on a new widget form & Places the configured tile in the editing grid. \\
+        Save changes in the layout toolbar & Keeps staged additions, removals, and positions. \\
+        Save on an existing saved tile & Can persist the tile's settings separately from layout edits. \\
+        Apply a shared filter & Saves that setting on compatible saved tiles. \\
+        Discard & Restores the staged layout. Restore saved settings through Configure or a baseline import. \\
+    \end{tabular}
+    \sourcefootnote{\boardlink{dashboard-editing}{Layout versus widget settings}}
+    \note{\textbf{Persistence (2 minutes).}
+        Ask whether a saved alias on a pre-existing tile survives after discarding a move. It can, because those saves are separate.
+        For the temporary trial, configure new tiles only in the Add form. Once placed, use drag, resize, or remove. Keep Configure saves and shared-filter changes for a saved test board.
+        A user can deliberately save an empty board. Revisit personal versus template scope if the board looks different on another account.}
+\end{frame}
+
+\begin{frame}{Narrow a recurring review queue by tag}
+    \begin{block}{The book's fictional events}
+        The sign-in and attachment reviews carry \texttt{review:new}.
+        The infrastructure follow-up carries \texttt{review:triaged}.
+    \end{block}
+    \begin{block}{Set up the stream}
+        Use \textbf{Event Card Stream}, set \texttt{tags} to \texttt{review:new}, keep \texttt{published} off, and set \texttt{limit} to 3.
+    \end{block}
+    \begin{block}{Check the result}
+        The captured exercise shows two accessible cards. On your instance, try a tag already used on events you can read.
+    \end{block}
+    \sourcefootnote{\boardlink{dashboard-first-board}{Reproducible review queue}}
+    \note{\textbf{Repeat with a team tag (2 minutes).}
+        Explain that the tags describe the exercise team's workflow. Ask learners which existing tag would make a useful queue on their instance.
+        Use the single known tag in the demo. Check publication and the event's own tags if it fails to appear.
+        Add Recent Analyst Data and Recent Event Reports where they will support follow-up.}
+\end{frame}
+
+\begin{frame}{Compare a queue, a tag count, and activity totals}
+    \centering
+    \boardscreen[trim={15bp 415bp 10bp 116bp},clip,height=.63\textheight]{overview}
+    \par\medskip\raggedright
+    The queue shows two events tagged \texttt{review:new}. Trending Tags counts the review label names. New data shows broader recent instance activity.
+    \sourcefootnote{\boardlink{dashboard-first-board}{Five-widget board and original capture}}
+    \note{\textbf{Explain apparently different numbers (2 minutes).}
+        In the original board, New data reports 29 events, the queue shows two private review events, and the tag bars count two new and one triaged tag use.
+        Attribute and organization metrics can have their own scope. Ask which unit and time anchor each number represents.
+        Put Recent Analyst Data and Recent Event Reports below the queue. Read the underlying sources before taking a summary as confirmation.}
+\end{frame}
+
+\begin{frame}{Put recent notes and reports next to the queue}
+    \centering
+    \boardscreen[trim={20bp 135bp 20bp 744bp},clip,height=.60\textheight]{overview}
+    \par\medskip\raggedright
+    Add \textbf{Recent Analyst Data} and \textbf{Recent Event Reports} where they support the same review. Follow the links to inspect the full note, opinion, or report.
+    \sourcefootnote{\boardlink{dashboard-widget-reference}{Review and investigation widgets} \enspace\textbullet\enspace
+        \boardlink{dashboard-first-board}{Original dashboard capture}}
+    \note{\textbf{Catch up on a colleague's work (2 minutes).}
+        Ask who made the assessment, what it refers to, and whether it is still current enough for this decision.
+        A short recent-items list is a starting point for the source work. Read the underlying event report or analyst contribution before repeating its findings.}
+\end{frame}
+
+\begin{frame}{Configure a tag chart for the labels you care about}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{.43\textwidth}
+            \raggedleft
+            \boardscreen[trim={5bp 409bp 465bp 185bp},clip,height=.63\textheight]{configure}
+        \end{column}
+        \begin{column}{.54\textwidth}
+            \centering
+            \boardscreen[trim={947bp 405bp 16bp 392bp},clip,height=.63\textheight]{overview}
+        \end{column}
+    \end{columns}
+    \medskip
+    Open \textbf{Configure} on \textbf{Trending Tags}. Enter \texttt{14d} for 14 days, include \texttt{review:}, and set \textbf{threshold} to 5.
+    Check the bars in the preview.
+    \sourcefootnote{\boardlink{dashboard-editing}{Typed configuration and original capture}}
+    \note{\textbf{Experiment with a chart (2 minutes).}
+        Here threshold caps the displayed tags. Include and Exclude match names to count. The time-series switch changes the presentation.
+        Ask the group to try a shorter period in the preview and explain the result before saving.
+        Advanced settings are widget-specific. Use the displayed help and try supported keys on a test board.}
+\end{frame}
+
+\begin{frame}{Read which widgets a shared filter will affect}
+    \centering
+    \boardscreen[trim={6bp 103bp 397bp 0},clip,height=.59\textheight]{shared-filter}
+    \par\medskip\raggedright
+    Open the \textbf{Time window} chip. \textbf{Apply to 4 widgets} saves the value on the four compatible tiles in this example.
+    Read the number before applying or clearing.
+    \sourcefootnote{\boardlink{dashboard-filters}{Shared time window and original capture}}
+    \note{\textbf{Shared settings (2 minutes).}
+        The shared time window applies to New data, Trending Tags, Recent Analyst Data, and Recent Event Reports in the captured board.
+        The Event Card Stream has no time-window field here. Its own tags text field is separate from the shared Tag filter chip.
+        Apply overwrites the supported setting. Clear removes the explicit setting and lets each tile use its own default. A mixed summary means the tiles disagree.}
+\end{frame}
+
+\begin{frame}{Try a filter and check its actual scope}
+    \begin{enumerate}
+        \item On a saved test board, open the chip and record its current value and affected-widget count.
+        \item Change a shared time window from 14 to 7 days, then inspect one compatible chart and the event queue.
+        \item Restore the original values using the widget settings or your baseline. If the original settings were all explicit and equal, apply that value again.
+    \end{enumerate}
+    \sourcefootnote{\boardlink{dashboard-filters}{Filter targets and default settings}}
+    \note{\textbf{Explore one shared change (2 minutes).}
+        Keep this step separate from the no-save trial. If your starting board has mixed values, reapplying one number cannot reconstruct all the previous settings.
+        Other chips appear where supported, including distribution, threat, analysis, organisation, sharing group and galaxy cluster.
+        For organisations, check creator versus sharing-group membership matching. Filters narrow available records and respect account access.}
+\end{frame}
+
+\begin{frame}{Read freshness and manage automatic requests}
+    \begin{block}{Refresh a tile}
+        Use its refresh control to request results again. Read the time indicator and verify important evidence at the source.
+    \end{block}
+    \begin{block}{Pause the scheduler}
+        Use the toolbar's pause/resume control for scheduled refresh. A hidden browser tab pauses scheduler requests too.
+    \end{block}
+    \begin{block}{Check the cache}
+        Trending Tags can reuse a one-hour server-side cached payload in the captured version. Verify a recent change in its source records.
+    \end{block}
+    \sourcefootnote{\boardlink{dashboard-refresh}{Refresh, caching, and monitor exceptions}}
+    \note{\textbf{Freshness (2 minutes).}
+        Explain the per-tile \texttt{refresh\_delay} in seconds where supported. Blank uses the widget default and zero disables automatic refresh.
+        Pause acts on the board scheduler. CPU and memory monitors poll independently. Jobs and ingestion are managed elsewhere.
+        Avoid repeatedly refreshing expensive or external widgets to force their caches.}
+\end{frame}
+
+\begin{frame}{Use the board in your preferred appearance}
+    \centering
+    \boardscreen[trim={18bp 342bp 12bp 42bp},clip,height=.65\textheight]{dark}
+    \par\medskip\raggedright
+    In Overmind, choose \textbf{Dark mode} from the navbar. The dashboard follows the interface theme.
+    Use explicit labels so your board is easy to scan in either theme.
+    \sourcefootnote{\boardlink{dashboard-refresh}{Light and dark appearance and original capture}}
+    \note{\textbf{Appearance (1 minute).}
+        Point out the matching controls in the dark capture.
+        An interface without the navbar theme switch can offer a dashboard-only appearance control.
+        Check legibility and handling restrictions before using screenshots in reports.}
+\end{frame}
+
+\begin{frame}{Back up the layout and restore it from JSON}
+    \begin{columns}[c,onlytextwidth]
+        \begin{column}{.54\textwidth}
+            \begin{enumerate}
+                \item Save the board, then open \textbf{More actions \(\rightarrow\) Export configuration}.
+                \item Keep the JSON in a baseline file. Review aliases, URLs and filters before sharing.
+                \item Under \textbf{Import configuration}, paste the baseline and choose \textbf{Load configuration} to replace the personal layout.
+            \end{enumerate}
+        \end{column}
+        \begin{column}{.44\textwidth}
+            \centering
+            \boardscreen[trim={10bp 10bp 10bp 537bp},clip,height=.70\textheight]{export-config}
+        \end{column}
+    \end{columns}
+    \sourcefootnote{\boardlink{dashboard-templates}{Export, restore and original capture}}
+    \note{\textbf{Configuration round trip (2 minutes).}
+        A configuration export stores the widget list, positions and settings. It can reveal internal URLs, identifiers or naming even though it carries layout rather than result rows.
+        Import replaces what you see as your saved personal layout. Export the current board first. Compare the rebuilt tiles and available data in the destination account.
+        Teach learners to copy native JSON rather than reconstructing positions by hand.}
+\end{frame}
+
+\begin{frame}{Choose between exporting a layout and exporting data}
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.45cm} >{\raggedright\arraybackslash}p{8.6cm}@{}}
+        \textbf{Goal} & \textbf{Control} \\ \hline
+        Reuse your dashboard & \textbf{More actions \(\rightarrow\) Export configuration}. Copy the saved widget settings and layout as JSON. \\
+        Inspect data behind a tile & \textbf{Export raw data} in that tile. Choose JSON for the returned structure or CSV for flattened rows. \\
+        Give colleagues a starting point & \textbf{Save as template}. Check who may select it and which settings it exposes. \\
+    \end{tabular}
+    \par\medskip
+    Apply your organisation's handling rules to anything you share.
+    \sourcefootnote{\boardlink{dashboard-templates}{Layout configuration and result exports}}
+    \note{\textbf{Choose the right export (2 minutes).}
+        Ask which option can reproduce a layout and which is appropriate for checking a widget's results.
+        A widget export follows that handler's result and shape. A flattened CSV can lose the nesting found in JSON.
+        Review the content and the audience before sharing either kind of export.}
+\end{frame}
+
+\begin{frame}{Browse a template before applying it}
+    \centering
+    \boardscreen[trim={19bp 453bp 717bp 200bp},clip,height=.64\textheight]{templates}
+    \par\medskip\raggedright
+    Open \textbf{More actions \(\rightarrow\) Browse templates}. Read the preview and audience, export your current board, then apply the template if it fits.
+    \sourcefootnote{\boardlink{dashboard-templates}{Template gallery and original capture}}
+    \note{\textbf{Templates (2 minutes).}
+        Applying a template replaces the saved personal board. Check available widgets, filters, and results after applying it.
+        An owner can save and manage an organisation-restricted template. Site administrators can manage broader restrictions and choose defaults.
+        A template is a starting point. Changes to a template call for reviewing and reapplying it where appropriate.}
+\end{frame}
+
+\begin{frame}{Pick a starting board for the way you work}
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{9.6cm}@{}}
+        \textbf{Question} & \textbf{Try} \\ \hline
+        What should I review? & Event Card Stream and Recent Analyst Data. Follow the event or assessment. \\
+        What labels need a closer look? & Trending Tags, Trending Attribute values, or ATT\&CK heatmap. Check source scope and tagging coverage. \\
+        Who contributes and how often? & New data, Org Events, and contributor widgets. Compare metric definitions before drawing conclusions. \\
+        Is the instance healthy? & Ask the operator to check MISP Workers, Health, and the cache and resource views as appropriate. \\
+    \end{tabular}
+    \sourcefootnote{\boardlink{dashboard-widget-reference}{Widget reference by purpose}}
+    \note{\textbf{Choose a second use case (2 minutes).}
+        Ask each learner to pick two available widgets that answer related questions.
+        Frequency counts, tag trends and contributor totals need source context. Map interpretations differ by widget, including organization metadata, geolocated attributes and tagged threat-actor context.
+        Some widgets require additional integrations, even if they appear in the gallery.}
+\end{frame}
+
+\begin{frame}{Recognize an operator's board and its prerequisites}
+    \centering
+    \boardscreen[trim={0 49bp 0 56bp},clip,height=.63\textheight]{operations}
+    \par\medskip\raggedright
+    An administrator can combine workers, cache age and resource tiles. Ask the operator to interpret warnings in the relevant diagnostics.
+    \sourcefootnote{\boardlink{dashboard-widget-reference}{Operational widgets and original capture}}
+    \note{\textbf{Role differences (1 minute).}
+        The point of this example is to recognize different role scope and prerequisites.
+        Worker, cache, health, and login data can require administrator access and compatible configuration. The screenshot's zero workers is an actual lab warning.
+        Refreshing a configured sync test can make network requests. Keep operational tests outside the ordinary reader exercise.}
+\end{frame}
+
+\begin{frame}{Troubleshoot a result you did not expect}
+    \renewcommand{\arraystretch}{1.42}
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.25cm} >{\raggedright\arraybackslash}p{8.8cm}@{}}
+        \textbf{Symptom} & \textbf{First check} \\ \hline
+        Widget is missing & Your role, installed widgets and instance prerequisites. \\
+        Tile is empty & Time, publication, tags and event visibility in the underlying list. \\
+        Filter affects a few tiles & The compatible count and each tile's settings. \\
+        Counts disagree & Data scope, time anchor, metric, limit and cache age. \\
+        Layout behaved differently after import & Available widgets, local identifiers, role and settings. \\
+    \end{tabular}
+    \sourcefootnote{\boardlink{dashboard-troubleshooting}{Dashboard troubleshooting checklist}}
+    \note{\textbf{Diagnose one discrepancy (2 minutes).}
+        Have learners pick the first check they would make if a published-only tile is empty.
+        Different instances can expose different results for the same configuration. If needed, compare with the event list on that same account.
+        If a structural edit was discarded and a widget setting survives, explain which save happened and how to recover the prior setting.}
+\end{frame}
+
+\begin{frame}{Practice a dashboard you can take back to your team}
+    \begin{enumerate}
+        \item Name one decision your board should support.
+        \item Add a test tile, preview it, then change one setting. Explain the effect using the source records.
+        \item Move or resize it and decide whether to discard the trial or save your layout.
+        \item Pick a second widget that would help with the same decision and explain its scope.
+    \end{enumerate}
+    \sourcefootnote{\boardlink{dashboard-personal-exercise}{Practice with existing records} \enspace\textbullet\enspace
+        \boardlink{dashboard-widget-reference}{Choose a different widget}}
+    \note{\textbf{Practice and debrief (5 minutes).}
+        Work individually or in pairs. A minimal answer could pair a review queue with reports and cite which event the learner would inspect first.
+        If there are no events, use the rendered screenshots to predict the result or compare the typed settings and layout using the empty board.
+        Ask learners to show the action that would preserve the personal layout, and the action that would drop the staged test.}
+\end{frame}
+
+\begin{frame}{References for the trainer and learners}
+    \begin{itemize}
+        \item \href{https://www.circl.lu/doc/misp/dashboards/}{Dashboards} for the exercises, widget catalogue, and original screenshots.
+        \item \boardlink{dashboard-filters}{Shared filters} to confirm compatible tiles and supported settings.
+        \item \href{https://www.circl.lu/doc/misp/searching-filtering/}{Searching and Filtering Intelligence} for investigating the underlying data.
+        \item \boardlink{dashboard-development}{Custom dashboard widgets} for developers extending the gallery.
+    \end{itemize}
+    \note{\textbf{Close (1 minute).}
+        Ask each learner to name the widget they would use again and the next action it supports.
+        Point out the book's examples and the source footnotes for a repeatable demonstration.}
+\end{frame}
+
+\end{document}

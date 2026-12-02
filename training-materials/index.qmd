@@ -46,6 +46,13 @@ Familiarity with Value Intelligence helps.
 
 [Analyst Profiles slides (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/analyst-profiles/misp-analyst-profiles.pdf) · [Analyst Profiles trainer edition (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/analyst-profiles/misp-analyst-profiles-trainer.pdf) · [Analyst Profiles chapter](../analyst-profiles/index.qmd)
 
+## Dashboards {#training-dashboards}
+
+**50–55 minutes.** Build a personal review board with the events your account can already see. Compare two widget settings, try shared filters, and practice backing up and restoring a layout.
+Present from the screenshots or use a regular MISP account for the hands-on exercise.
+
+[Dashboards slides (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/dashboards/misp-dashboards.pdf) · [Dashboards trainer edition (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/dashboards/misp-dashboards-trainer.pdf) · [Dashboards chapter](../dashboards/index.qmd)
+
 ## Representing Geolocation and Movement {#training-geolocation}
 
 **50–55 minutes.** Enable geographic import modules and map display, then use the public Morning Walk fixture to review a GPX import, compare point and track maps, and verify an export.
