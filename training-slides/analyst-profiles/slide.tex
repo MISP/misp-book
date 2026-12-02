@@ -88,6 +88,23 @@
         A profile marked overridden for this reader can still be active for others.}
 \end{frame}
 
+\begin{frame}{Start with the profiles MISP ships}
+    \begin{block}{Use default for general analysis}
+        It weighs independent reporting, sightings, warninglist evidence, and recency. A single-source cap limits the strength band when corroboration is thin.
+    \end{block}
+    \begin{block}{Try a shipped preset for a focused workflow}
+        SOC Triage uses a shorter URL review lifetime. Incident Response \& Investigation uses a longer one for file hashes.
+    \end{block}
+    \begin{block}{Keep the shipped profile when it fits}
+        Fork when you have a specific policy change to test. Compare it on representative values before adopting it.
+    \end{block}
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/analyst-profiles/}{Shipped profiles in the MISP Book} \enspace\textbullet\enspace
+        \profilelink{profiles-team-workflows}{Examples by workflow}}
+    \note{\textbf{Use the shipped settings (1 minute).}
+        Tell learners they can use the shipped profiles as they are. Ask them to inspect the effective profile and try one familiar value before considering a change.
+        Selecting a shipped profile keeps following its updates. The later fork demonstrates the editing and comparison tools for a specific local need.}
+\end{frame}
+
 \begin{frame}{Try a shipped profile for your account}
     \centering
     \profilescreen[height=.62\textheight]{select-confirm}
@@ -223,6 +240,7 @@
         \href{https://www.circl.lu/doc/misp/value-intelligence/\#value-intelligence-exercise}{Events, sightings and fixture setup}}
     \note{\textbf{Baseline (2 minutes).}
         Use the chapter's setup if teaching live, including the exercise observations and the dated false-positive report. Otherwise read the screenshots.
+        The shipped default already gives a useful reading here. The next edits demonstrate how to test a hypothetical local policy.
         Ask why three records from one organisation give one reporting organisation and what the quoted control represents.
         The screenshots are dated November 8, 2026. A live check can differ with the clock, visibility, configuration, or data.}
 \end{frame}
@@ -377,7 +395,7 @@
     \renewcommand{\arraystretch}{1.37}
     \begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.6cm} >{\raggedright\arraybackslash}p{7.7cm}@{}}
         \textbf{Starting profile} & \textbf{Question to test with your team} \\ \hline
-        default & How does the baseline read this evidence? \\
+        default & How does the shipped general-purpose profile read this evidence? \\
         SOC Triage & Should we ask for a fresh observation before escalation? \\
         Incident Response \& Investigation & Which older evidence is still useful in this case? \\
         Fraud \& Abuse & Should we investigate reuse before requesting a block? \\
