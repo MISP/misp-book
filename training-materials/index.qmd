@@ -38,6 +38,14 @@ Practice reading timelines and assessments, reviewing enrichment, and writing a 
 
 [Value Intelligence slides (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/value-intelligence/misp-value-intelligence.pdf) · [Value Intelligence trainer edition (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/value-intelligence/misp-value-intelligence-trainer.pdf) · [Value Intelligence chapter](../value-intelligence/index.qmd)
 
+## Analyst Profiles {#training-analyst-profiles}
+
+**70–75 minutes.** Find the profile in force, work through its assessment, enrichment and display settings, and compare a personal draft against the evidence in a fictional case.
+Practice reading stance, signal strength, and relevance, then plan a small pilot for a SOC, CSIRT, or another team.
+Familiarity with Value Intelligence helps.
+
+[Analyst Profiles slides (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/analyst-profiles/misp-analyst-profiles.pdf) · [Analyst Profiles trainer edition (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/analyst-profiles/misp-analyst-profiles-trainer.pdf) · [Analyst Profiles chapter](../analyst-profiles/index.qmd)
+
 ## Representing Geolocation and Movement {#training-geolocation}
 
 **50–55 minutes.** Enable geographic import modules and map display, then use the public Morning Walk fixture to review a GPX import, compare point and track maps, and verify an export.
