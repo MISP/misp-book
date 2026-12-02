@@ -1,0 +1,14 @@
+title: RWC-031 Training Ransom Note Filename Created
+id: 62ae74bd-d717-4feb-951b-f6a2a461f8b4
+status: experimental
+description: Flags the synthetic note name used in the MISP ransomware exercise.
+logsource:
+    product: windows
+    category: file_event
+detection:
+    selection:
+        TargetFilename|endswith: '\RWC-031-READ-ME.txt'
+    condition: selection
+falsepositives:
+    - The authorized training exercise or a copy of the training file
+level: low

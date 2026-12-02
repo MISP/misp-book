@@ -1,0 +1,79 @@
+{
+  "misp_version": "3.0.0 Overmind",
+  "misp_branch": "3.0_wip",
+  "misp_commit": "99ebee729702c560528f9788953719bda68aa1c1",
+  "misp_modules_commit": "df1c6596d6af3193d5e8ef92b8ffea5ab7d9be16",
+  "pymisp_version": "2.5.34.4",
+  "capture_method": "Chromium with Playwright, light theme, 1440 × 1130 viewport, device scale factor 1, site administrator on an isolated MISP instance. Authored evidence and detection events were saved through the MISP API as unpublished and organisation-only. Figures are crops of the native event UI or the enrichment modal.",
+  "provider_fixture": "An isolated module service ran the pinned RansomLook handlers with a synthetic HTTP transport. Neither RansomLook, a leak site, nor a blockchain was queried. The wallet used an example testnet-format address and authored activity.",
+  "runtime_checks": [
+    "All four RansomLook modules appeared in the picker. Search and typed BTC wallet enrichments were previewed and discarded.",
+    "Native Sigma and YARA downloads each contained one stored rule or rule collection, a manifest and no generated rules. The exported rule contents matched the examples.",
+    "Sixteen upstream RansomLook tests passed. YARA matched the supplied note and rejected two controls. The Sigma rule parsed and its filename predicate passed positive and negative controls."
+  ],
+  "screenshots": [
+    {
+      "file": "figures/misp3-case-evidence.png",
+      "view": "Attributes tab with four synthetic case selectors",
+      "pixels": [
+        1440,
+        529
+      ],
+      "sha256": "3c8a728da822e877292a4cc6537a67b968c7218e622e7eb14fa926facf9fda8a"
+    },
+    {
+      "file": "figures/misp3-note-file.png",
+      "view": "Expanded file object with exact name, SHA-256, MIME type and size of the inert note",
+      "pixels": [
+        1440,
+        627
+      ],
+      "sha256": "716363df25570719886cb445e14a1aaa54de27cdf65c10a3bf2ab1e926f17dc7"
+    },
+    {
+      "file": "figures/misp3-ransomlook-picker.png",
+      "view": "Four enabled RansomLook modules in the single-attribute enrichment picker",
+      "pixels": [
+        1140,
+        504
+      ],
+      "sha256": "f1f231bbcccbe33944a2656a3f3ce4bde54622ae8d07cba20aa7ef6d8e74666d"
+    },
+    {
+      "file": "figures/misp3-ransomlook-review.png",
+      "view": "Search enrichment preview with synthetic ransomware-group-post, breach and ransom-note objects",
+      "pixels": [
+        1140,
+        920
+      ],
+      "sha256": "c1001879cda531efcaa4bcd8b704752116f2bcd237a26dd357918a388425dde8"
+    },
+    {
+      "file": "figures/misp3-wallet-review.png",
+      "view": "Wallet enrichment preview with a synthetic coin-address object",
+      "pixels": [
+        1140,
+        814
+      ],
+      "sha256": "452b53ea818c69212c490dee8a01a9ce61c4b0e6fa1bc9cf30850cd1bc004c19"
+    },
+    {
+      "file": "figures/misp3-detection-draft.png",
+      "view": "Dedicated unpublished event with stored Sigma and YARA rules",
+      "pixels": [
+        1440,
+        494
+      ],
+      "sha256": "bd62a8e2aa47b1edb2882ad0f917d52cd7babafd07f4cce2bed1607620c91e06"
+    },
+    {
+      "file": "figures/misp3-rule-export-options.png",
+      "view": "Sigma Export and Yara Export rows in the event download dialog",
+      "pixels": [
+        442,
+        98
+      ],
+      "sha256": "3034e804fd408da376e7efb1a59554de72ab6de75adae7fca667d50ffacfb18f"
+    }
+  ]
+}

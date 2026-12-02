@@ -1,0 +1,162 @@
+---
+title: "Handling a Ransomware Case"
+format:
+  html:
+    lightbox: true
+resources:
+  - examples/RWC-031-READ-ME.txt
+  - examples/rwc031-note-marker.yar
+  - examples/rwc031-note-created.yml
+---
+
+Use MISP to connect the things responders observed, the claims they still need to verify, and the detections and countermeasures partners can act on. Keep original evidence in the incident evidence store and use the case event to index the material, explain your conclusions, and prepare a reviewed release.
+
+In **RWC-031**, the fictional organisation **Quarry Fabrication** finds file changes and a ransom note on a Windows endpoint. A monitoring source later reports a post attributed to the fictional **Example Granite** group. The impact, identity of the operator, extent of any data exposure and meaning of a listed payment address are separate questions.
+
+::: {.callout-note}
+The exercises use fictional names, reserved domains, and an inert training ransom note. The screenshots show isolated MISP 3.0 Overmind on [`3.0_wip` commit `99ebee729`](https://github.com/MISP/MISP/commit/99ebee729702c560528f9788953719bda68aa1c1). The RansomLook previews run the [pinned misp-modules handlers](https://github.com/MISP/misp-modules/tree/df1c6596d6af3193d5e8ef92b8ffea5ab7d9be16/misp_modules/modules/expansion) against synthetic provider responses. The exercise makes no live RansomLook, leak-site, or blockchain query.
+
+::: {.content-visible when-format="html" unless-format="epub"}
+Download the [training ransom note](examples/RWC-031-READ-ME.txt){download="RWC-031-READ-ME.txt"}, the [YARA rule](examples/rwc031-note-marker.yar){download="rwc031-note-marker.yar"}, and the [Sigma rule](examples/rwc031-note-created.yml){download="rwc031-note-created.yml"}. Select a figure to enlarge it.
+:::
+
+::: {.content-hidden when-format="html" unless-format="epub"}
+Get the [note and rules from the book repository](https://github.com/MISP/misp-book/tree/main/ransomware/examples).
+:::
+:::
+
+<!-- Screenshot checks and fixture provenance: screenshots.json -->
+
+## Open the case and collect defensible evidence {#ransomware-intake}
+
+Create an event such as **RWC-031 | Suspected ransomware at Quarry Fabrication**. Set **Your organisation only**, **Ongoing**, and leave the event unpublished while investigating. Use an Event Report to record the incident owner, a UTC cutoff, the affected asset scope, evidence references, actions already taken, and the next questions. Use [the DFIR chapter](../dfir/index.qmd) for evidence import and timeline workflows.
+
+| UTC on 24 November 2026 | Evidence label | What the fictional record supports |
+|---|---|---|
+| 08:42 | E1, endpoint file event | A file named `RWC-031-READ-ME.txt` was created on the affected endpoint. Check creation time, writing process and original path in the retained telemetry. |
+| 08:47 | E2, endpoint and file-system records | Several files were renamed and became unreadable. Preserve representative original and affected file pairs if available. |
+| 09:05 | E3, response log | The response team isolated the endpoint. Record who acted, when, and the scope of isolation. |
+| 11:00 claimed, 11:20 discovery | E4, source listing | The monitored listing claims employee data was taken. Keep the asserted post time and the date the source discovered it separate. |
+| 12:15 | E5, illustrative ledger entry | The scenario describes an output associated with the listed destination. Preserve the chain and output identity. Leave payment purpose and ownership open. |
+
+Record the source timestamp and sensor or collection method with each item. Use first/last seen only for observations you can date. Record when you retrieved a provider result separately from when the provider discovered or published it. Use [the Seen timeline](../dfir/index.qmd#dfir-misp-timeline) to compare dated observations and the Event Report to distinguish facts from hypotheses.
+
+![The case's Attributes tab separates the affected filename, the claimed group label, the practice payment destination, and the name used for the lookup.](figures/misp3-case-evidence.png)
+
+## Collect and analyse a suspected sample {#ransomware-samples}
+
+Acquire a suspected executable through an authorised endpoint quarantine export, forensic image, or approved exchange with a trusted incident partner. Record the acquisition time, source artifact identifier, original name and path, collector, hash, and evidence-store reference. Keep original evidence read-only, hash the collected copy and verify it after transfer. Record each handoff in your evidence system. For this exercise, use only the inert note and record its metadata in a [`file` object](../misp-objects/index.qmd).
+
+| Analysis step | Record in MISP |
+|---|---|
+| Identify the exact artifact | SHA-256, size, file type and incident observation window. Link the file object to an evidence reference. Keep `to_ids` off until the selector has been reviewed for the intended use. |
+| Review static evidence | File format, embedded strings, signer and signature status, or similarity to a known sample. Explain which observation supports any family hypothesis and keep lookalikes in mind. |
+| Compare the analysis with the incident | Preserve the analysis report ID and relevant findings. Compare process, endpoint, and network observations with host telemetry. Identify which observations come from sandbox execution and which came from the affected system. |
+| Control access to sample bytes | Keep originals in the approved evidence store. If policy allows sharing bytes through MISP, use **Attach → Malware sample** to package the file, check distribution on the event and attribute, and confirm the receiving team is authorised to handle it. |
+
+Check whether enrichment is a hash-only lookup, a retrieval or an upload before running it. Hashes can disclose investigative interest and a sample may carry embedded secrets or victim information. Use an approved isolated analysis environment or specialist workflow when execution is necessary. For package handling and verification, see [Add a file or sample](../using-the-system/index.qmd#add-attachment) and [Lookups and submissions](../dfir/index.qmd#dfir-submission).
+
+For the practice file, run the following in the downloaded example directory. Use the digest as the file object's `sha256` value and record the acquisition source as the authored training fixture.
+
+```bash
+sha256sum RWC-031-READ-ME.txt
+```
+
+```text
+b06940c072957944379948a4cb71c4231f6aca472df97f552f7bf3166496f92c
+```
+
+## Preserve ransom notes as primary evidence {#ransomware-notes}
+
+Collect every variant you find in scope. Use the endpoint evidence export or the original saved message so you retain its exact bytes. Capture a rendered view of an on-screen note if the original cannot be acquired. Record whether the note came from a file, desktop banner, email, or an external provider. Preserve the path, timestamps, host or message identifier, size, and SHA-256. Hash the bytes you collected before converting line endings, formatting, or encoding. Keep screenshots, OCR and extracted text as derivatives with their own provenance.
+
+Record a restricted summary using a [`ransom-note` object](https://github.com/MISP/misp-objects/tree/main/objects/ransom-note) when available. Put the title, approved excerpt, format, source and any **claimed** group in the appropriate fields. Link or cite the file object's hash and evidence reference. Use a file object and an Event Report excerpt if the note template is missing, and have an administrator [update object templates](../misp-objects/index.qmd#objects-maintenance) when needed. Preserve original bytes separately so that editing the summary never overwrites the evidence.
+
+![The expanded file object records the training note's exact name, SHA-256, MIME type and size. The comment cites evidence item E1.](figures/misp3-note-file.png)
+
+Extract payment identifiers, contact handles, and source URLs as separate observations only when needed. Record exactly where they appeared and their reported chain or service. Keep tokens, credentials, personal information, and identifying payment instructions in the restricted record. Share redacted excerpts or hashes where those will answer a recipient's question. A repeated note phrase or group label is a lead to compare with local observations, sample analysis and independently sourced reporting.
+
+## Use the RansomLook enrichment modules {#ransomware-ransomlook}
+
+Have a site administrator confirm that the misp-modules service advertises the required modules, then enable them under **Administration → Server Settings & Maintenance → Integrations → Enrichment modules**. Enable and restrict them according to your organisation's rules for sending queries. The checked handlers need no RansomLook API key. They send the selected value to the RansomLook API. Approve the exact selector before querying and use explicit invocation for sensitive cases. Check hover and automation settings if your instance can run enrichment without a manual action. [Configure modules in MISP 3.0](../modules/index.qmd#modules-configuration)
+
+| Module | Use it with | Read the result as |
+|---|---|---|
+| [`ransomlook`](https://github.com/MISP/misp-modules/blob/df1c6596d6af3193d5e8ef92b8ffea5ab7d9be16/misp_modules/modules/expansion/ransomlook.py) | An approved textual selector such as a public victim name or domain. | Search hits can be posts, groups, market profiles, breach metadata, or notes. Compare the exact name and domain and inspect the source before merging a hit with the case. |
+| [`ransomlook_group`](https://github.com/MISP/misp-modules/blob/df1c6596d6af3193d5e8ef92b8ffea5ab7d9be16/misp_modules/modules/expansion/ransomlook_group.py) | A known group name as `text`, `freetext`, or `threat-actor`. | Group, tracked mirror references and associated posts. Treat these as provider-reported links and keep the case attribution separate. |
+| [`ransomlook_actor`](https://github.com/MISP/misp-modules/blob/df1c6596d6af3193d5e8ef92b8ffea5ab7d9be16/misp_modules/modules/expansion/ransomlook_actor.py) | A handle as `text`, `freetext`, or `threat-actor`. | A public profile with reported aliases and relationships. A shared alias or forum registration supplies a lead. |
+| [`ransomlook_wallet`](https://github.com/MISP/misp-modules/blob/df1c6596d6af3193d5e8ef92b8ffea5ab7d9be16/misp_modules/modules/expansion/ransomlook_wallet.py) | A wallet attribute typed `btc` or `xmr`, or a group name as `text`, `freetext`, or `threat-actor`. | `coin-address` objects. For typed input, the module looks up that address. For text input, it returns tracked wallets associated with the named group. |
+
+For a controlled first lookup:
+
+1. Under **Attributes**, add `Quarry Fabrication` as `text` in the fictional exercise, or use an approved public name for a real investigation. Keep IDS off.
+2. On that row, choose **Enrich → ransomlook** (RansomLook Lookup). Use **Enrich** for a single attribute to review the individual response.
+3. Expand the proposed `ransomware-group-post`, `breach`, or `ransom-note` objects. Compare name, domain, publication and discovery times. Check description, source references, distribution, correlation and IDS flags. A proposal can have correlation enabled with IDS off.
+4. Remove unneeded URLs, raw descriptions and note content before selecting **Import**. In the example, use the listing as a lead and keep a short vetted claim summary. Choose **Discard** to leave the evidence event as it was.
+
+![The module picker offers four different RansomLook lookups for the case's text attribute.](figures/misp3-ransomlook-picker.png)
+
+![The single-attribute enrichment review proposes a ransomware group post, breach metadata, and a ransom note from synthetic provider results.](figures/misp3-ransomlook-review.png)
+
+The current search, group and wallet modules support a `max_results` setting from **1 to 250**, with a default of **50**. The limit applies per result type for search, separately to group posts and mirrors, and to the group's wallet results. Inspect whichever modules your installed service advertises. Older versions can expose only the broad lookup or return different fields. Empty results, timeouts, removed posts, and limited source coverage leave questions open.
+
+## Assess alleged data exposure {#ransomware-leaks}
+
+Track the sequence from an unverified claim to independently corroborated evidence. A leak-site post can justify investigation and victim notification planning. Escalate promptly through the designated incident, privacy and legal channels so they can decide what must be preserved, investigated and reported.
+
+- **Record the claim and its source.** Capture the provider record or post reference, the claimed victim, claimed categories and date, and your retrieval time. Label the claim as unverified. Keep sensitive URLs or screenshots with the restricted evidence and use a case reference in wider summaries.
+- **Check identity and scope.** Compare domain, organisation, business units, period and exact data categories. Consider namesakes, duplicate posts, recycled datasets, and findings reported by the same upstream source.
+- **Corroborate independently.** Check endpoint archives or staging, network or proxy transfers, cloud access logs, and confirmation from the affected organisation. Record whether the evidence establishes encryption, collection, transfer, publication, or only a claim. Record logging gaps and remaining questions.
+- **Minimise what you collect and share.** Keep necessary originals under approved access and retention rules. Use a redacted description, affected categories, scope, timestamps and evidence references in MISP. Route any handling of personal data or third-party evidence through the designated teams.
+
+In RWC-031, E4 names employee contact data, but the exercise has no independent transfer or disclosure evidence. Record **external claim, exposure unverified** and assign the next checks for identity, egress, storage access, and notification review. Keep later corrections alongside the original timestamped judgment so recipients can revise their decisions. [Analyst Data](../analyst-data/index.qmd) · [Event Reports](../event-reports/index.qmd)
+
+## Trace a cryptocurrency lead {#ransomware-crypto}
+
+Start from the destination observed in the original note or recorded by an authorised partner. Preserve the exact string, asset and network, observation time, origin, and whether it was seen locally or reported by a provider. Record a `btc` or `xmr` attribute when the input fits. Use a `coin-address` object to retain the chain and supporting notes. Leave IDS off and keep handling restrictions on the address and its context.
+
+1. Choose **Enrich → ransomlook_wallet** (RansomLook Wallet Lookup) on the typed address to find provider context. Use a separate group-name lookup if investigating reported associations. Inspect the proposed `coin-address` objects and record where the label came from. A provider's transaction count, group label, or risk score describes its own data.
+2. If authorised, check the exact address and network through an approved node, explorer, or tracing provider. Record the transaction ID, block height and timestamp, observation time, confirmation status, amount and denomination, evidence source and, for Bitcoin, the specific output index. Trace from documented inputs and outputs. Record intermediate hops as separate observations.
+3. Separate ledger facts from hypotheses about common ownership, change outputs, services, or incoming payment purpose. Exchange deposit addresses, batching, and later hops can have several explanations. Monero uses privacy features that limit what a public ledger can reveal about a destination or amount. Explain those limits and escalate to a qualified financial investigator when the case needs more.
+4. Store the transaction reference and evidence link in the Event Report or an approved transaction object when its schema fits. Keep the note-to-address reference, the independent ledger check, and provider assertions separately labelled. Share the minimum necessary identifiers through authorised channels.
+
+![The wallet enrichment review shows a coin-address result with a testnet-format address and fictional RansomLook association metadata, with IDS disabled.](figures/misp3-wallet-review.png)
+
+For the fictional trace, a partner supplies the practice destination `mipcBbFg9gMiCh81Kj8tqqdgoZub1ZJRfn`. Record the partner as the source. Use two labelled Bitcoin **testnet** transactions and record the labels in place of transaction IDs. All activity here and in the screenshots is authored exercise data.
+
+| Illustrative observation | Record and interpretation |
+|---|---|
+| At **12:15 UTC**, transaction A creates output **1** paying **0.01 testnet BTC** to the practice destination. | Record the outpoint as transaction A, output 1. The output shows a transfer to the destination. The sender, purpose and address owner remain open. |
+| At **12:30 UTC**, an input of transaction B spends **A:1**. B has two new outputs. | Record the spend as a second observation. The input proves the relationship to A:1. Evidence is still needed to identify a beneficiary, a service, or which output might be change. |
+
+Keep payment decisions with the designated incident, legal, and financial response authorities.
+
+## Share detections and countermeasures {#ransomware-detections}
+
+Keep the restricted incident event as your evidence index. Prepare a separate partner event or reviewed export with the data the recipient needs. Review event, object, attribute, report and note distribution, recipient sharing-group membership, and applicable handling markings. Network indicators, sample hashes, log identifiers and report attachments each need their own review. Use [Synchronization and Sharing](../sharing/index.qmd) for distribution and an approved published exchange.
+
+### Validate and package the rules
+
+| Rule | What the training rule detects | How to test |
+|---|---|---|
+| YARA | Two byte strings inside the inert training note. | Scan the supplied file, a changed copy with one marker removed, and known-good content. Expect a match on the supplied file only in this test. |
+| Sigma | The specific training filename in a Windows file-event log's `TargetFilename`. | Convert with the receiving team's backend and field mapping. Compare a synthetic file-creation record for the exact path with a different filename. Check telemetry coverage and expected false positives before enabling an alert. |
+
+Add the approved content as `yara` and `sigma` attributes. For production rules include an owner, stable ID or revision, case/source reference, supported engine and telemetry, expected false positives, validation notes, and review or expiry date. The exact-byte hash and rule matches answer different questions. Rules in this exercise are for training. Record which production indicators are suitable for detection, set **For IDS** deliberately, and review downstream deployment separately.
+
+With the relevant export modules enabled, use **All actions → Download as** and choose the YARA or Sigma export from the reviewed event. The download uses the module configuration set by the administrator. Set `mode` to `rules` to package stored rules where these exporters are available, or use the dedicated rules-only event shown here. Each ZIP includes a manifest with provenance. Sigma defaults to `rules`. YARA defaults to `both` and can also generate literal content searches from supported IDS-marked attributes. Generated Sigma IOC rules use specific Windows telemetry assumptions. Open the ZIP, check what was included and validate it in the recipient's engine before release. [Sigma export guide](https://github.com/MISP/misp-modules/blob/df1c6596d6af3193d5e8ef92b8ffea5ab7d9be16/documentation/export_mod/sigma_export.md) · [YARA export guide](https://github.com/MISP/misp-modules/blob/df1c6596d6af3193d5e8ef92b8ffea5ab7d9be16/documentation/export_mod/yara_export.md)
+
+![The separate detection draft stores the training Sigma and YARA rules with IDS off and without copying victim evidence into the shareable record.](figures/misp3-detection-draft.png)
+
+![The event download dialog offers the two rule exports from the dedicated detection draft.](figures/misp3-rule-export-options.png)
+
+### Give each countermeasure an owner and a verification step
+
+| Priority | Countermeasure | Verify and record |
+|---|---|---|
+| Contain spread | Isolate affected systems through approved controls and restrict lateral paths in coordination with operations. Preserve available evidence and consider risks to critical services. | Endpoint lead confirms isolation and checks neighbouring systems for the same observations. |
+| Contain identity abuse | Disable or restrict confirmed compromised access, revoke sessions where applicable, and rotate exposed credentials through the trusted identity workflow. | Identity lead checks the affected accounts and confirms the old access path no longer works. |
+| Recover and monitor | Protect backups, validate a restore point, and restore into a known-good environment after addressing the verified entry path. Deploy reviewed detections in monitoring mode before considering automated containment. | Recovery lead tests the restore and records residual gaps. SOC tracks hits, false positives and rule revisions. |
+| Communicate exposure and corrections | Hand corroborated observations, scoped claims and gaps to authorised partners and designated reporting teams. Publish or export a reviewed revision when facts or recommendations change. | Record the intended audience, release time, version and confirmation from recipients. |
+
+A useful handoff answers what was observed, what is still claimed, what action is requested, and how the recipient can validate it. For broader ransomware response and recovery steps, consult the [CISA StopRansomware Guide](https://www.cisa.gov/stopransomware/ransomware-guide).

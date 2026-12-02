@@ -670,7 +670,7 @@ See [Workflows](../workflows/index.qmd) for MISP workflow configuration and [Fal
 
 | Scenario | Evidence and modules | Questions before a response |
 |---|---|---|
-| Suspected ransomware | Selected `evtx_findings_import`, `velociraptor_import`, `volatility3_import` results; hash/report lookups; `ransomlook` for public context. | Which hosts show observed execution, encryption or lateral movement? Are public extortion claims independently corroborated? |
+| [Suspected ransomware](../ransomware/index.qmd) | Selected `evtx_findings_import`, `velociraptor_import`, `volatility3_import` results; hash/report lookups; `ransomlook` for public context. | Which hosts show observed execution, encryption or lateral movement? Are public extortion claims independently corroborated? |
 | Phishing or business-email compromise | `email_import`, `dmarc_import`, `qrcode`, document parsers and approved URL/DNS/report lookups. | What is the original message provenance? Which recipients interacted, and what identity/audit logs support account misuse? |
 | Memory-resident execution | `volatility3_import` with process/socket/malfind/YARA context, endpoint exports and reviewed YARA hunts. | Are findings from the same image and process lifetime? Do suspicious regions have corroborating execution evidence? |
 | Active Directory change or suspected persistence | `adtimeline_import` for selected replication metadata, `evtx_findings_import` for supported audit findings and endpoint imports for corroboration. | What changed, on which object and server, and what independently supports attribution or impact? Preserve linked-value time semantics and distinguish collected state from historical values. |
