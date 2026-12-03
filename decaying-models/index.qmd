@@ -139,6 +139,7 @@ It is an alternative when publication time does not express the intended lifetim
 For a decay-based export, select and inspect applicable models, then explicitly request `excludeDecayed` along with the consumer's other filters.
 Neither a displayed decay score nor the policy tag automatically changes an export or recalls a previously delivered indicator.
 Reconcile the receiving tool's managed detections when attributes stop matching, while keeping source records and correlation enabled where appropriate.
+For a Python example that records the model result as a local tag for later filtering, see [Retention and Data Archiving](../retention-data-archiving/index.qmd#retention-decay-tag).
 
 ## Ownership, sharing and default models
 

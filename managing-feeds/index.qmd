@@ -75,7 +75,7 @@ Each refresh uses source I/O and Redis memory. A lookup describes the cached sna
 the last successful refresh before interpreting a miss.
 
 **Lookup visible** controls who can see a feed and its matches. With it off, users with access to
-**Search feed caches** or **Analyse feed overlap** can see the feed there if they are site
+**Search Feed Caches** or **Feed overlap analysis** can see the feed there if they are site
 administrators or members of the configured host organisation. For event **Feed hits**, a
 hidden feed is available only to site administrators with the required feed correlation permission.
 Feed lookup visibility is separate from the distribution of imported events.
@@ -121,14 +121,24 @@ Its cutoff uses event publication time; a repeatedly republished fixed event can
 For indicator relevance based on observations and configured evidence, consider [decay filtering](../decaying-models/index.qmd#decay-export-policy).
 Both approaches require the receiving tool to withdraw detections that stop matching; neither requires deleting the observations from MISP.
 
-### Search feed caches
+### Search feed caches {#search-feed-caches}
 
-Open `/feeds/searchCaches`. At this development commit it uses a legacy-layout page rather than
-the MISP 3.0 feed list. Search for an
-exact value to check the caches of feeds and eligible remote servers. A hit means the cached
-source contains that value; it is not a verdict that the value is malicious.
+From **Sync → Feeds**, select **Search Feed Caches** to open **Feed Cache Search**
+(`/feeds/searchCaches`). Enter an exact IP address, domain, hash or URL in
+**Indicator value**, then select **Search**. Available results depend on your access
+to the cached feeds and MISP servers.
 
-![A cache lookup in the actual MISP 3.0 build, which currently retains the legacy layout for this page. The reserved example.org value matches the synthetic feed without an event import.](figures/misp3-feed-cache.png)
+The results show each matching source and its **Correlations** links. For a native
+MISP feed, follow an **Event** link to preview the matching event by UUID. For a CSV
+or free-text source, follow its **Feed** link to the source preview. Select **Clear**
+to reset the lookup. If the page says **No cached sources matched this value**, check
+the value, cache freshness and [lookup visibility](#feed-correlation).
+
+![Feed Cache Search on MISP 3.0 shows the exact lookup for example.org, the matching CSV feed and its source preview link under Correlations.](figures/misp3-feed-cache.png)
+
+The **Feed Cache Search** screenshot was captured on
+[`3.0_wip` at `e68f07cb6`](https://github.com/MISP/MISP/commit/e68f07cb660088205f6c6b1cff2683211470ddfd). On that build,
+use a desktop-width window to see the results table.
 
 ### Adding feeds
 
@@ -217,5 +227,7 @@ or replacement. Imported definitions should begin disabled until their settings 
 An event attribute matching a cached source can show **Feed hits**, subject to lookup visibility
 and correlation settings. Open the source context and check its cache age before acting on the
 match. These are feed-cache lookups, not locally imported related events, and they do not add a
-new node to the event's correlation graph. See [best practices](../best-practices/index.qmd)
+new node to the event's correlation graph.
+For a worked archive-and-purge example, see [Retention and Data Archiving](../retention-data-archiving/index.qmd#retention-archive-feed).
+See [best practices](../best-practices/index.qmd)
 for reviewing sources and selecting detection attributes.

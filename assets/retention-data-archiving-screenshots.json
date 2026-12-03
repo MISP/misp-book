@@ -1,0 +1,134 @@
+{
+  "misp_version": "3.0.0",
+  "repository": "https://github.com/MISP/MISP",
+  "branch": "3.0_wip",
+  "commit": "79f3aced2b7542000e807eb88dd56a8c7ac1d290",
+  "pymisp_version": "2.5.34.4",
+  "capture_method": "Chromium viewport regions and DOM-element screenshots at scale 1. No UI mockups or application source modifications.",
+  "viewport_px": [
+    1440,
+    1050
+  ],
+  "account": "Site administrator on a disposable test instance.",
+  "fixture": {
+    "scope": "Fictional, organisation-only, unpublished events using reserved .example domains.",
+    "archived_event": {
+      "id": 28,
+      "uuid": "03aebe7d-cfee-4056-b951-72ca2890edd9",
+      "date": "2024-06-03"
+    },
+    "retained_event": {
+      "id": 29,
+      "uuid": "26446549-39d0-4a84-b7b7-347e627ea2fc"
+    },
+    "shared_value": "archived-history.example",
+    "feed": {
+      "id": 4,
+      "name": "Retention archive 2024",
+      "source_format": "misp",
+      "caching_enabled": true,
+      "enabled": false,
+      "lookup_visible": false
+    },
+    "decay_event_id": 30,
+    "model": {
+      "id": 1,
+      "name": "Phishing model"
+    },
+    "tag": {
+      "id": 98,
+      "name": "retention:decayed",
+      "local_only": true,
+      "exportable": false
+    }
+  },
+  "verified": [
+    "The export produced native event JSON, a manifest and a non-empty cache index without deleting the source. It indexed the approved domain and retained unindexed context in the event file.",
+    "The cutoff and an empty index stopped two test batches without leaving a destination directory.",
+    "The archived event returned HTTP 404 after deletion. The API still returned a feed correlation on the matching live attribute, and Search Feed Caches and Value Intelligence linked to the archived event.",
+    "The archive could be read from its feed preview after deletion. Ingestion stayed disabled.",
+    "The local tag was added only to the decayed attribute. A second preview planned no change, and the negative tag query returned only the current domain without deleting either attribute or changing IDS flags.",
+    "A new positive sighting restored the older domain to a non-decayed state. The helper removed its stale tag and the filtered query then returned both domains."
+  ],
+  "screenshots": [
+    {
+      "file": "retention-data-archiving/figures/archive-cache.png",
+      "path": "/feeds/index/quickFilter:Retention%20archive%202024",
+      "fragment": "",
+      "captured_at": "2026-12-03T11:18:06.405344+00:00",
+      "dimensions_px": [
+        1440,
+        568
+      ],
+      "sha256": "d6586f677bc29668d8a6182c0a4fdee8a96c08aabb66cfabe85f07c079f7859c"
+    },
+    {
+      "file": "retention-data-archiving/figures/archive-search-cache.png",
+      "path": "/feeds/searchCaches",
+      "fragment": "",
+      "captured_at": "2026-12-03T13:59:32.930432+00:00",
+      "dimensions_px": [
+        1432,
+        339
+      ],
+      "sha256": "3d7c20a0e90b55e80d1cb2a28a2dfc54b156636ea98f0c7f256e44951bd79a33",
+      "query": "value=archived-history.example",
+      "clip": {
+        "x": 4,
+        "y": 56,
+        "width": 1432,
+        "height": 339.703125
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "commit": "e68f07cb660088205f6c6b1cff2683211470ddfd",
+      "description": "Exact domain search in Overmind shows the archived event UUID under Correlations. The event opens from the cache and has no live event record."
+    },
+    {
+      "file": "retention-data-archiving/figures/archive-preview.png",
+      "path": "/feeds/previewEvent/4/03aebe7d-cfee-4056-b951-72ca2890edd9",
+      "fragment": "",
+      "captured_at": "2026-12-03T11:18:07.575596+00:00",
+      "dimensions_px": [
+        1440,
+        180
+      ],
+      "sha256": "d1af8a40b1eb5e9c222395776b2d080f668c08038e08db74eecfde21b07a1844"
+    },
+    {
+      "file": "retention-data-archiving/figures/archive-feed-hit.png",
+      "path": "/values/view/YXJjaGl2ZWQtaGlzdG9yeS5leGFtcGxl",
+      "fragment": "tab-relationships",
+      "captured_at": "2026-12-03T11:18:09.014215+00:00",
+      "dimensions_px": [
+        336,
+        182
+      ],
+      "sha256": "fbebc28f9c93f764d4ae363ab15202d86ebc0604c9c4cd9a1cc2d9b478fd0b28"
+    },
+    {
+      "file": "retention-data-archiving/figures/decay-tag.png",
+      "path": "/events/view/30",
+      "fragment": "tab-attributes",
+      "captured_at": "2026-12-03T11:18:10.190261+00:00",
+      "dimensions_px": [
+        1440,
+        443
+      ],
+      "sha256": "f07f29260312cfc9c097748795b0dfc5b9086073b103b81ae6e3b6d596a76c4b"
+    },
+    {
+      "file": "retention-data-archiving/figures/decay-model.png",
+      "path": "/decayingModel/view/1",
+      "fragment": "",
+      "captured_at": "2026-12-03T11:18:10.672821+00:00",
+      "dimensions_px": [
+        1440,
+        535
+      ],
+      "sha256": "abbc2c9c426e330f4d0b5287b714ed0416bf33f8abcef2181bcc4f04e85d22fb"
+    }
+  ]
+}
