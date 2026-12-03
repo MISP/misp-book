@@ -51,6 +51,25 @@ for deck in "${decks[@]}"; do
     cp -- "$latex_dir/trainer.pdf" "$staging_dir/$trainer_name"
 done
 
+cheatsheets_dir="$slides_dir/cheatsheets"
+cheatsheets=("$cheatsheets_dir"/misp-cheatsheet-*.tex)
+if ((${#cheatsheets[@]})); then
+    latex_dir="$build_dir/latex/cheatsheets"
+    (
+        cd -- "$cheatsheets_dir"
+        latexmk -pdf -interaction=nonstopmode -halt-on-error \
+            -outdir="$latex_dir" "${cheatsheets[@]##*/}"
+    )
+    for sheet in "${cheatsheets[@]##*/}"; do
+        sheet_name="${sheet%.tex}.pdf"
+        if [[ -e "$staging_dir/$sheet_name" ]]; then
+            printf 'The cheat sheet %s overlaps with another training PDF.\n' "$sheet_name" >&2
+            exit 1
+        fi
+        cp -- "$latex_dir/$sheet_name" "$staging_dir/$sheet_name"
+    done
+fi
+
 mkdir -p -- "$pdf_dir"
 # Retire old exports only after the current collection has compiled.
 for previous in "$pdf_dir"/misp-*.pdf; do
@@ -59,4 +78,4 @@ for previous in "$pdf_dir"/misp-*.pdf; do
     fi
 done
 mv -f -- "$staging_dir"/*.pdf "$pdf_dir/"
-printf 'Slides and trainer PDFs are in %s\n' "$pdf_dir"
+printf 'Slides, trainer editions, and cheat sheets are in %s\n' "$pdf_dir"

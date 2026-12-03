@@ -1,0 +1,155 @@
+% Adapté des aide-mémoire de formation du projet MISP. Voir README.md.
+\documentclass[12pt]{article}
+\usepackage{misp-cheatsheet}
+\hypersetup{pdftitle={MISP 3.0 Aide-mémoire},pdflang={fr}}
+\renewcommand{\sheetfooter}{\booklink{training-materials/\#training-cheatsheets}{Supports de formation du MISP Book}
+    \quad\textbullet\quad Adapté de \sourcecredit}
+
+\begin{document}
+\sheethead{MISP 3.0 \enspace / \enspace Aide-mémoire}{Travailler dans Overmind}
+
+\sheetcolumns{
+    \begin{sheetcard}{Se repérer dans l'instance}
+        \entry{Data points}{Accédez aux événements, attributs, objets, rapports, collections et données d'analyse. Value Intelligence rassemble le contexte d'une valeur.}
+        \entry{Data models}{Retrouvez les tags, taxonomies, galaxies, modèles, listes d'avertissement et listes de notices.}
+        \entry{Sync}{Utilisez Servers \& Feeds pour les pairs et flux, et Sharing Groups pour définir le public.}
+        \entry{Administration, Logs et API}{Accédez aux réglages, tâches, journaux, à Open API ou à REST Client. Les entrées dépendent de votre rôle.}
+        \sidenote{\booklink{general-layout/}{Présentation de l'interface} \enspace\textbullet\enspace \booklink{searching-filtering/}{Recherche et filtres}}
+    \end{sheetcard}
+    \begin{sheetcard}{Trouver et examiner le renseignement}
+        \entry{Choisir le périmètre}{Events recherche les événements, Attributes les occurrences et Value Intelligence les valeurs distinctes. Dans un événement, son onglet Attributes filtre uniquement cet événement.}
+        \entry{Vérifier une piste}{Ouvrez Correlation, développez un événement lié et comparez le type, la provenance et les dates d'observation. Réduisez la vue avec Filters.}
+        \sidenote{\booklink{correlation/}{Corrélation} \enspace\textbullet\enspace \booklink{value-intelligence/}{Value Intelligence}}
+    \end{sheetcard}
+}{
+    \begin{sheetcard}{Du brouillon à la publication}
+        \entry{Créer}{Data points \go{} Events \go{} Add event. Choisissez le public et préparez un événement non publié.}
+        \entry{Renseigner}{Utilisez Add attribute, Add object, Attach ou Import. Structurez les observations et citez-les dans un rapport d'événement.}
+        \entry{Relire}{Vérifiez la source, les dates, la distribution, les tags et l'option \textbf{For IDS}. All actions donne accès aux autres opérations.}
+        \entry{Publier}{Choisissez Publish et vérifiez l'option Send notification email. Contrôlez la publication, puis la réception ou le résultat de l'export.}
+        \sidenote{\booklink{using-the-system/}{Utilisation de MISP} \enspace\textbullet\enspace \booklink{event-reports/}{Rapports d'événement}}
+    \end{sheetcard}
+    \begin{sheetcard}{Raccourcis selon le contexte}
+        \entry{Listes compatibles}{\key{/} sélectionne la recherche. \key{F} ouvre ou ferme Filters.}
+        \entry{Réglages et panneaux}{\key{Ctrl+K} ou \key{Cmd+K} recherche un réglage. \key{B} ouvre les favoris et \key{N} les actualités, si disponibles.}
+        \entry{Edit Content}{\key{Ctrl+M} insère une référence MISP, \key{Ctrl+Space} ouvre les suggestions et \key{Ctrl+S} enregistre le rapport.}
+        \sidenote{\booklink{keyboard-shortcuts/}{Raccourcis et périmètre}}
+    \end{sheetcard}
+}
+
+\newpage
+\sheethead{MISP 3.0 \enspace / \enspace Aide-mémoire}{Partager et synchroniser}
+
+\sheetcolumns{
+    \begin{sheetcard}{La distribution détermine le public}
+        \entry{0 \enspace Votre organisation uniquement}{Partage avec l'organisation propriétaire.}
+        \entry{1 \enspace Cette communauté uniquement}{Partage au sein de la communauté de l'instance.}
+        \entry{2 \enspace Communautés connectées}{Partage avec cette communauté et les communautés connectées admissibles. Une synchronisation externe ordinaire peut ramener l'événement reçu au niveau 1.}
+        \entry{3 \enspace Toutes les communautés}{Les pairs admissibles peuvent partager à leur tour au niveau 3.}
+        \entry{4 \enspace Groupe de partage}{Définissez les organisations et serveurs membres. Vérifiez tout réglage qui inclut toutes les organisations.}
+        \entry{Héritage}{Les éléments enfants héritent du public autorisé ou le réduisent. Vérifiez la distribution effective côté destinataire.}
+        \sidenote{\booklink{sharing/\#distribution-mechanisms}{Distribution à la frontière de synchronisation}}
+    \end{sheetcard}
+    \begin{sheetcard}{Vérifier le public et la publication}
+        \entry{Orgc / Org}{Organisation créatrice et organisation propriétaire locale. Vérifiez les deux pour un événement reçu.}
+        \entry{Publication et diffusion}{La publication influe sur l'éligibilité à l'échange. TLP indique les règles de diffusion. La distribution et les groupes de partage déterminent l'accès.}
+        \sidenote{\booklink{sharing/\#sharing-groups}{Groupes de partage} \enspace\textbullet\enspace \booklink{using-the-system/\#publication-outcome}{Vérifier la publication}}
+    \end{sheetcard}
+}{
+    \begin{sheetcard}{Push et Pull de A vers B}
+        \syncdiagram{A}{B}{A envoie}{B demande}
+        \entry{Push}{A envoie les données admissibles à B. La clé du compte Sync dédié à A est émise sur B.}
+        \entry{Pull}{B demande à A les données admissibles. La clé du compte Sync dédié à B est émise sur A.}
+        \entry{Vérifier}{Dans Sync \go{} Servers \& Feeds, vérifiez le pair, le sens, les types, la distribution, la publication et les filtres. Contrôlez la tâche et comparez les UUID côté destinataire.}
+        \entry{Cache}{Consultez les valeurs d'un flux ou d'un pair en cache. Fetch ou Pull importe les éléments admissibles.}
+        \sidenote{\booklink{sharing/\#sync-first-pull}{Premier Pull} \enspace\textbullet\enspace \booklink{managing-feeds/}{Gestion des flux}}
+    \end{sheetcard}
+    \begin{sheetcard}{Modifier le renseignement partagé}
+        \entry{Proposition}{Suggérez une modification d'attribut à l'organisation créatrice pour validation.}
+        \entry{Délégation et extension}{Delegate Publishing permet un transfert local convenu. Un événement étendu ajoute vos observations dans un événement séparé, avec son propre public.}
+        \entry{Suppression}{La suppression logique peut se propager aux pairs admissibles. La suppression physique retire l'enregistrement local. Vérifiez le résultat sur les pairs.}
+        \sidenote{\booklink{delegation/}{Délégation} \enspace\textbullet\enspace \booklink{extended-events/}{Événements étendus}}
+    \end{sheetcard}
+}
+
+\newpage
+\sheethead{MISP 3.0 \enspace / \enspace Aide-mémoire}{Lire le modèle de données}
+
+\sheetcolumns{
+    \begin{sheetcard}{Un événement, trois formes de preuve}
+        \centering
+        \begin{tikzpicture}[node distance=4mm and 3mm]
+            \node[sheetnode,text width=3.35cm] (file) {\textbf{Objet fichier}\\Nom, taille, SHA-256};
+            \node[sheetnode,text width=3.35cm,left=of file] (domain) {\textbf{Attribut}\\\texttt{example.org}};
+            \node[sheetnode,text width=3.35cm,right=of file] (report) {\textbf{Rapport}\\Récit avec références};
+            \node[sheetnode,text width=5.1cm,above=of file] (event) {\textbf{Événement}\\Enquête fictive sur une connexion};
+            \draw[sheetedge] (event.south west) -- (domain.north);
+            \draw[sheetedge] (event) -- (file);
+            \draw[sheetedge] (event.south east) -- (report.north);
+        \end{tikzpicture}\par\medskip
+        \raggedright
+        \entry{Événement}{Regroupe les observations, la provenance, le contexte, l'analyse et la distribution.}
+        \entry{Attribut}{Observation typée avec son propre UUID, une catégorie, une valeur et des dates d'observation facultatives. \textbf{For IDS} indique un usage pour la détection.}
+        \entry{Objet}{Groupe d'attributs liés, défini par un modèle. Une référence d'objet relie deux éléments pris en charge dans un sens précis.}
+        \entry{Rapport d'événement}{Récit en Markdown qui peut citer des références vers les objets et attributs de preuve.}
+        \sidenote{\booklink{data-model/\#model-event}{Événements et observations}}
+    \end{sheetcard}
+    \begin{sheetcard}{Marquages et connaissances}
+        \entry{Taxonomies}{Vocabulaires communs utilisés comme tags pour la diffusion, la confiance ou le traitement.}
+        \entry{Galaxies et clusters}{Une galaxie regroupe des clusters, par exemple des techniques ATT\&CK ou des outils. Un cluster a sa description, ses métadonnées et ses relations.}
+        \sidenote{\booklink{taxonomy/}{Taxonomies} \enspace\textbullet\enspace \booklink{galaxy/}{Galaxies}}
+    \end{sheetcard}
+}{
+    \begin{sheetcard}{Distinguer valeur et occurrences}
+        \entry{Valeur partagée}{En 3.0, une adresse SHA-256 identifie la valeur exacte stockée. Chaque occurrence conserve son UUID, son contexte, ses dates et ses droits d'accès.}
+        \entry{Corrélation}{Lien calculé entre observations admissibles de plusieurs événements. Examinez les sources et les dates avant d'interpréter le lien.}
+        \entry{Warninglists et noticelists}{Les premières signalent les valeurs courantes pouvant entraîner des faux positifs. Les secondes apportent du contexte technique ou des règles de traitement.}
+        \sidenote{\booklink{data-model/\#model-identity}{Identités et valeurs} \enspace\textbullet\enspace \booklink{correlation/}{Corrélation}}
+    \end{sheetcard}
+    \begin{sheetcard}{Ajouter le raisonnement et les retours}
+        \entry{Données d'analyse}{Une Note explique, une Opinion chiffre l'accord et une Relationship formule une assertion dirigée. Choisissez la cible, par exemple un attribut ou une valeur partagée.}
+        \entry{Sightings}{Signalez une observation, un faux positif ou une expiration avec la date et la source utiles.}
+        \entry{Propositions}{Suggérez une correction. L'observation d'origine reste en place jusqu'à validation.}
+        \entry{Collections}{Regroupez des références à des éléments liés. Vérifiez l'accès à chaque élément et le public de la collection.}
+        \sidenote{\booklink{analyst-data/}{Données d'analyse} \enspace\textbullet\enspace \booklink{sightings/}{Sightings} \enspace\textbullet\enspace \booklink{collections/}{Collections}}
+    \end{sheetcard}
+}
+
+\newpage
+\sheethead{MISP 3.0 \enspace / \enspace Aide-mémoire}{Utiliser l'API et administrer MISP}
+
+\sheetcolumns{
+    \begin{sheetcard}{Lancer une recherche limitée en lecture seule}
+        \entry{Préparer}{Ouvrez API \go{} REST Client ou utilisez un client HTTPS. Envoyez la clé brute dans \texttt{Authorization}. Pour un POST JSON, définissez \texttt{Accept} et \texttt{Content-Type} à \texttt{application/json}.}
+        \begin{tcolorbox}[colback=white,colframe=mispRule,boxrule=.35pt,arc=.7mm,
+            left=2mm,right=2mm,top=.8mm,bottom=.8mm,before skip=1mm,after skip=1.7mm]
+            \ttfamily\small
+            POST /attributes/restSearch\par
+            \{"returnFormat":"json", "type":"domain",\par
+            \hspace*{1em}"value":"example.org", "limit":25, "page":1\}
+        \end{tcolorbox}
+        \entry{Lire le résultat}{Le JSON d'attributs renvoie normalement \texttt{response.Attribute}. Pour les événements, utilisez \texttt{/events/restSearch}. Parcourez les pages et gardez les UUID.}
+        \sidenote{\booklink{automation/\#api-search}{Automatisation et API MISP}}
+    \end{sheetcard}
+    \begin{sheetcard}{Choisir les filtres adaptés}
+        \entry{Périmètre}{Utilisez \texttt{value}, \texttt{type}, \texttt{uuid} ou \texttt{tags}. Vérifiez la syntaxe des jokers et tags pour le point d'accès utilisé.}
+        \entry{Temps}{\texttt{timestamp} filtre par modification et \texttt{publish\_timestamp} par publication. \texttt{from}/\texttt{to} filtrent la date de l'événement.}
+        \entry{Exports de détection}{Sélectionnez le public, les données publiées, les attributs IDS et le traitement des warninglists. Vérifiez l'interprétation à destination.}
+        \sidenote{\booklink{automation/\#api-search-filters}{Filtres et formats de réponse}}
+    \end{sheetcard}
+}{
+    \begin{sheetcard}{Trouver le bon contrôle}
+        \entry{Comptes et clés}{Dans Administration \go{} Users \& Orgs, vérifiez le rôle et l'organisation avant une réinitialisation de mot de passe. Pour une intégration, prévoyez un compte dédié et des clés limitées avec une échéance.}
+        \entry{Réglages et état}{Dans Administration \go{} Server Settings \& Maintenance, recherchez un réglage par nom. Vérifiez la base, Redis, les services et les tâches de fond.}
+        \entry{Tâches et journaux}{Consultez le résultat avant de relancer. Avec Supervisor, utilisez \texttt{Worker status}. Pour les erreurs d'exécution, consultez \path{app/tmp/logs/error.log} et les journaux Web ou conteneurs.}
+        \sidenote{\booklink{administration/\#admin-troubleshooting}{Dépannage par symptôme} \enspace\textbullet\enspace \booklink{user-management/}{Gestion des utilisateurs}}
+    \end{sheetcard}
+    \begin{sheetcard}{Ligne de commande et mises à niveau}
+        \entry{Consulter un réglage}{Depuis la racine de MISP, exécutez \texttt{app/Console/cake Admin getSetting MISP.baseurl} avec le compte système de l'application. Adaptez le chemin au déploiement.}
+        \entry{Actualiser les catalogues}{Utilisez l'action de mise à jour ou la commande \texttt{Admin updateJSON} pour les catalogues JSON.}
+        \entry{Mettre à niveau}{Suivez le guide de votre version de départ et de votre déploiement. Sauvegardez, répétez la migration et la restauration, puis vérifiez les données et services avant la remise en ligne.}
+        \sidenote{\booklink{administration/\#automating-certain-console-tasks}{Référence CLI} \enspace\textbullet\enspace \booklink{upgrade-2-5-to-3-0/}{Mise à niveau de 2.5 vers 3.0}}
+    \end{sheetcard}
+}
+
+\end{document}

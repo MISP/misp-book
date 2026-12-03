@@ -5,6 +5,12 @@ title: "Training Materials"
 These modules accompany the **MISP 3.0** User Guide and can be taught without a live instance.
 Use the 16:9 classroom slides for projection and the trainer PDFs for timings, discussion prompts, and presenter notes beside each slide.
 
+## Printable MISP 3.0 cheat sheets {#training-cheatsheets}
+
+Four A4 landscape pages cover Overmind navigation and shortcuts, sharing and synchronization, the data model, and API and administration tasks. Both editions use the menu labels from the English interface.
+
+[English cheat sheet (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/cheatsheets/misp-cheatsheet-en.pdf) · [Aide-mémoire en français (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/cheatsheets/misp-cheatsheet-fr.pdf) · [LaTeX sources](https://github.com/MISP/misp-book/tree/main/training-slides/cheatsheets)
+
 ## MISP community history {#training-history}
 
 **20–25 minutes.** Trace MISP's origins in the response to targeted attacks and see how community input, project governance, and open standards shape it.

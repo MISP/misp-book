@@ -4,13 +4,13 @@ These short modules accompany the MISP User Guide for the **MISP 3.0 series**.
 Slides use a **16:9** aspect ratio. Each topic has a classroom deck and a
 trainer edition with presenter notes to the right of each slide.
 
-Browse the [Training Materials appendix](https://www.circl.lu/doc/misp/training-materials/) for classroom and trainer PDFs by topic.
+Browse the [Training Materials appendix](https://www.circl.lu/doc/misp/training-materials/) for classroom and trainer PDFs by topic. The [English and French cheat sheets](cheatsheets/README.md) are A4 landscape handouts that use the same MISP visual identity.
 
 The data model and Using the System decks adapt the book's diagrams and reuse
 screenshots of its MISP 3.0 training fixtures. Slide footnotes identify the
 original chapters, where you can see full screenshots and capture details.
 
-## Build all decks
+## Build slides and cheat sheets
 
 Install TeX Live with `latexmk`, pdfLaTeX, Beamer, TikZ, `adjustbox`, Fira Sans,
 and Fira Mono. On Debian, the relevant packages are `latexmk`,
@@ -40,7 +40,7 @@ If `misp-training` is checked out elsewhere, set `MISP_TRAINING_THEMES` to its
 MISP_TRAINING_THEMES=/path/to/misp-training/themes ./training-slides/build.sh
 ```
 
-All decks go into `training-slides/build/pdf/`. Each topic directory supplies
+All decks and cheat sheets go into `training-slides/build/pdf/`. Each topic directory supplies
 the name. For `history`, `misp-history.pdf` is for projection and
 `misp-history-trainer.pdf` adds timings, questions, and discussion cues. Use
 the trainer edition as a reference or on a presenter display that understands
