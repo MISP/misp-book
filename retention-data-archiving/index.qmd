@@ -12,6 +12,8 @@ that apply to your data and the purpose for which you still need it. Decide whic
 starts the retention period, who can approve deletion, who may search historical data,
 and how the policy applies to copies in archives, backups and partner instances.
 
+Use the [Retention and Data Archiving slides and presenter notes](../training-materials/index.qmd#training-retention-data-archiving) to teach the workflows and compare policy decisions in a tabletop exercise.
+
 ::: {.table-responsive}
 
 | Strategy | What stays available | What changes |

@@ -81,6 +81,13 @@ The first 20 minutes can stand alone as an introduction. Present from the screen
 
 [Synchronization and Sharing slides (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/synchronization-sharing/misp-synchronization-sharing.pdf) · [Synchronization and Sharing trainer edition (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/synchronization-sharing/misp-synchronization-sharing-trainer.pdf) · [Synchronization and Sharing chapter](../sharing/index.qmd) · [First synchronization with a large instance](../first-synchronization/index.qmd)
 
+## Retention and Data Archiving {#training-retention-data-archiving}
+
+**50–55 minutes.** Turn a policy into a MISP workflow. Compare a CSIRT archive with searchable feed correlations, a SOC detection set filtered by local decay tags, and a licensed source with a disposal deadline.
+Familiarity with MISP events, attributes, and distribution helps. Teach from the screenshots and tabletop exercise, or use the chapter's fictional fixtures on an isolated instance.
+
+[Retention and Data Archiving slides (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/retention-data-archiving/misp-retention-data-archiving.pdf) · [Retention and Data Archiving trainer edition (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/retention-data-archiving/misp-retention-data-archiving-trainer.pdf) · [Retention and Data Archiving chapter and Python examples](../retention-data-archiving/index.qmd)
+
 ## Digital Forensics and Incident Response {#training-dfir}
 
 **75–80 minutes.** Import and review selected Windows findings, directory metadata, a Sleuth Kit timeline, and a DNS/HTTP capture. Read native observation timelines and turn validated findings into a scoped hunt or responder handoff.
