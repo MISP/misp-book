@@ -1,0 +1,89 @@
+% Print layout using the palette, typography and logo of the MISP Training theme.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{misp-cheatsheet}
+\RequirePackage[a4paper,landscape,margin=10mm,bottom=12mm,footskip=8mm]{geometry}
+\RequirePackage[T1]{fontenc}
+\RequirePackage[sfdefault,lining]{FiraSans}
+\RequirePackage{FiraMono}
+\RequirePackage{graphicx}
+\RequirePackage{xcolor}
+\RequirePackage{tcolorbox}
+\RequirePackage{tikz}
+\usetikzlibrary{positioning}
+\RequirePackage{fancyhdr}
+\RequirePackage{hyperref}
+
+\definecolor{mispNavy}{HTML}{02394A}
+\definecolor{mispTeal}{HTML}{00708D}
+\definecolor{mispBlue}{HTML}{0091B0}
+\definecolor{mispCyan}{HTML}{19C9F0}
+\definecolor{mispInk}{HTML}{28191B}
+\colorlet{mispPaper}{mispBlue!5!white}
+\colorlet{mispRule}{mispNavy!20!white}
+\hypersetup{colorlinks,urlcolor=mispTeal,linkcolor=mispTeal,pdfauthor={MISP Project}}
+\urlstyle{tt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\raggedbottom
+
+\newcommand{\booklink}[2]{\href{https://www.circl.lu/doc/misp/#1}{#2}}
+\newcommand{\sourcecredit}{\href{https://github.com/MISP/misp-training/tree/b93884a7e2cefbeebdee0521e19638bca6962ed2/cheatsheets}{MISP Training}}
+\newcommand{\sheetfooter}{}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{0pt}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{.35pt}
+\fancyfoot[L]{\small\color{mispNavy}\sheetfooter}
+\fancyfoot[R]{\small\color{mispNavy}\thepage}
+
+\newcommand{\sheethead}[2]{%
+    \noindent\begin{minipage}[c][24mm][c]{.177\linewidth}
+        \includegraphics[width=.92\linewidth]{misp-logo.pdf}
+    \end{minipage}%
+    \begin{minipage}[c]{.823\linewidth}
+        \begin{tcolorbox}[colback=mispNavy,colframe=mispNavy,boxrule=0pt,
+            arc=0pt,height=24mm,left=5mm,right=4mm,top=2mm,bottom=2mm,valign=center]
+            {\color{mispCyan}\small\bfseries #1\par}
+            {\color{white}\fontsize{24}{27}\selectfont\bfseries #2\par}
+        \end{tcolorbox}
+    \end{minipage}\par\vspace{2.8mm}%
+}
+
+\newcommand{\sheetcolumns}[2]{%
+    \noindent\begin{minipage}[t]{.491\linewidth}
+        \vspace{0pt}\raggedright #1
+    \end{minipage}\hfill
+    \begin{minipage}[t]{.491\linewidth}
+        \vspace{0pt}\raggedright #2
+    \end{minipage}\par%
+}
+
+\newtcolorbox{sheetcard}[1]{
+    colback=mispPaper,colframe=mispRule,colbacktitle=mispTeal,coltitle=white,
+    title={#1},fonttitle=\bfseries\large,fontupper=\normalsize\raggedright,
+    boxrule=.45pt,arc=1mm,left=2.7mm,right=2.7mm,top=1.1mm,bottom=1.35mm,
+    before skip=0pt,after skip=2.6mm,toptitle=.8mm,bottomtitle=.8mm
+}
+\newcommand{\entry}[2]{\textbf{#1}\enspace #2\par\smallskip}
+\newcommand{\key}[1]{%
+    \begingroup\setlength{\fboxsep}{1.2pt}\setlength{\fboxrule}{.35pt}%
+    \fcolorbox{mispRule}{white}{\strut\footnotesize\ttfamily #1}\endgroup%
+}
+\newcommand{\go}{\ensuremath{\rightarrow}}
+\newcommand{\sidenote}[1]{{\small\color{mispNavy}#1\par}}
+\tikzset{
+    sheetnode/.style={draw=mispTeal,rounded corners=1mm,fill=white,
+        align=center,inner sep=4pt,font=\small},
+    sheetedge/.style={->,draw=mispTeal,semithick}
+}
+\newcommand{\syncdiagram}[4]{%
+    {\centering
+    \begin{tikzpicture}
+        \node[sheetnode,minimum width=1.5cm,minimum height=1.1cm] (a) {\textbf{#1}};
+        \node[sheetnode,minimum width=1.5cm,minimum height=1.1cm,right=5.2cm of a] (b) {\textbf{#2}};
+        \draw[sheetedge] ([yshift=1.5mm]a.east) -- node[above,font=\footnotesize]{#3} ([yshift=1.5mm]b.west);
+        \draw[sheetedge,dashed] ([yshift=-1.5mm]b.west) -- node[below,font=\footnotesize]{#4} ([yshift=-1.5mm]a.east);
+    \end{tikzpicture}\par}\smallskip%
+}
+\AtBeginDocument{\color{mispInk}}
