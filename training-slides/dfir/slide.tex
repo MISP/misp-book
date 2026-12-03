@@ -1,0 +1,477 @@
+% Based on MISP Training's Beamer template. Screenshots come from the MISP Book.
+\documentclass{misp-book-slides}
+\usetheme[numbering=progressbar]{misp}
+\usepackage{array}
+\usetikzlibrary{arrows.meta,positioning}
+
+\setbeamerfont{footnote}{size=\scriptsize}
+\setbeamertemplate{footnote}{\noindent\raggedright\insertfootnotetext\par}
+\newcommand{\sourcefootnote}[1]{\footnotetext[0]{#1}}
+\newcommand{\dfirlink}[2]{\href{https://www.circl.lu/doc/misp/dfir/\#dfir-#1}{#2}}
+\newcommand{\dfirscreen}[2][]{%
+    \includegraphics[width=\linewidth,height=.66\textheight,keepaspectratio,#1]{../../dfir/figures/misp3-#2.png}%
+}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\tikzset{
+    stage/.style={draw=mispTeal,fill=mispBlue!8,rounded corners=3pt,
+        align=center,inner sep=6pt,font=\small,text width=2.8cm},
+    step arrow/.style={-{Stealth[length=2.2mm]},draw=mispTeal,thick}
+}
+
+\ifdefined\MISPTrainerNotes
+    \usepackage{pgfpages}
+    \setbeameroption{show notes on second screen=right}
+\fi
+
+\title{Digital Forensics and Incident Response}
+\subtitle{MISP 3.0 series -- From forensic evidence to reviewed response}
+\author{MISP Book Training Companion}
+\institute{MISP Project \\ \url{https://www.misp-project.org/}}
+\date{}
+
+\begin{document}
+
+\begin{frame}[t,plain]
+    \titlepage
+    \sourcefootnote{\hypersetup{urlcolor=mispCyan}\href{https://www.circl.lu/doc/misp/dfir/}{Digital Forensics and Incident Response in the MISP Book}}
+    \note{\textbf{Opening (2 minutes).}
+        Allow 75--80 minutes. Learners should know how to open an event and inspect an object.
+        Use the captured MISP 3.0 screens for an offline class. For a live lab, stage separate private events, enable the relevant importers, and download the book's synthetic fixtures.
+        The Windows log finding is authored. The PCAP and filesystem examples were produced and parsed offline. No production evidence is needed.}
+\end{frame}
+
+\begin{frame}{Follow a finding from collection to response}
+    \centering
+    \begin{tikzpicture}[node distance=4mm]
+        \node[stage] (collect) {\textbf{Collect}\\Retain evidence};
+        \node[stage,right=of collect] (record) {\textbf{Record}\\Import a selection};
+        \node[stage,right=of record] (review) {\textbf{Review}\\Check and scope};
+        \node[stage,right=of review] (act) {\textbf{Respond}\\Hunt and verify};
+        \draw[step arrow] (collect) -- (record);
+        \draw[step arrow] (record) -- (review);
+        \draw[step arrow] (review) -- (act);
+        \draw[step arrow] (act.south) -- ++(0,-.52) -| node[pos=.25,below,font=\scriptsize]{Return results and coverage gaps} (review.south);
+    \end{tikzpicture}
+    \par\bigskip\raggedright
+    Use forensic tools and the evidence repository for acquisition and custody. Use MISP for selected observations, analytical judgments, and reviewed exchange.
+    \sourcefootnote{\dfirlink{lifecycle}{MISP's role in the investigation}}
+    \note{\textbf{Set the scope (2 minutes).}
+        Ask which tool holds the authoritative image or log and where responders will find the case conclusion.
+        Begin with a bounded question. For example, is a service logon on one workstation expected?
+        Point to the feedback arrow. A responder's result may refine the hypothesis or narrow the next collection.}
+\end{frame}
+
+\begin{frame}{Start a restricted event and record provenance}
+    \begin{enumerate}
+        \item Set \textbf{Your organisation only}, keep the event unpublished, and record the question and review window in an Event Report.
+        \item Cite the original evidence and its hash. Record the selected export's own hash, tool version, collection method, and source host.
+        \item Separate source observation time, collection time, and MISP import or edit time. Retain the source timezone and precision.
+    \end{enumerate}
+    \sourcefootnote{\dfirlink{provenance}{Evidence, observations, and time semantics}}
+    \note{\textbf{Prepare the event (3 minutes).}
+        Check the real audience and handling rules. Publication, tags, and access settings have distinct roles. Check event and child distribution before sharing.
+        Ask why the hash of the JSONL cannot verify the EVTX path it contains.
+        Explain the three layers learners will use throughout the workshop: source evidence, the recorded observation, and the analyst's assessment.}
+\end{frame}
+
+\begin{frame}{Check the importer, its input, and the object templates}
+    \begin{enumerate}
+        \item Confirm the service advertises the module and enable it under \textbf{Administration \(\rightarrow\) Server Settings \& Maintenance \(\rightarrow\) Integrations \(\rightarrow\) Import modules}.
+        \item Confirm producer output, module dependencies, and active templates. Narrow the export to the permitted scope before attaching it.
+        \item In the case event, use \textbf{Import from} (or \textbf{Import}) and open the relevant form.
+    \end{enumerate}
+    \sourcefootnote{\dfirlink{import-review}{Windows setup and template names} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/modules/\#modules-configuration}{Configure MISP 3.0 modules}}
+    \note{\textbf{Check prerequisites (2 minutes).}
+        Versions of MISP, misp-modules, and object templates can differ. Have the administrator check service discovery, permission and the module's input contract.
+        For the Windows example confirm file, windows-event-log-record, and windows-event-log-detection.
+        When the import menu is missing, verify role and service configuration before changing the case distribution.}
+\end{frame}
+
+\begin{frame}{Import one selected Windows finding}
+    \begin{columns}[c,onlytextwidth]
+        \begin{column}{.46\textwidth}
+            \small
+            \begin{enumerate}
+                \item Choose \textbf{Evtx Findings Import}.
+                \item Select \texttt{hayabusa-selected.jsonl}.
+                \item Run the import to preview the objects.
+            \end{enumerate}
+            \par\medskip
+            This fixture describes successful service logon 4624, type 5, on \texttt{workstation.example}.
+        \end{column}
+        \begin{column}{.52\textwidth}
+            \centering
+            \dfirscreen[trim={0 65bp 0 310bp},clip,height=.72\textheight]{dfir-import}
+        \end{column}
+    \end{columns}
+    \sourcefootnote{\dfirlink{windows-example}{Windows finding, fixture, and full import capture}}
+    \note{\textbf{Run the import (3 minutes).}
+        The module accepts supported Hayabusa JSON/JSONL and CSV results or Chainsaw hunt JSON/JSONL, among the listed shapes. Use the producer separately for actual EVTX analysis.
+        Point to the file field and the action that opens review. Windows record 42 is reported for 15 November 2026 at 09:20 UTC.
+        The example's rule status is test and its severity is informational. Ask what local checks would determine whether the logon was expected.}
+\end{frame}
+
+\begin{frame}{Review the Windows source, detection, and linked record}
+    \centering
+    \dfirscreen[trim={140bp 275bp 140bp 260bp},clip,height=.55\textheight]{dfir-review}
+    \par\smallskip\raggedright
+    Expand the source \texttt{file}, the unreviewed detection, and the Windows event record. Check the digest, rule, host, channel, record ID, time, references, and flags before importing.
+    \sourcefootnote{\dfirlink{import-review}{Full import preview and response checks}}
+    \note{\textbf{Inspect the preview (3 minutes).}
+        The result preserves three distinct objects. Ask which one gives the rule finding and which one gives the originating record.
+        The attached source file is the selected JSONL. IDS and correlation are both off in this example. Check both flags.
+        If validating other exports, inspect the service response for summary, warnings and an error field. An HTTP 200 response can still contain an import error.}
+\end{frame}
+
+\begin{frame}{Return from the MISP record to the source}
+    \centering
+    \dfirscreen[trim={0 545bp 0 190bp},clip]{dfir-record}
+    \par\smallskip\raggedright
+    Use host, channel, provider and Security record \textbf{42} to locate the source record. Check the account, process, service configuration, and surrounding logons.
+    \sourcefootnote{\dfirlink{saved-finding}{Saved Windows record and full screen}}
+    \note{\textbf{Check the evidence (3 minutes).}
+        Find the host and channel before searching for record 42. A record number alone can be ambiguous across logs and computers.
+        An EVTX path in an export is a reference. There is no original EVTX bundled for this fictional example. For a real case, use the evidence repository and verify the corresponding log.
+        Keep the imported observation and its provenance when recording your assessment separately.}
+\end{frame}
+
+\begin{frame}{Record what the Windows finding supports}
+    \renewcommand{\arraystretch}{1.35}
+    \begin{tabular}{@{}L{3.1cm}L{10.15cm}@{}}
+        \textbf{Report entry} & \textbf{Example handoff} \\ \hline
+        Observation & The export reports service logon 4624, type 5, on the fixture host at 09:20 UTC. \\
+        Evidence & Reference the detection and event-record objects and the JSONL hash. \\
+        Assessment & Review pending. A successful service logon can be routine. \\
+        Next check & Endpoint analyst verifies record 42 against the source, service identity, and surrounding logons. \\
+    \end{tabular}
+    \sourcefootnote{\dfirlink{windows-handoff}{Worked Event Report handoff}}
+    \note{\textbf{Write a useful handoff (2 minutes).}
+        Have learners replace an unqualified malicious-logon claim with a sentence a recipient can check.
+        Assign the endpoint analyst and set a review cutoff. Record missing coverage and update the assessment when fresh evidence arrives.
+        Keep raw IDs and case provenance accessible to the authorized reviewer.}
+\end{frame}
+
+\begin{frame}{Match each question to the right evidence export}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{@{}L{3.0cm}L{4.6cm}L{5.6cm}@{}}
+        \textbf{Evidence} & \textbf{MISP path} & \textbf{Context to keep} \\ \hline
+        Endpoint or memory & \texttt{velociraptor\_import}, \texttt{volatility3\_import} & Client/collection IDs or image digest, plugin and process identity. \\
+        Host query results & \texttt{osquery\_import} & Host, run time, query and export sources map. \\
+        Network logs & \texttt{zeek\_import}, \texttt{suricata\_import} & Stream or event type, sensor, UID or flow ID. \\
+        Device artifacts & \texttt{autopsy\_import} & Selected CSV or supported interchange, device and source IDs. \\
+    \end{tabular}
+    \sourcefootnote{\dfirlink{importers}{Input contracts and complete importer table} \enspace\textbullet\enspace
+        \dfirlink{network-email}{Network and email examples}}
+    \note{\textbf{Choose the right contract (2 minutes).}
+        A shared extension does not establish a shared schema. Check the module-specific handler guide and its limits.
+        Velociraptor consumes result tables rather than a collection ZIP. Volatility consumes selected renderer output from supported plugins.
+        For device evidence, check the selected-row contract or adapter format. The chapter also covers selected email or URL-derived evidence.}
+\end{frame}
+
+\begin{frame}{Keep a memory or endpoint result tied to its run}
+    \begin{block}{Volatility 3}
+        Record the image hash, producing plugin, offsets and row hierarchy. A process ID needs the image/run context.
+    \end{block}
+    \begin{block}{Velociraptor or osquery}
+        Retain host, client and collection identity. Preserve osquery query name, result kind and the exporter-generated \texttt{sources} map.
+    \end{block}
+    \sourcefootnote{\dfirlink{memory-endpoint}{Memory and endpoint scoping}}
+    \note{\textbf{Avoid false joins (2 minutes).}
+        Ask what could happen if the same PID appeared in two snapshots. Keep enough process and image context to tell the two apart.
+        For multi-host exports, avoid default host metadata that obscures per-row identity.
+        An empty osquery export is only interpretable with evidence of a successful run and known telemetry coverage.}
+\end{frame}
+
+\begin{frame}{Import a selected ADTimeline CSV}
+    \begin{columns}[c,onlytextwidth]
+        \begin{column}{.47\textwidth}
+            \small
+            \begin{enumerate}
+                \item Select the native timeline CSV.
+                \item Open \textbf{Import \(\rightarrow\) Adtimeline Import}.
+                \item Enter the domain scope and collection server where valid for the slice.
+            \end{enumerate}
+        \end{column}
+        \begin{column}{.51\textwidth}
+            \centering
+            \dfirscreen[trim={0 0 0 295bp},clip,height=.72\textheight]{adtimeline-import}
+        \end{column}
+    \end{columns}
+    \sourcefootnote{\dfirlink{adtimeline-import}{Full ADTimeline import form and fixture context}}
+    \note{\textbf{Bring in directory evidence (3 minutes).}
+        Use timeline\_selected.csv with example.test and dc02.example.test. The import reads the selected CSV, with no live LDAP query.
+        Keep the original export and records of selection. The configured collection server is where this slice was read. The originating DSA, when present, is separate.
+        If splitting a larger semicolon-delimited CSV, retain the header, quoting and record boundaries. The reviewed handler accepts up to 10 MiB and 1,000 data records.}
+\end{frame}
+
+\begin{frame}{Check directory records and their source references}
+    \centering
+    \dfirscreen[height=.60\textheight]{adtimeline-review}
+    \par\smallskip\raggedright
+    Expect one source file and two unreviewed observations. Check the digest, CSV record index, DN, attribute, linked DN, times, and origin metadata.
+    \sourcefootnote{\dfirlink{adtimeline-import}{Three objects, 53 attributes, and preserved source CSV}}
+    \note{\textbf{Verify the preview (2 minutes).}
+        Compare each observation with its CSV record and derived-from source reference. The data-record index counts CSV records, including quoted multiline records as one each.
+        In this fixture, all returned IDS and correlation flags are off. Preserve raw timestamps and exact USNs.
+        If the form displays fewer details than needed, inspect the recorded service response and its warnings.}
+\end{frame}
+
+\begin{frame}{Corroborate the directory change before attribution}
+    \renewcommand{\arraystretch}{1.42}
+    \begin{tabular}{@{}L{5.0cm}L{8.3cm}@{}}
+        \textbf{Reported replication metadata} & \textbf{Next evidence to seek} \\ \hline
+        \texttt{nTSecurityDescriptor} last change at 03:04:05 UTC & Compare the relevant before/after descriptors or audit records. \\
+        \texttt{member} link created on 1 January and deleted on 2 January & Verify group privileges and search retained membership audit records. \\
+        Originating server and USNs & Confirm the server incarnation and find authenticated actor evidence separately. \\
+    \end{tabular}
+    \sourcefootnote{\dfirlink{adtimeline-analysis}{Worked ADTimeline interpretation and saved observation}}
+    \note{\textbf{Separate state and actor (3 minutes).}
+        Both teaching observations concern the same synthetic DN in January 2026. A last change is partial history. Link dates are not evidence of continuous effective privilege or its use.
+        Ask what would establish which ACE changed and which account made the change.
+        Scope the originating USN to the originating server and invocation. Use the collection server to interpret a local USN.}
+\end{frame}
+
+\begin{frame}{Produce the filesystem timeline outside MISP}
+    \begin{enumerate}
+        \item Verify the image digest and identify the correct filesystem and offset.
+        \item Use \texttt{fls} to produce a bodyfile. Select \texttt{/case/notes.txt} for this exercise.
+        \item Run \texttt{mactime} with the intended UTC window and retain its default text output for MISP.
+    \end{enumerate}
+    \par\medskip
+    Open \textbf{Import \(\rightarrow\) Forensic analysis \(\rightarrow\) Mactime} and upload \texttt{notes-timeline.txt}.
+    \sourcefootnote{\dfirlink{sleuthkit-output}{Sleuth Kit commands and authored image} \enspace\textbullet\enspace
+        \dfirlink{sleuthkit-misp}{Native upload workflow}}
+    \note{\textbf{Set up the disk exercise (2 minutes).}
+        The fixture's ext2 filesystem starts at byte zero. A partitioned image needs the appropriate filesystem offset. The source path, inode 13 and 47-byte size let learners cross-check the teaching output.
+        Use the default human-readable output with the native form. The bodyfile and companion mactime CSV serve other tools.
+        If offline, use the supplied text and screenshot to demonstrate the import.}
+\end{frame}
+
+\begin{frame}{Interpret the activity column before creating objects}
+    \centering
+    \dfirscreen[height=.52\textheight]{sleuthkit-review}
+    \par\medskip\raggedright
+    For \texttt{/case/notes.txt}, the rows report content modification at 09:20, metadata change at 09:23, and access at 09:25 UTC. Select the reviewed rows and choose \textbf{Create objects}.
+    \sourcefootnote{\dfirlink{sleuthkit-misp}{Mactime review, source attachments, and saved objects}}
+    \note{\textbf{Read the three clocks (3 minutes).}
+        Point out that Time accessed is a generic UI column heading. Use the Activity value. The metadata-change time is ctime, and this fixture has no birth time.
+        The core importer attaches the full uploaded text to each created object, even if only certain rows were checked. Prefilter the file before upload and preserve the original bytes and digest separately.
+        Links reflect submitted row order. Ask what additional evidence would establish execution of a file.}
+\end{frame}
+
+\begin{frame}{Ask a question the capture can answer}
+    \textbf{Did \texttt{192.0.2.10} request \texttt{/case/notice.txt} from \texttt{updates.example}, and what bytes did it receive?}
+    \par\medskip
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{@{}L{2.1cm}L{11.15cm}@{}}
+        \textbf{Frames} & \textbf{Observation} \\ \hline
+        1--2 & DNS query to the resolver and reply containing \texttt{198.51.100.20}. \\
+        3--5 & TCP handshake to the HTTP server. \\
+        6--7 & HTTP GET with Host \texttt{updates.example} and a 200 response carrying 49 bytes. \\
+    \end{tabular}
+    \sourcefootnote{\dfirlink{pcap-evidence}{Synthetic PCAP, packet summary, and offline verification commands}}
+    \note{\textbf{Read the packets first (2 minutes).}
+        The fixture has 12 packets and two streams. It was generated without transmitting traffic.
+        Verify the capture hash with sha256sum. The book shows offline TShark conversation and HTTP object export commands. Present those outputs if TShark is unavailable.
+        Ask why the DNS resolver and the HTTP server should be treated as separate endpoints.}
+\end{frame}
+
+\begin{frame}{Import the bounded PCAP}
+    \centering
+    \dfirscreen[trim={0 0 0 260bp},clip,height=.50\textheight]{pcap-import}
+    \par\medskip\raggedright
+    In the private event, choose \textbf{Import \(\rightarrow\) Pcap Import}, select \texttt{download-example.pcap}, and run the importer.
+    \sourcefootnote{\dfirlink{pcap-import}{PCAP module dependencies, limits, and full form}}
+    \note{\textbf{Run the PCAP import (2 minutes).}
+        TShark 4.0 or newer belongs on the misp-modules host together with the required Python helpers. Check the handler's 50 MiB cap and processing timeout.
+        Scope the capture before upload. The parser reads the capture locally, with no request to the site recorded inside it.
+        Retain the original PCAP and its digest in the case evidence store.}
+\end{frame}
+
+\begin{frame}{Check the PCAP review before importing}
+    \begin{columns}[c,onlytextwidth]
+        \begin{column}{.43\textwidth}
+            \small
+            \begin{itemize}
+                \item Expect capture metadata, two connections, one recovered file and ten standalone network attributes.
+                \item Check origin, time bounds, references, distribution and flags.
+                \item Clear the recovered-file IDS flags for this exercise.
+            \end{itemize}
+        \end{column}
+        \begin{column}{.55\textwidth}
+            \centering
+            \dfirscreen[height=.74\textheight]{pcap-review}
+        \end{column}
+    \end{columns}
+    \sourcefootnote{\dfirlink{pcap-import}{Full PCAP review and the 53-attribute breakdown}}
+    \note{\textbf{Inspect the proposed values (3 minutes).}
+        The review's 53 includes 43 inside objects. The file template supplied seven enabled IDS flags in this runtime.
+        Ask learners why the network values and the harmless file are context only. Turn off file IDS flags before saving the fixture and review correlation separately.
+        Check source hash and packet count. The module preserves capture metadata without reattaching the original capture.}
+\end{frame}
+
+\begin{frame}{Identify each stream and confirm its direction}
+    \centering
+    \dfirscreen[trim={0 175bp 0 505bp},clip,height=.54\textheight]{pcap-connection}
+    \par\smallskip\raggedright
+    Distinguish the resolver from the HTTP server. Identify streams by \textbf{capture hash, transport, and stream index}. The visible SYN and GET support the HTTP client role.
+    \sourcefootnote{\dfirlink{pcap-analysis}{Connection details, endpoint direction, and full capture}}
+    \note{\textbf{Read a connection object (3 minutes).}
+        The UDP flow is 192.0.2.10:49153 to 192.0.2.53:53. The TCP flow is 192.0.2.10:49152 to 198.51.100.20:80. Both are stream 0 within their own transport.
+        Point to the packet counts and first/last packet times. The module orients by the first observed packet. A capture beginning midstream would need additional evidence.
+        Use per-flow timestamps. Deduplicated event attributes can span several packets or flows.}
+\end{frame}
+
+\begin{frame}{Verify the recovered payload and its provenance}
+    \centering
+    \dfirscreen[trim={0 160bp 0 522bp},clip,height=.55\textheight]{pcap-file}
+    \par\smallskip\raggedright
+    Compare the SHA-256 of the unpacked \texttt{notice.txt} with the independent TShark export. Record frame 7 and TCP stream 0, and retain the original capture reference.
+    \sourcefootnote{\dfirlink{pcap-analysis}{Reassembly, payload hash, and limits of the finding}}
+    \note{\textbf{Verify exact bytes (3 minutes).}
+        MISP uses the malware-sample storage format for this harmless 49-byte payload. Compare the unpacked payload's hash, not the encrypted ZIP wrapper's.
+        The observation time is 10:00:01.400000 UTC at frame 7, rather than the connection's whole interval. Keep the module response for frame-level provenance if reference comments were not saved by the UI.
+        The records support request and delivery in this capture. Endpoint evidence is needed for writing the file to disk or running it.}
+\end{frame}
+
+\begin{frame}{Choose the timeline clock before interpreting a row}
+    \renewcommand{\arraystretch}{1.4}
+    \begin{tabular}{@{}L{2.7cm}L{5.6cm}L{5.0cm}@{}}
+        \textbf{Basis} & \textbf{MISP uses} & \textbf{Use it to check} \\ \hline
+        Seen & First/last seen metadata and dated object children. & Observed activity ranges. \\
+        Modified & The latest MISP edit timestamps. & Changes to the case data. Use History for audit context. \\
+        Created & When this instance created the attributes. & Data arrival on this instance. \\
+    \end{tabular}
+    \par\medskip
+    Check the active basis, selected event or extension view, filters, and time window.
+    \sourcefootnote{\dfirlink{misp-timeline}{Seen, Modified and Created in the event timeline}}
+    \note{\textbf{Choose the clock (2 minutes).}
+        The records in the separate teaching event were created in MISP on 16 November, while the authored Seen dates span 12--14 November.
+        A datetime-valued field such as file modification-time does not put a row in Seen. The browser remembers which basis was last used.
+        Ask what inference a recent Created row supports about the original activity.}
+\end{frame}
+
+\begin{frame}{Read ranges, single endpoints, and undated records}
+    \centering
+    \dfirscreen[trim={0 150bp 0 245bp},clip,height=.60\textheight]{timeline-seen}
+    \par\smallskip\raggedright
+    In \textbf{Timeline \(\rightarrow\) Seen}, expand the file and compare its dated children. The IP has first seen only. The undated notice counts top-level items.
+    \sourcefootnote{\dfirlink{misp-timeline-seen}{Timeline fixture, full view, and observation windows}}
+    \note{\textbf{Walk the native Seen view (3 minutes).}
+        Point to the domain's interval, the file envelope and the path's single timestamp. Hover for the full UTC value, or click a row to open the corresponding record.
+        Ask whether a span proves continuous activity. An object envelope can span different dated children.
+        A missing last-seen endpoint stays missing. The undated notice does not count every undated child in a dated object.}
+\end{frame}
+
+\begin{frame}{Narrow the timeline, then reopen the source record}
+    \centering
+    \dfirscreen[trim={0 215bp 0 245bp},clip,height=.57\textheight]{timeline-filter}
+    \par\smallskip\raggedright
+    Under \textbf{Filters}, choose \textbf{Type or object \(\rightarrow\) file}. Confirm the filter chip, row count and time window. Open the object to check the source.
+    \sourcefootnote{\dfirlink{misp-timeline-filter}{Value search, time window, and cap behavior}}
+    \note{\textbf{Scope the view (2 minutes).}
+        Reset filters to return to the full event. Explain that a filtered timeline still shows the current event or accessible extension scope.
+        A wide time range can show an overview. Drag to narrow it and check whether results were capped. Missing rows alone tell us little without the active scope.
+        Ask which filter leaves the dated file and its children visible here.}
+\end{frame}
+
+\begin{frame}{Correct Seen metadata using a source observation}
+    \centering
+    \dfirscreen[trim={0 62bp 0 305bp},clip,height=.56\textheight]{timeline-edit-seen}
+    \par\smallskip\raggedright
+    Use the calendar action and enter supported UTC endpoints. Record why the value changed. Leave an unknown endpoint blank.
+    \sourcefootnote{\dfirlink{misp-timeline-edit}{Seen dates editor and the ADTimeline undated example}}
+    \note{\textbf{Demonstrate the editor (2 minutes).}
+        The screenshot opens the Seen editor while Modified is selected. An edit changes MISP's modification timestamp. It does not change the original source datetime field.
+        Open and cancel in a read-only demonstration. In a lab, correct only the synthetic row and compare the saved metadata and timeline basis.
+        The ADTimeline fixture has meaningful change times in its object attributes and three undated rows in Seen. Map a supported observation deliberately if it belongs on the timeline.}
+\end{frame}
+
+\begin{frame}{Exchange selected observations with Timesketch}
+    \begin{block}{Bring in a reviewed slice}
+        Use \texttt{timesketch\_import} for supported exports or Plaso JSON lines. Preserve source IDs, annotations and timestamp units. Prefilter the source when limiting the audience.
+    \end{block}
+    \begin{block}{Send out timestamped results}
+        Use \texttt{timesketch\_export}, inspect the JSONL and its warnings, then upload it to the intended sketch under separate access controls.
+    \end{block}
+    \sourcefootnote{\dfirlink{timeline}{Timestamp units, separate sketch upload, and two-row Windows output}}
+    \note{\textbf{Separate exchange and upload (3 minutes).}
+        The numeric timestamp field uses microseconds, while datetime requires a declared unit. Check the contract for the source producer.
+        Compare the book's two observation rows. Older exporters may reject compact explicit UTC offsets. The chapter documents the fixed revision and an export-only helper for older services.
+        Check duplicate-upload behavior. An object field or MISP Seen point is only exported when the handler supports its mapping. The recorded example was not uploaded to Timesketch.}
+\end{frame}
+
+\begin{frame}{Enrich one selector to answer a case question}
+    \begin{enumerate}
+        \item Choose a reviewed hash, domain, or other value and state the question.
+        \item Confirm whether the module queries a value, downloads a sample, visits a URL, submits bytes, or creates a job.
+        \item Inspect the result, record provider and query time, and compare the provider's observation window with local evidence.
+    \end{enumerate}
+    \sourcefootnote{\dfirlink{enrichment}{Enrichment by investigation question} \enspace\textbullet\enspace
+        \dfirlink{submission}{Lookups and submissions}}
+    \note{\textbf{Decide what may leave the instance (2 minutes).}
+        A hash lookup can disclose investigative interest. Event distribution does not govern what a module sends. For offline teaching, discuss a provider response without making the query.
+        A current DNS lookup and historical passive DNS answer different questions. Similarity or a reputation label is contextual.
+        Ask which fields should be saved and which assertion still needs local corroboration.}
+\end{frame}
+
+\begin{frame}{Turn validated observations into a scoped hunt}
+    \begin{enumerate}
+        \item Keep source observations and spell out the question, selector, target systems, time window, and expiry.
+        \item Select an output that fits the recipient, such as a reviewed Sigma rule, a Zeek intelligence file, or an osquery pack.
+        \item Inspect the generated content and test it against representative telemetry before any deployment.
+    \end{enumerate}
+    \sourcefootnote{\dfirlink{hunting}{Hunting, export, and responder handoff options}}
+    \note{\textbf{Design a narrow hunt (3 minutes).}
+        For the Windows finding, propose checking the specific service and account on approved Windows hosts over an agreed window. Test that the expected log fields and event coverage exist.
+        Keep IDS eligibility separate from the approval record. A generic 4624, a whole user population, or a shared IP would be a weak standalone selector.
+        A generated pack or file has no execution result. Preserve the osquery sources map if using packs. Use the actual downstream runner and approval process.}
+\end{frame}
+
+\begin{frame}{Record what ran, what matched, and what remains open}
+    \renewcommand{\arraystretch}{1.4}
+    \begin{tabular}{@{}L{3.4cm}L{9.9cm}@{}}
+        \textbf{Check} & \textbf{Record in the Event Report} \\ \hline
+        Execution & Destination, operator, version or run ID, host scope and UTC window. \\
+        Result & Matching observations, evidence references, unavailable hosts and coverage gaps. \\
+        Action & Separate approval, outcome, verification, and owner for expiry or rollback. \\
+    \end{tabular}
+    \sourcefootnote{\dfirlink{hunting}{Verify delivery and return outcomes} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/sightings/}{Sightings and review feedback}}
+    \note{\textbf{Close the loop (2 minutes).}
+        Have learners record the difference between receiving an export and completing a hunt. Keep execution time and MISP import time separate.
+        A run reporting no matches across eight of ten requested hosts supports a conclusion about those eight hosts within their known coverage.
+        Record the two missing hosts and the follow-up owner. Use sightings for appropriately supported observations and feedback.}
+\end{frame}
+
+\begin{frame}{Exercise a two-minute responder handoff}
+    \begin{enumerate}
+        \item Choose the Windows record, AD member link, or HTTP response.
+        \item Cite the source and time and describe one supported observation.
+        \item Identify one uncertainty and a bounded collection or hunt to resolve it.
+        \item Name the responder, delivery scope, and evidence that will verify the outcome.
+    \end{enumerate}
+    \sourcefootnote{\dfirlink{windows-handoff}{Worked Windows handoff} \enspace\textbullet\enspace
+        \dfirlink{scenarios}{Other investigations to practice}}
+    \note{\textbf{Pair exercise (5 minutes).}
+        Give pairs three minutes to draft and two to present. If teaching live, ask them to open the relevant object and record the source reference in an Event Report.
+        Expected distinctions include a service logon versus compromise, a linked-value removal versus proof of a modifying actor, and received HTTP bytes versus file execution.
+        Score whether the handoff makes the next evidence check and its owner clear.}
+\end{frame}
+
+\begin{frame}{Debrief the evidence, interpretation, and next action}
+    \begin{itemize}
+        \item Can another analyst find the original evidence from the MISP record?
+        \item Does the time field represent activity, collection, or a MISP edit?
+        \item What context does the recipient need to run or verify the next step?
+    \end{itemize}
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/dfir/}{DFIR chapter and fixtures} \enspace\textbullet\enspace
+        \dfirlink{module-inventory}{Reviewed module inventory}}
+    \note{\textbf{Debrief (2 minutes).}
+        Ask each learner to name one claim that an import or exported rule could lead them to overstate.
+        Point to the separate cloud and ransomware use cases for further practice.
+        Close by asking what would trigger a correction to the responder's handoff, and who would receive it.}
+\end{frame}
+
+\end{document}

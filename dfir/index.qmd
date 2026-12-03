@@ -13,6 +13,8 @@ MISP holds the selected intelligence and its provenance, rather than replacing t
 Worked examples cover selected Windows findings, Active Directory replication metadata, a Sleuth Kit filesystem timeline and a DNS/HTTP packet capture.
 It also covers memory, endpoint, network, email, mobile and cloud investigations, and provides a complete source inventory of candidate **misp-modules** across import, expansion, export and action families.
 
+Use the [DFIR classroom slides and presenter notes](../training-materials/index.qmd#training-dfir) to teach the worked examples from the screenshots or in an isolated lab.
+
 ::: {.callout-note}
 The screenshots show the running MISP **3.0.0** interface from [`3.0_wip` commit `99ebee729`](https://github.com/MISP/MISP/commit/99ebee729702c560528f9788953719bda68aa1c1), with the light theme and a site-administrator account in an isolated documentation instance.
 The Windows finding is synthetic: it does not demonstrate an intrusion or execution of Hayabusa against real EVTX evidence.
@@ -123,6 +125,19 @@ An exported path is a reference, not a file MISP has acquired or authenticated.
 Record the conclusion separately in an Event Report: what was checked, why it matters, what remains uncertain and the next action.
 Only selectors supported by that review should become hunting or detection inputs.
 The example remains organization-only and unpublished, with every imported attribute non-IDS and non-correlating.
+
+### Write a scoped handoff for the Windows finding {#dfir-windows-handoff}
+
+In the Event Report, reference the saved detection and event-record objects and record where the supporting evidence belongs. The synthetic exercise can be handed off as follows.
+
+| Report entry | Worked example |
+|---|---|
+| Observation | The supplied JSONL reports a successful service logon (4624, logon type 5) on `workstation.example` at 09:20 UTC on 15 November 2026. Cite Security record 42 and the provider along with the host and channel. |
+| Provenance | Record the source `file` object and its SHA-256. `case-DFIR-001/Security.evtx` is the path reported in the JSONL. The teaching fixture supplies only the exported finding. |
+| Assessment | The finding remains unreviewed. A successful service logon can be routine, and the export alone leaves the service's purpose and authorization unresolved. |
+| Next check | Ask the endpoint analyst to retrieve the original record through the evidence repository, confirm the account, process and service configuration, and record surrounding logons and coverage gaps before proposing a hunt. |
+
+Record the owner, review cutoff and updated assessment when those checks return. Keep the raw import and its flags intact while recording the review separately. [Create an Event Report with references](../create-event-report/index.qmd)
 
 ## Choose the right evidence importer {#dfir-importers}
 
