@@ -139,6 +139,82 @@
       "sha256": "22b529574697b9826611aae8bcccf664741f886655336e02b24ef3e6217d350c",
       "captured_at": "2026-12-03T16:37:54.740998+00:00",
       "description": "The resulting organisation-only event with one attribute."
+    },
+    {
+      "file": "collections/figures/misp3-workspace-cherry-pick.png",
+      "url_path": "/events/view/29#tab-attributes",
+      "viewport": {
+        "width": 1500,
+        "height": 1080
+      },
+      "clip": {
+        "x": 0,
+        "y": 56,
+        "width": 1500,
+        "height": 857.0
+      },
+      "dimensions_px": [
+        1500,
+        856
+      ],
+      "sha256": "85b51712b91532507feee79313da3d141f5908da1830e31d2e3d186275ddc6c1",
+      "captured_at": "2026-12-03T16:54:06.632299+00:00",
+      "misp_commit": "ad9b05ea448b3b11b8fd7f4e334c8496d87814d9",
+      "description": "The source event’s Attributes tab shows Add to workspace for the selected URL attribute."
+    },
+    {
+      "file": "collections/figures/misp3-workspace-enrichment-review.png",
+      "url_path": "/collections/view/3#tab-pivot-explorer",
+      "viewport": {
+        "width": 1500,
+        "height": 1080
+      },
+      "clip": {
+        "x": 0,
+        "y": 56,
+        "width": 1500,
+        "height": 1009.7
+      },
+      "dimensions_px": [
+        1500,
+        1009
+      ],
+      "sha256": "95fcbe13212828f5cb73a4d3dd2128b9d99e970568db6487848421787f774a40",
+      "captured_at": "2026-12-03T16:57:40.229088+00:00",
+      "misp_commit": "ad9b05ea448b3b11b8fd7f4e334c8496d87814d9",
+      "description": "Pivot Explorer reviews the synthetic URL parser result before graph ingestion."
+    },
+    {
+      "file": "collections/figures/misp3-workspace-enrichment.png",
+      "url_path": "/collections/view/3#tab-pivot-explorer",
+      "viewport": {
+        "width": 1500,
+        "height": 1080
+      },
+      "clip": {
+        "x": 326.5,
+        "y": 476.9,
+        "width": 416,
+        "height": 408.2
+      },
+      "dimensions_px": [
+        416,
+        408
+      ],
+      "sha256": "6743283bd78f466a34ccde8c70563737e589f9c997a8b0eb92de21137006d46f",
+      "captured_at": "2026-12-03T16:57:40.919430+00:00",
+      "misp_commit": "ad9b05ea448b3b11b8fd7f4e334c8496d87814d9",
+      "description": "The retained standalone URL object shows its parsed fields, module, and source input."
     }
-  ]
+  ],
+  "enrichment_followup": {
+    "misp_commit": "ad9b05ea448b3b11b8fd7f4e334c8496d87814d9",
+    "module": "extract_url_components from the local misp-modules service",
+    "verified": [
+      "Added only the selected source event URL attribute by UUID. The other attribute remained outside the collection.",
+      "Ran the local parser from Pivot Explorer and reviewed one returned url object.",
+      "Ingested the candidate onto the graph, then added it to the workspace as a standalone object.",
+      "Read back the retained object, module name, original input, and parsed fields. The source event and its attributes were unchanged."
+    ]
+  }
 }
