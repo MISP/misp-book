@@ -648,6 +648,9 @@ do not remove active sessions or run unrelated SQL cleanup as a first response.
 
 ## Back up and rehearse recovery {#admin-backup-recovery}
 
+For policies that move older events out of the live database or filter decayed attributes
+while keeping the full dataset, see [Retention and Data Archiving](../retention-data-archiving/index.qmd).
+
 A MISP backup must preserve the data and the secrets/configuration needed to interpret and
 access it. Document recovery time and acceptable data loss, then keep a coherent set of:
 

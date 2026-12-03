@@ -111,6 +111,7 @@ book:
     - part: "Administration"
       chapters:
         - administration/index.qmd
+        - retention-data-archiving/index.qmd
         - workflows/index.qmd
         - updating-python/index.qmd
     - part: "Reference & FAQ"

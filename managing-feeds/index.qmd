@@ -217,5 +217,7 @@ or replacement. Imported definitions should begin disabled until their settings 
 An event attribute matching a cached source can show **Feed hits**, subject to lookup visibility
 and correlation settings. Open the source context and check its cache age before acting on the
 match. These are feed-cache lookups, not locally imported related events, and they do not add a
-new node to the event's correlation graph. See [best practices](../best-practices/index.qmd)
+new node to the event's correlation graph.
+For a worked archive-and-purge example, see [Retention and Data Archiving](../retention-data-archiving/index.qmd#retention-archive-feed).
+See [best practices](../best-practices/index.qmd)
 for reviewing sources and selecting detection attributes.
