@@ -31,7 +31,7 @@ The pull-only draft captures use commit [`99ebee729`](https://github.com/MISP/MI
 
 | Requirement | Use |
 |---|---|
-| Exchange events with another MISP instance | Native [synchronization](#sharing-synchronization), with separate push and pull settings. |
+| Exchange events with another MISP instance | Native [synchronization](#sharing-synchronization), with separate push and pull settings. Choose a [deployment topology](#sync-topologies) for the intended exchange. |
 | Look up or import a published indicator source | [Feeds](../managing-feeds/index.qmd), in MISP, free-text or CSV format. |
 | Define a specific audience | [Sharing groups](#sharing-groups), alongside event, object and attribute distribution. |
 | Share a curated set of references | [Collections](../collections/index.qmd). Targets retain their own access rules. |
@@ -114,10 +114,145 @@ instance's unpublished-event policy. Keep private drafts **Your organisation onl
 
 #### Using both directions {#benefits-of-using-push-and-pull-in-conjunction}
 
-Push provides prompt delivery attempts; scheduled pull can recover eligible updates missed during
-an outage. Configure and test each direction independently, including the credentials and filters.
-Use the [administration commands](../administration/index.qmd#automating-certain-console-tasks)
-to schedule synchronization, and monitor the resulting jobs and logs.
+Push on an entry sends data to its peer. Pull on the same entry retrieves data from that peer.
+If you want A to push to B and B to pull from A as recovery for the **same** event flow, configure
+one entry on each instance. See [synchronization strategies](#sync-strategies) for the options
+and the resulting jobs to monitor.
+
+## Plan a synchronization topology {#sync-topologies}
+
+Start with the organisations that produce, receive and may redistribute each dataset. Place a
+MISP instance wherever a team needs to administer its own users, data and sharing policy.
+One instance can host several organisations. Use separate instances when teams need distinct
+operating or trust boundaries. For example, a CSIRT might operate a partner exchange separately
+from its casework, while an ISAC might host members on its own exchange instance.
+
+Record the permitted paths before adding server entries. In the diagrams below, **arrows show
+event movement**. The labels identify which instance initiates the operation. For example,
+when B pulls from A, B sends the request to A and the event moves from A to B.
+Each path has its own authentication, distribution and filters.
+
+### Direct exchange {#sync-topology-direct}
+
+![MISP B initiates a pull from MISP A. Eligible events move from producer A to consumer B.](figures/sync-topology-direct.svg)
+
+Use a direct connection when two teams agree on one exchange, or when a SOC consumes from a
+single CSIRT or information-sharing community. In this example, B needs outbound HTTPS access
+to A and a key issued by A. Configure **Events → Pull** on B's server entry for A, then follow
+the [first-pull exercise](#sync-first-pull). If A must deliver updates promptly, A can
+instead push to B using a server entry and credentials for B. Add an exchange in the reverse
+direction only when both teams agree on the content and audience.
+
+### Hub and spoke {#sync-topology-hub}
+
+![Producer A pushes to hub H. Members B and C independently pull eligible events from H.](figures/sync-topology-hub.svg)
+
+Use a hub when a coordinator operates a common exchange for several members. Members can use
+the hub instead of maintaining connections to every other member. Decide whether the hub is
+a curated publisher, a relay for eligible member events, or both. The hub needs an owner for
+availability, queue capacity, member onboarding and audience review. An outage at the hub
+delays exchange over the paths that depend on it.
+
+| Intended event flow | Where to configure the server entry | Switch | Key issued by |
+|---|---|---|---|
+| A → H | On A, targeting H | Events **Push** | H |
+| H → B | On B, targeting H | Events **Pull** | H |
+| H → C | On C, targeting H | Events **Pull** | H |
+
+Use a separate account and key for each connecting organisation on H. Review what B and C can
+read through their own accounts. For a curated hub, publish approved records on H and keep
+candidate material outside the members' audience until it passes review. Consult the
+[distribution checks below](#sync-onward-sharing) before using H to relay member events.
+
+### Distributed exchange with selective peering {#sync-topology-distributed}
+
+![B and C pull advisories directly from A. B also pushes its own approved research directly to C.](figures/sync-topology-distributed.svg)
+
+Use selective peering when teams operate independently and each pair decides what to share.
+In this example, A is the source for advisories. B and C each pull directly from A. B also
+publishes research to C. B can scope that push to its own approved events so C continues to
+get A's advisories directly from A.
+
+Start with the direct links you need. Each additional peer adds credentials, filters and
+jobs to maintain. When a dataset can arrive by several paths, agree on its authoritative
+publisher and compare copies by event UUID and update state. Verify downstream visibility
+even where no direct peer connection exists. Eligible events can arrive through an intermediary.
+
+### Federated regional hubs {#sync-topology-federated}
+
+![Member A pushes to Hub A. Hub A pushes an approved subset across the regional boundary to Hub B, and Member B pulls from Hub B.](figures/sync-topology-federated.svg)
+
+Use a federation when regions or sectors administer their members independently and share an
+agreed subset between hubs. Each hub owns its member relationships, and the hubs agree on
+the publication scope, audiences, schedules and incident contacts for the inter-hub link.
+The example shows one direction of exchange. Test every hop from the original producer to
+the final consumer. A successful inter-hub transfer only verifies the copy at the second hub.
+
+### Partner exchange and private analysis {#sync-topology-exchange}
+
+![An external partner pushes approved events to Exchange X. Private instance P pulls selected events from X and has no event push path back to X.](figures/sync-topology-exchange.svg)
+
+Use a dedicated exchange when a team needs external intake and its investigations belong on a
+private system. Expose the exchange to the approved partners. Allow the private instance to
+initiate HTTPS to the exchange, leave event push to the exchange off on the private instance,
+and give the exchange no server connection back to the private instance. If the private zone
+cannot reach the exchange, use an approved manual transfer with its own audience review.
+
+Keep private casework appropriately scoped even on the private instance. To share findings,
+review and publish an approved event or subset on the exchange. Review the additional sync
+switches for sightings, Analyst Data, collections and galaxy clusters before enabling any of
+them. Use ordinary external settings across trust boundaries. See
+[Internal instance](#internal-instance-flag-set) for the conditions that apply to deployments under the
+same hosting organisation.
+
+The centralized, distributed and mixed patterns build on the
+[MISP and ISACs training](https://github.com/MISP/misp-training/blob/b93884a7e2cefbeebdee0521e19638bca6962ed2/a.z-misp-and-isacs/content.tex)
+and the [MISP information-sharing introduction](https://github.com/MISP/misp-training/blob/b93884a7e2cefbeebdee0521e19638bca6962ed2/0-misp-introduction-to-information-sharing/content.tex).
+
+### Check the audience at every hop {#sync-onward-sharing}
+
+Before relaying an event, check its distribution **as stored on the intermediate instance**
+and the scope of its objects and attributes.
+
+- **Connected communities (2)** becomes **This community only (1)** on the next ordinary
+  external instance. In the hub example, that stops H pushing this event to B over an
+  ordinary external connection. B may still be able to pull it if its account on H can
+  read the published event and the pull rules allow it. The copy on B then becomes
+  **Your organisation only (0)**.
+- **Sharing group (4)** lets you name an intended audience when a dataset must reach
+  specific organisations across multiple hops. Check the group UUID, organisations, server
+  membership and **All organisations** options wherever the group is used. Verify the
+  intermediate copies and what each intended and excluded recipient can actually read.
+- **All communities (3)** retains its level during ordinary external sync. Use it when that
+  broad scope is intended. A permissive connection or a filter for a particular tag does
+  not define the complete audience for later exchanges.
+
+See [Distribution at a synchronization boundary](#distribution-mechanisms) for the push and pull
+tables. Tightening a rule limits future transfers. Follow up with recipients about copies
+already delivered.
+
+### Choose a synchronization strategy {#sync-strategies}
+
+| Strategy | When to use it | Where to configure it |
+|---|---|---|
+| Scheduled pull | The receiving team controls its own intake window, or only it can initiate the network connection. | Enable **Events → Pull** on the receiver's entry for the source. Set a [recurring pull](../first-synchronization/index.qmd#schedule-recurring-pull) and check jobs on the receiver. |
+| Push on publication | A producer wants prompt delivery of approved events and can reach the recipient. | Enable **Events → Push** on the producer's entry for the recipient. Check delivery on both instances after publication. |
+| Push plus recovery pull | An agreed flow needs prompt delivery and the receiver can also reach the source to recover eligible missed updates. | For A → B, enable **Push** on A's entry for B and **Pull** on B's entry for A, with a key issued by each remote instance. Check that the pull account and the two policies produce the intended audience. |
+| Two-way exchange | Both sides publish data the other is allowed to receive. | Define A → B and B → A separately. Set push or pull for each intended flow, then test each independently. |
+| Lookup without ingest | Users need correlation lookups across a source without importing its events. | Use the separate remote-value cache setting or [feed caching](../managing-feeds/index.qmd#caching-feeds), as appropriate. Confirm what the cache exposes under local policy. |
+
+Choose the schedule according to the required freshness, peer capacity and time to recover
+after an outage. Stagger large initial pulls, and verify workers and jobs before increasing
+frequency. For a large source, [preview and limit the first batch](../first-synchronization/index.qmd).
+Synchronizing selected events between instances does not replace a tested
+[backup and restore plan](../administration/index.qmd#admin-backup-recovery).
+
+Before enabling recurring exchange, verify a published in-scope test event, an excluded event,
+and a later published update. At each planned destination, check the UUID, creator organisation,
+distribution, sharing group and a restricted child attribute. On a relay, make the same checks
+at the intermediate hop. Test from an intended recipient and an excluded account. Record the
+expected delay, schedule owner and recovery steps. After a missed transfer, inspect job results
+and reconcile the affected events with the source before retrying a large batch.
 
 ## Add a remote server {#adding-a-server}
 
@@ -330,10 +465,12 @@ before enabling this setting on an operational connection.
 
 ###### Internal pull {#pulling-from-instance-a-to-instance-b---internal-flag-set-scenario}
 
-The remote account must still be able to read the data. Do not assume internal pull preserves
-all community distributions: the standard pull import path still reduces community-limited
-levels. Internal pull also changes protected-event validation. Verify received ownership,
-distribution and signing behaviour for the deployed version.
+The remote account must still be able to read the data. In current MISP 3.0, retaining community
+distribution on pull requires **Internal instance**, a configured remote organisation that
+matches the local host organisation, and the remote account's **Internal Sync Actions** permission.
+Otherwise the ordinary pull distribution reductions apply. The internal setting also changes
+protected-event validation. Verify ownership, distribution and signing on the deployed version.
+See the [MISP 3.0 pull implementation](https://github.com/MISP/MISP/blob/40b5a0dca63d1e09ef114769849edb68c8187cb7/app/Model/Server.php#L312-L336).
 
 ## Collaboration
 

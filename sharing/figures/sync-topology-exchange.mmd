@@ -1,0 +1,7 @@
+flowchart LR
+  accTitle: A private analysis instance consumes from an exchange instance
+  accDescr: A partner pushes approved events to Exchange X. The private analysis instance P pulls approved events from X. Private cases stay on P. Each arrow shows event movement.
+  A["Partner MISP"] -->|"Partner pushes"| X["MISP X<br/>Partner exchange"]
+  X -->|"P pulls"| P["MISP P<br/>Private analysis"]
+  class X caution;
+  class P accent;

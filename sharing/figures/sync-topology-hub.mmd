@@ -1,0 +1,7 @@
+flowchart LR
+  accTitle: Hub and spoke exchange with separate intake and distribution
+  accDescr: Producer A pushes eligible events to hub H. Spokes B and C independently pull eligible events from H. The arrows show event movement. Each link has its own policy and credentials.
+  A["MISP A<br/>Producer"] -->|"A pushes to H"| H["MISP H<br/>Exchange hub"]
+  H -->|"B pulls from H"| B["MISP B<br/>Member"]
+  H -->|"C pulls from H"| C["MISP C<br/>Member"]
+  class H accent;

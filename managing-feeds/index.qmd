@@ -53,7 +53,7 @@ Existing entries are matched by URL and skipped, preserving local settings. Revi
 relevance, licensing, freshness and volume before enabling it; the default list is not a
 recommendation to ingest everything.
 
-### Caching feeds
+### Caching feeds {#caching-feeds}
 
 As a site administrator:
 

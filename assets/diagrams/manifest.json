@@ -232,6 +232,41 @@
       "viewBox": "0 0 908.2734375 448"
     },
     {
+      "source": "sharing/figures/sync-topology-direct.mmd",
+      "file": "sharing/figures/sync-topology-direct.svg",
+      "source_sha256": "a334c0baf177c1148b9cf2d193f351b87d0f65bfea6532c93215ee3782144a8d",
+      "sha256": "adcf8a4f314136e68c3e0a143ca0b48b940b5d00773bb77f7a138c8bd339ea06",
+      "viewBox": "0 0 511.3359375 188.5999984741211"
+    },
+    {
+      "source": "sharing/figures/sync-topology-distributed.mmd",
+      "file": "sharing/figures/sync-topology-distributed.svg",
+      "source_sha256": "6677e0fe77abd0ca1cc2498b28f7537016d9b9f6f44f4be49b902dc665163042",
+      "sha256": "765950ab721b1c096fded5e983aae7b2a6ad1535e2be192b149950751565002b",
+      "viewBox": "0 0 362.9453125 463.8000183105469"
+    },
+    {
+      "source": "sharing/figures/sync-topology-exchange.mmd",
+      "file": "sharing/figures/sync-topology-exchange.svg",
+      "source_sha256": "f015eba634aaca7b3d68c4dd1e4adac64f6532d9a7bd06ad4cf94126ebce444a",
+      "sha256": "ed10fdbd06f9aa11b5bdceb57669b6db048a7ee7ec3513dd7c683fb99201dc6e",
+      "viewBox": "0 0 904.921875 188.5999984741211"
+    },
+    {
+      "source": "sharing/figures/sync-topology-federated.mmd",
+      "file": "sharing/figures/sync-topology-federated.svg",
+      "source_sha256": "2bbce3cde205cf4d92dbac9bcecbdfe39f267b92b52a658f2a91a875a8d2fa29",
+      "sha256": "9894df20c7c8e6774d883b93cbe56424779b980fbf3e202888d49a8244d83840",
+      "viewBox": "0 0 1063.578125 219"
+    },
+    {
+      "source": "sharing/figures/sync-topology-hub.mmd",
+      "file": "sharing/figures/sync-topology-hub.svg",
+      "source_sha256": "92e5a773e6ec6a9380ea153a0d901e8c6650b4149e9b0e42731232e62cdef4ee",
+      "sha256": "bc5e92998ef9dbd8250949574f7996564ec92bdbdb9811ce37102a84520cb94c",
+      "viewBox": "0 0 839.7890625 289.1999816894531"
+    },
+    {
       "source": "taxonomy/figures/taxonomy-scope.mmd",
       "file": "taxonomy/figures/taxonomy-scope.svg",
       "source_sha256": "2b272978bd34031b8d0e67fb4e7443b97b2c3350cc69941732b4d6cccee91137",
