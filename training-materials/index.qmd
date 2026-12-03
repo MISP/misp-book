@@ -58,6 +58,13 @@ Familiarity with MISP events and attributes helps. Use the screenshots for a cla
 
 [Correlation slides (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/correlation/misp-correlation.pdf) · [Correlation trainer edition (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/correlation/misp-correlation-trainer.pdf) · [Correlation chapter and exercise](../correlation/index.qmd#correlation-practice)
 
+## Managing a Threat Actor Knowledge Base {#training-threat-actor-knowledge-base}
+
+**60–65 minutes.** Use the Threat Actor galaxy to distinguish reusable actor knowledge from case-level assessments. Fork a fictional cluster, review a parent update, and verify what can be attached or shared. Practice maintaining a private extension and preparing an approved public correction.
+Familiarity with MISP events and distribution helps. Teach from the screenshots and review exercise or use an isolated MISP 3.0 instance with a Galaxy editor and an authorized publisher for the optional attachment demonstration.
+
+[Threat Actor Knowledge Base slides (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/threat-actor-knowledge-base/misp-threat-actor-knowledge-base.pdf) · [Threat Actor Knowledge Base trainer edition (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/threat-actor-knowledge-base/misp-threat-actor-knowledge-base-trainer.pdf) · [Workshop exercise and fixture](https://github.com/MISP/misp-book/tree/main/training-slides/threat-actor-knowledge-base#readme) · [Galaxies chapter](../galaxy/index.qmd)
+
 ## Analyst Profiles {#training-analyst-profiles}
 
 **70–75 minutes.** Find the profile in force, work through its assessment, enrichment and display settings, and compare a personal draft against the evidence in a fictional case.

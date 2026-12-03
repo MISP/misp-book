@@ -10,6 +10,9 @@ or countries. Its **clusters** carry a name, UUID, description, metadata and rel
 Attach a cluster to an observation when the relationship is supported by your evidence;
 matching a familiar name is not sufficient attribution.
 
+The [Managing a Threat Actor Knowledge Base workshop](../training-materials/index.qmd#training-threat-actor-knowledge-base)
+uses a fictional actor to practice forking a cluster, reviewing a parent update and maintaining the local extension.
+
 ::: {.callout-note}
 This chapter follows MISP **3.0.0**, `3.0_wip` commit `99ebee729`.
 The community library comes from [misp-galaxy](https://github.com/MISP/misp-galaxy).
