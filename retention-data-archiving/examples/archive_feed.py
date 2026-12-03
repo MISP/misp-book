@@ -68,9 +68,10 @@ def main():
                     raise SystemExit(f"{event_id}: could not read the requested event")
                 attributes = event_attributes(event)
                 check_scope(event, str(args.organisation), args.before, attributes)
-                for attribute in attributes:
-                    attribute.tags = [
-                        tag for tag in attribute.tags if tag.get("local") not in (True, "1")
+                # PyMISP's manifest includes exportable local tags by default.
+                for record in (event, *attributes):
+                    record.tags = [
+                        tag for tag in record.tags if tag.get("local") not in (True, "1")
                     ]
                 manifest.update(event.manifest)
                 feed_event = event.to_feed(
