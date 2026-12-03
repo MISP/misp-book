@@ -9,6 +9,8 @@ Correlation connects observations that share eligible attribute values or satisf
 It helps an analyst discover related events, compare evidence, and decide where to investigate next.
 A match is a lead: it does not by itself establish maliciousness, common ownership, causality, or independent confirmation.
 
+Use the [Correlation slides and presenter notes](../training-materials/index.qmd#training-correlation) to teach the analyst workflow and the administrative controls.
+
 ::: {.callout-note}
 This chapter follows MISP **3.0.0**, [`3.0_wip` commit `99ebee729`](https://github.com/MISP/MISP/commit/99ebee729702c560528f9788953719bda68aa1c1).
 Screenshots use an isolated instance with constructed, organization-only, unpublished events and IDS disabled on the exercise attributes.
@@ -116,6 +118,22 @@ In this exercise, `correlation-lab.example` appears in several types, in a compo
 An occurrence count therefore need not equal a count of correlated attributes or other events.
 
 ![The component value has occurrences in several event/type contexts, including a comment. Presence in this list does not make every occurrence a native correlation.](figures/misp3-value-occurrences.png)
+
+### Reproduce a match and change one occurrence {#correlation-practice}
+
+In an isolated training instance, create three unpublished events with **Your organisation only**, keeping **For IDS** off for every attribute. Use the same organization for all three and leave event correlation enabled. On an instance with eligible values and no suppression policy for these selectors, this smaller exercise reproduces the core matching behavior in the screenshots above.
+
+In each event, use **Attributes → Add attribute**. Choose **Network activity** for the domain, hostname, address and composite types, and **Other** for `comment`. Give the events different dates if you also want to practice using the timeline brush.
+
+- **A, seed observations** — add `domain` `correlation-lab.example`, `domain|ip` `correlation-lab.example|192.0.2.225`, and `comment` `correlation-lab.example`.
+- **B, matching observations** — add `hostname` `correlation-lab.example` and `ip-src` `192.0.2.225`.
+- **C, control event** — add `domain` `correlation-lab.example`.
+
+1. In A, open **Correlation**, clear display filters, and expand the matching rows. The seed `domain` connects to B and C. The composite's domain connects to both and its address connects to B. The comment appears among the value's occurrences but creates no native match.
+2. With permission to edit A, open **Attributes** and disable correlation on **only** the standalone `domain` row. Reload the view. Its related-event links disappear while the composite still leads to B and C. The event graph can therefore still show both events. Restore the standalone row's previous flag when finished.
+3. Record a scoped judgment. For example, “A and B share a hostname value and an address in the selected records. I will compare their original sources and observation windows before treating the matches as independent confirmation.” Use the full stored records to distinguish the address from the composite.
+
+![After changing only A's standalone domain, the domain row has correlation disabled and the composite retains its links to B and C. The comment remains a non-correlating type.](figures/misp3-lab-attribute-suppressed.png)
 
 ### Cached feed and server hits {#correlation-cached-sources}
 

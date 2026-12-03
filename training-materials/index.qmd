@@ -38,6 +38,13 @@ Practice reading timelines and assessments, reviewing enrichment, and writing a 
 
 [Value Intelligence slides (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/value-intelligence/misp-value-intelligence.pdf) · [Value Intelligence trainer edition (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/value-intelligence/misp-value-intelligence-trainer.pdf) · [Value Intelligence chapter](../value-intelligence/index.qmd)
 
+## Correlation {#training-correlation}
+
+**55–60 minutes.** Trace shared values and composite matches across three synthetic events, narrow the graph, and compare it with Value Intelligence. Practice changing one occurrence, then review advanced matches, exclusion and rule scope, and how to diagnose missing links.
+Familiarity with MISP events and attributes helps. Use the screenshots for a classroom demonstration or run the exercise in an isolated MISP 3.0 instance.
+
+[Correlation slides (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/correlation/misp-correlation.pdf) · [Correlation trainer edition (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/correlation/misp-correlation-trainer.pdf) · [Correlation chapter and exercise](../correlation/index.qmd#correlation-practice)
+
 ## Analyst Profiles {#training-analyst-profiles}
 
 **70–75 minutes.** Find the profile in force, work through its assessment, enrichment and display settings, and compare a personal draft against the evidence in a fictional case.
