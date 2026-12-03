@@ -1,0 +1,113 @@
+{
+  "repository": "https://github.com/MISP/MISP",
+  "branch": "3.0_wip",
+  "commit": "e68f07cb660088205f6c6b1cff2683211470ddfd",
+  "theme": "Overmind, light mode",
+  "capture_method": "Native Chromium viewport screenshots on a disposable instance with fictional data.",
+  "screenshots": [
+    {
+      "file": "training-slides/consuming-existing-data/figures/api-created-event.png",
+      "url": "/events/view/105b6b29-9caa-4b4e-a970-1d4148a5dd46#tab-attributes",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "clip": {
+        "x": 0,
+        "y": 56,
+        "width": 1440,
+        "height": 400.796875
+      },
+      "dimensions_px": [
+        1440,
+        400
+      ],
+      "sha256": "8b76248bc9095e0f234920c98c7cfdc9b70c3271f7ae2b68149e286c0839d4a5",
+      "captured_at": "2026-12-03T14:40:53.127068+00:00"
+    },
+    {
+      "file": "training-slides/consuming-existing-data/figures/intake-workflow.png",
+      "url": "/workflows/editor/event-before-save",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 548.6647338867188
+      },
+      "dimensions_px": [
+        1440,
+        548
+      ],
+      "sha256": "14f820092c291506ab1bc5cf730de65f7b067e4d8253a4c1f0f46e78cdba75b9",
+      "captured_at": "2026-12-03T14:42:50.444583+00:00"
+    }
+  ],
+  "verification": {
+    "curl_read_back": {
+      "uuid": "9528656e-8bb2-47a8-872a-50bc053be2c8",
+      "type": "domain",
+      "value": "api-intake.example",
+      "distribution": 5,
+      "to_ids": false
+    },
+    "freetext_preview": {
+      "example.net": "domain",
+      "192.0.2.80": "ip-dst"
+    },
+    "fixed_event_csv_feed": {
+      "cache_match_before_fetch": true,
+      "feed_id": 5,
+      "event_uuid": "7fd4b940-e0e3-4738-b8e6-9cdfc3111236",
+      "attributes": [
+        {
+          "uuid": "8336805e-2b69-40e9-9ced-f86c24acc064",
+          "type": "filename",
+          "value": "feed-intake.example",
+          "distribution": 5,
+          "to_ids": false
+        },
+        {
+          "uuid": "6fb8d9c7-21d6-4972-b200-8a37a167d9ec",
+          "type": "ip-dst",
+          "value": "198.51.100.42",
+          "distribution": 5,
+          "to_ids": false
+        }
+      ],
+      "same_attribute_uuids_after_second_fetch": true
+    },
+    "disabled_workflow": {
+      "trigger": "event-before-save",
+      "enabled": false,
+      "condition_output": "else",
+      "condition": {
+        "value": "0",
+        "value_list": [],
+        "operator": "equals",
+        "hash_path": "Event.distribution"
+      },
+      "condition_test_results": [
+        {
+          "fields": {
+            "distribution": "0"
+          },
+          "then": true
+        },
+        {
+          "fields": {
+            "distribution": "3"
+          },
+          "then": false
+        },
+        {
+          "fields": {},
+          "then": false
+        }
+      ]
+    }
+  }
+}

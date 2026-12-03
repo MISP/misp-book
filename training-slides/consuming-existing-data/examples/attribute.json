@@ -1,0 +1,10 @@
+{
+  "Attribute": {
+    "type": "domain",
+    "category": "Network activity",
+    "value": "api-intake.example",
+    "comment": "Fictional observation from the MISP intake workshop",
+    "distribution": 5,
+    "to_ids": false
+  }
+}
