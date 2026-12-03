@@ -1,0 +1,5 @@
+flowchart LR
+  accTitle: Direct exchange from a producer to one consumer
+  accDescr: MISP A publishes the source event. MISP B pulls the eligible event from A. The arrow shows the event moving from A to B while B initiates the request.
+  A["MISP A<br/>Producer"] -->|"B pulls from A"| B["MISP B<br/>Consumer"]
+  class A,B accent;
