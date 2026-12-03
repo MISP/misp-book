@@ -6,7 +6,7 @@
     \quad\textbullet\quad Adapted from \sourcecredit}
 
 \begin{document}
-\sheethead{MISP 3.0 \enspace / \enspace Quick reference}{Work in Overmind}
+\sheethead{MISP 3.0 \enspace / \enspace Quick reference}{Work in MISP}
 
 \sheetcolumns{
     \begin{sheetcard}{Navigate the instance}
@@ -73,45 +73,72 @@
 }
 
 \newpage
-\sheethead{MISP 3.0 \enspace / \enspace Quick reference}{Read the data model}
+\sheethead{MISP 3.0 \enspace / \enspace Quick reference}{Record and connect evidence}
 
 \sheetcolumns{
-    \begin{sheetcard}{A small event, three ways to record evidence}
+    \begin{sheetcard}{Choose the right record}
         \centering
         \begin{tikzpicture}[node distance=4mm and 3mm]
-            \node[sheetnode,text width=3.35cm] (file) {\textbf{File object}\\Name, size, SHA-256};
-            \node[sheetnode,text width=3.35cm,left=of file] (domain) {\textbf{Attribute}\\\texttt{example.org}};
-            \node[sheetnode,text width=3.35cm,right=of file] (report) {\textbf{Event Report}\\Narrative with references};
-            \node[sheetnode,text width=5.1cm,above=of file] (event) {\textbf{Event}\\Fictional sign-in investigation};
-            \draw[sheetedge] (event.south west) -- (domain.north);
-            \draw[sheetedge] (event) -- (file);
+            \node[sheetnode,text width=3.35cm] (dns) {\textbf{Object}\\Domain and observed IP};
+            \node[sheetnode,text width=3.35cm,left=of dns] (url) {\textbf{Attribute}\\Observed sign-in URL};
+            \node[sheetnode,text width=3.35cm,right=of dns] (report) {\textbf{Event Report}\\Source and findings};
+            \node[sheetnode,text width=5.1cm,above=of dns] (event) {\textbf{Event}\\Fictional sign-in investigation};
+            \draw[sheetedge] (event.south west) -- (url.north);
+            \draw[sheetedge] (event) -- (dns);
             \draw[sheetedge] (event.south east) -- (report.north);
         \end{tikzpicture}\par\medskip
         \raggedright
-        \entry{Event}{Groups observations with provenance, context, analysis, and distribution.}
-        \entry{Attribute}{Typed observation with an occurrence UUID, category, value, and optional first/last seen. \textbf{For IDS} indicates detection use.}
-        \entry{Object}{Template-based group of related attributes. Object References express a directed link between supported records.}
-        \entry{Event Report}{Markdown narrative that can cite live references to evidence objects and attributes.}
-        \sidenote{\booklink{data-model/\#model-event}{Events and their observations}}
-    \end{sheetcard}
-    \begin{sheetcard}{Markings and knowledge}
-        \entry{Taxonomies}{Consistent vocabularies used as tags for handling, confidence, or workflow.}
-        \entry{Galaxies and clusters}{Structured knowledge such as ATT\&CK techniques or tools. A galaxy groups clusters. A cluster carries its own description, metadata, and relationships.}
-        \sidenote{\booklink{taxonomy/}{Taxonomies} \enspace\textbullet\enspace \booklink{galaxy/}{Galaxies}}
+        \entry{Event}{Group observations from one investigation, incident or report. Give it a source, date, analysis state and intended audience.}
+        \entry{Attribute}{Record one typed observation, such as a URL from a proxy log or a lone SHA-256 digest. The type identifies the data and the category describes its context.}
+        \entry{Object}{Group fields that describe one observation. Use \texttt{domain-ip} when \texttt{login.example} resolved to \texttt{192.0.2.10}, or \texttt{file} to keep a filename, size and digest together.}
+        \entry{Event Report}{Explain how the evidence was collected and what it supports. Use Markdown references to cite the structured attributes and objects.}
+        \sidenote{\booklink{data-model/\#model-example}{Worked data model example} \enspace\textbullet\enspace \booklink{categories-and-types/}{Categories and Types}}
     \end{sheetcard}
 }{
-    \begin{sheetcard}{Keep the value separate from its occurrences}
-        \entry{Shared value}{In 3.0 a SHA-256 address identifies the exact stored value. Each occurrence keeps its own UUID, context, dates, and access.}
-        \entry{Correlation}{Computed links between eligible observations in different events. Inspect the sources and times before interpreting a match.}
-        \entry{Warninglists and noticelists}{Warninglists flag common values that may cause false positives. Noticelists supply handling or technical context.}
-        \sidenote{\booklink{data-model/\#model-identity}{Identity and values} \enspace\textbullet\enspace \booklink{correlation/}{Correlation}}
+    \begin{sheetcard}{Standardize repeated intake}
+        \entry{Event template}{Use a guided form when teams repeatedly report a suspicious email or another common case. The template can produce several objects, attributes and reports.}
+        \entry{Object template}{Use the matching template to describe one entity or observation, such as an email or file. Its relations name the fields, and its constraints describe what belongs in them.}
+        \sidenote{\booklink{event-templates/\#templates-scope}{Choose a template} \enspace\textbullet\enspace \booklink{misp-objects/}{MISP Objects}}
     \end{sheetcard}
-    \begin{sheetcard}{Add reasoning and feedback}
-        \entry{Analyst Data}{Use Notes for reasoning, Opinions for scored agreement, and Relationships for directed assertions. Choose the target, such as a specific attribute or a shared value.}
-        \entry{Sightings}{Record an observation, a false positive, or expiration with the relevant date and source.}
-        \entry{Proposals}{Suggest a correction while preserving the original observation until review.}
-        \entry{Collections}{Group references to related records. Check each referenced item's visibility and the collection's audience.}
-        \sidenote{\booklink{analyst-data/}{Analyst Data} \enspace\textbullet\enspace \booklink{sightings/}{Sightings} \enspace\textbullet\enspace \booklink{collections/}{Collections}}
+    \begin{sheetcard}{Record links with the right meaning}
+        \entry{Object Reference}{Use a directed \texttt{has-attachment} link from an email object to its file object. Cite the source evidence for the link.}
+        \entry{Correlation}{Use an eligible value match to find other reported observations. Compare record types, sources and times before asserting a relationship.}
+        \sidenote{\booklink{data-model/\#model-links}{References and computed matches} \enspace\textbullet\enspace \booklink{correlation/}{Correlation}}
+    \end{sheetcard}
+    \begin{sheetcard}{Work with values and occurrences}
+        \entry{Occurrence versus shared value}{Use the attribute UUID for a specific observation. Use the SHA-256 address of the stored value to locate its shared context in Value Intelligence.}
+        \entry{Detection}{Use \textbf{For IDS} for a reviewed selector suitable for detection. Keep it off for source links or context-only values. Correlation is a separate control.}
+        \sidenote{\booklink{data-model/\#model-identity}{Identity and values} \enspace\textbullet\enspace \booklink{value-intelligence/}{Value Intelligence}}
+    \end{sheetcard}
+}
+
+\newpage
+\sheethead{MISP 3.0 \enspace / \enspace Quick reference}{Add context and collaborate}
+
+\sheetcolumns{
+    \begin{sheetcard}{Classify the evidence}
+        \entry{Tag and taxonomy}{Use a taxonomy tag for a shared vocabulary, for example \texttt{tlp:amber} to express handling. Use a free tag for a local workflow label. Attach it to the event or the individual attribute it describes.}
+        \entry{Galaxy and cluster}{Use a cluster for a known technique, actor or tool. For example, use the ATT\&CK Spearphishing Link cluster (T1566.002) when evidence shows a phishing link was delivered. A galaxy groups related clusters.}
+        \entry{Warninglist and noticelist}{Check a warninglist for values such as public resolvers that may cause false positives. Check a noticelist for policy or technical context about what you are recording.}
+        \sidenote{\booklink{data-model/\#model-context}{Context and scope} \enspace\textbullet\enspace \booklink{taxonomy/}{Taxonomies} \enspace\textbullet\enspace \booklink{galaxy/}{Galaxies}}
+    \end{sheetcard}
+    \begin{sheetcard}{Group existing work and share it deliberately}
+        \entry{Collection}{Group references for research across events, for example the observations reviewed in a campaign. Use an extended event to add your own separately owned observations to another event.}
+        \entry{Sharing group}{Define a specific audience with organization and server membership. Review parent distribution, report prose and the distribution of Analyst Data before sharing.}
+        \sidenote{\booklink{collections/}{Collections} \enspace\textbullet\enspace \booklink{extended-events/}{Extended Events} \enspace\textbullet\enspace \booklink{sharing/\#sharing-groups}{Sharing groups}}
+    \end{sheetcard}
+}{
+    \begin{sheetcard}{Choose the Analyst Data that fits your judgment}
+        \entry{Note}{Explain reasoning or uncertainty. For example, document why a shared IP needs more corroboration.}
+        \entry{Opinion}{Record scored agreement and a reason. For example, express partial agreement with a prior assessment.}
+        \entry{Relationship}{Make a directed, labeled assertion between supported targets, for example two events you assess as related. Record your reasoning and distinguish the assertion from a computed match.}
+        \entry{Target}{Choose the attribute occurrence when discussing that source record. Choose the shared value when your analysis concerns the value across occurrences.}
+        \sidenote{\booklink{data-model/\#model-feedback}{Evidence, reasoning and feedback} \enspace\textbullet\enspace \booklink{analyst-data/}{Analyst Data}}
+    \end{sheetcard}
+    \begin{sheetcard}{Send feedback where it belongs}
+        \entry{Sighting}{Record a repeat observation, false positive or expiration on the attribute with the available source and time.}
+        \entry{Proposal}{Suggest an attribute addition, correction or deletion for the event's creator to review.}
+        \sidenote{\booklink{sightings/}{Sightings} \enspace\textbullet\enspace \booklink{using-the-system/\#proposal-review-sequence}{Proposal review}}
     \end{sheetcard}
 }
 

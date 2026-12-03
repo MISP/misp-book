@@ -6,7 +6,7 @@
     \quad\textbullet\quad Adapté de \sourcecredit}
 
 \begin{document}
-\sheethead{MISP 3.0 \enspace / \enspace Aide-mémoire}{Travailler dans Overmind}
+\sheethead{MISP 3.0 \enspace / \enspace Aide-mémoire}{Travailler dans MISP}
 
 \sheetcolumns{
     \begin{sheetcard}{Se repérer dans l'instance}
@@ -73,45 +73,72 @@
 }
 
 \newpage
-\sheethead{MISP 3.0 \enspace / \enspace Aide-mémoire}{Lire le modèle de données}
+\sheethead{MISP 3.0 \enspace / \enspace Aide-mémoire}{Consigner et relier les preuves}
 
 \sheetcolumns{
-    \begin{sheetcard}{Un événement, trois formes de preuve}
+    \begin{sheetcard}{Choisir le bon enregistrement}
         \centering
         \begin{tikzpicture}[node distance=4mm and 3mm]
-            \node[sheetnode,text width=3.35cm] (file) {\textbf{Objet fichier}\\Nom, taille, SHA-256};
-            \node[sheetnode,text width=3.35cm,left=of file] (domain) {\textbf{Attribut}\\\texttt{example.org}};
-            \node[sheetnode,text width=3.35cm,right=of file] (report) {\textbf{Rapport}\\Récit avec références};
-            \node[sheetnode,text width=5.1cm,above=of file] (event) {\textbf{Événement}\\Enquête fictive sur une connexion};
-            \draw[sheetedge] (event.south west) -- (domain.north);
-            \draw[sheetedge] (event) -- (file);
+            \node[sheetnode,text width=3.35cm] (dns) {\textbf{Objet}\\Domaine et IP observée};
+            \node[sheetnode,text width=3.35cm,left=of dns] (url) {\textbf{Attribut}\\URL observée};
+            \node[sheetnode,text width=3.35cm,right=of dns] (report) {\textbf{Rapport}\\Source et résultats};
+            \node[sheetnode,text width=5.1cm,above=of dns] (event) {\textbf{Événement}\\Enquête fictive sur une connexion};
+            \draw[sheetedge] (event.south west) -- (url.north);
+            \draw[sheetedge] (event) -- (dns);
             \draw[sheetedge] (event.south east) -- (report.north);
         \end{tikzpicture}\par\medskip
         \raggedright
-        \entry{Événement}{Regroupe les observations, la provenance, le contexte, l'analyse et la distribution.}
-        \entry{Attribut}{Observation typée avec son propre UUID, une catégorie, une valeur et des dates d'observation facultatives. \textbf{For IDS} indique un usage pour la détection.}
-        \entry{Objet}{Groupe d'attributs liés, défini par un modèle. Une référence d'objet relie deux éléments pris en charge dans un sens précis.}
-        \entry{Rapport d'événement}{Récit en Markdown qui peut citer des références vers les objets et attributs de preuve.}
-        \sidenote{\booklink{data-model/\#model-event}{Événements et observations}}
-    \end{sheetcard}
-    \begin{sheetcard}{Marquages et connaissances}
-        \entry{Taxonomies}{Vocabulaires communs utilisés comme tags pour la diffusion, la confiance ou le traitement.}
-        \entry{Galaxies et clusters}{Une galaxie regroupe des clusters, par exemple des techniques ATT\&CK ou des outils. Un cluster a sa description, ses métadonnées et ses relations.}
-        \sidenote{\booklink{taxonomy/}{Taxonomies} \enspace\textbullet\enspace \booklink{galaxy/}{Galaxies}}
+        \entry{Événement}{Regroupez les observations d'une enquête, d'un incident ou d'un rapport. Indiquez la source, la date, l'état d'analyse et le public.}
+        \entry{Attribut}{Consignez une observation typée, comme une URL issue d'un proxy ou une empreinte SHA-256 seule. Le type identifie la donnée et la catégorie décrit son contexte.}
+        \entry{Objet}{Regroupez les champs d'une observation. Utilisez \texttt{domain-ip} si \texttt{login.example} a été résolu en \texttt{192.0.2.10}, ou \texttt{file} pour associer un nom, une taille et une empreinte.}
+        \entry{Rapport d'événement}{Expliquez comment la preuve a été recueillie et ce qu'elle permet de conclure. Référencez les attributs et objets dans le récit Markdown.}
+        \sidenote{\booklink{data-model/\#model-example}{Exemple de modélisation} \enspace\textbullet\enspace \booklink{categories-and-types/}{Catégories et types}}
     \end{sheetcard}
 }{
-    \begin{sheetcard}{Distinguer valeur et occurrences}
-        \entry{Valeur partagée}{En 3.0, une adresse SHA-256 identifie la valeur exacte stockée. Chaque occurrence conserve son UUID, son contexte, ses dates et ses droits d'accès.}
-        \entry{Corrélation}{Lien calculé entre observations admissibles de plusieurs événements. Examinez les sources et les dates avant d'interpréter le lien.}
-        \entry{Warninglists et noticelists}{Les premières signalent les valeurs courantes pouvant entraîner des faux positifs. Les secondes apportent du contexte technique ou des règles de traitement.}
-        \sidenote{\booklink{data-model/\#model-identity}{Identités et valeurs} \enspace\textbullet\enspace \booklink{correlation/}{Corrélation}}
+    \begin{sheetcard}{Standardiser les signalements récurrents}
+        \entry{Modèle d'événement}{Utilisez un formulaire guidé pour les signalements récurrents, par exemple un courriel suspect. Il peut créer plusieurs objets, attributs et rapports.}
+        \entry{Modèle d'objet}{Choisissez le modèle adapté à une entité ou observation, comme un courriel ou un fichier. Il définit les champs et leurs contraintes.}
+        \sidenote{\booklink{event-templates/\#templates-scope}{Choisir un modèle} \enspace\textbullet\enspace \booklink{misp-objects/}{Objets MISP}}
     \end{sheetcard}
-    \begin{sheetcard}{Ajouter le raisonnement et les retours}
-        \entry{Données d'analyse}{Une Note explique, une Opinion chiffre l'accord et une Relationship formule une assertion dirigée. Choisissez la cible, par exemple un attribut ou une valeur partagée.}
-        \entry{Sightings}{Signalez une observation, un faux positif ou une expiration avec la date et la source utiles.}
-        \entry{Propositions}{Suggérez une correction. L'observation d'origine reste en place jusqu'à validation.}
-        \entry{Collections}{Regroupez des références à des éléments liés. Vérifiez l'accès à chaque élément et le public de la collection.}
-        \sidenote{\booklink{analyst-data/}{Données d'analyse} \enspace\textbullet\enspace \booklink{sightings/}{Sightings} \enspace\textbullet\enspace \booklink{collections/}{Collections}}
+    \begin{sheetcard}{Donner le bon sens aux liens}
+        \entry{Référence d'objet}{Créez un lien dirigé d'un objet courriel vers un objet fichier avec \texttt{has-attachment}, et citez la preuve qui établit le lien.}
+        \entry{Corrélation}{Utilisez une correspondance calculée pour trouver d'autres observations. Comparez les types, sources et dates avant d'affirmer une relation.}
+        \sidenote{\booklink{data-model/\#model-links}{Références et correspondances} \enspace\textbullet\enspace \booklink{correlation/}{Corrélation}}
+    \end{sheetcard}
+    \begin{sheetcard}{Distinguer valeur et occurrence}
+        \entry{Occurrence et valeur partagée}{Utilisez l'UUID de l'attribut pour une observation précise. Retrouvez le contexte commun de la valeur par son adresse SHA-256 dans Value Intelligence.}
+        \entry{Détection}{Activez \textbf{For IDS} pour un indicateur vérifié qui convient à la détection. Laissez cette option désactivée pour les liens de source et les valeurs de contexte. La corrélation a son propre réglage.}
+        \sidenote{\booklink{data-model/\#model-identity}{Identités et valeurs} \enspace\textbullet\enspace \booklink{value-intelligence/}{Value Intelligence}}
+    \end{sheetcard}
+}
+
+\newpage
+\sheethead{MISP 3.0 \enspace / \enspace Aide-mémoire}{Contextualiser et collaborer}
+
+\sheetcolumns{
+    \begin{sheetcard}{Classer les éléments}
+        \entry{Tag et taxonomie}{Utilisez un tag de taxonomie pour un vocabulaire commun, par exemple \texttt{tlp:amber} pour les règles de diffusion. Utilisez un tag libre pour un usage local. Appliquez-le à l'événement ou à l'attribut concerné.}
+        \entry{Galaxie et cluster}{Utilisez un cluster pour une technique, un acteur ou un outil connu. Par exemple, utilisez le cluster ATT\&CK Spearphishing Link (T1566.002) si l'envoi d'un lien de hameçonnage est établi. Une galaxie regroupe des clusters.}
+        \entry{Warninglist et noticelist}{Cherchez dans les warninglists les valeurs courantes pouvant causer des faux positifs, comme les résolveurs publics. Consultez les noticelists pour les règles de traitement et le contexte technique.}
+        \sidenote{\booklink{data-model/\#model-context}{Contexte et périmètre} \enspace\textbullet\enspace \booklink{taxonomy/}{Taxonomies} \enspace\textbullet\enspace \booklink{galaxy/}{Galaxies}}
+    \end{sheetcard}
+    \begin{sheetcard}{Regrouper et partager les travaux}
+        \entry{Collection}{Regroupez des références pour examiner plusieurs événements d'une campagne. Utilisez un événement étendu pour ajouter vos observations dans un événement dont vous gardez la propriété.}
+        \entry{Groupe de partage}{Définissez le public par organisations et serveurs membres. Vérifiez la distribution du parent, le contenu des rapports et la distribution des données d'analyse.}
+        \sidenote{\booklink{collections/}{Collections} \enspace\textbullet\enspace \booklink{extended-events/}{Événements étendus} \enspace\textbullet\enspace \booklink{sharing/\#sharing-groups}{Groupes de partage}}
+    \end{sheetcard}
+}{
+    \begin{sheetcard}{Exprimer un jugement avec les données d'analyse}
+        \entry{Note}{Expliquez le raisonnement ou l'incertitude. Par exemple, précisez pourquoi une IP partagée demande une autre source.}
+        \entry{Opinion}{Indiquez un niveau d'accord et sa justification, par exemple un accord partiel avec une évaluation antérieure.}
+        \entry{Relationship}{Formulez une assertion dirigée et nommée, par exemple un lien entre deux événements. Consignez sa justification et distinguez-la d'une correspondance calculée.}
+        \entry{Cible}{Choisissez l'attribut pour commenter une occurrence précise, et la valeur partagée pour une analyse qui concerne plusieurs occurrences.}
+        \sidenote{\booklink{data-model/\#model-feedback}{Analyse et retours} \enspace\textbullet\enspace \booklink{analyst-data/}{Données d'analyse}}
+    \end{sheetcard}
+    \begin{sheetcard}{Retourner l'information au bon endroit}
+        \entry{Sighting}{Signalez une nouvelle observation, un faux positif ou une expiration sur l'attribut, avec la source et la date disponibles.}
+        \entry{Proposition}{Suggérez l'ajout, la correction ou la suppression d'un attribut pour validation par l'organisation créatrice.}
+        \sidenote{\booklink{sightings/}{Sightings} \enspace\textbullet\enspace \booklink{using-the-system/\#proposal-review-sequence}{Validation des propositions}}
     \end{sheetcard}
 }
 

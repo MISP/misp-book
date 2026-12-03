@@ -1,6 +1,6 @@
 # MISP 3.0 cheat sheets
 
-The [English](misp-cheatsheet-en.pdf) and [French](misp-cheatsheet-fr.pdf) PDFs are four-page A4 landscape handouts. They cover daily work in Overmind, distribution and synchronization, the data model, and API and administration tasks. The French edition keeps the English interface labels so learners can find the controls shown in the MISP Book screenshots.
+The [English](misp-cheatsheet-en.pdf) and [French](misp-cheatsheet-fr.pdf) PDFs are five-page A4 landscape handouts. They cover daily work in MISP, distribution and synchronization, how to choose a data model for a particular task, and API and administration tasks. The French edition keeps the English interface labels so learners can find the controls shown in the MISP Book screenshots.
 
 Build both PDFs with [the training build](../README.md#build-slides-and-cheat-sheets). The script puts `misp-cheatsheet-en.pdf` and `misp-cheatsheet-fr.pdf` in `training-slides/build/pdf/`. After visual review, copy the new PDFs into this directory to update the [Training Materials appendix](../../training-materials/index.qmd#training-cheatsheets).
 
