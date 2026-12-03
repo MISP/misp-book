@@ -64,14 +64,27 @@
     },
     {
       "file": "retention-data-archiving/figures/archive-search-cache.png",
-      "path": "/feeds/searchCaches/value:archived-history.example",
+      "path": "/feeds/searchCaches",
       "fragment": "",
-      "captured_at": "2026-12-03T11:18:07.005144+00:00",
+      "captured_at": "2026-12-03T13:59:32.930432+00:00",
       "dimensions_px": [
-        1245,
-        395
+        1432,
+        339
       ],
-      "sha256": "53602ff5a02f65f21b394de4419559c976e31f2fe4e630fd94e769049666ec47"
+      "sha256": "3d7c20a0e90b55e80d1cb2a28a2dfc54b156636ea98f0c7f256e44951bd79a33",
+      "query": "value=archived-history.example",
+      "clip": {
+        "x": 4,
+        "y": 56,
+        "width": 1432,
+        "height": 339.703125
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "commit": "e68f07cb660088205f6c6b1cff2683211470ddfd",
+      "description": "Exact domain search in Overmind shows the archived event UUID under Correlations. The event opens from the cache and has no live event record."
     },
     {
       "file": "retention-data-archiving/figures/archive-preview.png",

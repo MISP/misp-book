@@ -29,6 +29,8 @@ feed payloads, caches, backups and other copies in that policy.
 ::: {.callout-note}
 The examples use fictional, organisation-only events on MISP 3.0
 [`3.0_wip` at `79f3aced2`](https://github.com/MISP/MISP/commit/79f3aced2b7542000e807eb88dd56a8c7ac1d290).
+The **Feed Cache Search** screenshot uses the updated interface at
+[`3.0_wip` commit `e68f07cb6`](https://github.com/MISP/MISP/commit/e68f07cb660088205f6c6b1cff2683211470ddfd).
 Select a figure to enlarge it. The Python examples use [PyMISP](../pymisp/index.qmd).
 Install it in a Python virtual environment and provide `MISP_URL` and `MISP_KEY` through your environment or secret
 manager. Use a key scoped to the task and keep TLS verification enabled.
@@ -85,9 +87,11 @@ keep an approved [MISP backup and test restoring it](../administration/index.qmd
    search a hidden feed. Test access with the roles that will use it, and keep
    separate batches and serving boundaries for different audiences.
 2. Save the feed, then select **Cache feed** from its **Actions** menu. Check the
-   refresh result and use **Search feed caches** to look up a known value. Open the
-   archived event from the match and confirm its UUID and context. If your instance
-   uses background jobs, wait for the cache job to complete.
+   refresh result. If your instance uses background jobs, wait for the cache job to
+   complete. On the Feeds page, select **Search Feed Caches**, enter the exact value
+   `archived-history.example` in **Indicator value** and select **Search**. Follow the
+   **Event** link under **Correlations** to confirm the archived event's UUID and
+   context.
 3. Before deleting, verify a sample in a separate recovery environment and keep the
    approved UUID list with the batch. Compare the archived and live event UUIDs and
    modification times. If an event changed after export, review and archive the new
@@ -102,14 +106,15 @@ keep an approved [MISP backup and test restoring it](../administration/index.qmd
 
 ![Caching the native archive feed with ingestion disabled.](figures/archive-cache.png)
 
-![Search Feed Caches links the value to the archived event UUID after the live event was removed.](figures/archive-search-cache.png)
+![Feed Cache Search shows the exact domain lookup and its archived event UUID under Correlations after the live event was removed.](figures/archive-search-cache.png)
 
 ![The cache link opens the original event context as a feed preview.](figures/archive-preview.png)
 
 ![Value Intelligence lists the archive under Outside this instance after deletion from the live database.](figures/archive-feed-hit.png){width=45%}
 
-See [Managing Feeds](../managing-feeds/index.qmd#feed-correlation) for feed visibility,
-cache refreshes and correlation settings. A feed hit links to the archived context
+See [Search feed caches](../managing-feeds/index.qmd#search-feed-caches) for the cache
+search page and [Feed correlation](../managing-feeds/index.qmd#feed-correlation) for
+visibility and correlation settings. A feed hit links to the archived context
 and does not recreate a live relationship, sighting history or graph node. A cache miss
 can reflect a stale cache, an inaccessible source or a value that the feed did not index.
 

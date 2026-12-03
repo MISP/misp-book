@@ -244,23 +244,32 @@
     },
     {
       "file": "managing-feeds/figures/misp3-feed-cache.png",
-      "url": "/feeds/searchCaches/quickFilter:example.org",
-      "description": "Cache-search content in the actual legacy-layout fallback, refreshed synthetic feed hit",
+      "url": "/feeds/searchCaches?value=example.org",
+      "description": "Overmind Feed Cache Search displays the exact example.org lookup and CSV source preview link under Correlations.",
       "role": "Site administrator",
-      "selector": "div.index",
-      "clip": null,
+      "selector": null,
+      "clip": {
+        "x": 4,
+        "y": 56,
+        "width": 1432,
+        "height": 339.703125
+      },
       "viewport": {
         "width": 1440,
         "height": 1000
       },
       "scale": 1,
-      "captured_at": "2026-11-06T13:46:02.343376+00:00",
+      "captured_at": "2026-12-03T13:59:35.935984+00:00",
       "image_size": {
-        "width": 1245,
-        "height": 395
+        "width": 1432,
+        "height": 339
       },
-      "sha256": "2ce1d6ec73f4f40dc78feff6f4b7c926a16b45ab5ca7a85b481488a0d1b814ed",
-      "commit": "4dcd953d1b987c4ce7089c6b9d55237fa81835a8"
+      "sha256": "74bf9cc54ef0701c7876038199b77492081a3be428770637a2936c60f35f6431",
+      "commit": "e68f07cb660088205f6c6b1cff2683211470ddfd",
+      "fixture": {
+        "feed_id": 5,
+        "input_source": "local"
+      }
     },
     {
       "file": "managing-feeds/figures/misp3-feed-form.png",
