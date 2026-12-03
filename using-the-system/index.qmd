@@ -75,6 +75,8 @@ See [Event Templates](../event-templates/index.qmd) to use or create a reusable 
 
 ## Populating an event with data
 
+The [Consuming Existing Data workshop](../training-materials/index.qmd#training-consuming-existing-data) starts with manual entry and imports, then covers REST intake, feeds, synchronization, and workflow checks.
+
 The event's action card offers shortcuts such as **Object**, **Attach**, **Report**, **Import**, and **Edit**.
 Its **All actions** control exposes additional operations and can be searched by name.
 The **Attributes** tab also provides **Add attribute**.
