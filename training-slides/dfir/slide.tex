@@ -136,15 +136,23 @@
         Keep the imported observation and its provenance when recording your assessment separately.}
 \end{frame}
 
-\begin{frame}{Record what the Windows finding supports}
-    \renewcommand{\arraystretch}{1.35}
-    \begin{tabular}{@{}L{3.1cm}L{10.15cm}@{}}
-        \textbf{Report entry} & \textbf{Example handoff} \\ \hline
-        Observation & The export reports service logon 4624, type 5, on the fixture host at 09:20 UTC. \\
-        Evidence & Reference the detection and event-record objects and the JSONL hash. \\
-        Assessment & Review pending. A successful service logon can be routine. \\
-        Next check & Endpoint analyst verifies record 42 against the source, service identity, and surrounding logons. \\
-    \end{tabular}
+\begin{frame}{Link the Event Report to the saved evidence}
+    \centering
+    \dfirscreen[trim={0 10bp 0 105bp},clip,height=.62\textheight]{dfir-handoff-editor}
+    \par\smallskip\raggedright
+    Start from the event's \textbf{Report} action. In \textbf{Edit Content}, choose \textbf{Object}, link the evidence, and check the preview before selecting \textbf{Save}.
+    \sourcefootnote{\dfirlink{windows-handoff}{Full report editor and worked handoff}}
+    \note{\textbf{Show the reference picker (3 minutes).}
+        Set the report to Inherit event in this private exercise. The screenshot shows the Object chooser open at the end of an unsaved draft. Select the corresponding object where it belongs in the narrative.
+        The preview resolves references to evidence chips. A report reference carries context for readers who can already view its target.
+        Ask learners to identify which chip points to the exact export and its digest, and which one identifies the Windows record.}
+\end{frame}
+
+\begin{frame}{Review what the saved Windows handoff supports}
+    \centering
+    \dfirscreen[trim={0 75bp 360bp 375bp},clip,height=.58\textheight]{dfir-handoff-view}
+    \par\smallskip\raggedright
+    On \textbf{General}, check the references, the pending assessment, and what the endpoint analyst should verify next.
     \sourcefootnote{\dfirlink{windows-handoff}{Worked Event Report handoff}}
     \note{\textbf{Write a useful handoff (2 minutes).}
         Have learners replace an unqualified malicious-logon claim with a sentence a recipient can check.
@@ -233,13 +241,20 @@
 \end{frame}
 
 \begin{frame}{Produce the filesystem timeline outside MISP}
-    \begin{enumerate}
-        \item Verify the image digest and identify the correct filesystem and offset.
-        \item Use \texttt{fls} to produce a bodyfile. Select \texttt{/case/notes.txt} for this exercise.
-        \item Run \texttt{mactime} with the intended UTC window and retain its default text output for MISP.
-    \end{enumerate}
-    \par\medskip
-    Open \textbf{Import \(\rightarrow\) Forensic analysis \(\rightarrow\) Mactime} and upload \texttt{notes-timeline.txt}.
+    \begin{columns}[c,onlytextwidth]
+        \begin{column}{.49\textwidth}
+            \small
+            \begin{enumerate}
+                \item Verify the image digest and filesystem offset.
+                \item Use \texttt{fls} to produce a bodyfile, then run \texttt{mactime} for the selected path and UTC window.
+                \item Upload the text output through \textbf{Import \(\rightarrow\) Forensic analysis \(\rightarrow\) Mactime}.
+            \end{enumerate}
+        \end{column}
+        \begin{column}{.49\textwidth}
+            \centering
+            \dfirscreen[trim={0 0 0 220bp},clip,height=.65\textheight]{sleuthkit-upload}
+        \end{column}
+    \end{columns}
     \sourcefootnote{\dfirlink{sleuthkit-output}{Sleuth Kit commands and authored image} \enspace\textbullet\enspace
         \dfirlink{sleuthkit-misp}{Native upload workflow}}
     \note{\textbf{Set up the disk exercise (2 minutes).}
@@ -403,16 +418,26 @@
 \end{frame}
 
 \begin{frame}{Enrich one selector to answer a case question}
-    \begin{enumerate}
-        \item Choose a reviewed hash, domain, or other value and state the question.
-        \item Confirm whether the module queries a value, downloads a sample, visits a URL, submits bytes, or creates a job.
-        \item Inspect the result, record provider and query time, and compare the provider's observation window with local evidence.
-    \end{enumerate}
-    \sourcefootnote{\dfirlink{enrichment}{Enrichment by investigation question} \enspace\textbullet\enspace
+    \begin{columns}[c,onlytextwidth]
+        \begin{column}{.44\textwidth}
+            \small
+            \begin{enumerate}
+                \item Choose an approved value and open its row's \textbf{Enrich} action.
+                \item Check what the module sends or retrieves before running it.
+                \item Expand the result. Review source, distribution, IDS and correlation before import.
+            \end{enumerate}
+        \end{column}
+        \begin{column}{.54\textwidth}
+            \centering
+            \includegraphics[width=\linewidth,height=.74\textheight,keepaspectratio]{../../modules/figures/misp3-module-enrichment-preview.png}
+        \end{column}
+    \end{columns}
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/modules/\#modules-misp-attribute}{Single-attribute preview with a local URL parser} \enspace\textbullet\enspace
         \dfirlink{submission}{Lookups and submissions}}
     \note{\textbf{Decide what may leave the instance (2 minutes).}
         A hash lookup can disclose investigative interest. Event distribution does not govern what a module sends. For offline teaching, discuss a provider response without making the query.
-        A current DNS lookup and historical passive DNS answer different questions. Similarity or a reputation label is contextual.
+        The screenshot shows a separate training event and the local URL parser. Point out the enabled IDS flags and the Import and Discard options.
+        For external evidence, retain the provider, query time, and relevant observation window. A current DNS lookup and historical passive DNS answer different questions.
         Ask which fields should be saved and which assertion still needs local corroboration.}
 \end{frame}
 

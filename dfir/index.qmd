@@ -128,7 +128,11 @@ The example remains organization-only and unpublished, with every imported attri
 
 ### Write a scoped handoff for the Windows finding {#dfir-windows-handoff}
 
-In the Event Report, reference the saved detection and event-record objects and record where the supporting evidence belongs. The synthetic exercise can be handed off as follows.
+From the event, choose **Report** or open the **Reports** tab to start an Event Report. Use **Inherit event** for the same audience as this organization-only case. In **Edit Content**, use the **Object** control to insert references to the saved detection, Windows event record, and source `file`. Review the preview and choose **Save**, then open **General** to read the saved report.
+
+![The Event Report editor opens the Object chooser for the synthetic Windows case. The Markdown and preview remain visible beside the suggested references.](figures/misp3-dfir-handoff-editor.png)
+
+The synthetic exercise can be handed off as follows.
 
 | Report entry | Worked example |
 |---|---|
@@ -136,6 +140,8 @@ In the Event Report, reference the saved detection and event-record objects and 
 | Provenance | Record the source `file` object and its SHA-256. `case-DFIR-001/Security.evtx` is the path reported in the JSONL. The teaching fixture supplies only the exported finding. |
 | Assessment | The finding remains unreviewed. A successful service logon can be routine, and the export alone leaves the service's purpose and authorization unresolved. |
 | Next check | Ask the endpoint analyst to retrieve the original record through the evidence repository, confirm the account, process and service configuration, and record surrounding logons and coverage gaps before proposing a hunt. |
+
+![The saved Windows handoff keeps the observation, assessment and next check together with three object references. Its audience is inherited from the organization-only event.](figures/misp3-dfir-handoff-view.png)
 
 Record the owner, review cutoff and updated assessment when those checks return. Keep the raw import and its flags intact while recording the review separately. [Create an Event Report with references](../create-event-report/index.qmd)
 
@@ -615,7 +621,7 @@ The [timeline fixture provenance](examples/timeline/provenance.json) records the
 Choose an enrichment module to answer a question about a selected hash, address, domain, URL, certificate or rule.
 Record the provider, query time, queried value, returned source reference and relevant historical interval.
 Preview results and check whether they support the incident's hypothesis before importing or promoting them.
-The [pivoting use case](../pivoting/index.qmd) explains how to evaluate shared infrastructure and weak selectors.
+Open the attribute's row menu and choose **Enrich**. In the results, expand the proposed object and check its source, distribution, IDS and correlation flags before importing. The [module walkthrough](../modules/index.qmd#modules-misp-attribute) shows the action and review screens using a local parser and a synthetic URL. The [pivoting use case](../pivoting/index.qmd) explains how to evaluate shared infrastructure and weak selectors.
 
 ::: {.table-responsive}
 

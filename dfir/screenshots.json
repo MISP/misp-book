@@ -372,6 +372,40 @@
         "height": 900
       },
       "role": "Site administrator, MISP Documentation organization"
+    },
+    {
+      "file": "dfir/figures/misp3-dfir-handoff-editor.png",
+      "url": "/eventReports/view/6",
+      "selector": "Native Edit Content tab with Object chooser open",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "description": "Markdown, preview and object suggestions for the synthetic handoff. The draft was not saved.",
+      "sha256": "c72f91bc5ecc08d4d50adbb473d55f313bbffa56142929ac53632c5a6d1e865a",
+      "captured_at": "2026-12-03T06:22:12.149320+00:00",
+      "image_size": {
+        "width": 1440,
+        "height": 765
+      },
+      "role": "Site administrator, MISP Documentation organization"
+    },
+    {
+      "file": "dfir/figures/misp3-dfir-handoff-view.png",
+      "url": "/eventReports/view/6",
+      "selector": "Native General tab on the same Event Report",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "description": "Saved handoff with inherited private audience and three inline object references.",
+      "sha256": "84b7f961ecb84d3449915e5902fc8b8a35ef941d737b6155a9d0e8700c9b981a",
+      "captured_at": "2026-12-03T06:22:12.149320+00:00",
+      "image_size": {
+        "width": 1440,
+        "height": 880
+      },
+      "role": "Site administrator, MISP Documentation organization"
     }
   ],
   "source_checks": [
@@ -773,5 +807,11 @@
       "The editor uses UTC; MISP creation/modification times depend on when the example is saved and will differ between instances.",
       "No imported ADTimeline or PCAP observations were edited for the native timeline exercise."
     ]
+  },
+  "windows_handoff_capture": {
+    "runtime": "Same core commit and theme as above. Ran the pinned evtx_findings_import handler locally on the authored JSONL and saved the resulting objects and linked report in a new private event via REST.",
+    "event_id": 24,
+    "report_id": 6,
+    "verification": "Three objects and 28 non-IDS, non-correlating attributes. The source digest matched the fixture. The report inherited organization-only distribution, and the native General tab displayed the three referenced objects. Opened the native Object chooser in Edit Content and discarded its unsaved draft."
   }
 }
