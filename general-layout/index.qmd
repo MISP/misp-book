@@ -221,7 +221,7 @@ The workspace selection follows your account across tabs, while the collection k
 Check the active collection before choosing **Add to workspace** on a record.
 Additions go directly into the collection.
 Use **Save as graph…** or **Save layout** to keep the layout separately.
-See [using the working view](../collections/index.qmd#collection-working-view) and [saved graphs](../analyst-data/index.qmd#saved-graphs).
+Follow the [workspace investigation walkthrough](../collections/index.qmd#workspace-investigation) or see [saved graphs](../analyst-data/index.qmd#saved-graphs).
 
 ## Smaller screens and keyboard access
 

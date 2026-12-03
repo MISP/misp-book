@@ -1,0 +1,144 @@
+{
+  "misp_version": "3.0.0 (development)",
+  "misp_branch": "3.0_wip",
+  "misp_commit": "40b5a0dca63d1e09ef114769849edb68c8187cb7",
+  "theme": "Overmind, light",
+  "capture_method": "Native MISP views captured in Chromium on an isolated local instance. Images are cropped to the relevant interface.",
+  "fixture": "Harbourview DNS triage uses fictional events, roles, and reserved .example domains.",
+  "verified": [
+    "Created an organisation-only research collection in the workspace picker.",
+    "Added two events from event pages and one value with zero visible occurrences from Value Intelligence.",
+    "Saved a reason for each member and confirmed the raw value was marked not in MISP yet.",
+    "Saved a graph, checked its organisation-only scope, and confirmed it was linked to the active collection.",
+    "Created an unpublished organisation-only event with one domain attribute in Network activity and For IDS disabled.",
+    "Confirmed both original event references remained and the new attribute reference replaced the raw value in the collection."
+  ],
+  "screenshots": [
+    {
+      "file": "collections/figures/misp3-workspace-create.png",
+      "url_path": "/events/view/28",
+      "viewport": {
+        "width": 1500,
+        "height": 1080
+      },
+      "clip": {
+        "x": 1051.4,
+        "y": 58,
+        "width": 448.6,
+        "height": 492.8
+      },
+      "dimensions_px": [
+        448,
+        492
+      ],
+      "sha256": "4d8aeb892a611196adaa7298f838f616396630fe41d7e9dd72928189c40e6a1a",
+      "captured_at": "2026-12-03T16:32:56.135731+00:00",
+      "description": "Workspace picker with the fictional collection name entered and the default research and organisation-only scope."
+    },
+    {
+      "file": "collections/figures/misp3-workspace-collect-lead.png",
+      "url_path": "/values/view/Zm9sbG93dXAuaGFyYm91cnZpZXcuZXhhbXBsZQ%3D%3D",
+      "viewport": {
+        "width": 1500,
+        "height": 1080
+      },
+      "clip": {
+        "x": 0,
+        "y": 56,
+        "width": 1500,
+        "height": 185.3
+      },
+      "dimensions_px": [
+        1500,
+        185
+      ],
+      "sha256": "71f68f73a6757ebbf5006fbb7d5a7031e9cbafed05da555229e494b76b94bdfa",
+      "captured_at": "2026-12-03T16:36:24.670193+00:00",
+      "description": "Value Intelligence with zero visible occurrences and confirmation that the lead is in the workspace."
+    },
+    {
+      "file": "collections/figures/misp3-workspace-review-members.png",
+      "url_path": "/collections/view/3#tab-pivot-explorer",
+      "viewport": {
+        "width": 1500,
+        "height": 1080
+      },
+      "clip": {
+        "x": 0,
+        "y": 56,
+        "width": 1500,
+        "height": 1015.7
+      },
+      "dimensions_px": [
+        1500,
+        1015
+      ],
+      "sha256": "a557cbd5e68cd7fb1e65937a2b1cdd6f0e9102f7ee7910b93db3e64de1cea970",
+      "captured_at": "2026-12-03T16:36:22.702056+00:00",
+      "description": "Pivot Explorer alongside the collection member list and reasons before promoting the lead."
+    },
+    {
+      "file": "collections/figures/misp3-workspace-saved-handover.png",
+      "url_path": "/analyst_graphs/view/d728c565-c4d9-4061-abdc-e2aedb0e28a2",
+      "viewport": {
+        "width": 1500,
+        "height": 1080
+      },
+      "clip": {
+        "x": 0,
+        "y": 56,
+        "width": 1500,
+        "height": 113.5
+      },
+      "dimensions_px": [
+        1500,
+        113
+      ],
+      "sha256": "5b3aff1e151334a252d3ca53dc0ea877bffb624bf26342047f679c3dcaf4d3db",
+      "captured_at": "2026-12-03T16:37:57.581129+00:00",
+      "description": "The saved graph header confirms the source collection and organisation-only scope."
+    },
+    {
+      "file": "collections/figures/misp3-workspace-event-plan.png",
+      "url_path": "/collections/view/3#pivot-explorer",
+      "viewport": {
+        "width": 1500,
+        "height": 1080
+      },
+      "clip": {
+        "x": 180,
+        "y": 28,
+        "width": 1140,
+        "height": 498.8
+      },
+      "dimensions_px": [
+        1140,
+        498
+      ],
+      "sha256": "4d425f508ea77b3dc58d9173e354a2bf7551eec327c27fafd6a5995db7290752",
+      "captured_at": "2026-12-03T16:37:03.233319+00:00",
+      "description": "What goes in shows the domain with For IDS off before the event distribution is set in the next step."
+    },
+    {
+      "file": "collections/figures/misp3-workspace-followup-event.png",
+      "url_path": "/events/view/30",
+      "viewport": {
+        "width": 1500,
+        "height": 1080
+      },
+      "clip": {
+        "x": 0,
+        "y": 56,
+        "width": 1500,
+        "height": 242.1
+      },
+      "dimensions_px": [
+        1500,
+        242
+      ],
+      "sha256": "22b529574697b9826611aae8bcccf664741f886655336e02b24ef3e6217d350c",
+      "captured_at": "2026-12-03T16:37:54.740998+00:00",
+      "description": "The resulting organisation-only event with one attribute."
+    }
+  ]
+}
