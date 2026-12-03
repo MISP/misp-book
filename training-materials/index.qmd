@@ -7,7 +7,7 @@ Use the 16:9 classroom slides for projection and the trainer PDFs for timings, d
 
 ## Printable MISP 3.0 cheat sheets {#training-cheatsheets}
 
-Four A4 landscape pages cover Overmind navigation and shortcuts, sharing and synchronization, the data model, and API and administration tasks. Both editions use the menu labels from the English interface.
+Five A4 landscape pages cover MISP navigation and shortcuts, sharing and synchronization, and API and administration tasks. Two pages use examples to help you choose the right data model for evidence, context, and collaboration. Both editions use the menu labels from the English interface.
 
 [English cheat sheet (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/cheatsheets/misp-cheatsheet-en.pdf) · [Aide-mémoire en français (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/cheatsheets/misp-cheatsheet-fr.pdf) · [LaTeX sources](https://github.com/MISP/misp-book/tree/main/training-slides/cheatsheets)
 
