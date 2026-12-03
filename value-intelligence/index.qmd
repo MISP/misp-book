@@ -12,7 +12,7 @@ The event remains the source context; Value Intelligence brings those contexts t
 Trainers can use the [Value Intelligence slides and presenter notes](../training-materials/index.qmd#training-value-intelligence) alongside this chapter.
 
 ::: {.callout-note}
-This chapter follows MISP **3.0.0**, [`3.0_wip` commit `99ebee729`](https://github.com/MISP/MISP/commit/99ebee729702c560528f9788953719bda68aa1c1).
+This chapter follows MISP **3.0.0**, [`3.0_wip` commit `76dc5858`](https://github.com/MISP/MISP/commit/76dc5858bc2a0bb9fb9729de1b9ef6b16e14257d).
 Screenshots show the real interface with fictional, organization-only, unpublished exercise events and IDS disabled on every exercise attribute.
 Only the local URL parser was run; no external intelligence provider was queried.
 Counts, available modules and assessments depend on your data, permissions, configuration and analyst profile.
@@ -118,18 +118,21 @@ Opening the value and running the parser creates no event. The organization can 
 
 ## Compare occurrences and correlate with other events {#value-intelligence-occurrences}
 
-Open **Occurrences** and inspect each event link, type, comment and observation window.
-Use the type chips beside the value or the table's filters to narrow to `url`; in this exercise, that leaves A and B.
-Clear the filter to restore the quoted comment from C.
-A filter changes the display, not the attributes or the correlation policy.
+The **Overview** tab shows a short occurrence preview. Its type badges beside the value narrow that preview. Use the **Occurrences** tab or **View the full table** when the preview is truncated to inspect the full set of accessible records.
 
-The time controls distinguish attribute creation/modification and event times from **first/last seen**.
-Filtering on first/last seen removes occurrences that have neither field set; it does not assign them an observation time.
-Use **Columns** to expose additional context and follow an event link when a shortened comment or row summary needs explanation.
+In **Occurrences**, check the event link, reporting organization, context, type and **Last seen** for each row. The search box matches event details, attribute comments or UUIDs. Sort by a linked column heading or use the page controls when there are more rows. Follow an event link to read the original record and check both **first_seen** and **last_seen**.
 
-![Occurrences lists two URL records and a non-correlating comment. The filter panel explicitly identifies the occurrence without first/last-seen data.](figures/misp3-occurrences.png)
+![The full Occurrences tab shows the search box, Filters, the When strip and three rows. The quoted comment has no Last seen date.](figures/misp3-occurrences.png)
 
-Next, open **event A → Correlation** and inspect the matching values behind each related event.
+1. Select **Filters**, then choose **url** under **Type** to keep the observations from A and B. The table shows two results.
+2. Remove the **Type: url** filter chip to see C's quoted comment again.
+3. In **When**, choose **Last seen** and drag over the dates to filter on recorded observation time. For exact dates and presets, use **Filters → Period**. A Last seen period excludes rows with that field unset. **Changed**, **Created**, and **Event published** use different timestamps.
+
+![The Filters drawer shows the Type choices, as well as filters for the reporting organization, context, IDS, category, distribution, tags, galaxy and period.](figures/misp3-occurrences-filters.png)
+
+![With Type set to url, the table shows the two observation records. Remove the filter chip to restore the comment.](figures/misp3-occurrences-filtered.png)
+
+Next, open **event A → Correlation**. Under **Correlated events**, expand each row with **Show the correlating attributes** to see the matching values.
 The URL provides the native match to B.
 C's `comment` occurrence does not provide a native URL correlation, but **C can still appear as a related event because its domain matches A's domain**.
 An event-level count summarizes all its matching attributes; it is not the URL's occurrence count.
@@ -142,7 +145,7 @@ See [Correlation](../correlation/index.qmd) for matching rules, exclusions and t
 
 Return to the value's **Relationships** tab.
 **In the same events** lists the domain and the two constructed IP addresses.
-Group by value, event or object and use the available type, event and organization filters to understand which context produces a neighbor.
+Group by value or event, or by object when that context is available, and use the available filters to understand which context produces a neighbor.
 Follow the domain into its own value page to continue a pivot.
 
 ![The co-occurrence table shows the domain shared across three events and the two addresses present in one event each.](figures/misp3-relationships.png)
@@ -170,7 +173,7 @@ A profile cannot enable a module the instance does not offer.
 
 1. Open **Enrichment** and select **extract_url_components** in the module list to inspect its request.
 2. Confirm the input is being asked as **`url`**. This value also has a `comment` occurrence; that does not make `comment` the right parser input.
-3. Press **Run extract_url_components**. Selecting a module or ticking its checkbox alone does not run it. **Run … selected** runs the checked modules.
+3. Press **Run extract_url_components**. Selecting a module or ticking its checkbox alone does not run it. **Run (n)** runs the checked modules, with the button showing how many are selected.
 4. Expand the returned **url** object and read its attributes. Here it contains the original URL, `https`, `/signin`, `case=DOC-VALUE-001` and the parsed domain, among other components.
 
 ![Before execution, the module pane states the input type, request format and timeout. Inspecting this pane has not asked the module.](figures/misp3-enrichment-question.png)
@@ -185,7 +188,7 @@ A failed request, missing provider key or timeout supplies no clean bill of heal
 ### Reuse answers and decide what to save
 
 The answer is retained **for your organization**, separately from event attributes.
-Reopen the value, select the module and choose **Show the rows** to read the held answer without asking again.
+Reopen the value, open **Enrichment** and select the module to read its retained answer. Select **Show its attributes** to expand the returned object.
 Check its age and input type before relying on it.
 A manual **Run again** or **Ask again** requests a fresh answer even when one is already held; the store retains the latest answer for that organization/value/module/type, not a complete sequence of every response.
 
@@ -208,7 +211,7 @@ For an existing event, use the [attribute enrichment and review workflow](../mod
 Open **Timeline** to compare activity across the value's accessible records.
 The activity chart, source lanes and chronology describe different kinds of dated evidence.
 Drag across the chart to select a period; the lanes and chronology follow that window.
-Select a source in the key or a lane to focus the chronology, and use **Reset window** to return to the broader period.
+Select a source in the key or a lane to focus the chronology, and use **Reset window** to return to the default period.
 Open a chronology entry to inspect its source record.
 
 ![The activity chart stacks dated entries by source and supports a draggable period selection.](figures/misp3-timeline-chart.png)
@@ -219,7 +222,7 @@ In the exercise, answer these questions:
 
 1. **When was the URL reportedly observed?** A's span is 1 November, 09:00–09:10 UTC; B's is 3 November, 14:00–14:30 UTC. These are the attribute `first_seen`/`last_seen` claims.
 2. **When were sightings recorded as having occurred?** The positive sightings fall inside those windows; the false-positive report is dated 7 November. A false-positive report contradicts a detection interpretation; it is not another positive sighting.
-3. **When was the information entered here?** The exercise records, note and report were created on 8 November. Their creation/edit times are later than the observation windows. A header recency date does not replace an individual attribute's observation time.
+3. **When was the information entered here?** The record, note and report timestamps reflect when the exercise was entered into this instance. Their creation and edit times are later than the observation windows. A header recency date does not replace an individual attribute's observation time.
 4. **What remains undated or incomplete?** C's quoted comment has no observation span. The events were never published, so their publication lane is empty. The instance did not record a full audit trail.
 
 ![The chronology puts the 1 and 3 November observations and sightings before the later false-positive report, note and report. Source labels explain what each timestamp means.](figures/misp3-timeline-chronology.png)
@@ -262,7 +265,7 @@ See the [false-positive use case](../false-positives/index.qmd) for choosing the
 
 ## Leave a reusable conclusion {#value-intelligence-collaboration}
 
-Use **Collaboration → Add note** to record reasoning that applies to the value across occurrences.
+Under **Collaboration**, open **Add** in **Notes and opinions** and choose **Note** to record reasoning that applies to the value across occurrences.
 For this exercise, a useful note is:
 
 > Fictional exercise: A and B contain URL observations; C quotes the text as a control. All three events come from one organization. Local URL parsing confirms structure only. Review the source reports, observation windows and B's false-positive assessment before making a detection decision.
