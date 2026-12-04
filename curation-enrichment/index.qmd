@@ -1,0 +1,160 @@
+---
+title: "Curation and Enrichment"
+format:
+  html:
+    lightbox: true
+---
+
+Curation turns incoming records into intelligence that someone can use and revisit.
+Start by naming the decision, the intended reader, and the evidence they need. Enrichment
+adds an answer to a defined question. Review that answer before using it as evidence,
+adding it to an event, or sharing it with another organisation.
+
+The [training slides and trainer edition](../training-materials/index.qmd#training-curation-enrichment)
+use the same fictional exercise and include a handover discussion.
+
+::: {.callout-note}
+The walkthrough uses synthetic data and native Overmind screenshots from MISP 3.0
+on [3.0_wip commit ad9b05ea4](https://github.com/MISP/MISP/commit/ad9b05ea448b3b11b8fd7f4e334c8496d87814d9). The local URL parser works on
+the string supplied in the exercise without opening it.
+:::
+
+<!-- Screenshot sources, fixture and checks: ../assets/curation-enrichment-screenshots.json -->
+
+## Define the decision and the review owner {#curation-strategy}
+
+![Curate the source, ask a defined question, review the result and verify release. Reopen the review when feedback or new evidence changes the decision.](figures/curation-cycle.svg)
+
+| Purpose | Evidence to retain | Decision to record |
+|---|---|---|
+| Investigation | The original observation, source reference, time window, and useful leads. | What to check next, who will check it, and which claims remain open. |
+| Detection | A supported observable, its exact scope, a meaningful observation window, and relevant false-positive context. | Whether the consumer should use it for matching, when to review it, and how to remove it. |
+| Partner handover | Evidence that the recipient can use, its provenance and limits, and an approved scope. | What can travel, what action is requested, and who handles corrections. |
+
+Assign an owner to triage, a reviewer for consequential decisions such as promotion or
+release, and a review date or trigger. Intake speed can vary by source. Apply a consistent
+standard for provenance and handling, then use an evidence threshold appropriate to the
+consequence. A report that warrants a hunt may still be too weak for blocking.
+
+## Intake, normalise and compare {#curation-intake}
+
+Start in a draft with **Your organisation only**. Record the original source or ticket
+reference, how the value was obtained, the reported observation times and time zone, and
+any handling restrictions. Preserve the source wording alongside corrected or normalized
+types. Leave unknown times unset. Add an [event report](../event-reports/index.qmd) for
+narrative context and use [objects](../misp-objects/index.qmd) where fields describe one
+entity together.
+
+The fictional **Northbridge invoice review** begins with a ticket mentioning three
+items. The same ticket was then forwarded as a second report.
+
+- `https://billing.northbridge.example/invoice` appeared in ticket NB-021. The source supplied a time window.
+- `billing.northbridge.example` appeared in the same ticket. The domain provides context for checking
+  what the parsed URL contains.
+- `example.org` was quoted as a documentation link. Its exact role belongs in a comment.
+  The lab enables the standard warninglist for example domains.
+
+![The source event keeps the original URL, its hostname and the documentation domain as separate records. Their IDS controls are inactive.](figures/misp3-curation-intake.png)
+
+Use the most specific attribute type you can support. An attribute is a particular
+occurrence. A value is the stored text you can compare across occurrences. Keep separate
+observations with different sources or time windows. Where the same record is redundant,
+keep the useful context and correct the duplicate entry through the owning team.
+
+Open the URL in [Value Intelligence](../value-intelligence/index.qmd). In **Occurrences**,
+read the source event, comments and times. The two rows in this exercise point to
+ticket NB-021. One is the original observation and one is a forwarded copy. Count them
+as one source claim. Record what could supply independent evidence, such as a separate
+sensor observation with its own time and source.
+
+Record source reliability and confidence in the specific claim separately. Reuse
+[taxonomies](../taxonomy/index.qmd) that your community understands and put the reason
+in the report or Note. Review distribution when applying a handling marking.
+
+![The Occurrences table shows the original ticket and its forwarded copy. Both comments carry the same ticket reference.](figures/misp3-curation-occurrences.png)
+
+Check warnings on the value and open the applicable list to understand the match.
+The example-domain match makes sense for the documentation link. Keep it as context
+with **For IDS** off. On real data, check the matched list, source and use case before
+changing correlation or detection eligibility. The enabled lists and matching rules are
+explained in [Warninglists](../warninglists/index.qmd#warninglists-use).
+
+![The warninglist search shows why example.org received a warning.](figures/misp3-curation-warning.png)
+
+## Ask one enrichment question {#curation-enrichment-request}
+
+For Northbridge, ask **Which host and path did the ticket record in the URL?** Choose
+the tool according to the question and the data you can send.
+
+| Question | Where to start | Evidence to check |
+|---|---|---|
+| Which records do we already hold? | Value Intelligence, correlation or a feed cache lookup. | Accessible occurrences, original sources, matching rules and cache freshness. |
+| Which components are in the supplied string? | An enabled local parser in [misp-modules](../modules/index.qmd#modules-misp-value). | Input type, parsed fields and the original string. |
+| What did an external source report or see? | A permitted provider whose result can answer the question. | Provider, request scope, source lineage, result age and limitations. |
+
+Before asking a module, check the data it receives, who operates it and whether handling
+and source terms permit the request. A hostname can reveal investigative interest. A full
+URL may contain private paths or query tokens. Use the smallest permitted input that can
+answer the question. If a module is missing, check service configuration, enablement,
+supported input types and analyst-profile rules with the administrator.
+
+1. Open the URL in **Value Intelligence → Enrichment** with the administrator-enabled
+   **extract_url_components** module. Select the module, review the request, confirm type
+   **url**, and select **Run extract_url_components**.
+2. Open **Show its attributes**. Compare the returned **host** and **resource_path**
+   with the original URL. The parser extracted `billing.northbridge.example` and `/invoice`.
+   The result provides the structure present in the string. A DNS observation or an
+   ownership claim requires separate evidence.
+3. Record the original input, module, result, time, and what the result can support.
+   When reusing an existing answer, check when it was produced and whether it is still
+   suitable. A timeout or empty result leaves the question open.
+
+![The module request shows the URL input type and the request context before execution.](figures/misp3-curation-module-request.png)
+
+![The returned URL object exposes the parsed host and path alongside the original value.](figures/misp3-curation-module-result.png)
+
+## Review the answer before changing the record {#curation-review}
+
+Keep the original event intact while evaluating a result. In Northbridge, retain a short
+Analyst Note identifying NB-021, the forwarded copy, and the limited meaning of the
+parser output. Ask for the original resolver or web proxy observation before detection
+promotion. Leave **For IDS** off for the training records. The same review applies to
+the hostname and any children of a returned object.
+
+| Decision | Where to record it |
+|---|---|
+| Keep this as an investigative lead | Add a reason to a [workspace member](../collections/index.qmd#collection-working-view) or an Analyst Note. Workspace enrichment can retain a selected result as a standalone object with module provenance. |
+| Add a supported fact to an event | Review [attribute enrichment](../modules/index.qmd#modules-misp-attribute) or a [new event from selected results](../value-intelligence/index.qmd#value-intelligence-enrichment). Inspect object attributes individually, including type, distribution, and For IDS. |
+| Reject a claim, keep the evidence | Record the reason using [Analyst Data](../analyst-data/index.qmd#the-three-types). Use a proposal when asking another event owner to change their record. |
+| Promote a value for detection | Check evidence and false positives, set **For IDS** on the approved attribute, and preview the consumer's selection. Handle blocking separately according to its policy. |
+
+![A scoped Analyst Note explains the one-source lineage, the local parse and the follow-up check.](figures/misp3-curation-assessment.png)
+
+## Release, measure and revisit {#curation-feedback}
+
+- Before [publication](../using-the-system/index.qmd#publication-review-handoff), review
+  event, child and Analyst Data distribution, sharing group membership, and the destination.
+  Tags communicate handling and analytical judgments. Check distribution controls and
+  [sync rules](../sharing/index.qmd#rules) for the actual path. Review any manual exports too.
+- Preview the exact export or query the downstream consumer will use. Check publication
+  state, For IDS, warninglist enforcement, time filters and any [decay rules](../decaying-models/index.qmd#decay-export-policy)
+  configured there. Compare what is included and what is left out. A release to partners and
+  a detection delivery each need verification.
+- Revisit on the review date, a fresh observation, source withdrawal, or a false-positive
+  report. Use [sightings](../sightings/index.qmd#explanation), proposals and Analyst Data
+  to capture feedback. Update the selection, republish when appropriate, and verify
+  the change downstream. Follow up with recipients about copies already delivered.
+- Track time from receipt to reviewed decision, overdue follow-ups, and corrections
+  confirmed downstream. Sample accepted and rejected items to check provenance,
+  duplicate reporting, and whether enrichment answered the original question.
+
+Automate predictable steps once the team has reviewed representative inputs, errors and
+duplicates. Start with a narrow source in staging. For example, route new submissions
+to a review queue, reuse a sufficiently recent answer for the same value and type, and
+send failed or uncertain responses for manual review. Test what a retry does to the
+record and what a disabled provider does to the queue. Keep approval for consequential
+changes where policy calls for it. For automated intake and routing, follow
+[Workflows](../workflows/index.qmd).
+
+The review practices build on the [MISP Best Practices training](https://github.com/MISP/misp-training/tree/b93884a7e2cefbeebdee0521e19638bca6962ed2/a.4-best-practices)
+and [Turning data into actionable intelligence](https://github.com/MISP/misp-training/tree/b93884a7e2cefbeebdee0521e19638bca6962ed2/b.2-turning-data-into-actionable-intelligence).

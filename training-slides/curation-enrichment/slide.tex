@@ -1,0 +1,254 @@
+% Based on the MISP Training Beamer template.
+\documentclass{misp-book-slides}
+\usetheme[numbering=progressbar]{misp}
+\usepackage{array}
+\usetikzlibrary{arrows.meta,positioning}
+
+\setbeamerfont{footnote}{size=\scriptsize}
+\setbeamertemplate{footnote}{\noindent\raggedright\insertfootnotetext\par}
+\newcommand{\sourcefootnote}[1]{\footnotetext[0]{#1}}
+\newcommand{\curationbook}[2]{\href{https://www.circl.lu/doc/misp/curation-enrichment/#1}{#2}}
+\newcommand{\curationscreen}[1]{%
+    \centering\includegraphics[width=\linewidth,height=.74\textheight,keepaspectratio]{../../curation-enrichment/figures/misp3-curation-#1.png}\par
+}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\tikzset{
+    curation stage/.style={draw=mispTeal,fill=mispBlue!8,rounded corners=3pt,align=center,
+        font=\small,text width=2.7cm,inner sep=5pt,minimum height=1.35cm},
+    curation arrow/.style={-{Stealth[length=2mm]},draw=mispTeal,thick}
+}
+
+\ifdefined\MISPTrainerNotes
+    \usepackage{pgfpages}
+    \setbeameroption{show notes on second screen=right}
+\fi
+
+\title{Curation and Enrichment}
+\subtitle{MISP 3.0 series -- From incoming records to reviewed intelligence}
+\author{MISP Book Training Companion}
+\institute{MISP Project \\ \url{https://www.misp-project.org/}}
+\date{}
+
+\begin{document}
+
+\begin{frame}[t,plain]
+    \titlepage
+    \sourcefootnote{\hypersetup{urlcolor=mispCyan}\curationbook{}{Curation and Enrichment in the MISP Book}}
+    \note{\textbf{Opening (1 minute).}
+        Allow 60--65 minutes. Learners should know events, attributes and distribution. The screenshots support delivery without a live instance.
+        For a live class, use a private lab with the local URL Components Extractor enabled. All records and source tickets are fictional.}
+\end{frame}
+
+\begin{frame}{Review the Northbridge intake}
+    \begin{block}{Ticket NB-021}
+        A helpdesk ticket records \texttt{https://billing.northbridge.example/invoice}.
+        A forwarded copy repeats it. The ticket also quotes the documentation domain \texttt{example.org}.
+    \end{block}
+    \begin{itemize}
+        \item Decide which records contribute evidence to the investigation.
+        \item Ask what the URL contains and choose a tool that can answer.
+        \item Give the next analyst a decision and a check they can carry out.
+    \end{itemize}
+    \note{\textbf{Introduce the case (2 minutes).}
+        Ask what the team has received and what it would need before telling a SOC to act. There is one originating ticket and one copy.
+        The exercise treats all domains as reserved examples and uses an analyst-only audience.}
+\end{frame}
+
+\begin{frame}{Set the evidence threshold for the decision}
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabular}{@{}L{3.05cm}L{9.6cm}@{}}
+        \textbf{Purpose} & \textbf{What the reviewer needs} \\ \hline
+        Investigate & Source, observation and a useful next check \\
+        Detect & Evidence for the exact value, scope, false-positive review and a review trigger \\
+        Share & Approved audience, relevant provenance, limits and a requested action
+    \end{tabular}
+    \sourcefootnote{\curationbook{\#curation-strategy}{Decisions and review ownership}}
+    \note{\textbf{Choose the intended action (3 minutes).}
+        Ask who decides whether a record is suitable to investigate, use for matching, or send to a partner.
+        Blocking requires its own consumer approval and testing. One item can be suitable for an investigator even when the evidence is too weak for a more consequential action.}
+\end{frame}
+
+\begin{frame}{Assign responsibility through the review}
+    \centering
+    \begin{tikzpicture}[node distance=6mm]
+        \node[curation stage] (intake) {\textbf{Intake}\\ Capture source and scope};
+        \node[curation stage,right=of intake] (ask) {\textbf{Enrich}\\ Ask a defined question};
+        \node[curation stage,right=of ask] (review) {\textbf{Review}\\ Decide how to use it};
+        \node[curation stage,right=of review] (verify) {\textbf{Release}\\ Verify and revisit};
+        \draw[curation arrow] (intake) -- (ask);
+        \draw[curation arrow] (ask) -- (review);
+        \draw[curation arrow] (review) -- (verify);
+        \draw[curation arrow] (verify.south) -- ++(0,-.52) -| node[pos=.27,below,font=\small] {Feedback and new evidence} (intake.south);
+    \end{tikzpicture}
+    \par\medskip
+    \small Assign a triage owner, a reviewer for promotion or release, and a review date or trigger.
+    \note{\textbf{Map the work (3 minutes).}
+        Name who receives a correction and who verifies that a downstream export changed. On a small team, the roles may overlap. Make each decision traceable.
+        The stages describe a team process. MISP's workflow automation can assist individual transitions after they are tested.}
+\end{frame}
+
+\begin{frame}{Keep source context at intake}
+    \curationscreen{intake}
+    \small Preserve ticket reference, original wording, observation times and the meaning of each value.
+    \note{\textbf{Inspect the working event (3 minutes).}
+        Point to the original URL, hostname, and quoted documentation domain. In a live lab start with an unpublished event and Your organisation only.
+        The type is URL for the full string and domain for the two bare names. Keep the comment that makes the documentation value understandable. All IDS flags start off.}
+\end{frame}
+
+\begin{frame}{Choose the right record for the evidence}
+    \renewcommand{\arraystretch}{1.26}
+    \begin{tabular}{@{}L{3.05cm}L{9.6cm}@{}}
+        \textbf{Model} & \textbf{Use it for} \\ \hline
+        Attribute & A typed occurrence with its event, observation times and comment \\
+        Value & The stored text to compare across accessible occurrences \\
+        Object & Fields that together describe a URL, file or other entity \\
+        Report or Note & Narrative, uncertainty, source limitations and investigation next steps
+    \end{tabular}
+    \note{\textbf{Pick the scope (3 minutes).}
+        Discuss why a value grouped across events cannot supply missing timings for an individual attribute. Keep the distinction between an observation time and an import time.
+        Use an event report for a structured narrative. Record a scoped analytical caveat as Analyst Data. Leave unknown times unset.}
+\end{frame}
+
+\begin{frame}{Count independent sources}
+    \curationscreen{occurrences}
+    \small Both rows cite NB-021. They represent one originating claim.
+    \note{\textbf{Trace the two rows (4 minutes).}
+        Open Occurrences in Value Intelligence. Read source events, comments and timing. The forwarded record has the same observed window from the ticket.
+        Ask what would constitute independent evidence. A differently dated proxy log or resolver observation with its own source would be worth checking.}
+\end{frame}
+
+\begin{frame}{Use a warninglist match to review context}
+    \curationscreen{warning}
+    \small The documentation domain matches a special-use list. It stays as context with \textbf{For IDS} off.
+    \note{\textbf{Interpret the match (3 minutes).}
+        Identify the matched list and reason for including the domain in the ticket. Ask whether the source made any observation about it.
+        On real data, check whether a warning comes from a generic shared service or a local false-positive rule. Check the actual consumer's warninglist filtering and the scope of any exclusions.}
+\end{frame}
+
+\begin{frame}{Choose enrichment for the question}
+    \renewcommand{\arraystretch}{1.22}
+    \begin{tabular}{@{}L{4.6cm}L{8.05cm}@{}}
+        \textbf{Question} & \textbf{Start with} \\ \hline
+        Which records already mention it? & Value Intelligence, correlation or a feed cache lookup \\
+        What is in this string? & An enabled local parser that accepts the input type \\
+        What did an external source see? & An approved provider that can state where and when it observed it
+    \end{tabular}
+    \note{\textbf{Match the tool to one question (3 minutes).}
+        Read the Northbridge question aloud. A URL parser answers what is in the input. A remote lookup may answer another question and may contain data copied from the same feed.
+        Before spending a request, ask whether the answer changes the decision. Use existing results if their age and scope fit.}
+\end{frame}
+
+\begin{frame}{Review the module request}
+    \curationscreen{module-request}
+    \small Confirm the \texttt{url} input type and the request before selecting \textbf{Run extract\_url\_components}.
+    \note{\textbf{Check the request (4 minutes).}
+        The lab uses a local misp-modules service. It parses the supplied string without opening the URL. Other modules can send data to a provider, including a full value or attribute structure.
+        Explain why a URL path, tenant name or query token can matter to handling policy. Check the data flow and terms before allowing an external request.}
+\end{frame}
+
+\begin{frame}{Read what the parser actually returned}
+    \curationscreen{module-result}
+    \small Verify the host and \texttt{/invoice} path against the original string.
+    \note{\textbf{Read the answer (4 minutes).}
+        Expand Show its attributes and compare the host and resource path with the input. A match with stored text is a lead to inspect, and the parser is only interpreting the string.
+        It provides no observation of DNS resolution, traffic, ownership or reputation. A missing or failed answer leaves the question open.}
+\end{frame}
+
+\begin{frame}{Give retained answers a scope}
+    \begin{itemize}
+        \item Keep the module, original input, execution time, and what the answer supports.
+        \item Inspect the answer's age before reusing it for a time-sensitive decision.
+        \item Keep leads in a collection or Note. Review each field before adding an object to an event.
+        \item Check the collection, source and destination audiences when moving results.
+    \end{itemize}
+    \note{\textbf{Decide what to retain (3 minutes).}
+        A stored Value Intelligence answer is available to the organisation under the application's rules. Show that keeping it in a workspace or importing it into an event is a separate choice.
+        A result can contain several suggested attributes. Review their types, provenance, scope and For IDS settings.}
+\end{frame}
+
+\begin{frame}{Record the decision for the next analyst}
+    \curationscreen{assessment}
+    \small Keep the two records, document the one-source lineage and request original telemetry.
+    \note{\textbf{Read the Analyst Note (3 minutes).}
+        Identify the conclusion, evidence, uncertainty and next action. The case retains the source event unchanged.
+        Ask who owns the next check and what time window the reviewer would request. The Note is restricted to the organisation.}
+\end{frame}
+
+\begin{frame}{Separate detection eligibility from delivery}
+    \begin{block}{Attribute decision}
+        Apply \textbf{For IDS} only to evidence reviewed for the intended detection use.
+    \end{block}
+    \begin{block}{Consumer decision}
+        Check publication, distribution and the filters in the exact export or query.
+        Verify what lands and how it is used.
+    \end{block}
+    \note{\textbf{Trace delivery (4 minutes).}
+        Ask whether a detector would receive anything from these two training events. Both are organisation-only, unpublished and have For IDS off. A production consumer still needs an exact export preview.
+        Compare a hunt list with a blocking list. Warninglist enforcement, type restrictions and review windows belong to the agreed consumer policy.}
+\end{frame}
+
+\begin{frame}{Verify the release with the intended audience}
+    \begin{enumerate}
+        \item Review event, child, annotation and sharing-group scope.
+        \item Check the actual peer rules or export query and what data can travel.
+        \item Verify the delivered result and record who handles corrections.
+    \end{enumerate}
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/sharing/}{Synchronization and Sharing}}
+    \note{\textbf{Walk the release path (3 minutes).}
+        Have learners identify an allowed and an excluded recipient for a hypothetical release. Show that tags communicate handling and that distribution and sharing groups control reach.
+        Treat a manual export as another destination to review. This lab stops with no publication.}
+\end{frame}
+
+\begin{frame}{Plan the correction while the decision is fresh}
+    \begin{itemize}
+        \item Reopen a decision after a new observation, source withdrawal, false-positive report or review deadline.
+        \item Capture feedback with a sighting, proposal or Analyst Data.
+        \item Revise the selection, publish or export when appropriate, and verify removal downstream.
+        \item Follow up with recipients about copies already delivered.
+    \end{itemize}
+    \sourcefootnote{\curationbook{\#curation-feedback}{Release and feedback}}
+    \note{\textbf{Work through a correction (3 minutes).}
+        Let an analyst play the role of a source that withdraws a claim. Ask what could be kept as historical context, what must be taken out of the detection set and how to confirm the correction.
+        A decay score or expiration feedback can inform the action; test the configured export filters.}
+\end{frame}
+
+\begin{frame}{Automate a reviewed, repeatable decision}
+    \begin{itemize}
+        \item Start with one source and a narrow, observable outcome.
+        \item Test duplicates, missing fields, timeouts and restricted records in staging.
+        \item Keep a reviewer for detection promotion and release where policy calls for one.
+        \item Track time to reviewed decision, overdue follow-ups and confirmed corrections.
+    \end{itemize}
+    \note{\textbf{Pick the first automation (3 minutes).}
+        Ask which steps can be verified without a change to the audience. A receipt tag or review queue is a useful candidate.
+        Describe what happens after retries, provider failures and duplicate imports. Agree on a metric that reflects useful action, such as a confirmed correction, rather than raw enrichment volume.}
+\end{frame}
+
+\begin{frame}{Exercise: prepare the handover}
+    \begin{enumerate}
+        \item Mark the originating claim, its copy and the documentation value.
+        \item Write one parser finding and one question still unanswered.
+        \item Decide what to keep, whether to enable For IDS, and when to review again.
+        \item Describe how you would verify a later correction.
+    \end{enumerate}
+    \sourcefootnote{\curationbook{}{Northbridge exercise in the book}}
+    \note{\textbf{Pair exercise and debrief (10 minutes).}
+        Give pairs four minutes to draft a three-sentence handover and the remaining time to compare decisions.
+        Expected answer: one source, a quoted documentation domain, and a local parse that supplies structured context. Keep all IDS flags off, seek independently sourced telemetry, and schedule an explicit review.
+        Ask one pair to explain how they would confirm a correction reached a detector or partner.}
+\end{frame}
+
+\begin{frame}{Continue with the relevant MISP workflow}
+    \begin{itemize}
+        \item \href{https://www.circl.lu/doc/misp/value-intelligence/}{Value Intelligence} for source comparison and module results.
+        \item \href{https://www.circl.lu/doc/misp/collections/}{Collections} for investigative leads and handover.
+        \item \href{https://www.circl.lu/doc/misp/warninglists/}{Warninglists} and \href{https://www.circl.lu/doc/misp/false-positives/}{false-positive handling} for detection review.
+        \item \href{https://www.circl.lu/doc/misp/workflows/}{Workflows} for repeatable intake and review steps.
+    \end{itemize}
+    \sourcefootnote{\href{https://github.com/MISP/misp-training/tree/b93884a7e2cefbeebdee0521e19638bca6962ed2/a.4-best-practices}{MISP community training}}
+    \note{\textbf{Close (3 minutes).}
+        Ask learners to name one source they can review with the same method and the downstream action they want to improve. Point to the chapter for fixture details and the companion modules for deeper coverage.}
+\end{frame}
+
+\end{document}

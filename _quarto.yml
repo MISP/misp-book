@@ -64,6 +64,7 @@ book:
         - event-templates/index.qmd
         - dashboards/index.qmd
         - value-intelligence/index.qmd
+        - curation-enrichment/index.qmd
         - analyst-profiles/index.qmd
         - extended-events/index.qmd
         - create-event-report/index.qmd
