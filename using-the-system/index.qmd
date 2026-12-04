@@ -311,6 +311,8 @@ Pivotick for the graph controls, selection, filters, and pivot review. You can s
 attribute, fetch related records or module results, and save the graph for another analyst.
 The screenshots below use MISP 3.0 from [`3.0_wip` at `dcfb4493`](https://github.com/MISP/MISP/commit/dcfb4493ef66509bd3bfd271b0adf8e7cdfb8f0a).
 
+Trainers can use the [Pivot Explorer slides and trainer edition](../training-materials/index.qmd#training-pivot-explorer) to teach this exercise.
+
 <!-- Capture source, fixture and hashes: ../assets/pivot-explorer-using-system-screenshots.json -->
 
 #### Start with a small set of evidence {#pivot-explorer-start}
