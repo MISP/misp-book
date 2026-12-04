@@ -1,0 +1,287 @@
+% Based on the MISP Training Beamer template and the MISP Book walkthrough.
+\documentclass{misp-book-slides}
+\usetheme[numbering=progressbar]{misp}
+\usepackage{array}
+\usetikzlibrary{arrows.meta,positioning}
+
+\setbeamerfont{footnote}{size=\scriptsize}
+\setbeamertemplate{footnote}{\noindent\raggedright\insertfootnotetext\par}
+\newcommand{\sourcefootnote}[1]{\footnotetext[0]{#1}}
+\newcommand{\booklink}[2]{\href{https://www.circl.lu/doc/misp/#1}{#2}}
+\newcommand{\pivotref}[2]{\booklink{using-the-system/\##1}{#2}}
+\newcommand{\pivotscreen}[2][]{%
+    \includegraphics[width=\linewidth,height=.63\textheight,keepaspectratio,#1]{../../using-the-system/figures/misp3-pivot-explorer-#2.png}%
+}
+\newcommand{\urlparser}{\texttt{extract\_url\_components}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\tikzset{
+    pivot stage/.style={draw=mispTeal,fill=mispBlue!8,rounded corners=3pt,align=center,
+        font=\small,text width=3.72cm,inner sep=6pt,minimum height=1.28cm},
+    pivot flow/.style={-{Stealth[length=2mm]},draw=mispTeal,thick}
+}
+
+\ifdefined\MISPTrainerNotes
+    \usepackage{pgfpages}
+    \setbeameroption{show notes on second screen=right}
+\fi
+
+\title{Pivot Explorer}
+\subtitle{MISP 3.0 series -- Follow a lead, review enrichment, and save the graph}
+\author{MISP Book Training Companion}
+\institute{MISP Project \\ \url{https://www.misp-project.org/}}
+\date{}
+
+\begin{document}
+
+\begin{frame}[t,plain]
+    \titlepage
+    \sourcefootnote{\hypersetup{urlcolor=mispCyan}\pivotref{pivot-explorer}{Pivot Explorer in the MISP Book}}
+    \note{\textbf{Opening (1 minute).}
+        Allow 40--45 minutes for the deck and 15--20 minutes for a live exercise. Learners should recognise events, attributes, and distribution.
+        The screenshots show the book's worked exercise. Use an isolated MISP 3.0 instance for live work, or teach from the screenshots.}
+\end{frame}
+
+\begin{frame}{Decide what the investigation needs to keep}
+    \small\renewcommand{\arraystretch}{1.35}
+    \begin{tabular}{@{}L{3.72cm}L{9.35cm}@{}}
+        \textbf{Place} & \textbf{Use it for} \\ \hline
+        Event & The source observation and any structured findings approved for the event. \\
+        Pivot Explorer canvas & Selecting evidence, fetching candidates, reviewing links and arranging nodes. \\
+        Saved graph & A named view of canvas nodes, links and layout, with its own distribution. \\
+        Collection workspace & A working set of selected intelligence that can span several events.
+    \end{tabular}
+    \sourcefootnote{\pivotref{pivot-explorer}{Pivot Explorer} \enspace\textbullet\enspace
+        \booklink{collections/\#workspace-investigation}{Collection workflow}}
+    \note{\textbf{Identify where each action takes effect (2 minutes).}
+        Start with the event as the record of observations. Ask how an analyst can keep a graph view for a colleague while keeping an unreviewed parser result out of the event.
+        A workspace provides a longer-running set of records. This exercise starts from one event and follows a single URL.}
+\end{frame}
+
+\begin{frame}{Start with three fictional observations}
+    \textbf{Pivot Explorer exercise -- Portal triage}
+    \par\smallskip
+    \small\renewcommand{\arraystretch}{1.22}
+    \begin{tabular}{@{}L{2.6cm}L{10.5cm}@{}}
+        \textbf{Type} & \textbf{Value} \\ \hline
+        \texttt{url} & \texttt{https://portal.pivot-training.example/status} \\
+        \texttt{domain} & \texttt{mail.pivot-training.example} \\
+        \texttt{ip-dst} & \texttt{192.0.2.27}
+    \end{tabular}
+    \par\medskip
+    Create an unpublished event, set \textbf{Your organisation only}, and add three \textbf{Network activity} attributes with \textbf{For IDS} off.
+    \sourcefootnote{\pivotref{pivot-explorer-start}{Exercise fixture and instructions}}
+    \note{\textbf{State the question (2 minutes).}
+        Which host and path did the portal observation record? The mail domain and IP let learners practise filters before investigating the URL.
+        Keep the initial event small and free of objects. Start the exercise with a fresh private event so the three source attributes remain easy to verify.}
+\end{frame}
+
+\begin{frame}{Bring the portal URL onto the canvas}
+    \centering
+    \pivotscreen{event-elements}
+    \par\smallskip\raggedright
+    Open \textbf{Pivot Explorer}, choose \textbf{Browse event elements}, and search for the portal hostname. Use \textbf{Fetch}, check the one URL in \textbf{Review}, then ingest it.
+    \sourcefootnote{\pivotref{pivot-explorer-start}{Find and ingest an event attribute}}
+    \note{\textbf{Start from an empty graph (3 minutes).}
+        An event with no links may initially give you a blank canvas. When it already contains nodes, use Pivot, then Event elements.
+        Enter portal.pivot-training.example in the pivot's Search field. Wait for the candidate count, fetch, and select Ingest all 1 for the one staged URL. Then clear the narrowing, fetch, and ingest the two remaining attributes.}
+\end{frame}
+
+\begin{frame}{Choose what to take from each pivot}
+    \centering
+    \begin{tikzpicture}[node distance=.45cm]
+        \node[pivot stage] (narrow) {Narrow the candidates};
+        \node[pivot stage,right=of narrow] (fetch) {Fetch and check\\the Review table};
+        \node[pivot stage,right=of fetch] (ingest) {Ingest selected rows};
+        \draw[pivot flow] (narrow) -- (fetch);
+        \draw[pivot flow] (fetch) -- (ingest);
+    \end{tikzpicture}
+    \par\medskip\raggedright
+    \begin{itemize}
+        \item Use the pivot's filters to choose which candidates to fetch.
+        \item Use Review search or column filters to check the fetched rows.
+        \item Choose \textbf{Ingest selected} for a subset. \textbf{Fetch \& ingest} skips review.
+    \end{itemize}
+    \sourcefootnote{\pivotref{pivot-explorer-start}{Fetch, review, and ingest}}
+    \note{\textbf{Read the candidate count (2 minutes).}
+        Ask what would happen if the initial search matched many items. Start with a narrow count and check the type, value and source columns before ingesting.
+        Use the staged workflow for a new or broad pivot. The Review table filters the candidates on that run.}
+\end{frame}
+
+\begin{frame}{Navigate a graph with Pivotick}
+    \small\renewcommand{\arraystretch}{1.32}
+    \begin{tabular}{@{}L{4.4cm}L{8.7cm}@{}}
+        \textbf{Control} & \textbf{Task} \\ \hline
+        Pan, zoom, Fit and center & Inspect details and bring the visible graph back into view. \\
+        Select and detail sidebar & Inspect a node's record and actions. Drag nodes to arrange the view. \\
+        Search and Table & Find nodes already on the canvas or inspect them as rows in the bottom dock. \\
+        Legend and Simplify & Toggle visible layers and collapse a dense graph into groups. Open a group to inspect its nodes.
+    \end{tabular}
+    \sourcefootnote{\pivotref{pivot-explorer-filters}{Pivotick controls}}
+    \note{\textbf{Practise locating a node (2 minutes).}
+        Ask learners to find the mail domain in the graph and inspect it in the sidebar. If the view becomes crowded, use Fit and center and the legend.
+        To bring in an undrawn event attribute, return to Event elements. Use both the canvas and Table when labels are abbreviated.}
+\end{frame}
+
+\begin{frame}{Filter nodes already on the graph}
+    \centering
+    \pivotscreen{filter}
+    \par\smallskip\raggedright
+    Set \textbf{Filter Graph} to \textbf{Attribute type} = \texttt{url}. The graph shows one active filter and two hidden nodes. Choose \textbf{Reset} in the panel to restore them.
+    \sourcefootnote{\pivotref{pivot-explorer-filters}{Filter the canvas}}
+    \note{\textbf{Predict and verify the filter (3 minutes).}
+        With all three observations drawn, ask which nodes stay visible. Show the top-bar count and check that all three return after Reset.
+        Graph filters can also use value, provenance and relationship fields. Hiding a node in the graph leaves the event's records in place.}
+\end{frame}
+
+\begin{frame}{Inspect the evidence behind a correlation}
+    \centering
+    \includegraphics[width=\linewidth,height=.56\textheight,keepaspectratio]{../../pivoting/figures/misp3-pivot-correlations.png}
+    \par\smallskip\raggedright
+    In the favicon exercise, \textbf{Correlations} from one attribute finds two matching occurrences and brings their two parent events for context.
+    \sourcefootnote{\booklink{pivoting/\#pivot-graph}{Separate favicon exercise and screenshot}}
+    \note{\textbf{Read the edge type (2 minutes).}
+        This screenshot is from the book's separate favicon exercise. Point out the dashed correlation edges and the in-event links. Explain why the two parent events appear alongside their two matching attributes.
+        Check source, value and observation time before drawing a conclusion. Use an explicit Analyst Data Relationship when the evidence supports an assertion.}
+\end{frame}
+
+\begin{frame}{Choose a module for a specific question}
+    \begin{block}{Portal triage question}
+        What host and path does the reported URL contain?
+    \end{block}
+    \begin{itemize}
+        \item Select the URL and open \textbf{Pivot}, then \textbf{Enrich}.
+        \item Choose \urlparser{} in the module list.
+        \item The local parser reads the URL string without retrieving the page.
+    \end{itemize}
+    \sourcefootnote{\pivotref{pivot-explorer-enrich}{Choose an enrichment module}
+        \enspace\textbullet\enspace \booklink{modules/}{Module setup}}
+    \note{\textbf{Check the module input (2 minutes).}
+        For the lab, enable misp-modules and the URL components extractor ahead of time. If Enrich is absent, confirm the selected node is the URL attribute, and check type support, permissions and service availability.
+        For modules that query an external provider, check what the service receives and whether the source allows the disclosure.}
+\end{frame}
+
+\begin{frame}{Review the parser answer before ingesting it}
+    \centering
+    \pivotscreen{enrich-review}
+    \par\smallskip\raggedright
+    Choose \textbf{Fetch}, or \textbf{Run 1} from the selection tray. Review one URL object from the parser. Choose \textbf{Ingest all 1} once you have checked it.
+    \sourcefootnote{\pivotref{pivot-explorer-enrich}{Review the parser output}}
+    \note{\textbf{Verify one result (3 minutes).}
+        Show the origin, the selected module, and the URL object staged below the canvas. Expand the candidate to review its fields when useful.
+        A module may return a stored response, no results or a failure. Check the message, source and age before deciding whether to reuse or rerun it.}
+\end{frame}
+
+\begin{frame}{Read the module's result in context}
+    \centering
+    \pivotscreen{enriched-graph}
+    \par\smallskip\raggedright
+    Inspect the host \texttt{portal.pivot-training.example} and path \texttt{/status}. The enrichment edge and sidebar identify the module and its input.
+    \sourcefootnote{\pivotref{pivot-explorer-enrich}{Inspect the graph and provenance}}
+    \note{\textbf{Explain what the parser established (3 minutes).}
+        Select the result and expand the detail sidebar. The parser separated the host and path from the observed URL. Ask what evidence would be needed to make a claim about the host.
+        Point out that the module can propose its own For IDS flags. Check type, audience, and flags before promoting any reviewed finding to the event.}
+\end{frame}
+
+\begin{frame}{Choose what to keep when saving}
+    \small\renewcommand{\arraystretch}{1.4}
+    \begin{tabular}{@{}L{4.55cm}L{8.55cm}@{}}
+        \textbf{Module answers option} & \textbf{Effect} \\ \hline
+        \textbf{Keep in the graph} & Save the reviewed answer in the graph. The event keeps its existing content. \\
+        \textbf{Add to this event first} & Write reviewed findings to an editable event before saving the graph. \\
+        \textbf{Leave out} & Save the graph without the module answers.
+    \end{tabular}
+    \par\medskip
+    Choose \textbf{Keep in the graph} for this exercise. Check both the graph's distribution and its source records before sharing it.
+    \sourcefootnote{\pivotref{pivot-explorer-save}{Graph save options and distribution}}
+    \note{\textbf{Predict the saved state (2 minutes).}
+        Ask which option gives the next shift the reviewed answer while preserving the original three event attributes and zero objects.
+        If the class practises adding results to an event, use an editable disposable event and check the proposed fields first.}
+\end{frame}
+
+\begin{frame}{Save the private Portal triage graph}
+    \begin{columns}[c,onlytextwidth]
+        \begin{column}{.55\textwidth}
+            \begin{enumerate}
+                \item Choose \textbf{Save as graph}.
+                \item Name it \textbf{Portal triage -- URL enrichment review}.
+                \item Keep \textbf{Your organisation only}.
+                \item Choose \textbf{Keep in the graph}, check the items retained, and save.
+            \end{enumerate}
+        \end{column}
+        \begin{column}{.42\textwidth}
+            \centering
+            \pivotscreen[height=.75\textheight]{save}
+        \end{column}
+    \end{columns}
+    \sourcefootnote{\pivotref{pivot-explorer-save}{Save and reopen a graph}}
+    \note{\textbf{Verify each choice in the dialog (3 minutes).}
+        Saving a graph requires the relevant add and Analyst Data permissions. The dialog initially follows the source event's audience. Check any wider distribution before sharing a graph.
+        The saved graph keeps the three attribute nodes and one module answer. The module answer can contain several fields of its own.}
+\end{frame}
+
+\begin{frame}{Reopen the graph and check what persisted}
+    \centering
+    \pivotscreen{saved}
+    \par\smallskip\raggedright
+    Use \textbf{Open graph}, the event's \textbf{In investigations} card, or \textbf{Data points $\rightarrow$ Analyst Data $\rightarrow$ Saved graphs}. Verify the event link, scope and answer.
+    \sourcefootnote{\pivotref{pivot-explorer-save}{Find and reopen the saved graph}
+        \enspace\textbullet\enspace \booklink{analyst-data/\#saved-graphs}{Saved graphs}}
+    \note{\textbf{Read back the saved view (3 minutes).}
+        Open the named graph and find the enrichment edge and its result. Check the source event separately. It should still have its three original attributes and no objects with Keep in the graph.
+        A graph and its referenced event each have access rules. Open the graph with the intended reader when preparing a handover.}
+\end{frame}
+
+\begin{frame}{Update the layout and hand it over}
+    \begin{itemize}
+        \item Move a node in the opened graph and select \textbf{Save}. Use \textbf{Update graph} when continuing on the event canvas after its first save.
+        \item Reload the graph and check the new layout and retained enrichment.
+        \item Give the next analyst the graph link, your conclusion and any remaining checks.
+        \item Use \textbf{Fork} where available to keep an editable copy of a graph owned by another organisation.
+    \end{itemize}
+    \sourcefootnote{\pivotref{pivot-explorer-save}{Update and share a graph}}
+    \note{\textbf{Verify the revision and audience (2 minutes).}
+        Move the address node, save, and reopen to verify the change. Check the graph and referenced records as the intended audience.
+        If the investigation needs an evolving selection across events, use a collection workspace and a saved handover layout.}
+\end{frame}
+
+\begin{frame}{Work through the Portal triage lab}
+    \begin{enumerate}
+        \item Fetch the URL through \textbf{Event elements}. Add the other two attributes, apply the \texttt{url} filter, then reset it.
+        \item Fetch the local parser's result. Check the host and path, then ingest and inspect its edge.
+        \item Save the graph privately with \textbf{Keep in the graph}. Reopen it and update a node position.
+        \item Verify the source event and explain the graph's audience to the next analyst.
+    \end{enumerate}
+    \sourcefootnote{\pivotref{pivot-explorer-start}{Fixture}
+        \enspace\textbullet\enspace \pivotref{pivot-explorer-save}{Save workflow}}
+    \note{\textbf{Run the lab or discuss the screenshots (2 minutes).}
+        Allow participants 15--20 minutes on the isolated instance. If a live module service is unavailable, ask learners to walk through the same review and save decisions using the screenshots.
+        Ask learners to keep the graph organisation-only and retain the evidence of their verification.}
+\end{frame}
+
+\begin{frame}{Explain the result to the next analyst}
+    \begin{itemize}
+        \item Point to the original observation and the parser's host and path.
+        \item Explain which nodes the filter hid and how you restored them.
+        \item Show the reopened graph and what changed in its latest revision.
+        \item Check that the event still has three attributes and no objects.
+    \end{itemize}
+    \sourcefootnote{\pivotref{pivot-explorer}{Using the System walkthrough}}
+    \note{\textbf{Debrief the exercise (3 minutes).}
+        Expected host is portal.pivot-training.example and expected path is /status. The parser's answer is present in the private graph and the source event is unchanged.
+        Ask learners to distinguish a derived module answer from a supported analyst assertion, and to name one source they would check next.}
+\end{frame}
+
+\begin{frame}{References for the trainer and learners}
+    \begin{itemize}
+        \item \pivotref{pivot-explorer}{Pivot Explorer in Using the System} for the worked Portal triage exercise.
+        \item \booklink{pivoting/\#pivot-graph}{Pivoting from one observation} for the separate favicon exercise.
+        \item \booklink{analyst-data/\#saved-graphs}{Saved graphs} for layout, revision, and audience.
+        \item \booklink{collections/\#workspace-investigation}{Collections and workspaces} for an investigation across events.
+        \item \booklink{modules/}{Modules} for local and external enrichments.
+    \end{itemize}
+    \note{\textbf{Close (1 minute).}
+        Ask each learner to name the first pivot they would use and one check they would make before saving a graph.}
+\end{frame}
+
+\end{document}
