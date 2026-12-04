@@ -1,0 +1,10 @@
+{
+  "returnFormat": "text",
+  "type": "domain",
+  "value": "api-workshop.example",
+  "published": 1,
+  "to_ids": 1,
+  "enforceWarninglist": true,
+  "limit": 10,
+  "page": 1
+}

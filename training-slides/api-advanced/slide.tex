@@ -1,0 +1,686 @@
+% Based on the MISP Training REST API and PyMISP courses and the MISP Book.
+\documentclass{misp-book-slides}
+\usetheme[numbering=progressbar]{misp}
+\usepackage{array,fancyvrb}
+\usetikzlibrary{arrows.meta,positioning}
+
+\setbeamerfont{footnote}{size=\scriptsize}
+\setbeamertemplate{footnote}{\noindent\raggedright\insertfootnotetext\par}
+\newcommand{\sourcefootnote}[1]{\footnotetext[0]{#1}}
+\newcommand{\booklink}[2]{\href{https://www.circl.lu/doc/misp/#1}{#2}}
+\newcommand{\api}[2]{\booklink{automation/\##1}{#2}}
+\newcommand{\openapi}{\href{https://www.misp-project.org/openapi/}{Public OpenAPI reference}}
+\newcommand{\contract}{\href{https://github.com/MISP/MISP/blob/8fb1d9072e937f85d9435931daa84103a6002e47/app/webroot/doc/openapi.yaml}{MISP 3.0 OpenAPI YAML}}
+\newcommand{\restcourse}{\href{https://github.com/MISP/misp-training/tree/b93884a7e2cefbeebdee0521e19638bca6962ed2/a.7-rest-API}{MISP Training REST API course}}
+\newcommand{\pymispcourse}{\href{https://github.com/MISP/misp-training/tree/b93884a7e2cefbeebdee0521e19638bca6962ed2/a.2-pymisp}{MISP Training PyMISP course}}
+\newcommand{\lab}{\href{https://github.com/MISP/misp-book/tree/main/training-slides/api-advanced}{Workshop and example files}}
+\newcommand{\apiscreen}[2][]{%
+    \includegraphics[width=\linewidth,height=.60\textheight,keepaspectratio,#1]{../../automation/figures/#2.png}%
+}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\DefineVerbatimEnvironment{Code}{Verbatim}{fontsize=\footnotesize}
+\fvset{fontsize=\footnotesize}
+\tikzset{
+    stage/.style={draw=mispTeal,fill=mispBlue!8,rounded corners=3pt,
+        align=center,inner sep=6pt,font=\small,text width=3.97cm,minimum height=1.1cm},
+    flow/.style={-{Stealth[length=2mm]},draw=mispTeal,thick}
+}
+
+\ifdefined\MISPTrainerNotes
+    \usepackage{pgfpages}
+    \setbeameroption{show notes on second screen=right}
+\fi
+
+\title{API Advanced}
+\subtitle{MISP 3.0 series -- Query, integrate, and maintain intelligence}
+\author{MISP Book Training Companion}
+\institute{MISP Project \\ \url{https://www.misp-project.org/}}
+\date{}
+
+\begin{document}
+\begin{frame}[t,plain]
+    \titlepage
+    \sourcefootnote{\hypersetup{urlcolor=mispCyan}\lab}
+    \note{\textbf{Opening (2 minutes).}
+        Expect familiarity with HTTP, JSON, events, attributes, and distribution. The lab uses Bash, curl, jq, and optionally Python.
+        Use an isolated MISP 3.0 instance. Prepare a writer, a read-only key for that writer or a reader in the same organisation, and a reader in another organisation.
+        The screenshots are from the book's MISP 3.0 fixtures. Allow 30--40 minutes for hands-on work in addition to the slides.}
+\end{frame}
+
+\begin{frame}{Choose a workflow and an API client}
+    \begin{tabular}{@{}L{4.2cm}L{9cm}@{}}
+        \textbf{Task} & \textbf{Tool to start with} \\ \hline
+        Verify what this instance accepts & OpenAPI, REST client, and a small curl request \\[3pt]
+        Maintain models or write Python integrations & PyMISP with explicit search scope and response checks \\[3pt]
+        Report with SQL-like conditions & MispQL on a 3.0 instance with complex-query support \\[3pt]
+        Share event revisions with a MISP peer & Native synchronization with a dedicated Sync account \\[3pt]
+        Act on an event lifecycle trigger & MISP Workflows and a reviewed action or webhook
+    \end{tabular}
+    \sourcefootnote{\api{api-reference}{Automation in the MISP Book} \enspace\textbullet\enspace
+        \booklink{mispql/\#mispql-comparison}{Choosing an automation technique}}
+    \note{\textbf{Pick the contract (2 minutes).}
+        Use REST to verify details that a client abstracts away. Ask what the importer owns and what a consumer needs to preserve. Native sync handles MISP-to-MISP semantics that a small polling script would have to implement itself.}
+\end{frame}
+
+\begin{frame}{Read the OpenAPI contract for the deployed version}
+    \centering
+    \includegraphics[width=\linewidth,height=.60\textheight,keepaspectratio]{figures/openapi-rest-search-3.png}
+    \par\smallskip\raggedright
+    Choose \textbf{OpenAPI} from the \textbf{API} menu. Match the method, parameters, body schema and response. Use \texttt{GET /servers/getVersion} to identify the running server.
+    \sourcefootnote{\openapi\enspace\textbullet\enspace\contract\enspace\textbullet\enspace
+        \api{api-reference}{Reference on your instance}}
+    \note{\textbf{Trace a request in the spec (2 minutes).}
+        Find Attributes, POST /attributes/restSearch. Follow the request schema reference, then the success response.
+        The public reference serves the 2.5 specification. On 3.0 use the bundled reference or download /doc/openapi.yaml. Core event and attribute methods carry over. Check 3.0-specific operations, flags and any spec gaps against your deployed branch and role.}
+\end{frame}
+
+\begin{frame}{Trace an operation from YAML to a request}
+    \small\renewcommand{\arraystretch}{1.25}
+    \begin{tabular}{@{}L{4.4cm}L{8.75cm}@{}}
+        \textbf{OpenAPI field} & \textbf{What to read for attribute search} \\ \hline
+        Path and method & \texttt{POST /attributes/restSearch} \\
+        \texttt{operationId} & \texttt{restSearchAttributes} identifies the operation. \\
+        \texttt{requestBody} & Follow \texttt{RestSearchAttributesRequest} for media types and allowed fields. \\
+        \texttt{responses} & Follow \texttt{AttributesRestSearchResponse}, then check the format-specific result against the live response. \\
+        Security scheme & \texttt{ApiKeyAuth} sends the key in the \texttt{Authorization} header.
+    \end{tabular}
+    \sourcefootnote{\openapi\enspace\textbullet\enspace\contract}
+    \note{\textbf{Follow the schema references (2 minutes).}
+        Find the path, check which fields live in the URL or body, and resolve the component references. Compare the body with the example fixture.
+        Teach learners to check response media type and documented errors. Examples, schema defaults, and runtime defaults can differ. Probe a narrow request under the intended role before generating a client or scheduling it.}
+\end{frame}
+
+\begin{frame}{Configure an identity for each integration}
+    \centering
+    \apiscreen{misp3-auth-key}
+    \par\smallskip\raggedright
+    Choose the account's organisation and role. Scope each key by purpose, expiry, allowed source IPs and \textbf{Read only} where appropriate.
+    \sourcefootnote{\api{api-authentication}{Authentication keys and permissions}}
+    \note{\textbf{Check the caller (2 minutes).}
+        The account needs API permission and inherits its normal visibility. A read-only key can POST restSearch and cannot create an event.
+        The key is displayed once. Store it in a secret store. Verify IP restrictions from the production egress path. Rotate by deploying a new key, checking it, then revoking the old one.
+        Keep separate readers, writers and administrative identities.}
+\end{frame}
+
+\begin{frame}[fragile]{Make a bounded authenticated request}
+\begin{Code}
+curl --silent --show-error --fail-with-body \
+  --connect-timeout 5 --max-time 60 \
+  -H "Authorization: $MISP_KEY" \
+  -H 'Accept: application/json' \
+  "${MISP_URL%/}/servers/getVersion"
+\end{Code}
+    \begin{itemize}
+        \item \texttt{MISP\_URL} includes any deployment subpath. \texttt{Authorization} carries the raw key.
+        \item Use trusted HTTPS. Set a CA bundle for a private CA.
+        \item Read \texttt{version}, \texttt{pymisp\_recommended\_version} and relevant capability flags.
+    \end{itemize}
+    \sourcefootnote{\api{api-first-request}{First request and response} \enspace\textbullet\enspace \lab}
+    \note{\textbf{Get an authenticated baseline (2 minutes).}
+        Set the key from a secret manager or hidden prompt. Keep it out of query strings, screenshots, shell traces and notebooks.
+        Add Content-Type application/json when sending a JSON body. Preserve TLS validation. Verify connection settings before widening scope.}
+\end{frame}
+
+\begin{frame}{Use the built-in REST client to inspect a request}
+    \centering
+    \apiscreen{misp3-rest-client}
+    \par\smallskip\raggedright
+    Choose the template. Check headers and JSON before sending. Inspect status, response headers, and body.
+    \sourcefootnote{\api{api-reference}{MISP 3.0 REST client and full screenshot}}
+    \note{\textbf{Reproduce the request in the UI (2 minutes).}
+        The screenshot shows a placeholder key. Interactive login lets you use the form. Supply the intended key in its Headers tab.
+        Templates depend on the role. Check the method and target before pressing Send. Keep Skip SSL validation off. Sanitize generated request code and exported Postman environments.}
+\end{frame}
+
+\begin{frame}{Choose the search scope before choosing filters}
+    \small\renewcommand{\arraystretch}{1.25}
+    \begin{tabular}{@{}L{5.35cm}L{7.8cm}@{}}
+        \textbf{Operation} & \textbf{Typical JSON result} \\ \hline
+        \texttt{POST /events/index} & Event summaries as a flat array \\
+        \texttt{GET /events/view/\{uuid\}} & One \texttt{Event} envelope \\
+        \texttt{POST /events/restSearch} & \texttt{response} list of \texttt{Event} envelopes \\
+        \texttt{POST /attributes/restSearch} & Attribute rows under \texttt{response.Attribute}
+    \end{tabular}
+    \par\medskip
+    Event search selects containers and can include their other attributes. Use attribute search when each result must match the attribute filters.
+    \sourcefootnote{\api{api-search}{Event and attribute searches} \enspace\textbullet\enspace \restcourse}
+    \note{\textbf{Predict the response envelope (2 minutes).}
+        Ask which search suits a case review and which suits a detection pipeline. Use metadata true on event search when only event metadata is needed.
+        Objects, sightings and galaxy clusters have their own searches and parameters. Check the exact route, format and response. JSON parser logic for these four endpoints cannot be shared unchanged.}
+\end{frame}
+
+\begin{frame}[fragile]{Search for one observation by type and value}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{.43\textwidth}
+            \VerbatimInput{examples/attribute-search.json}
+        \end{column}
+        \begin{column}{.54\textwidth}
+            \begin{itemize}
+                \item Request one page of a reserved domain.
+                \item \texttt{published: 0} and \texttt{to\_ids: 0} select the unpublished training context.
+                \item Read rows under \texttt{response.Attribute}. Keep attribute and parent event UUIDs.
+            \end{itemize}
+        \end{column}
+    \end{columns}
+\begin{Code}
+misp_api POST /attributes/restSearch --data-binary @attribute-search.json |
+  jq -e '.response.Attribute | arrays | map({uuid, event_uuid, type})'
+\end{Code}
+    \sourcefootnote{\api{api-search-filters}{Named search filters} \enspace\textbullet\enspace \lab}
+    \note{\textbf{Run the first search (3 minutes).}
+        Source the helper from the examples directory. Empty is expected before the lab creates the event. An array with zero rows differs from an absent envelope, a server error, or an HTML response.
+        A plain value is exact in this example. Add a wildcard such as percent-dot-example only where the endpoint supports it. Request includeEventTags for inherited tags when the integration needs them.}
+\end{frame}
+
+\begin{frame}[fragile]{Use tags and flags to express selection}
+\begin{Code}
+{
+  "tags": {
+    "AND": ["tlp:clear"],
+    "OR": ["training:reviewed", "training:verified"],
+    "NOT": ["training:exclude"]
+  }
+}
+\end{Code}
+    \begin{itemize}
+        \item Check both direct attribute tags and inherited event tags.
+        \item Use explicit numeric \texttt{0} or \texttt{1} for raw HTTP search flags in these examples.
+        \item Evaluate distribution and sharing-group membership for the authenticated account.
+    \end{itemize}
+    \sourcefootnote{\api{api-search-filters}{Search flags and metadata} \enspace\textbullet\enspace \restcourse}
+    \note{\textbf{Predict included and excluded rows (2 minutes).}
+        The tag names illustrate a policy. Create them before trying that filter. AND requires all its tags, OR at least one, and NOT excludes its listed matches in supported searches.
+        Test omitted flags against explicit ones. Literal false can be treated differently across release and client boundaries. Tags select records the caller is allowed to see.}
+\end{frame}
+
+\begin{frame}{Use 3.0 value search filters when supported}
+    \small\renewcommand{\arraystretch}{1.32}
+    \begin{tabular}{@{}L{3.45cm}L{9.7cm}@{}}
+        \textbf{Filter} & \textbf{Use it for} \\ \hline
+        \texttt{value} & Exact value or the supported wildcard syntax. \\
+        \texttt{value\_search} & Literal text in a stored value or a component. Check database-specific matching and combine with a type. \\
+        \texttt{value\_cidr} & IP address or network overlap, including composite components. For example, \texttt{198.51.100.0/24}. \\
+        \texttt{query} & A structured condition tree on a supporting endpoint. Inspect MispQL's dry run.
+    \end{tabular}
+    \sourcefootnote{\contract\enspace\textbullet\enspace\booklink{mispql/\#mispql-rest}{Complex query example}}
+    \note{\textbf{Choose the right kind of match (2 minutes).}
+        MariaDB and MySQL value search requires the term to start at a word boundary. PostgreSQL can match inside words. The percent sign in value search is literal. Build a small test before increasing query size.
+        For value CIDR, a network can find address values inside it or overlapping subnet values. Combine with type to limit what you retrieve and use reserved training subnets.}
+\end{frame}
+
+\begin{frame}{Select the clock that answers the question}
+    \small\renewcommand{\arraystretch}{1.22}
+    \begin{tabular}{@{}L{4.85cm}L{8.25cm}@{}}
+        \textbf{Field} & \textbf{Use it for} \\ \hline
+        \texttt{timestamp} & Modification time of the searched entity \\
+        \texttt{event\_timestamp} & Parent event modifications in a supported attribute search \\
+        \texttt{publish\_timestamp} & Event publication times. \texttt{last} is a legacy alias. \\
+        \texttt{from}, \texttt{to} & Event date bounds \\
+        \texttt{first\_seen}, \texttt{last\_seen} & Observation times where supported
+    \end{tabular}
+    \sourcefootnote{\api{api-search-filters}{Search fields} \enspace\textbullet\enspace
+        \api{api-incremental-polling}{Incremental retrieval}}
+    \note{\textbf{Distinguish source clocks (2 minutes).}
+        Ask how a 2022 incident corrected today would match event date, edit time and observation time. For a repeatable poll freeze the bounds once, typically Unix seconds for a modification window. Search scope decides which timestamp is tested.}
+\end{frame}
+
+\begin{frame}{Page until you can prove the query completed}
+    \begin{itemize}
+        \item Start with \texttt{page: 1}, set a \texttt{limit}, and request a stable order where supported.
+        \item A role cap can produce a short page. \texttt{X-Result-Count} describes the response for this operation.
+        \item For ordinary JSON without post-query filtering, validate each page and continue to an empty one.
+        \item Bound the number of pages, detect repeats, and fail the run if the bound is reached first.
+    \end{itemize}
+    \sourcefootnote{\restcourse\enspace\textbullet\enspace\api{api-incremental-polling}{Polling in the MISP Book}}
+    \note{\textbf{Teach a two-page search (3 minutes).}
+        The upstream script requests order Attribute.id ASC for its supported plain-JSON filters. Show what happens when the user requests 100 rows and the role caps page size at two.
+        Exporters and post-query filters can remove rows before output. Their short or empty page needs a format-specific completion plan. Page ordering alone does not freeze concurrent changes.
+        Where the 3.0 reference supports offset, supply a positive limit or a role page size and omit page. Check X-Result-Offset. Use one pagination method for a run.}
+\end{frame}
+
+\begin{frame}{Compare analyst retrieval with a detection export}
+    \small\renewcommand{\arraystretch}{1.32}
+    \begin{tabular}{@{}L{4.5cm}L{8.65cm}@{}}
+        \textbf{Workflow} & \textbf{Selection and response} \\ \hline
+        Analyst or case review & JSON with intended published and IDS states. Preserve UUIDs, event context and provenance. \\
+        Curated detection output & Explicit source and audience, published state, IDS flags and warninglist policy. Parse the format supplied. \\
+        Downstream control & Review decay, expiry, handling restrictions and compatibility before deploying.
+    \end{tabular}
+    \sourcefootnote{\api{api-feed-export-policy}{Feed and detection export policy} \enspace\textbullet\enspace
+        \api{api-exports}{Export formats}}
+    \note{\textbf{Compare two outputs (2 minutes).}
+        Some detection exporters default to published and IDS-enabled rows when these options are omitted. Changing returnFormat can change the selected records. Start with JSON and deliberately choose the detection projection. Annotation with includeWarninglistHits and exclusion with enforceWarninglist serve different purposes.}
+\end{frame}
+
+\begin{frame}[fragile]{Send a bounded text export with explicit policy}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{.44\textwidth}
+            \VerbatimInput{examples/detection-export.json}
+        \end{column}
+        \begin{column}{.53\textwidth}
+            \begin{itemize}
+                \item Expect plain text. The private training event should yield no values.
+                \item Use source and approved tags for a real consumer.
+                \item Review warninglist matches and test the importer with a known case.
+            \end{itemize}
+        \end{column}
+    \end{columns}
+\begin{Code}
+MISP_ACCEPT=text/plain misp_api POST /attributes/restSearch \
+  --data-binary @detection-export.json --output training-detection.txt
+\end{Code}
+    \sourcefootnote{\api{api-exports}{JSON, text and structured exports} \enspace\textbullet\enspace \lab}
+    \note{\textbf{Explain an empty detection export (2 minutes).}
+        Both published and IDS flags exclude the lab observation. Confirm it still appears in the context search under the owning organisation.
+        Keep a real exporter scoped to the intended source and audience. This one-page fixture is an exclusion check. Do not treat it as the complete output of a production export.}
+\end{frame}
+
+\begin{frame}{Match the export format to its consumer}
+    \small\renewcommand{\arraystretch}{1.25}
+    \begin{tabular}{@{}L{4.4cm}L{8.75cm}@{}}
+        \textbf{Destination} & \textbf{Review before delivery} \\ \hline
+        MISP or archival tooling & JSON event context, distribution, and child data needed by the destination. \\
+        Data pipeline or SIEM & CSV headers, types and inherited metadata. A text export carries values. \\
+        IDS, DNS, or blocklists & Format-compatible types, publication, IDS flags, warninglists and expiry. \\
+        STIX exchange & Supported STIX version, conversions and fields preserved in the target. \\
+        File repository & Attachment download permission, binary handling and size limits.
+    \end{tabular}
+    \sourcefootnote{\api{api-exports}{Exports, attachments and specialised APIs}}
+    \note{\textbf{Review a destination contract (2 minutes).}
+        Discuss text, CSV, RPZ, Suricata and STIX as different target contracts. Prefer named restSearch filters. Use binary download endpoints when required and leave withAttachments off for ordinary polling.
+        Validate downstream parsing, policy and handling of deletions.}
+\end{frame}
+
+\begin{frame}{Make incremental reads safe to replay}
+    \centering
+    \begin{tikzpicture}[node distance=0.46cm]
+        \node[stage] (window) {Freeze lower and upper bounds};
+        \node[stage,right=of window] (pages) {Read all pages and apply by UUID};
+        \node[stage,right=of pages] (commit) {Save checkpoint after the full batch};
+        \draw[flow] (window) -- (pages);
+        \draw[flow] (pages) -- (commit);
+    \end{tikzpicture}
+    \par\medskip\raggedright
+    \begin{itemize}
+        \item Start with an agreed backfill. Overlap the next window to replay boundary changes.
+        \item Compare revisions and preserve the same bounds on every page.
+        \item On failure, leave the prior checkpoint in place and retry safely.
+    \end{itemize}
+    \sourcefootnote{\api{api-incremental-polling}{Incremental retrieval and recovery}}
+    \note{\textbf{Run the failure thought experiment (3 minutes).}
+        Use Unix seconds and the inclusive timestamp range shown in the upstream course. If page three or a downstream write fails, replay from the last fully processed checkpoint.
+        Explain what to do when updates have equal timestamps. Keep sufficient overlap for delayed changes and reconcile the authorised set periodically. A dynamic result is not a transaction snapshot.}
+\end{frame}
+
+\begin{frame}[fragile]{Keep the same time bounds across pages}
+\begin{Code}
+{
+  "returnFormat": "json",
+  "type": "domain",
+  "timestamp": [1796112000, 1796198400],
+  "order": "Attribute.id ASC",
+  "limit": 100,
+  "page": 1
+}
+\end{Code}
+    Freeze the upper bound at run start. Derive the lower bound from the last successful checkpoint with overlap. Increment \texttt{page} and keep the bounds.
+    \sourcefootnote{\api{api-incremental-polling}{Bounded polling} \enspace\textbullet\enspace \restcourse}
+    \note{\textbf{Translate the window into JSON (2 minutes).}
+        The numbers are illustrative Unix seconds. Store the checkpoint and chosen overlap deliberately. Reuse a stable order for ordinary JSON pages and impose a maximum page count. Test the order and filters on your release.}
+\end{frame}
+
+\begin{frame}{Plan for tombstones and loss of visibility}
+    \begin{itemize}
+        \item Soft-deleted records may appear in an authorised deleted-record query. Check the caller and endpoint.
+        \item Hard deletions, narrowed sharing, changed tags and expiry can remove rows from the normal result.
+        \item Parent event edits can affect a consumer even when child attribute timestamps stay the same.
+        \item Reconcile the authorised set and define when to expire or withdraw downstream copies.
+    \end{itemize}
+    \sourcefootnote{\api{api-incremental-polling}{Polling, deletions and reconciliation} \enspace\textbullet\enspace \restcourse}
+    \note{\textbf{Make withdrawals explicit (2 minutes).}
+        Ask what a connector should do after an event is no longer visible. An empty query alone gives no explanation. A deleted attribute may be visible through an event view with deleted records to a user who cannot enumerate tombstones in restSearch.
+        Verify the path using the production role. Avoid granting broad sync privileges solely to collect tombstones for a training connector.}
+\end{frame}
+
+\begin{frame}[fragile]{Create a private draft and retain its identity}
+    \VerbatimInput{examples/create-event.json}
+\begin{Code}
+misp_api POST /events/add --data-binary @create-event.json |
+  jq -er '.Event.uuid'
+\end{Code}
+    Verify the returned UUID, organisation, distribution and publication state before adding children.
+    \sourcefootnote{\api{api-create-event}{Create an event} \enspace\textbullet\enspace \lab}
+    \note{\textbf{Make the first write (3 minutes).}
+        The workshop uses a client-assigned UUID so learners know what to look up if the write times out. The slide's shortened example prints the server-returned UUID. Use the README sequence for the full check.
+        Distribution zero means Your organisation only. An unpublished event can be readable to its intended audience. Ask what would happen if the job used a different organisation.}
+\end{frame}
+
+\begin{frame}[fragile]{Add an observation with its source context}
+    \VerbatimInput{examples/add-attribute.json}
+\begin{Code}
+misp_api POST "/attributes/add/$EVENT_UUID" --data-binary @add-attribute.json |
+  jq -er '.Attribute.uuid'
+\end{Code}
+    \sourcefootnote{\api{api-attribute-management}{Add attributes and objects} \enspace\textbullet\enspace \lab}
+    \note{\textbf{Keep the flags intentional (2 minutes).}
+        Distribution five inherits the parent. False \texttt{to\_ids} keeps the fictional observation as context. Identify the API response's occurrence UUID, then verify the event contains that attribute with the expected type and value.
+        Attributes store individual typed facts. Add an object when several facts need named relations and shared context.}
+\end{frame}
+
+\begin{frame}{Create structured objects and reports at the right level}
+    \small\renewcommand{\arraystretch}{1.26}
+    \begin{tabular}{@{}L{4.3cm}L{8.85cm}@{}}
+        \textbf{Model} & \textbf{Choose the write for the goal} \\ \hline
+        Object & Add an object with the correct template and named relations. Check required fields, template version and child scope. \\
+        Object reference & Link existing objects or attributes using an explicit relationship type and known UUIDs. \\
+        Event Report & Add a narrative with \texttt{POST /eventReports/add/\{event\}}. Keep structured indicators on their own records. \\
+        Proposal & Use \texttt{shadow\_attributes} when the event owner needs to review a suggested change.
+    \end{tabular}
+    \sourcefootnote{\api{api-attribute-management}{Object and attribute writes} \enspace\textbullet\enspace
+        \booklink{event-reports/}{Event Reports} \enspace\textbullet\enspace \pymispcourse}
+    \note{\textbf{Map intelligence before writing (2 minutes).}
+        Show the object template information in the local reference. Local template IDs differ across deployments. Use describeTypes to reconcile valid attribute types and categories. Build objects offline in PyMISP when possible, then verify saved relations and UUIDs. Explain the ownership review on proposals.}
+\end{frame}
+
+\begin{frame}[fragile]{Send a small edit, then read the result}
+\begin{Code}
+jq -n --arg uuid "$EVENT_UUID" \
+  '{Event: {uuid: $uuid, info: "API Advanced workshop: reviewed"}}' |
+  misp_api POST "/events/edit/$EVENT_UUID" --data-binary @-
+
+misp_api GET "/events/view/$EVENT_UUID" |
+  jq -e --arg uuid "$EVENT_UUID" \
+    '.Event | select(.uuid == $uuid) | {uuid, info, timestamp, published}'
+\end{Code}
+    \begin{itemize}
+        \item Send intended fields. Keep source identity and UUID mappings.
+        \item Omit the old event timestamp in an ordinary local edit.
+        \item Confirm publication state after the edit.
+    \end{itemize}
+    \sourcefootnote{\api{api-edit-event}{Event edit semantics} \enspace\textbullet\enspace \contract}
+    \note{\textbf{Show the read-after-write pattern (3 minutes).}
+        The 3.0 controller accepts POST in the book's examples while the OpenAPI edit operation documents PUT. Check the method supported by the deployed build.
+        If an explicit event timestamp is supplied on edit, it must be newer than the stored one. Omitted event child arrays leave the children in place in this workflow. The published field defaults to false on edit.
+        On timeout, check the UUID or source-linked record and expected state before attempting another write.}
+\end{frame}
+
+\begin{frame}{Separate tags, sharing, and publication}
+    \begin{itemize}
+        \item Attach analyst or workflow labels with supported event or attribute tag operations.
+        \item Select local tags for local use and check which attachments can travel.
+        \item Check event and child distribution, sharing group and audience separately.
+        \item Publish a reviewed event with \texttt{POST /events/publish/\{uuid\}} when the workflow calls for it.
+    \end{itemize}
+    \sourcefootnote{\api{api-updates-and-tags}{Update, tag and publish} \enspace\textbullet\enspace
+        \booklink{sharing/\#sharing-groups}{Sharing groups}}
+    \note{\textbf{Trace the sharing boundary (2 minutes).}
+        Use POST /events/addTag or /attributes/addTag with the supported body or path form. Check which form can set local attachment on the installed version.
+        Publication can trigger sync, alerts or workflow actions. Keep the exercise unpublished. Ask learners what local-only tagging controls and what it leaves to event access policy.}
+\end{frame}
+
+\begin{frame}{Record sightings and curate before exporting}
+    \begin{itemize}
+        \item Report a specific occurrence through \texttt{POST /sightings/add/\{attribute\_uuid\}}.
+        \item Use type \textbf{0} for a sighting, \textbf{1} for false positive, \textbf{2} for expiration.
+        \item Send observation time as \texttt{timestamp} when known. Read \texttt{date\_sighting} in the record.
+        \item Review warninglist matches, analyst assessments and decay before promoting detection.
+    \end{itemize}
+    \sourcefootnote{\api{sightings-api}{Sightings API} \enspace\textbullet\enspace \booklink{warninglists/}{Warninglists}}
+    \note{\textbf{Attach feedback at the right scope (2 minutes).}
+        Use one attribute UUID when reporting one occurrence. A value-based report can affect multiple matching attributes. Discuss a false-positive report sent by a SOC and how a downstream rule changes after review.
+        Sighting sharing and visibility need their own checks. Avoid duplicating bulk feedback after an uncertain response.}
+\end{frame}
+
+\begin{frame}{Detach or delete records with review}
+    \begin{itemize}
+        \item Identify the exact target and its parent. Inspect dependent attributes, objects or consumers.
+        \item Choose the documented removal, soft deletion or hard deletion for that model.
+        \item Read back with the appropriate role and check normal views or authorised tombstone views.
+        \item Notify downstream consumers when they must remove an already delivered copy.
+    \end{itemize}
+    \sourcefootnote{\api{api-updates-and-tags}{Editing and deletion endpoints} \enspace\textbullet\enspace \restcourse}
+    \note{\textbf{Review consequences before cleanup (2 minutes).}
+        An endpoint that accepts a hard argument may default to soft deletion. Read the instance contract and check the response. A hidden 404 can also mean the caller lost access.
+        Keep cleanup in the disposable lab. Use the returned workshop UUIDs and verify the owner and title before deleting any exercise record.}
+\end{frame}
+
+\begin{frame}[fragile]{Use PyMISP for typed objects and one-page reads}
+\begin{Code}
+rows = client.search(
+    controller="attributes", return_format="json",
+    type_attribute="domain", value="api-workshop.example",
+    published=0, to_ids=0, limit=1, page=1, pythonify=True,
+)
+if not isinstance(rows, list) or not all(
+    isinstance(row, MISPAttribute) for row in rows
+):
+    raise RuntimeError("Unexpected search response")
+\end{Code}
+    \begin{itemize}
+        \item A typed result yields \texttt{MISPAttribute} objects. Check for error dictionaries.
+        \item Check client version and parameter names. Raw HTTP uses \texttt{type}.
+    \end{itemize}
+    \sourcefootnote{\booklink{pymisp/\#pymisp-search}{Search with PyMISP} \enspace\textbullet\enspace \pymispcourse \enspace\textbullet\enspace \lab}
+    \note{\textbf{Compare raw and typed responses (3 minutes).}
+        Run \texttt{pymisp\_read.py} with the same account and compare the UUID to the curl result. PyMISP also normalises JSON with pythonify false. Some formats return text or binary data and should stay untyped.
+        The example has timeouts and certificate verification. Check the deployed recommendation and the installed method signature. A one-page call needs explicit orchestration for a full export.}
+\end{frame}
+
+\begin{frame}[fragile]{Assemble a PyMISP event offline before sending}
+\begin{Code}
+draft = MISPEvent()
+draft.info = "API Advanced: offline draft"
+draft.distribution = 0
+draft.threat_level_id = 4
+draft.analysis = 0
+draft.published = False
+draft.add_attribute("domain", "api-draft.example", to_ids=False)
+
+created = client.add_event(draft, pythonify=True)
+if not isinstance(created, MISPEvent):
+    raise RuntimeError("MISP did not return a created event")
+\end{Code}
+    Inspect the draft before sending it. Verify the stored record and retain its UUID.
+    \sourcefootnote{\booklink{pymisp/\#pymisp-create-data}{Build PyMISP models} \enspace\textbullet\enspace \pymispcourse}
+    \note{\textbf{Explain model construction (2 minutes).}
+        Everything up to \texttt{add\_event} runs offline. Have learners review the model before sending. The live write is optional and creates another unpublished exercise event. Use MISPObject for template-backed data. Use raw REST when a new endpoint or value target is not wrapped by the installed client.}
+\end{frame}
+
+\begin{frame}{Choose the address for the intelligence model}
+    \small\renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{@{}L{5.05cm}L{8.05cm}@{}}
+        \textbf{What you target} & \textbf{Address in a write} \\ \hline
+        Event, object, or attribute occurrence & UUID. Analyst Data uses \texttt{object\_uuid}. Collections use \texttt{element\_uuid}. \\
+        MISP 3.0 stored value & SHA-256. Analyst Data uses \texttt{object\_sha256}. Collections use \texttt{element\_sha256}. \\
+        Relationship pointing to a stored value & \texttt{related\_object\_type: AttributeValue} with \texttt{related\_object\_sha256}.
+    \end{tabular}
+    \par\medskip
+    Local numeric IDs are instance-specific. A composite attribute has a separate address for each component value.
+    \sourcefootnote{\api{api-value-targets}{MISP 3.0 value targets} \enspace\textbullet\enspace
+        \booklink{value-intelligence/}{Value Intelligence}}
+    \note{\textbf{Identify what should stay attached (2 minutes).}
+        Two events can hold the same domain in attributes with different UUIDs. An occurrence note can address one. A value note can address the stored normalized value.
+        Fetch the address from MISP instead of hashing unnormalised input. A value lookup must respect which occurrences the account can read.}
+\end{frame}
+
+\begin{frame}[fragile]{Look up a value and attach a private Analyst Note}
+\begin{Code}
+misp_api GET /values/view --get --data-urlencode 'value=api-workshop.example'
+
+# Set VALUE_SHA256 to the address returned by the lookup.
+misp_api POST "/analystData/add/Note/$VALUE_SHA256/AttributeValue" \
+  --data-binary @value-note.json
+\end{Code}
+    \begin{itemize}
+        \item Use \texttt{AttributeValue} for a stored value. Use the appropriate UUID target for a specific event or occurrence.
+        \item Choose \textbf{Note}, \textbf{Opinion}, or \textbf{Relationship} to match the assertion.
+        \item Check the annotation's own distribution, provenance and target.
+    \end{itemize}
+    \sourcefootnote{\api{api-value-targets}{Value lookup and note example} \enspace\textbullet\enspace
+        \booklink{analyst-data/}{Analyst Data}}
+    \note{\textbf{Use 3.0 Analyst Data (3 minutes).}
+        Start after adding the fixture attribute. Read the value address from the response and make sure it describes the expected normalized string.
+        Review the note using its returned UUID. A value's resolution depends on visible occurrences but the note itself has a distribution. Older threads and posts guidance does not apply to this 3.0 discussion workflow.}
+\end{frame}
+
+\begin{frame}[fragile]{Add selected intelligence to a collection}
+\begin{Code}
+misp_api POST "/collection_elements/addItems/$COLLECTION_UUID" \
+  --data-binary '{"items":[{"type":"Value","value":"api-workshop.example"}]}'
+\end{Code}
+    \begin{itemize}
+        \item A collection can hold selected events, objects, attributes and values for investigation.
+        \item A readable collection can expose the text of a stored value to a wider audience than the source.
+        \item Review scope before adding literal values or publishing a collection.
+    \end{itemize}
+    \sourcefootnote{\api{api-value-targets}{Use value targets in collections} \enspace\textbullet\enspace
+        \booklink{collections/}{Workspaces and collections} \enspace\textbullet\enspace \contract}
+    \note{\textbf{Teach a 3.0 collection choice (2 minutes).}
+        Run only against an editable private lab collection. Existing event references retain source access checks. addItems can copy text when given a literal value or when resolving its hash. Review the collection membership and visibility before moving any real data.
+        Collection sync depends on support, options and distribution on the peers. A collection groups data for analysis. A sharing group describes an audience.}
+\end{frame}
+
+\begin{frame}[fragile]{Inspect a MispQL query before automating it}
+\begin{Code}
+mispql --dry-run -e "SELECT uuid, value FROM attributes
+  WHERE type = 'domain' AND timestamp >= '7d' LIMIT 100;"
+\end{Code}
+    \begin{itemize}
+        \item The client compiles conditions to a JSON \texttt{query} for \texttt{POST /attributes/restSearch}.
+        \item MISP applies filters and access checks. The client projects fields locally.
+        \item For a query-only integration, grant \textbf{Complex queries} through a role without write permissions. Use a standard key for that account.
+    \end{itemize}
+    \sourcefootnote{\booklink{mispql/\#mispql-rest}{MispQL dry run and generated JSON} \enspace\textbullet\enspace
+        \booklink{mispql/\#mispql-pagination}{Counting and pagination}}
+    \note{\textbf{Compare syntax to the HTTP body (2 minutes).}
+        A dry run proves local compilation. The role needs Complex queries (\texttt{perm\_complex\_query}) for WHERE, SHOW TABLES or DESCRIBE. In the 3.0 snapshot the key's Read only switch masks this permission and a complex query returns 403. Use a role without write permissions and verify both a successful query and an expected write denial.
+        Explain what select, projection and limit do. Check field names, bounds and visibility using the same account as the REST job.}
+\end{frame}
+
+\begin{frame}{Treat enrichment as a staged integration}
+    \begin{itemize}
+        \item Check enabled modules and organisation access with \texttt{GET /modules/index}.
+        \item Choose event or attribute enrichment, or a supported hover query. Match the module-specific input.
+        \item Review destination credentials, data allowed to leave MISP, and the proposed result.
+        \item Save evidence, provenance and confidence in the appropriate model. Mark for IDS only after review.
+    \end{itemize}
+    \sourcefootnote{\api{api-module-queries}{Module queries} \enspace\textbullet\enspace \booklink{modules/}{Module types and configuration}}
+    \note{\textbf{Trace the enrichment request (2 minutes).}
+        POST /modules/queryEnrichment is for enabled hover-capable modules with the right input. Event enrichEvent and attribute enrich are separate operations. Verify the effect of each before scheduling.
+        Ask what could be confidential about a value sent to a third party. Store source and timestamp with a proposed result and separate automated evidence from analyst conclusions.}
+\end{frame}
+
+\begin{frame}{Separate feed registration, caching and ingestion}
+    \small\renewcommand{\arraystretch}{1.27}
+    \begin{tabular}{@{}L{4.15cm}L{8.95cm}@{}}
+        \textbf{Operator's intent} & \textbf{API operation} \\ \hline
+        Register a source & \texttt{POST /feeds/add}. Set format, distribution and flags. \\
+        Adjust a feed & \texttt{PUT /feeds/edit/\{id\}}. Verify with a read. \\
+        Cache values for lookups & \texttt{POST /feeds/cacheFeeds/\{id\}} with caching enabled. \\
+        Import content & \texttt{POST /feeds/fetchFromFeed/\{id\}} for an enabled feed. \\
+        Verify completion & Inspect the job, cache state or resulting event.
+    \end{tabular}
+    \sourcefootnote{\api{api-feed-operations}{Feed operations and bulk registration} \enspace\textbullet\enspace
+        \booklink{managing-feeds/}{Managing feeds}}
+    \note{\textbf{Distinguish operations (2 minutes).}
+        Feed administration requires site administrator rights. Start in an isolated instance with one definition and narrow flags. Registration alone performs no import. MISP 3.0 can accept definition arrays through importFeeds, which is separate from bulk ingestion.
+        A forwarded HTTP success for a background job is acceptance. Have learners check what actually changed and who can see it.}
+\end{frame}
+
+\begin{frame}{Use a separate operator identity for administrative APIs}
+    \begin{itemize}
+        \item Inventory account, organisation, sharing-group and worker operations in the deployed reference.
+        \item Separate read-only diagnostics from user, setting and job mutations.
+        \item Record the expected prior state, exact target, planned effect and verification step.
+        \item Use native sync for ongoing exchange. Inspect job outcomes before retrying bulk operations.
+    \end{itemize}
+    \sourcefootnote{\contract\enspace\textbullet\enspace\booklink{administration/\#admin-background-jobs}{Background jobs and workers}
+        \enspace\textbullet\enspace\booklink{sharing/}{Synchronization and Sharing}}
+    \note{\textbf{Keep operational privileges scoped (2 minutes).}
+        Discuss \texttt{GET /sharing\_groups/index}, \texttt{GET /servers/getWorkers} and the \texttt{/admin/users} operations in the deployed contract.
+        Account provisioning and key rotation need their own owner. Worker restarts or settings changes can affect other integrations. Ask the class how it would test recovery with minimal production impact.}
+\end{frame}
+
+\begin{frame}{Diagnose the response before changing the request}
+    \small\renewcommand{\arraystretch}{1.23}
+    \begin{tabular}{@{}L{3.65cm}L{9.5cm}@{}}
+        \textbf{Observation} & \textbf{Check} \\ \hline
+        200 with no rows & Envelope, account visibility, flags, filters, exporter defaults \\
+        200 with job accepted & Check worker and job outcome or resulting record \\
+        400 or 405 & Method, field types, request shape and validation message \\
+        401 or 403 & Raw key, role, expiry, IP restrictions or route scope \\
+        404 & Deployment subpath, route, target existence and target visibility \\
+        HTML or redirect & Reverse proxy or login response. Verify URL and content type. \\
+        429, 5xx or timeout & Follow retry guidance, bound backoff and check the last known state
+    \end{tabular}
+    \sourcefootnote{\api{api-errors}{Error handling and operational checks} \enspace\textbullet\enspace \restcourse}
+    \note{\textbf{Start from one known UUID (3 minutes).}
+        Confirm version with the same account and network path. Reduce to one operation, then add inputs individually.
+        A 403 does not always distinguish authentication from authorisation. An HTTP success can still carry application errors. Check format and shape before treating a response as a dataset.
+        Inspect server and worker logs with an operator when needed. Keep keys, raw requests, and sensitive response bodies out of integration logs.}
+\end{frame}
+
+\begin{frame}{Handle failures without duplicating writes}
+    \begin{itemize}
+        \item Set connection and request timeouts. Bound retries on safe reads and respect \texttt{Retry-After}.
+        \item For creates, allocate or record a stable identity before sending. Verify it by read-back after a timeout.
+        \item For edits, compare current state before reconciling and retrying.
+        \item Log method, route template, status, timing, page and approved identifiers.
+    \end{itemize}
+    \sourcefootnote{\api{api-errors}{Operational checks} \enspace\textbullet\enspace
+        \api{api-edit-event}{Editing and reconciliation}}
+    \note{\textbf{Run the ambiguous write drill (2 minutes).}
+        Assume the server applied a create but the response was dropped. Look up the planned UUID or matching source record. A UUID supports reconciliation. It does not make every command replayable.
+        Exercise duplicate prevention, rate limiting, partial batches and visibility changes. Stop on repeated failures and hand clear evidence to the operator.}
+\end{frame}
+
+\begin{frame}{Lab A: establish a read-only baseline}
+    \begin{enumerate}
+        \item Find the attribute search in OpenAPI. Identify its request body and response wrapper.
+        \item Verify the instance version, then run one attribute search as the intended reader.
+        \item Change one filter and explain an empty result.
+        \item Compare raw JSON and PyMISP for one returned page.
+    \end{enumerate}
+    \sourcefootnote{\lab\enspace\textbullet\enspace \openapi\enspace\textbullet\enspace\pymispcourse}
+    \note{\textbf{Start the practical sequence (2 minutes).}
+        Provide a private fixture or let learners create it in Lab B and return to the comparison. A failed parse, an empty array, and forbidden access are different outcomes. Ask learners to show the expected envelope and redact all key material during a demo.}
+\end{frame}
+
+\begin{frame}{Lab B: verify a private write inside its audience}
+    \begin{enumerate}
+        \item Create an unpublished, organisation-only event in the lab and add the reserved observation.
+        \item Read by UUID, make a small edit, and check the saved state.
+        \item Confirm the read-only key can search and cannot perform the edit. Try the search from another organisation.
+        \item Compare analyst JSON with the empty detection export. Try the 3.0 value lookup and private note.
+    \end{enumerate}
+    \sourcefootnote{\lab\enspace\textbullet\enspace \api{api-value-targets}{Value targets and visibility}}
+    \note{\textbf{Prove scope before cleanup (3 minutes).}
+        Check that the edit keeps the returned UUID, the audience and the unpublished state. Use the same exact search from the second account. Verify a write refusal with a read-only key on the known training record.
+        Extend with a private collection if the role allows it. Clean up from the written lab instructions. Never reuse live credentials or publish the fixture.}
+\end{frame}
+
+\begin{frame}{Lab C: design a connector release check}
+    \begin{enumerate}
+        \item Hold a fixed read window and show two pages under the intended role.
+        \item Simulate a failed downstream write. Show where the checkpoint stays and how the replay avoids duplicates.
+        \item Explain how to remove a revoked or expired item and check an excluded audience.
+        \item Choose which metrics, logs and samples prove the next deployment succeeded.
+    \end{enumerate}
+    \sourcefootnote{\lab\enspace\textbullet\enspace \restcourse\enspace\textbullet\enspace
+        \api{api-incremental-polling}{Incremental processing}}
+    \note{\textbf{Debrief a repeatable integration (3 minutes).}
+        Look for a bounded page loop, durable checkpoint, approved account, response validation, reconciliation and a diagnosis path. Use the upstream script as a starting point for the plain-JSON read. Ask learners how they would test a second run with no new records.}
+\end{frame}
+
+\begin{frame}{References and workshop files}
+    \begin{itemize}
+        \item \booklink{automation/}{Automation API} for cURL, searches, operational guidance and specialised endpoints.
+        \item \openapi\ for 2.5 and \contract\ for the reviewed 3.0 snapshot. Use the deployed reference for day-to-day requests.
+        \item \restcourse\ and \pymispcourse\ for notebooks, Postman and executable examples.
+        \item \booklink{pymisp/}{PyMISP}, \booklink{mispql/}{MispQL}, and \lab.
+    \end{itemize}
+    \note{\textbf{Close (1 minute).}
+        Have each learner name the API operation, expected response, and visibility check they will document before integrating MISP. Point to runnable files and the instance's own reference for follow-up.}
+\end{frame}
+
+\end{document}
