@@ -15,7 +15,7 @@ Screenshots use synthetic data at [`200ca2b3`](https://github.com/MISP/MISP/comm
 Select a screenshot to enlarge it.
 :::
 
-<!-- Capture source, checks and hashes: ../assets/collection-workspace-screenshots.json -->
+<!-- Capture sources: ../assets/collection-workspace-screenshots.json and ../assets/workspace-investigation-screenshots.json -->
 
 ## What a collection contains
 
@@ -81,9 +81,10 @@ Open a standalone object from its row to inspect the captured fields.
 
 ### Turn findings into an event {#collection-to-event}
 
-In the working view, select members and open the selection's actions.
+In the working view, select two or more members and open the selection's actions.
 Choose **Create an event from the selection…** or **Add the selection to an event…**.
-The members menu also offers **Create an event with what is not in MISP yet…**.
+To work with all members marked **Not in MISP yet**, use **More actions on the members →
+Create an event with what is not in MISP yet…** and review the resulting plan.
 Review **What goes in**, **Which event**, and **Review** before saving.
 Check the type, category, and **For IDS** flag of each proposed attribute and the destination event's distribution.
 
@@ -92,6 +93,147 @@ An attribute or object copied from an existing event keeps the source audience a
 Clusters become galaxy tags, and source events can become **related-to** links when your role permits the corresponding action.
 A new event starts unpublished.
 The conversion accepts up to 500 members per operation.
+
+## Run an investigation in a workspace {#workspace-investigation}
+
+Use a workspace to keep the threads of an investigation together while you move between
+events and Value Intelligence. The active workspace is your account's selection.
+The collection is the record that a colleague can open, subject to its distribution.
+The saved graph is a layout your colleague can reopen to see how you organized the work.
+
+The **Harbourview DNS triage** example starts with two fictional events. Both contain
+the domain `dns-relay.harbourview.example`. A third lead, `followup.harbourview.example`,
+comes from a simulated ticket and has no attribute in MISP. The exercise keeps the
+collection and resulting event within the analyst's organisation. The intake and handover screenshots use
+[`3.0_wip` commit `40b5a0dca`](https://github.com/MISP/MISP/commit/40b5a0dca63d1e09ef114769849edb68c8187cb7).
+
+### Gather records without leaving the pages you are reading
+
+1. Open an event and select the workspace chip in the top navigation. Create **Harbourview DNS
+   triage** with **New collection…**. Keep **Research**, **Your organisation only**, and
+   **Make it my workspace**. If another workspace is active, open its selector first.
+2. Close the dock if it covers the event controls. On the helpdesk event, click **Workspace**
+   to add the event. The control changes to **Workspace ✓**. Add the network event the same
+   way. Use **Why?** or **Say why…** to record what each source contributes. In the example,
+   the helpdesk event records the original report and the network event provides a second
+   place to check the observation.
+3. In **Data points → Value Intelligence**, open `followup.harbourview.example` with
+   **Look up** and **Open intelligence**. If the lookup reports no visible record, choose
+   **Open the Value Intelligence anyway**. Check the occurrence count, then select **Add to
+   workspace** to keep the lead. Record its origin and the next check in the member's reason.
+
+![The new workspace form offers a Research collection restricted to the analyst's organisation.](figures/misp3-workspace-create.png)
+
+![The follow-up value can be added to the workspace before an event contains it.](figures/misp3-workspace-collect-lead.png)
+
+Use an event reference when the investigation needs the whole report. Add an attribute
+reference when the timestamp, comment, or provenance of one occurrence matters. Add a value
+when the text itself is what you want to check across sources. A shared domain is a reason
+to compare the original observations. Record the corroborating evidence before drawing
+conclusions about their relationship.
+
+With multiple investigations open, check the top-bar name before adding records from another
+tab. Closing the dock keeps the current selection. The caret's **Add to another collection…**
+action is useful for a one-off addition to a different case.
+
+### Review the evidence and save the handover view
+
+Open the workspace dock or the collection's **Pivot Explorer** tab. Use **Both** to
+compare graph and list, or **List** to review the reason for each member. Filter with
+**Show → Not in MISP yet** when deciding which leads still need an event record. Record
+any pending checks alongside the members so the next analyst can pick up the investigation.
+
+![The working view shows the two source events and a raw value marked Not in MISP yet. The reasons explain what each member contributes.](figures/misp3-workspace-review-members.png)
+
+When the layout helps tell the story, use **Save as graph…**, give it a name such as
+**Harbourview triage - Shift handover**, and review its distribution. The graph records the
+layout you chose. Collection membership is saved as you add records, so saving the graph
+is a separate step. Give the next analyst the collection link and the name of the graph
+to open from **Saved graphs**. Check their access to the collection, the graph, and the
+source events.
+
+![The saved handover graph shows its source collection and organisation-only scope.](figures/misp3-workspace-saved-handover.png)
+
+### Promote one checked lead into a follow-up event
+
+Once the simulated ticket supports recording the domain, open **More actions on the members**
+and choose **Create an event with what is not in MISP yet…**. This command gathers all
+members marked **Not in MISP yet**. In this example, the domain is the only one.
+In **What goes in**, choose the **domain** type and **Network activity** category, and turn
+off **For IDS** for this context-only lead. Set a name and **Your organisation only**
+in **Which event**, then check the final preview in **Review**.
+
+![What goes in shows one domain with For IDS off. The banner shows the instance default before you set the event distribution in Which event.](figures/misp3-workspace-event-plan.png)
+
+Create the unpublished event. Open it to verify the attribute and check the collection
+list for the new reference. The two original events remain available in the collection
+for evidence and context. For a selection of two or more members, you can instead use
+**Add the selection to an event…** and review the destination and its distribution.
+
+![The follow-up event contains one attribute and is restricted to the analyst's organisation.](figures/misp3-workspace-followup-event.png)
+
+### Add selected elements from a source event {#workspace-cherry-pick}
+
+When you need one observation, add its attribute to the active workspace. This keeps the
+exact occurrence, including its source event, available for review. A collection reference
+preserves the source record's access rules. The same value in two events can represent
+two observations with different timestamps or context.
+
+1. Return to **Harbourview DNS triage - Network observations** and confirm the workspace
+   name in the top bar. Open **Attributes** and find the recorded URL `https://dns-relay.harbourview.example/status`.
+2. Open the **⋮** menu on its row and choose **Add to workspace**. Open the workspace
+   list and verify the URL appears as an **Attribute** with the network event under
+   **Source event**. Record why it matters, for example **Compare the host and path with the
+   resolver notes**.
+3. For several attributes or objects, select the rows you need and use **Workspace** in
+   the selection toolbar. You can also add a particular object from its row menu when its
+   fields belong together.
+
+![The source event's attribute menu adds the URL occurrence to the active workspace.](figures/misp3-workspace-cherry-pick.png)
+
+### Enrich a selected workspace record {#workspace-enrichment}
+
+Use the workspace graph to ask an enabled module about a specific observation. For the
+Harbourview URL, the local **extract_url_components** module extracts the host and path
+without fetching the URL. This example requires [misp-modules](../modules/index.qmd#modules-misp-value)
+and the enabled URL parser. For modules that query an external provider, check what the
+service receives and whether the source allows that disclosure before running the request.
+
+1. Open the collection's **Pivot Explorer**. Click the URL's row in the workspace list to
+   select it on the graph. Open **Pivot**, select **Enrich**, tick **extract_url_components**,
+   and choose **Fetch** to open the result review.
+2. In **Review**, choose the answer to bring onto the graph. With this single result, use
+   **Ingest all 1**. On a run with several results, select the useful ones and use **Ingest
+   selected**. This brings the answer onto the graph for review.
+3. In the working list, open the URL object and compare its host and path with the source
+   attribute. Use **Add to workspace** on the answer's row to keep it in the collection.
+   The parsed URL appears as a standalone object marked **Not in MISP yet**, with the
+   module name and original input. Check the collection's distribution before sharing
+   the answer. Values, standalone object fields and enrichment provenance can be visible
+   even when the source event has a narrower audience.
+
+![Pivot Explorer shows the parser's answer in Review before it is added to the graph.](figures/misp3-workspace-enrichment-review.png)
+
+![The workspace records the retained URL object and the module that produced it.](figures/misp3-workspace-enrichment.png)
+
+The selection and enrichment screenshots use [`3.0_wip` commit `ad9b05ea4`](https://github.com/MISP/MISP/commit/ad9b05ea448b3b11b8fd7f4e334c8496d87814d9).
+When you later choose **Create an event with what is not in MISP yet…**, review the
+complete plan. A retained standalone object can be included alongside any remaining
+unrecorded leads. A parsed host can support a subsequent comparison. Record independent
+evidence before drawing conclusions about who operates it. Use [Value Intelligence](../value-intelligence/index.qmd#value-intelligence-enrichment)
+for more on module requests, retained answers and their age.
+
+### Adapt the workflow to your team
+
+::: {.table-responsive}
+
+| Use case | Collect | Handover or release |
+|---|---|---|
+| SOC shift handover | Incident events, the exact occurrences under review, and reasons that identify the remaining checks. | Keep an organisation-only collection. Give the next shift the collection and a named graph if the layout helps explain the investigation. |
+| CSIRT partner coordination | An approved set of incident records and reviewed indicators for partners. | Create a separate handover collection for the approved audience. Check the sharing group and what the intended recipient can open. Review raw values, reasons, standalone objects, and graphs before [publication](#publish-a-collection). |
+| Threat intelligence research | Advisories, relevant galaxy clusters, and candidate values to compare across reports. | Keep source and uncertainty in the member reasons or Analyst Data. Turn reviewed findings into an event when they need a separately managed record or a release. |
+
+:::
 
 ## Distribution and sharing
 
