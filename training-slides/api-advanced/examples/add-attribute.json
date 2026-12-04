@@ -1,0 +1,10 @@
+{
+  "Attribute": {
+    "category": "Network activity",
+    "type": "domain",
+    "value": "api-workshop.example",
+    "to_ids": false,
+    "distribution": 5,
+    "comment": "Fictional observation for API training"
+  }
+}

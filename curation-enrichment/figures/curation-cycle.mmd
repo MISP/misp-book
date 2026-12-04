@@ -1,0 +1,9 @@
+flowchart LR
+  accTitle: Curation and enrichment review
+  accDescr: At intake the analyst records source and scope. The analyst then asks a defined enrichment question. Review determines what to retain, promote, or share. After release, verification and feedback can reopen the decision.
+  I["Intake<br/>Source and scope"] --> Q["Enrich<br/>One question"]
+  Q --> R["Review<br/>Evidence and action"]
+  R --> D["Release<br/>Verify delivery"]
+  D -->|"Feedback or new evidence"| R
+  class I,Q,R accent;
+  class D success;

@@ -1,0 +1,506 @@
+% Based on MISP Training's Beamer template. Examples and captures come from the MISP Book.
+\documentclass{misp-book-slides}
+\usetheme[numbering=progressbar]{misp}
+\usepackage{array}
+\usetikzlibrary{arrows.meta,positioning}
+
+\setbeamerfont{footnote}{size=\scriptsize}
+\setbeamertemplate{footnote}{\noindent\raggedright\insertfootnotetext\par}
+\newcommand{\sourcefootnote}[1]{\footnotetext[0]{#1}}
+\newcommand{\viview}[2][]{%
+    \includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio,#1]{../../value-intelligence/figures/#2.png}%
+}
+\tikzset{
+    value step/.style={draw=mispTeal,fill=mispBlue!8,rounded corners=3pt,
+        align=center,inner sep=6pt,font=\small},
+    value arrow/.style={-{Stealth[length=2mm]},draw=mispTeal,thick}
+}
+
+\ifdefined\MISPTrainerNotes
+    \usepackage{pgfpages}
+    \setbeameroption{show notes on second screen=right}
+\fi
+
+\title{Value Intelligence}
+\subtitle{MISP 3.0 series -- Investigate a value from the first lookup to a documented conclusion}
+\author{MISP Book Training Companion}
+\institute{MISP Project \\ \url{https://www.misp-project.org/}}
+\date{}
+
+\begin{document}
+
+\begin{frame}[t,plain]
+    \titlepage
+    \sourcefootnote{\hypersetup{urlcolor=mispCyan}\href{https://www.circl.lu/doc/misp/value-intelligence/}{Value Intelligence in the MISP Book}}
+    \note{\textbf{Opening (1 minute).}
+        Allow 65--70 minutes for analysts who know events and attributes. Teach from the screenshots or use the book's fictional events on a training instance.
+        Use an organization-only, unpublished fixture and leave For IDS off. All examples use reserved names and addresses.
+        The screenshots show MISP 3.0.0 on the development branch. The class uses a local parser and makes no external provider lookup.}
+\end{frame}
+
+\begin{frame}{Start with a value and keep its sources separate}
+    \begin{block}{Value}
+        The exact text you are investigating, including a component of a composite attribute.
+    \end{block}
+    \begin{block}{Occurrence}
+        An accessible record containing that value, with its own event, type, provenance, times, and audience.
+    \end{block}
+    \begin{block}{Correlation}
+        A match produced under MISP's correlation rules. Inspect the matching attribute before interpreting the connection.
+    \end{block}
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/value-intelligence/\#value-intelligence-lookup}{Value, occurrence, and correlation}}
+    \note{\textbf{Model (2 minutes).}
+        Start with the question What does MISP know about this value across the records I can access?
+        Ask whether a URL in a comment carries the same evidence as a URL in a gateway observation.
+        The value page brings contexts together. The original source records keep their own meaning and access rules.}
+\end{frame}
+
+\begin{frame}{Choose Look up, Search, or Extract from text}
+    \centering
+    \viview{misp3-lookup}
+    \par\medskip\raggedright
+    Open \textbf{Data points \(\rightarrow\) Value Intelligence}.
+    Use \textbf{Look up} for a supplied value, \textbf{Search} to find stored values, and \textbf{Extract from text} to identify candidates in prose.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/value-intelligence/\#value-intelligence-lookup}{Entry page} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/searching-filtering/\#search-values}{Search matching modes}}
+    \note{\textbf{Entry points (2 minutes).}
+        Type a full URL to open its intelligence page. Use Search for discovery by partial text or CIDR.
+        Inspect how the chosen mode reads defanged input. If a value contains a literal comma, review the offered whole-line interpretation.
+        Candidate extraction recognizes syntax. Review each extracted candidate in source context before acting.}
+\end{frame}
+
+\begin{frame}{Triage a list before opening each value}
+    \centering
+    \viview[height=.61\textheight]{misp3-vi-training-worklist}
+    \par\medskip\raggedright
+    Paste one value per line to make a worklist. Compare visible context, then open a row for the full evidence.
+    The two URLs differ only in their query parameter.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/value-intelligence/\#value-intelligence-new-value}{Two-value exercise}}
+    \note{\textbf{Worklist (2 minutes).}
+        Use the existing case DOC-VALUE-001 and the fresh case DOC-VALUE-NEW from the chapter. Ask which text is being looked up in each row.
+        Point to the types and assessment signals as triage hints. Opening or dismissing a row helps manage this working list.
+        Look up a list when you know its delimiters. Use Extract from text for prose, then check its candidates and any normalization.}
+\end{frame}
+
+\begin{frame}{Hand off the batch you want to keep}
+    \centering
+    \viview{misp3-vi-training-batch-handoff}
+    \par\medskip\raggedright
+    In \textbf{Take from this batch}, choose all values, the ones you opened, or the ones you kept after dismissing rows.
+    Then choose the active workspace or another collection.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/value-intelligence/\#value-intelligence-new-value}{Lookup worklist and batch handoff}}
+    \note{\textbf{Check selection scope (2 minutes).}
+        Both URLs are eligible before any row is opened. Dismiss one and choose the not dismissed scope to carry only the remaining row.
+        Check the count, destination, and audience. Undo the dismissal before continuing with both URLs.}
+\end{frame}
+
+\begin{frame}{Continue after a lookup finds no visible match}
+    \centering
+    \viview[height=.46\textheight]{misp3-vi-training-unseen-lookup}
+    \par\medskip\raggedright
+    Look up the URL ending in \texttt{case=DOC-VALUE-NEW}. Read the message, then choose \textbf{Open the Value Intelligence anyway}.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/value-intelligence/\#value-intelligence-new-value}{Unseen lookup}}
+    \note{\textbf{Continue from a no-match result (2 minutes).}
+        Point to the exact string in the result. When MISP suggests another spelling, confirm what the source meant before following it.
+        A zero-match result is scoped to the current account and current data. The offered link opens the value page so the analyst can ask the next question.}
+\end{frame}
+
+\begin{frame}{Open intelligence for a value with zero visible occurrences}
+    \centering
+    \viview{misp3-vi-training-unseen}
+    \par\medskip\raggedright
+    The full URL ending in \texttt{case=DOC-VALUE-NEW} has \textbf{zero accessible occurrences}.
+    Continue investigating on its value page without creating an event first.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/value-intelligence/\#value-intelligence-new-value}{Unseen URL exercise}}
+    \note{\textbf{Unseen exact value (2 minutes).}
+        Explain that the count is scoped to the exact lookup and the signed-in account. Another organization or a private record may have evidence the learner cannot see.
+        Check spelling, normalization, type, and visibility before concluding that there is no match.
+        Ask what additional question would help triage the alert. For this URL, inspecting its structure is a good next step.}
+\end{frame}
+
+\begin{frame}{Parse the unseen URL and pivot through its domain}
+    \centering
+    \viview[height=.65\textheight]{misp3-vi-training-unseen-result}
+    \par\medskip\raggedright
+    Run \texttt{extract\_url\_components} as \texttt{url} in \textbf{Sources}. In \textbf{Findings}, the parsed domain is the \textbf{Key value}. Open \textbf{3 events} to see where MISP already holds it.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/value-intelligence/\#value-intelligence-new-value}{Unseen value parser} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/value-intelligence/\#value-intelligence-enrichment}{Enrichment workflow}}
+    \note{\textbf{Pivot from the unseen value (2 minutes).}
+        The module reads the string locally. The answer includes the scheme, domain, path, and the new query string.
+        Open the 3 events list to see the accessible events for the returned domain. This count belongs to that domain. Parsing the string does not contact the URL or measure its reputation.}
+\end{frame}
+
+\begin{frame}{Look up the domain as a separate value}
+    \centering
+    \viview[height=.62\textheight]{misp3-vi-training-domain-pivot}
+    \par\medskip\raggedright
+    Use the link next to \texttt{portal-invoice.example} in \textbf{Findings}. The domain has three accessible occurrences.
+    Open their source events and check what each one records.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/value-intelligence/\#value-intelligence-new-value}{Domain pivot}}
+    \note{\textbf{Verify the pivot (2 minutes).}
+        Ask what evidence would connect a source event to the new alert. The shared domain supplies a lead, while the full new URL still has zero accessible occurrences.
+        Ask what a handoff should preserve: the original string and time, any normalization, the separate domain lookup, and the sources that still need review.}
+\end{frame}
+
+\begin{frame}{Choose the next lookup for the question you have}
+    \renewcommand{\arraystretch}{1.35}
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}p{5.5cm} >{\raggedright\arraybackslash}p{5.0cm}@{}}
+        \textbf{Input} & \textbf{Try next} & \textbf{Read the result as} \\ \hline
+        URL & Parse it locally and look up a useful component. & The string's structure and a lead to inspect. \\
+        Domain or IP & Review near matches or cached presence. If needed, use an approved DNS or network lookup. & Data from a named source at a given time. \\
+        File hash & Confirm the algorithm, then ask an approved hash lookup if one is available. & The queried source's coverage of that hash. \\
+    \end{tabular}
+    \par\medskip
+    Check the input type and the request preview before sending data to a service.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/value-intelligence/\#value-intelligence-enrichment}{Enrichment inputs and request review}}
+    \note{\textbf{Transfer the method (2 minutes).}
+        Ask what question a DNS answer or a hash lookup would answer, and which evidence it would still leave open.
+        Module availability depends on the instance, data type, and profile. Some requests include the source attribute or event context.
+        An error, stale reply, or cache miss tells the analyst about the lookup's coverage. Keep the source and time with any result.}
+\end{frame}
+
+\begin{frame}{Record what a no-match investigation established}
+    \begin{block}{Keep the source}
+        Record where the value came from, when it was seen, and the exact text that was checked.
+    \end{block}
+    \begin{block}{Check the next lead}
+        Open a relevant parsed component or choose an approved module for the input type. Review the reply and the source it describes.
+    \end{block}
+    \begin{block}{Decide what to retain}
+        Save an assessment or reviewed evidence when it is useful. Leave detection flags off until the evidence supports detection use.
+    \end{block}
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/value-intelligence/\#value-intelligence-new-value}{No-match interpretation and next steps} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/value-intelligence/\#value-intelligence-enrichment}{Review a module response}}
+    \note{\textbf{Triage decision (2 minutes).}
+        Ask the group for a defensible conclusion: no visible exact match, local parsing completed, known domain worth reviewing.
+        Ask what additional evidence would change that conclusion and who should see the note.
+        Keep the new URL and its domain separate in the handoff so the next analyst can reproduce each lookup.}
+\end{frame}
+
+\begin{frame}{Compare the three contexts for the known URL}
+    \centering
+    \viview{misp3-overview}
+    \par\medskip\raggedright
+    The URL ending in \texttt{case=DOC-VALUE-001} appears in \textbf{three events from one organization}.
+    A reports the link, B records a gateway follow-up, and C quotes the URL as a control.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/value-intelligence/\#value-intelligence-exercise}{Known-value fixture}}
+    \note{\textbf{Exercise evidence (2 minutes).}
+        Distinguish the two typed URL observations from the quoted comment. Three events from one organization do not establish three independent sources.
+        Open the source records and read comments before generalizing. Note the separate counts for positive sightings and false-positive reports.
+        For a live exercise, follow the chapter's event, attribute, and sighting setup.}
+\end{frame}
+
+\begin{frame}{Open the full Occurrences table}
+    \centering
+    \viview{misp3-occurrences}
+    \par\medskip\raggedright
+    \textbf{Overview} shows a preview. Open \textbf{Occurrences} for the full, searchable table.
+    Compare A and B's \textbf{Last seen} dates with C's unset field.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/value-intelligence/\#value-intelligence-occurrences}{Occurrence review}}
+    \note{\textbf{Occurrence review (2 minutes).}
+        Click the type badge by the value to demonstrate that it filters the Overview preview. Reopen Occurrences to work with the full table.
+        Search by event, comment, or UUID. Point out the sort controls and result total. Follow an event link to read the source record and compare its first and last seen fields.}
+\end{frame}
+
+\begin{frame}{Filter the full table by type and time}
+    \centering
+    \viview{misp3-occurrences-filtered}
+    \par\medskip\raggedright
+    Under \textbf{Filters \(\rightarrow\) Type}, choose \texttt{url} to keep A and B. Remove the filter chip to restore C.
+    Choose \textbf{Last seen} in \textbf{When} to filter by observation time.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/value-intelligence/\#value-intelligence-occurrences}{Filters and time controls}}
+    \note{\textbf{Type and time (2 minutes).}
+        Open Filters and show Type before applying it. Compare the result total before and after the filter.
+        To narrow the date range, choose Last seen and drag across the When strip or choose exact dates under Filters, Period. Rows with no Last seen date are excluded from that date range.
+        Changed dates the attribute edit, Created dates entry into MISP, and Event published dates publication. Ask which clock answers the class's question.}
+\end{frame}
+
+\begin{frame}{Inspect which value correlates the events}
+    \centering
+    \viview{misp3-event-correlation}
+    \par\medskip\raggedright
+    In \textbf{Event A \(\rightarrow\) Correlation}, check the values behind each related event.
+    B matches the URL and the domain. C matches the domain.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/value-intelligence/\#value-intelligence-occurrences}{Correlation example} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/correlation/}{MISP correlation rules}}
+    \note{\textbf{Native correlation (2 minutes).}
+        In Correlated events, expand each row with Show the correlating attributes. Locate B's two matches and C's domain match. C's comment is a visible occurrence of the URL and does not provide a native URL correlation.
+        A correlation count belongs to a match under the configured engine and exclusions. Ask what could make a related event disappear without deleting evidence.}
+\end{frame}
+
+\begin{frame}{Use co-occurrence to find leads with source context}
+    \centering
+    \viview{misp3-relationships}
+    \par\medskip\raggedright
+    Under \textbf{Relationships \(\rightarrow\) In the same events}, the domain appears in three events.
+    Each example IP appears in one. Group by event to see where a neighbor comes from.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/value-intelligence/\#explore-relationships-without-overstating-them}{Co-occurrence}}
+    \note{\textbf{Co-occurrence (2 minutes).}
+        Ask what the neighboring IP actually tells us. The addresses are co-occurring records supplied for the exercise, not DNS answers.
+        Open the source event or pivot into its domain. Type, event, and organization filters narrow the neighborhood.
+        Distinguish shared event context from a relationship that the analyst can assert with evidence.}
+\end{frame}
+
+\begin{frame}{Read the evidence behind each relationship}
+    \renewcommand{\arraystretch}{1.32}
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.5cm} >{\raggedright\arraybackslash}p{8.7cm}@{}}
+        \textbf{Relationship view} & \textbf{What to verify} \\ \hline
+        In the same events & Which events or objects carry both values. \\
+        Dated object relations & The object fields and time behind the relation. \\
+        Near matches & The matching method, available engine, and search bounds. \\
+        External presence & Which caches were checked and what they contain. \\
+        References and assertions & The target and the evidence offered for the link. \\
+    \end{tabular}
+    \par\medskip
+    Use the neighborhood or graph to explore. Open the source before recording an asserted relationship.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/value-intelligence/\#explore-relationships-without-overstating-them}{Relationship views} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/pivoting/}{Pivoting use case}}
+    \note{\textbf{Relationship evidence (2 minutes).}
+        A near-match can suggest a lead. An external cache miss only describes the caches checked.
+        Trace each edge to the underlying source. Opening a node or adding it to a workspace is an investigative step.
+        Save an explicit relationship only when the evidence supports the directed claim.}
+\end{frame}
+
+\begin{frame}{Read sightings and false-positive reports separately}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{.48\textwidth}
+            \begin{block}{Positive sightings}
+                A at 09:05 UTC on November 1 and B at 14:15 UTC on November 3. Both fall inside their observation windows.
+            \end{block}
+        \end{column}
+        \begin{column}{.48\textwidth}
+            \begin{block}{False-positive report}
+                B on November 7 at 12:00 UTC. Review the detection interpretation and the source behind it.
+            \end{block}
+        \end{column}
+    \end{columns}
+    \medskip
+    Use the underlying attribute's sighting controls to add a dated observation or report.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/value-intelligence/\#value-intelligence-exercise}{Sightings in the exercise} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/sightings/}{Sightings}}
+    \note{\textbf{Sighting signals (2 minutes).}
+        Ask what the positive sightings add and how the false-positive assessment changes the interpretation.
+        The captured development build disables Add sighting in the value header. The underlying attribute's controls carry the source context.
+        Discuss older sightings, expiry, and visibility with the relevant attribute and timeline in view.}
+\end{frame}
+
+\begin{frame}{Inspect the enrichment request before running it}
+    \centering
+    \viview[height=.62\textheight]{misp3-enrichment-question}
+    \par\medskip\raggedright
+    In \textbf{Sources}, select the module to review the request, input type, and timeout. Choose \textbf{Run} to ask it. Use \texttt{url} for the local parser.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/value-intelligence/\#value-intelligence-enrichment}{Module request} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/modules/\#modules-misp-value}{Value enrichment settings}}
+    \note{\textbf{Choose the question (2 minutes).}
+        Use Modules in the Enrichment header to choose several compatible modules. Review the selection and press Run to send those requests. Selecting a source for inspection leaves it unasked.
+        Explain the local parsing exercise and ask what a provider-backed module would receive.
+        If a module is missing, check the service, instance enablement, accepted types, organization restriction, and effective analyst profile.}
+\end{frame}
+
+\begin{frame}{Move between Summary, Findings, and Sources}
+    \centering
+    \viview[height=.62\textheight]{misp3-enrichment-summary}
+    \par\medskip\raggedright
+    \textbf{Summary} explains what the answers say. Use \textbf{Findings} to inspect and filter the rows, and \textbf{Sources} to review one module's request and answer.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/value-intelligence/\#value-intelligence-enrichment-views}{Enrichment views}}
+    \note{\textbf{Follow the evidence (2 minutes).}
+        Use View in Findings to follow the Summary statement about the domain. In other examples compare coverage, agreement, and the dates carried by the returned evidence.
+        The simple local parser result has no dated evidence or Summary widget. The Dates in the answers panel reads structured dates returned by modules. The main value Timeline shows recorded activity such as sightings and edits.}
+\end{frame}
+
+\begin{frame}{Check the full answer from one module}
+    \centering
+    \viview[trim={315bp 3bp 0 280bp},clip,height=.64\textheight]{misp3-enrichment-result}
+    \par\medskip\raggedright
+    In \textbf{Sources}, use \textbf{Show its attributes} on the returned URL object. Check the scheme, path, query, and domain against the supplied URL.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/value-intelligence/\#value-intelligence-enrichment}{Parser response}}
+    \note{\textbf{Answer review (2 minutes).}
+        The real response has one object with eight attributes. Compare the output schema with the input question.
+        Use the event count in Findings to review accessible occurrences of the parsed domain before treating it as corroboration.
+        Parsing establishes structure. Investigating DNS, reputation, or source independence would require different evidence.}
+\end{frame}
+
+\begin{frame}{Reuse an organization's answer or request a fresh one}
+    \begin{block}{Review the held answer}
+        Open \textbf{Enrichment \(\rightarrow\) Sources} and select the module. Check the answer\'s age, input type, and source. MISP keeps the latest answer for that organization, value, module, and type.
+    \end{block}
+    \begin{block}{Refresh deliberately}
+        Use \textbf{Run again} or \textbf{Ask again} for a fresh result.
+    \end{block}
+    \begin{block}{Check automatic execution}
+        Automatic runs require both the profile's \texttt{auto} declaration and the instance's auto-run setting, which defaults to off.
+    \end{block}
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/value-intelligence/\#reuse-answers-and-decide-what-to-save}{Held answers, manual refresh, and auto-run}}
+    \note{\textbf{Reuse and refresh (2 minutes).}
+        The held answer is separate from event attributes. Reopening its rows does not call the module again.
+        The profile's max age window governs automatic reuse. A manual ask can refresh even within that window.
+        Profile-selected checkboxes alone do not trigger auto-run. Explain why the organization might want review before asking an external provider.}
+\end{frame}
+
+\begin{frame}{Pick findings after checking the selection}
+    \begin{itemize}
+        \item \textbf{Pick} an individual finding after inspecting its source and content.
+        \item \textbf{Pick all} takes matching rows, including matches beyond the visible page. Check the filters and dates before picking in bulk.
+        \item \textbf{Pick suggested} takes findings the answers state directly, across the current filters. Inspect that selection too.
+        \item Use the \textbf{Picked findings} bar to continue in a workspace or to review a proposed event.
+    \end{itemize}
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/value-intelligence/\#reuse-answers-and-decide-what-to-save}{Review and retain findings}}
+    \note{\textbf{Select for a purpose (2 minutes).}
+        Pick only the URL object for the exercise. In a larger result set compare the relevant topic, module, search text, and time window before choosing Pick all.
+        The suggested set has its own scope. Check which values are already held and whether the review should continue in a private collection or needs an event record.}
+\end{frame}
+
+\begin{frame}{Review what would be saved before creating an event}
+    \centering
+    \viview[trim={155bp 143bp 155bp 618bp},clip,height=.62\textheight]{misp3-new-event}
+    \par\medskip\raggedright
+    Choose \textbf{New event\ldots} from \textbf{Picked findings}, then check the proposed records, source, distribution, and For IDS. A picked object brings its attributes.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/value-intelligence/\#reuse-answers-and-decide-what-to-save}{New event review}}
+    \note{\textbf{Decide what to save (2 minutes).}
+        The capture stops at review. Check the standalone value and all component attributes that the object brings along.
+        Discuss why a suggested IDS flag needs analyst review. Keep For IDS off throughout this exercise.
+        For an existing event, use the appropriate attribute enrichment workflow. Review the saved event before any publication.}
+\end{frame}
+
+\begin{frame}{Select a period on the Timeline chart}
+    \centering
+    \viview{misp3-timeline-chart}
+    \par\medskip\raggedright
+    In \textbf{Timeline}, drag across the activity chart to set a window.
+    The lanes and chronology follow that selection. Use \textbf{Reset window} to return to the default window.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/value-intelligence/\#value-intelligence-timeline}{Activity chart}}
+    \note{\textbf{Activity window (2 minutes).}
+        Ask students to select the first and third of November, or point to the earlier marks in the capture.
+        Read the selected-window label and any detail or truncation notices. Whole-range totals and visible entries may differ.
+        Use the key or a lane to focus the chronology on a particular source.}
+\end{frame}
+
+\begin{frame}{Read which sources contribute to the selected period}
+    \centering
+    \viview[height=.65\textheight]{misp3-timeline-lanes}
+    \par\medskip\raggedright
+    The lanes separate observations, sightings, publications, Analyst Data, and edits.
+    An empty lane can mean nothing was recorded for that source.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/value-intelligence/\#value-intelligence-timeline}{Source lanes}}
+    \note{\textbf{Source lanes (2 minutes).}
+        The quoted control has no observation window and the exercise events were never published.
+        A source may be incomplete due to logging, collection coverage, or an unset field. An empty period alone supplies no evidence of inactivity.
+        Read a lane's explanation before comparing it with another clock.}
+\end{frame}
+
+\begin{frame}{Use the chronology to check what each timestamp means}
+    \centering
+    \viview[height=.62\textheight]{misp3-timeline-chronology}
+    \par\medskip\raggedright
+    The November 1 and 3 observations precede the November 7 false-positive report and the later entry of the records into MISP.
+    Open an entry to inspect its source.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/value-intelligence/\#value-intelligence-timeline}{Chronology}}
+    \note{\textbf{Chronology (2 minutes).}
+        Ask which entries are evidence of observation, which are assessments, and which mark entry into MISP.
+        Dates reflect the exercise. Adjust to the instance's timezone for a live walkthrough.
+        Explain why several dated marks from one event still require review for source independence.}
+\end{frame}
+
+\begin{frame}{Read History as the available audit trail}
+    \centering
+    \viview[height=.60\textheight]{misp3-history}
+    \par\medskip\raggedright
+    \textbf{History} answers who changed stored records when auditing captured the change.
+    Here it says \textbf{Not recorded}. Timeline can still show dated observations and other activity.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/value-intelligence/\#history-is-the-audit-trail}{Audit history}}
+    \note{\textbf{Audit coverage (2 minutes).}
+        Point to the disabled-auditing notice. The \texttt{MISP.log\_new\_audit} setting was off in the fixture.
+        Enabling audits records future changes. Earlier history cannot be reconstructed by that switch.
+        Ask what other evidence can explain a date when audit history is incomplete.}
+\end{frame}
+
+\begin{frame}{Explain the assessment from its contributing signals}
+    \centering
+    \viview[height=.62\textheight]{misp3-assessment}
+    \par\medskip\raggedright
+    The example's \textbf{Asserted benign} reading includes B's false-positive report.
+    Review the occurrence, source organization, and contributing evidence before applying that reading more broadly.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/value-intelligence/\#value-intelligence-assessment}{Assessment}}
+    \note{\textbf{Assessment evidence (2 minutes).}
+        Ask learners to explain the label and signal strength using the visible signals. Start with the false-positive assessment and the scope of its evidence.
+        A warninglist hit calls for context. A miss refers to the lists checked.
+        The label in this exercise is a profile interpretation. It does not update IDS flags or determine downstream filtering.}
+\end{frame}
+
+\begin{frame}{Read the effective profile and its shelf life}
+    \centering
+    \begin{tikzpicture}[node distance=8mm]
+        \node[value step,text width=3.35cm] (user) {\textbf{User profile}};
+        \node[value step,text width=3.35cm,right=of user] (org) {\textbf{Organization profile}};
+        \node[value step,text width=3.35cm,right=of org] (instance) {\textbf{Instance default}};
+        \draw[value arrow] (user) -- (org);
+        \draw[value arrow] (org) -- (instance);
+    \end{tikzpicture}
+    \par\bigskip\raggedright
+    The effective profile follows this fallback order.
+    Read stance, signal strength, and shelf life separately. Revisit an expired assessment in its source context.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/value-intelligence/\#value-intelligence-assessment}{Assessment context} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/analyst-profiles/}{Analyst Profiles} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/decaying-models/}{Decaying models}}
+    \note{\textbf{Profile interpretation (2 minutes).}
+        Different profiles can interpret the same available evidence differently through weights, thresholds, or exclusions.
+        When handing off a conclusion, name the effective profile and the evidence. A shelf-life determination and a decaying-model score are separate outputs.
+        Detection flags, export filters, and suppression remain choices in their own workflows.}
+\end{frame}
+
+\begin{frame}{Leave a conclusion at the right scope}
+    \centering
+    \viview[height=.62\textheight]{misp3-analyst}
+    \par\medskip\raggedright
+    Use \textbf{Collaboration \(\rightarrow\) Add \(\rightarrow\) Note} for reasoning that applies across occurrences.
+    Attach an observation-specific claim to its attribute. Choose the audience explicitly.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/value-intelligence/\#value-intelligence-collaboration}{Collaboration} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/analyst-data/}{Analyst Data}}
+    \note{\textbf{Record the reasoning (2 minutes).}
+        Compare the value-level note, source event report, and attribute comments in the capture.
+        For the known URL, summarize the two URL observations and the quoted control, the one reporting organization, the structural parser output, and B's false-positive report.
+        Use an opinion for an assessment with reasoning. Record what would justify rechecking the case.}
+\end{frame}
+
+\begin{frame}{Carry a lead into a workspace and keep its provenance}
+    \begin{itemize}
+        \item Use \textbf{Add to workspace} to keep the value in your active collection.
+        \item Use the caret to choose another collection or create one with the value.
+        \item Check the collection's audience. Members can see the value text while source occurrences keep their own access rules.
+        \item Record a relationship when you have evidence for a directed claim.
+    \end{itemize}
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/value-intelligence/\#value-intelligence-collaboration}{Value collections and collaboration} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/collections/}{Collections}}
+    \note{\textbf{Handoff (2 minutes).}
+        Ask where learners would keep the known domain as a pivot and how they would limit the audience.
+        Review the active collection before adding a value. Include source links and the conditions for rechecking so the lead can be handed to another analyst.}
+\end{frame}
+
+\begin{frame}{Practice both paths and explain your decision}
+    \begin{enumerate}
+        \item Look up both case URLs. Explain the scope of the exact-value counts.
+        \item Parse the unseen URL. Find a useful pivot and name what remains unverified.
+        \item Inspect the known URL's occurrences, correlation, timeline, and assessment. Identify C's role.
+        \item Draft a short note with sources, dates, conclusions, and what would justify another review.
+    \end{enumerate}
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/value-intelligence/\#value-intelligence-new-value}{Unseen example} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/value-intelligence/\#value-intelligence-exercise}{Known-value exercise}}
+    \note{\textbf{Recap (3 minutes).}
+        Expected results: zero accessible occurrences for the new URL, a known domain after local parsing, and three occurrences for the existing URL.
+        C quotes the URL as a control. It relates to A through the domain, and supplies no observed URL time.
+        Keep conclusions scoped to the sources. The group can answer from screenshots without a live instance.}
+\end{frame}
+
+\begin{frame}{Keep the investigation references handy}
+    \begin{itemize}
+        \item \href{https://www.circl.lu/doc/misp/value-intelligence/}{Value Intelligence} to repeat the exercises and inspect the screenshots.
+        \item \href{https://www.circl.lu/doc/misp/searching-filtering/\#search-values}{Searching and Filtering Intelligence} for discovery and query modes.
+        \item \href{https://www.circl.lu/doc/misp/modules/\#modules-misp-value}{Modules} for the service setup and value enrichment.
+        \item \href{https://www.circl.lu/doc/misp/analyst-profiles/}{Analyst Profiles} to examine and test assessment rules.
+    \end{itemize}
+    \note{\textbf{Close (1 minute).}
+        Ask each learner to name the next useful step after a zero-occurrence result.
+        Point to the chapter for the full values, setup, capture details, and the limits of the checked development revision.}
+\end{frame}
+
+\end{document}

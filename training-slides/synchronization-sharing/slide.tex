@@ -1,0 +1,612 @@
+% Based on MISP Training's Beamer template. Screenshots come from the MISP Book.
+\documentclass{misp-book-slides}
+\usetheme[numbering=progressbar]{misp}
+\usepackage{array}
+\usetikzlibrary{arrows.meta,calc,positioning}
+
+\setbeamerfont{footnote}{size=\scriptsize}
+\setbeamertemplate{footnote}{\noindent\raggedright\insertfootnotetext\par}
+\newcommand{\sourcefootnote}[1]{\footnotetext[0]{#1}}
+\newcommand{\sharinglink}[2]{\href{https://www.circl.lu/doc/misp/sharing/\##1}{#2}}
+\newcommand{\pilotlink}[2]{\href{https://www.circl.lu/doc/misp/first-synchronization/\##1}{#2}}
+\newcommand{\syncscreen}[3][]{%
+    \includegraphics[width=\linewidth,height=.60\textheight,keepaspectratio,#1]{../../#2/figures/#3.png}%
+}
+\newcommand{\synctopology}[2][]{%
+    \includegraphics[width=\linewidth,height=.54\textheight,keepaspectratio,#1]{figures/sync-topology-#2.pdf}%
+}
+\tikzset{
+    sync instance/.style={draw=mispTeal,fill=mispBlue!8,rounded corners=3pt,
+        align=center,inner sep=7pt,font=\small,text width=3.45cm},
+    sync data/.style={-{Stealth[length=2.3mm]},draw=mispTeal,thick},
+    sync request/.style={sync data,dashed},
+    sync label/.style={font=\scriptsize,align=center}
+}
+
+\ifdefined\MISPTrainerNotes
+    \usepackage{pgfpages}
+    \setbeameroption{show notes on second screen=right}
+\fi
+
+\title{Synchronization and Sharing}
+\subtitle{MISP 3.0 series -- From one event to ongoing exchanges}
+\author{MISP Book Training Companion}
+\institute{MISP Project \\ \url{https://www.misp-project.org/}}
+\date{}
+
+\begin{document}
+
+\begin{frame}[t,plain]
+    \titlepage
+    \sourcefootnote{\hypersetup{urlcolor=mispCyan}\href{https://www.circl.lu/doc/misp/sharing/}{Synchronization and Sharing in the MISP Book}}
+    \note{\textbf{Opening (1 minute).}
+        Allow 80--85 minutes. The first 20 minutes cover one event, one direction, and adding a peer. Teach that part on its own if time is short.
+        Use screenshots or two isolated instances. Managing a server connection calls for a site administrator. Use a dedicated remote Sync user for the connection.
+        Tell learners which machine is A and which is B before they open any form.}
+\end{frame}
+
+\begin{frame}{Start with one connection and one pull}
+    \centering
+    \begin{tikzpicture}[node distance=4.4cm]
+        \node[sync instance] (a) {\textbf{Source A}\\One published event};
+        \node[sync instance,right=of a] (b) {\textbf{Receiver B}\\Adds A as a server};
+        \draw[sync request] ([yshift=9pt]b.west) -- node[above,sync label]{B asks A for an event} ([yshift=9pt]a.east);
+        \draw[sync data] ([yshift=-9pt]a.east) -- node[below,sync label]{A returns the eligible event} ([yshift=-9pt]b.west);
+    \end{tikzpicture}
+    \par\bigskip\raggedright
+    Set up the connection on B. Enable \textbf{Events \(\rightarrow\) Pull}, test it, and verify the first event on B.
+    \sourcefootnote{\sharinglink{sync-first-pull}{Make your first pull with two instances}}
+    \note{\textbf{The whole first sync (2 minutes).}
+        A holds the agreed event. B starts the request, and the event data travels from A to B.
+        Only B needs this server entry for the first pull. Ask which side needs the credentials and where they are issued.
+        Use this diagram as the reference when the class adds peers later.}
+\end{frame}
+
+\begin{frame}{Prepare one harmless event and agree on its audience}
+    \begin{enumerate}
+        \item In an isolated lab, create a fictional event on A with the domain \texttt{sync-example.example}. Leave \textbf{For IDS} off.
+        \item Agree on who should see it and set its distribution. Use \textbf{Connected communities} for this isolated two-instance example.
+        \item Publish the event and note its UUID. For the first \textbf{Pull all}, use a source with only this one eligible published event.
+    \end{enumerate}
+    \sourcefootnote{\sharinglink{sync-first-pull}{First-pull setup} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/using-the-system/\#publication-outcome}{Confirm publication and verify the outcome}}
+    \note{\textbf{Prepare the pilot event (2 minutes).}
+        Use a reserved name and no production intelligence. Keep the exercise within the isolated test instances.
+        For an established peer, use the narrow pilot later in the deck before pulling. A normal full pull may otherwise select historical events.
+        Ask learners where they can see the UUID and the event distribution on A.}
+\end{frame}
+
+\begin{frame}{Get the key from the instance receiving the request}
+    \begin{block}{On A, issue B's credential}
+        Use the local organisation on A that represents \textbf{Org B}. Match its UUID and create a dedicated \textbf{Sync user}. Issue its key on A.
+    \end{block}
+    \begin{block}{On B, identify A as the remote host}
+        The server entry on B uses \textbf{Org A} as the remote host organisation and the key issued on A to the account in Org B.
+    \end{block}
+    \sourcefootnote{\sharinglink{concept}{Remote host identity and Sync user credentials}}
+    \note{\textbf{Two organisation roles (2 minutes).}
+        Ask which organisation is selected in the server form and which organisation owns the key's account. Use UUIDs to identify organisations across instances.
+        Give each connection a dedicated credential and use approved key handoff. Keep the actual key out of screenshots, recordings and tickets.
+        The local administrator configuring B and the Sync user authenticating to A are separate roles.}
+\end{frame}
+
+\begin{frame}{On B, add A as a remote server}
+    \centering
+    \syncscreen[trim={0 6bp 0 0},clip,height=.58\textheight]{sharing}{misp3-training-first-pull-general}
+    \par\medskip\raggedright
+    Open \textbf{Sync \(\rightarrow\) Servers \& Feeds \(\rightarrow\) Servers \(\rightarrow\) Add Server}.
+    Set A's HTTPS base URL and name, then enter its host organisation and the key from A under \textbf{Instance ownership and credentials}.
+    \sourcefootnote{\sharinglink{sync-first-pull}{First-pull form and original capture} \enspace\textbullet\enspace
+        \sharinglink{adding-a-server}{Server settings}}
+    \note{\textbf{Add the connection (2 minutes).}
+        The example URL is reserved. Use the actual lab hostname and a trusted certificate that matches it.
+        Point to the Internal instance control and leave it off for an ordinary external peer. Verify the remote host organisation with its administrator.
+        Keep the key entry off the projector when demonstrating a real connection.}
+\end{frame}
+
+\begin{frame}{Enable Events Pull and save the connection}
+    \centering
+    \syncscreen[height=.65\textheight]{sharing}{misp3-training-first-pull-switches}
+    \par\medskip\raggedright
+    Under \textbf{What to synchronise}, turn on \textbf{Pull} in the \textbf{Events} row. Leave the other switches off for the first exercise.
+    \sourcefootnote{\sharinglink{sync-first-pull}{Events Pull and original capture}}
+    \note{\textbf{Pick the direction (2 minutes).}
+        The capture shows the native form before it is saved. Point to the single enabled event direction.
+        Sightings on the pull side travel with events. The other rows can be considered after verifying the first event.
+        Save the connection so the server test and Explore action are available.}
+\end{frame}
+
+\begin{frame}{Check the connection and inspect the source}
+    \centering
+    \syncscreen[trim={13bp 466bp 14bp 281bp},clip,height=.63\textheight]{sharing}{misp3-servers}
+    \par\medskip\raggedright
+    On the saved server card, check \textbf{Connection Test} and \textbf{Sync User}.
+    Open \textbf{Explore server} to confirm that the approved event is visible to the remote account.
+    \sourcefootnote{\sharinglink{test-connection}{Connection test and original capture} \enspace\textbullet\enspace
+        \pilotlink{save-the-connection-and-explore-the-source}{Explore server}}
+    \note{\textbf{Check before transferring (2 minutes).}
+        This book capture shows a healthy connection on another lab peer. Read versions, authentication and POST result.
+        Verify the Sync user and organisation on the actual lab connection. Explore reads the remote index for that account.
+        Explain that the connection test checks connectivity and reported capabilities. The event also has to match the sharing policy.}
+\end{frame}
+
+\begin{frame}{Pull the event and verify it by UUID}
+    \begin{enumerate}
+        \item On B, run \textbf{Pull all} against A in the one-event lab. Check the result or wait for the background job.
+        \item Open the event on B. Compare its \textbf{UUID}, creator organisation, distribution and the expected attribute with A's copy.
+        \item In this external pull example, \textbf{Connected communities} on A becomes \textbf{This community only} on B.
+    \end{enumerate}
+    \par\medskip
+    For an established source, scope and test the saved rule before a full pull.
+    \sourcefootnote{\sharinglink{sync-first-pull}{Run and verify the first pull} \enspace\textbullet\enspace
+        \pilotlink{test-the-rules-and-run-a-pilot}{Run a scoped pilot}}
+    \note{\textbf{Complete the first sync (3 minutes).}
+        Numeric event IDs can differ. The UUID identifies the same event across instances.
+        Verify the creator and received distribution to confirm the copy is usable with the intended audience.
+        If using screenshots, ask learners what evidence would convince them it worked. The book's controlled pilot checked both an expected UUID and a deliberately excluded one.}
+\end{frame}
+
+\begin{frame}{Add more sources one at a time}
+    \centering
+    \begin{tikzpicture}[node distance=1.6cm and 3.3cm]
+        \node[sync instance] (a) {\textbf{Source A}\\Server entry A on B};
+        \node[sync instance,below=of a] (c) {\textbf{Source C}\\Server entry C on B};
+        \path ($(a)!0.5!(c)$) coordinate (middle);
+        \node[sync instance,right=3.3cm of middle] (b) {\textbf{Receiver B}\\Runs each pull};
+        \draw[sync data] (a.east) -- (b.north west);
+        \draw[sync data] (c.east) -- (b.south west);
+    \end{tikzpicture}
+    \par\medskip\raggedright
+    B pulls separately from A and C. Repeat the key, audience, rule and first-event checks for C.
+    \sourcefootnote{\sharinglink{sync-first-pull}{Add a second source} \enspace\textbullet\enspace
+        \sharinglink{distribution-mechanisms}{Check each sharing boundary}}
+    \note{\textbf{Extend the setup (2 minutes).}
+        Ask who issues the key used for C and which server entry B should test.
+        A and C can have different credentials, rules, schedules and handling agreements. Treat each connection as its own test.
+        If you later want B to share onward, agree on the new relationship and verify eligibility and received distribution separately.}
+\end{frame}
+
+\begin{frame}{Use push when the source should initiate delivery}
+    \renewcommand{\arraystretch}{1.45}
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}p{4.7cm} >{\raggedright\arraybackslash}p{5.35cm}@{}}
+        \textbf{Direction} & \textbf{Who makes the request?} & \textbf{Where is the key issued?} \\ \hline
+        Pull from A to B & B asks A, manually or on a schedule. & A issues a key to B's Sync user. \\
+        Push from A to B & A sends to B on publication or a manual push. & B issues a key to A's Sync user. \\
+    \end{tabular}
+    \par\medskip
+    Use each direction according to the agreed exchange. When both are needed, configure and verify the two paths separately.
+    \sourcefootnote{\sharinglink{pull-vs-push-synchronisation}{Push and pull}}
+    \note{\textbf{Choose the initiator (2 minutes).}
+        Ask who must be reachable and which machine authenticates to which for each direction.
+        Push attempts prompt delivery of eligible published data. A scheduled pull can recover eligible changes missed during an outage.
+        Check outcomes on both ends. A successful publish or queued push alone does not confirm receipt.}
+\end{frame}
+
+\begin{frame}{Check the audience, eligibility and receipt}
+    \centering
+    \begin{tikzpicture}[node distance=6mm]
+        \node[sync instance] (access) {\textbf{Audience}\\Distribution and sharing group};
+        \node[sync instance,right=of access] (scope) {\textbf{Selection}\\Direction, publication, and rules};
+        \node[sync instance,right=of scope] (result) {\textbf{Receipt}\\Jobs, peer support, and data};
+        \draw[sync data] (access) -- (scope);
+        \draw[sync data] (scope) -- (result);
+    \end{tikzpicture}
+    \par\bigskip\raggedright
+    Use these three checks for each new peer. Verify the result on the receiving instance.
+    \sourcefootnote{\sharinglink{distribution-mechanisms}{Distribution and boundaries} \enspace\textbullet\enspace
+        \sharinglink{rules}{Synchronization rules}}
+    \note{\textbf{Move from setup to policy (2 minutes).}
+        Ask what could make a connection test green while a pilot event is absent.
+        Distribution and sharing groups govern who may receive records. Saved filters then narrow eligible candidates.
+        A queued job, an older or newer copy, or missing support for a type can change what arrives.}
+\end{frame}
+
+\begin{frame}{Set distribution on the event and its content}
+    \begin{itemize}
+        \item \textbf{0} Your organisation only. \textbf{1} This community only.
+        \item \textbf{2} Connected communities. \textbf{3} All communities.
+        \item \textbf{4} Sharing group, for an explicit audience.
+        \item Objects and attributes can inherit their parent distribution. Review any narrower child settings before sharing.
+    \end{itemize}
+    \par\medskip
+    Set distribution on a draft before publishing. Use tags to describe handling and scope the rules.
+    \sourcefootnote{\sharinglink{visibility-of-data---events-objects-and-attributes}{Event, object and attribute visibility} \enspace\textbullet\enspace
+        \sharinglink{sharing-groups}{Sharing groups}}
+    \note{\textbf{Record scope (2 minutes).}
+        Explain who belongs to the source community for this exercise. Organisation-only is the setting for private drafts.
+        A child cannot widen a restricted parent. Local unpublished visibility can depend on policy and distribution.
+        Ask whether a tag alone grants or removes access. Set distribution and group membership deliberately.}
+\end{frame}
+
+\begin{frame}{Predict what an external peer will receive}
+    \renewcommand{\arraystretch}{1.38}
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.5cm} >{\raggedright\arraybackslash}p{4.0cm} >{\raggedright\arraybackslash}p{4.65cm}@{}}
+        \textbf{On A} & \textbf{A pushes to B} & \textbf{B pulls from A} \\ \hline
+        0 Your organisation only & Excluded & 0 if account on A is in the owning organisation \\
+        1 This community only & Excluded & 0 \\
+        2 Connected communities & 1 & 1 \\
+        3 All communities & 3 & 3 \\
+    \end{tabular}
+    \par\medskip
+    These outcomes assume an otherwise eligible event. Check sharing groups separately and recheck distribution at each hop.
+    \sourcefootnote{\sharinglink{internal-instance-flag-not-set}{Ordinary external push and pull tables}}
+    \note{\textbf{Read the boundary (3 minutes).}
+        Ask learners to explain the pilot's two-to-one change. Can B push that received copy onward over an ordinary external connection?
+        The event creator organisation is preserved while the receiving copy gets a local owner. This is separate from the remote host organisation on the connection.
+        Distribution 3 remains 3. Use a sharing group for an explicit audience rather than broadening the event to pass a test.}
+\end{frame}
+
+\begin{frame}{Use a sharing group when the audience is explicit}
+    \begin{columns}[c,onlytextwidth]
+        \begin{column}{.55\textwidth}
+            \begin{enumerate}
+                \item Open \textbf{Sync \(\rightarrow\) Sharing Groups}.
+                \item Review member organisations and MISP instances, including any all-organisations setting.
+                \item Set the event distribution to the intended group and confirm the receiving organisation can access it.
+            \end{enumerate}
+        \end{column}
+        \begin{column}{.43\textwidth}
+            \centering
+            \syncscreen[trim={20bp 47bp 22bp 690bp},clip,height=.62\textheight]{using-the-system}{misp3-sharing-group}
+        \end{column}
+    \end{columns}
+    \sourcefootnote{\sharinglink{sharing-groups}{Sharing groups} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/using-the-system/\#create-and-manage-sharing-groups}{Create and manage sharing groups}}
+    \note{\textbf{Named sharing audience (2 minutes).}
+        Check the organisation UUIDs and the instances in the group. The remote host organisation selected for the connection matters to eligibility.
+        Ask what the All organisations option would mean for the intended audience. Use a known receiving account to verify access.
+        A collection organizes references. Set access on the shared data and the target records through their distribution controls.}
+\end{frame}
+
+\begin{frame}{Keep external and internal trust settings clear}
+    \begin{block}{External partner connection}
+        Use trusted HTTPS and explicit distribution. Check IP restrictions on the peer key, proxies and network access when needed.
+    \end{block}
+    \begin{block}{Internal instance}
+        Reserve it for instances under the same hosting organisation. Test its effect on distribution and protected-event handling in the intended direction.
+    \end{block}
+    \sourcefootnote{\sharinglink{internal-instance-flag-set}{Internal connections} \enspace\textbullet\enspace
+        \sharinglink{sync-misc-settings}{Publication, email, TLS and proxy settings}}
+    \note{\textbf{Trust settings (2 minutes).}
+        The same host organisation must be configured for internal push handling. To preserve community levels on pull, enable Internal instance, set the remote organisation to the local hosting organisation, and grant the remote account Internal Sync Actions.
+        Keep Allow self-signed certificates off with a trusted certificate. It changes verification for this peer.
+        Review the Misc settings separately, including unpublish-on-push and publication email behavior. Use logs and the agreed audience to diagnose a missing event.}
+\end{frame}
+
+\begin{frame}{Direct exchange between two peers}
+    \centering
+    \synctopology[width=.83\linewidth]{direct}
+    \par\medskip\raggedright
+    \begin{itemize}
+        \item Arrows show where events move. The labels identify who starts the request.
+        \item B uses a key issued by A and enables \textbf{Events Pull} on its entry for A.
+    \end{itemize}
+    \sourcefootnote{\sharinglink{sync-topology-direct}{Direct exchange in the MISP Book}}
+    \note{\textbf{Map the first pull to a topology (2 minutes).}
+        Reuse the two instances from the introduction. Ask which side needs outbound HTTPS. B sends the request to A and events move from A to B.
+        Use this simple setup when a SOC consumes from a single CSIRT. If the agreement calls for A to initiate delivery, set up a push entry on A using a key from B.}
+\end{frame}
+
+\begin{frame}{Hub and spoke for a shared exchange}
+    \centering
+    \synctopology[height=.59\textheight]{hub}
+    \par\medskip\raggedright
+    \begin{itemize}
+        \item A, B and C each configure one server entry for H. H issues a separate credential to each organisation.
+        \item Decide what H publishes itself and which member events it may relay.
+    \end{itemize}
+    \sourcefootnote{\sharinglink{sync-topology-hub}{Hub and spoke in the MISP Book}}
+    \note{\textbf{Design a shared hub (3 minutes).}
+        An ISAC can use H for a common exchange. A enables push on its local entry for H. B and C each enable pull on their own entries for H.
+        Ask who owns availability, capacity and member onboarding. Have learners explain what stops during an outage on H and what H can share once it returns. Review each member's access separately.}
+\end{frame}
+
+\begin{frame}{Distributed exchange with selective peering}
+    \begin{columns}[c,onlytextwidth]
+        \begin{column}{.55\textwidth}
+            \begin{itemize}
+                \item B and C pull advisories directly from A.
+                \item B pushes its own approved research to C.
+                \item Each link has its own credentials, filters and schedule.
+            \end{itemize}
+        \end{column}
+        \begin{column}{.42\textwidth}
+            \centering
+            \synctopology[height=.69\textheight]{distributed}
+        \end{column}
+    \end{columns}
+    \sourcefootnote{\sharinglink{sync-topology-distributed}{Selective peering in the MISP Book}}
+    \note{\textbf{Agree who publishes each dataset (3 minutes).}
+        In a group of independent teams, each pair agrees what to exchange. Prefer A as the authoritative source for advisories and scope B's push to its own approved research.
+        Ask learners how C would check copies arriving by more than one path. Compare event UUID and update state, and check downstream access through any intermediary.}
+\end{frame}
+
+\begin{frame}{Federated hubs with independent memberships}
+    \centering
+    \synctopology{federated}
+    \par\medskip\raggedright
+    \begin{itemize}
+        \item Each hub manages its local members. The hubs agree on the subset shared between regions.
+        \item Verify the event and its audience on both hubs and on the member's copy.
+    \end{itemize}
+    \sourcefootnote{\sharinglink{sync-topology-federated}{Federated hubs in the MISP Book}}
+    \note{\textbf{Agree what crosses the regional boundary (2 minutes).}
+        Walk one published event from Member A to Hub A, then to Hub B, and finally to Member B.
+        Ask which team owns the inter-hub rules, schedules and incident contacts. Check which original attributes and objects remain visible at every hop.}
+\end{frame}
+
+\begin{frame}{Partner exchange with private analysis}
+    \centering
+    \synctopology{exchange}
+    \par\medskip\raggedright
+    \begin{itemize}
+        \item Private P initiates HTTPS to Exchange X and pulls selected events. Keep event push off on P and leave X without a server entry for P.
+        \item Review and publish approved findings on X.
+    \end{itemize}
+    \sourcefootnote{\sharinglink{sync-topology-exchange}{Partner exchange and private analysis in the MISP Book}}
+    \note{\textbf{Protect private casework (2 minutes).}
+        A CSIRT can accept partner reports at X while handling investigations on P.
+        Review separate sync switches for sightings, Analyst Data, collections and galaxy clusters. Keep private casework appropriately scoped even on P.
+        If P cannot reach X, use an approved manual transfer with an audience review.}
+\end{frame}
+
+\begin{frame}{Check distribution at each hop}
+    \small
+    \textbf{Example with ordinary external connections and a published event}
+    \par\smallskip
+    \renewcommand{\arraystretch}{1.32}
+    \begin{tabular}{@{}p{.28\linewidth}>{\raggedright\arraybackslash}p{.67\linewidth}@{}}
+        \textbf{Step} & \textbf{Result} \\
+        A pushes to H & \textbf{Connected communities (2)} on A becomes \textbf{This community only (1)} on H. \\
+        H tries to push to B & Push stops at H because its stored copy is level 1. \\
+        B pulls from H & If B's account can read the published copy on H and the rules allow it, B receives \textbf{Your organisation only (0)}. \\
+    \end{tabular}
+    \par\medskip
+    For a named audience, verify the sharing group and the scope of child objects and attributes at every hop.
+    \sourcefootnote{\sharinglink{sync-onward-sharing}{Check the audience at every hop in the MISP Book}}
+    \note{\textbf{Predict onward sharing (3 minutes).}
+        Ask learners to predict H's stored distribution before discussing how B might receive the event. Pull requires the remote account on H to be able to read it. Selection rules never grant additional access.
+        For Sharing group (4), verify organisations, server membership and the All organisations option. All communities (3) retains its broad scope on ordinary external links. Check what an intended and an excluded recipient can see.}
+\end{frame}
+
+\begin{frame}{Choose delivery and recovery for each flow}
+    \small
+    \renewcommand{\arraystretch}{1.38}
+    \begin{tabular}{@{}p{.28\linewidth}>{\raggedright\arraybackslash}p{.67\linewidth}@{}}
+        \textbf{Strategy} & \textbf{When to use it} \\
+        Scheduled pull & The receiver controls intake or is the side that can initiate HTTPS. \\
+        Push on publication & The producer can reach the recipient and approved events need prompt delivery. \\
+        Push with recovery pull & For A to B, push from A's entry for B and pull from B's entry for A to recover eligible missed updates. \\
+    \end{tabular}
+    \par\medskip
+    Test each intended event flow with an approved event, an excluded event, and a published update.
+    \sourcefootnote{\sharinglink{sync-strategies}{Synchronization strategies in the MISP Book}}
+    \note{\textbf{Plan delivery and recovery (3 minutes).}
+        A push entry on A uses a key issued by B. The recovery pull entry on B uses a key issued by A. Test the audience under both operations, including what happens after an outage.
+        Enabling both switches on the same entry enables opposite event flows. Agree on and test each direction separately for a two-way exchange.
+        If the teams only need correlation lookups, discuss the cache options and what their local policy permits.}
+\end{frame}
+
+\begin{frame}{Preview an established peer before pulling its history}
+    \centering
+    \syncscreen[trim={0 9bp 0 5bp},clip,height=.62\textheight]{first-synchronization}{remote-event-preview}
+    \par\medskip\raggedright
+    Save the connection with transfer switches off. In \textbf{Explore server}, look up approved titles or UUIDs and inspect publication, distribution and example attributes.
+    \sourcefootnote{\pilotlink{save-the-connection-and-explore-the-source}{Remote preview and original capture}}
+    \note{\textbf{Preview a larger source (2 minutes).}
+        The book runtime exercise showed several readable synthetic events, including ones outside the intended pilot.
+        Preview filters change the view and browsing creates no local event. Record one intended UUID and one negative case.
+        A manual Fetch from the preview targets the chosen remote event IDs directly and bypasses saved event-index selection rules. Use the saved-rule workflow for the recurring policy.}
+\end{frame}
+
+\begin{frame}{Limit the first batch with saved pull rules}
+    \centering
+    \syncscreen[trim={15bp 15bp 15bp 236bp},clip,height=.62\textheight]{first-synchronization}{pull-rules}
+    \par\medskip\raggedright
+    Under \textbf{Pull rules}, allow \texttt{sync:pilot} and the agreed creator organisation. Block \texttt{sync:hold}. Add a time window or an approved UUID when needed.
+    \sourcefootnote{\pilotlink{configure-saved-synchronization-rules}{Saved rule setup and original capture}}
+    \note{\textbf{Set a bounded policy (3 minutes).}
+        Save the server first so MISP can try to load its remote choices. If selectors fail, type the exact tag names and the organisation UUID, then use plus to add chips.
+        Members of one populated allowlist are alternatives. When both tag and organisation allowlists have entries, both categories must match. A matching block list excludes the event.
+        Use event-level routing tags in the pilot. Some pull paths can also match allow tags on visible attributes. Check the source version and test before depending on that detail.
+        The screenshot shows the free-text route used when the remote picker failed.}
+\end{frame}
+
+\begin{frame}{Choose which timestamp bounds a full pull}
+    \renewcommand{\arraystretch}{1.35}
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.7cm} >{\raggedright\arraybackslash}p{6.2cm}@{}}
+        \textbf{Additional sync parameters} & \textbf{Selection} \\ \hline
+        \texttt{\{"eventid": "<event-uuid>"\}} & The agreed event UUID. \\
+        \texttt{\{"timestamp": "7d"\}} & Modified in the last seven days. \\
+        \texttt{\{"publish\_timestamp": "30d"\}} & Most recently published in the last 30 days. \\
+        \texttt{\{"firstpublished": "30d"\}} & First published in that window, where supported. \\
+    \end{tabular}
+    \par\medskip
+    Test how the remote version interprets the parameters. Allow a catch-up window after an outage.
+    \sourcefootnote{\pilotlink{pull-rules-and-time-windows}{Time and UUID filters for a full pull}}
+    \note{\textbf{Choose a clock (2 minutes).}
+        Replace the UUID placeholder with the UUID agreed with the peer. Keep the JSON as one object.
+        Event date, modification timestamp, and publication timestamp describe different parts of the record. The chapter also has fixed-range examples.
+        A rolling window moves even if no job ran. Compare with the last successful run and widen or fix the window for a controlled catch-up.}
+\end{frame}
+
+\begin{frame}{Test the rules, then check an included and excluded event}
+    \begin{columns}[c,onlytextwidth]
+        \begin{column}{.60\textwidth}
+            \begin{enumerate}
+                \item Enable the intended event direction. In the server table, run \textbf{Test Pull Rules} or \textbf{Test Push Rules}.
+                \item Read \textbf{Events to be Synced} and \textbf{Dropped Events}.
+                \item Run the agreed transfer and check the included UUID and an excluded example on the receiver.
+            \end{enumerate}
+        \end{column}
+        \begin{column}{.34\textwidth}
+            \centering
+            \syncscreen[height=.73\textheight]{first-synchronization}{test-sync-rules}
+        \end{column}
+    \end{columns}
+    \sourcefootnote{\pilotlink{test-the-rules-and-run-a-pilot}{Rule tests and original capture}}
+    \note{\textbf{Test selection and delivery (2 minutes).}
+        On the book's test, one candidate matched in each direction. Compare actual receipt because existing timestamps, blocklists, content filters or errors can change it.
+        Use Pull all for a rule-based inbound pilot. The update technique targets already-known UUIDs and bypasses the saved event-index selection.
+        Keep automation paused until you can show why both the positive and negative case behaved as intended.}
+\end{frame}
+
+\begin{frame}{Stage outbound selection before enabling push}
+    \centering
+    \syncscreen[trim={0 185bp 0 0},clip,height=.62\textheight]{first-synchronization}{push-rules}
+    \par\medskip\raggedright
+    On the sending instance, allow \texttt{sync:partner-export} and block \texttt{sync:hold}. Complete distribution and publication checks before enabling the push.
+    \sourcefootnote{\pilotlink{push-rules-for-a-destination}{Push rule setup and original capture}}
+    \note{\textbf{Review an outbound batch (2 minutes).}
+        Keep push off while staging approved event tags. Once it is enabled, publishing an eligible event can initiate delivery.
+        The push tab has no Additional sync parameters field. Use approved local selections and test the saved rule for each destination.
+        Empty push filters can admit any otherwise eligible event. Ask the partner to verify the intended batch and an excluded event.}
+\end{frame}
+
+\begin{frame}{Use content type filters only when partial copies are intended}
+    \centering
+    \syncscreen[height=.61\textheight]{first-synchronization}{type-filters}
+    \par\medskip\raggedright
+    Type filtering can omit selected attributes or objects from an eligible event. Inspect the received event to see which content traveled.
+    \sourcefootnote{\pilotlink{optional-attribute-and-object-type-filters}{Type filtering, original capture, and recovery}}
+    \note{\textbf{Check what is inside the event (2 minutes).}
+        The type-filter controls depend on an instance setting. Leave them off in the first lab.
+        If a future policy widens the filter, already received events can remain incomplete when their source timestamps have stayed the same.
+        Use the book's staged recovery procedure and preserve local analyst work and backups before any deletion. Check objects as well as standalone attributes.}
+\end{frame}
+
+\begin{frame}{Enable more record types after the event pilot}
+    \renewcommand{\arraystretch}{1.4}
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.7cm} >{\raggedright\arraybackslash}p{9.5cm}@{}}
+        \textbf{Row} & \textbf{What to check} \\ \hline
+        Events and sightings & Eligible event contents. Sightings come with pull events and have a push switch. \\
+        Galaxy clusters & Eligible custom clusters and attached context. \\
+        Analyst Data & Notes, opinions, relationships and supported saved graphs. \\
+        Collections & Eligible collections and supported references. Check the peer's version. \\
+        Cache remote values & Separate cache operation for correlation lookups. \\
+    \end{tabular}
+    \sourcefootnote{\sharinglink{synchronising-analyst-data-and-collections}{Synchronization by data type}}
+    \note{\textbf{Scope extra data (2 minutes).}
+        Verify the same fields on both peers. Record distribution and permissions still apply to the individual records.
+        Value-targeted Analyst Data requires MISP 3.0. Saved graphs require advertised support. A peer can support collections with fewer kinds of members.
+        Enabling Cache remote values allows caching for the server. Use Cache instance or a scheduled cache job to populate it.}
+\end{frame}
+
+\begin{frame}{Backfill an established source in measured batches}
+    \begin{enumerate}
+        \item Record the last verified batch, with dates, UUIDs and the saved rule.
+        \item Expand one criterion at a time, such as a fixed date range or an approved producer.
+        \item Rerun the rule test, watch workers and database or disk use, and verify the received sample.
+        \item Restore the recurring rule when the agreed history has arrived.
+    \end{enumerate}
+    \sourcefootnote{\pilotlink{expand-the-backfill-and-schedule-ongoing-sync}{Expand the backfill and schedule ongoing sync}}
+    \note{\textbf{Widen the exchange (2 minutes).}
+        Agree a maintenance window and make capacity checks on both ends. Use a narrow pilot before expanding.
+        Coordinate who tracks the job and how the receiver will recover if it misses the next window.
+        Manage copies already transferred separately from future routing. Changing a rule only changes subsequent selection.}
+\end{frame}
+
+\begin{frame}{Schedule the peer once the manual pull works}
+    \centering
+    \syncscreen[trim={16bp 288bp 16bp 299bp},clip,height=.59\textheight]{first-synchronization}{scheduled-pull-form}
+    \par\medskip\raggedright
+    Under \textbf{Administration \(\rightarrow\) System jobs \(\rightarrow\) Scheduled Tasks}, add \textbf{Server \(\rightarrow\) Pull}. Choose the peer and \textbf{Full} to use its saved pull rules.
+    \sourcefootnote{\pilotlink{schedule-recurring-pull}{Scheduled pull setup and original capture}}
+    \note{\textbf{Schedule the verified rule (2 minutes).}
+        Make sure the scheduler and a default queue worker are running. Set an explicit first run using the displayed server clock and pick the local account.
+        The job uses the peer credential already stored on the connection. The local user controls permission to run the task.
+        Save it paused for review, then enable it at the agreed time. Use separate tasks when peers need different schedules.}
+\end{frame}
+
+\begin{frame}{Verify the job and the receiving copy}
+    \centering
+    \syncscreen[trim={378bp 34bp 17bp 249bp},clip,height=.60\textheight]{first-synchronization}{scheduled-pull-result}
+    \par\medskip\raggedright
+    Check \textbf{Next execution}, the run status and \textbf{View logs}. On the receiver, confirm that an approved test revision arrived on the same UUID.
+    \sourcefootnote{\pilotlink{schedule-recurring-pull}{Scheduled result and original capture}}
+    \note{\textbf{Verify one recurring execution (2 minutes).}
+        Publish a harmless change to an approved lab event. Confirm that the old copy is present until the scheduled run finishes, then check the revised attribute.
+        Check the scheduled task outcome, worker job and any rejected items. Verify that the excluded event stays out.
+        Record the last good run so later operators can plan catch-up after an outage.}
+\end{frame}
+
+\begin{frame}{Troubleshoot the failed layer first}
+    \renewcommand{\arraystretch}{1.38}
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.9cm} >{\raggedright\arraybackslash}p{9.25cm}@{}}
+        \textbf{Symptom} & \textbf{First check} \\ \hline
+        Connection fails & HTTPS name and trust chain, route, proxy and firewall. \\
+        Authentication fails & Remote key, expiry, IP restriction, account role and organisation. \\
+        Healthy connection, no event & Direction, publication, distribution, rule count, UUID, local timestamp and jobs. \\
+        Missing content & Parent and child distribution, sharing group membership, type filters and peer support. \\
+        Protected update fails & Authorised signing fingerprints and signature validation. \\
+    \end{tabular}
+    \sourcefootnote{\sharinglink{troubleshooting}{Synchronization troubleshooting} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/cryptographic-keys/}{Keys and protected events}}
+    \note{\textbf{Diagnose a missing item (2 minutes).}
+        Have learners identify the first check if the rule count is correct and a specific object is absent.
+        Use Jobs, sync and audit logs. If requesting help, share both versions, timestamps and a synthetic reproduction. Keep the key and live data out of shared logs.
+        Protected events add a separate signature check. Changing the network credential alone cannot repair an untrusted signature.}
+\end{frame}
+
+\begin{frame}{Choose the sharing mechanism that fits the exchange}
+    \begin{itemize}
+        \item Use native MISP sync for ongoing event exchange and supported context.
+        \item Use feeds for published sources, a cache for value lookups, and collections for curated references.
+        \item Use proposals, sightings and Analyst Data for corrections, observations and assessments.
+        \item Use Cerebrate or sharing-group blueprints for membership management, or TAXII for a compatible STIX exchange.
+    \end{itemize}
+    \sourcefootnote{\sharinglink{sharing-overview}{Choose how to share} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/sharing/}{Collaboration and directory integrations}}
+    \note{\textbf{Choose the right workflow (2 minutes).}
+        Show why a proposal belongs with the event owner, while an assessment can carry its own distribution and may synchronize where enabled.
+        Cerebrate manages directory records. A blueprint can resolve membership from rules, but needs execution to apply a result.
+        TAXII carries STIX and has different coverage from native MISP sync. Compare required fields and supported record types before adopting it.}
+\end{frame}
+
+\begin{frame}{Review incoming evidence before sharing onward}
+    \centering
+    \begin{tikzpicture}[node distance=6mm]
+        \node[sync instance] (intake) {\textbf{Intake}\\Sync or look up a source};
+        \node[sync instance,right=of intake] (review) {\textbf{Review}\\Verify evidence and scope};
+        \node[sync instance,right=of review] (share) {\textbf{Share}\\Publish with tested rules};
+        \draw[sync data] (intake) -- (review);
+        \draw[sync data] (review) -- (share);
+    \end{tikzpicture}
+    \par\bigskip\raggedright
+    Define a review step on one instance or use a separate staging instance for high-volume intake. Confirm important handovers on the receiver.
+    \sourcefootnote{\sharinglink{recommendation}{Intake and sharing workflow}}
+    \note{\textbf{Apply this to a team exchange (2 minutes).}
+        Ask which incoming evidence requires additional review before detection use or partner delivery.
+        Keep the intended audience and provenance explicit. Test outbound rules and check results after publication.
+        Explain who verifies the first receipt and what will happen when the destination misses a run.}
+\end{frame}
+
+\begin{frame}{Practice the first sync and plan one extension}
+    \begin{enumerate}
+        \item Draw A and B. Mark who requests the pull, where its key is issued, and where the event moves.
+        \item Verify an approved event by UUID, received distribution and content. Find one case that should stay out.
+        \item Add C on paper. Choose a topology, then mark the credential issuer and expected audience on each new path.
+        \item Choose one next step for a real deployment, such as a smaller first batch or a recurring pull.
+    \end{enumerate}
+    \sourcefootnote{\sharinglink{sync-first-pull}{Two-instance exercise} \enspace\textbullet\enspace
+        \pilotlink{test-the-rules-and-run-a-pilot}{Verify the pilot}}
+    \note{\textbf{Practice and debrief (4 minutes).}
+        Pairs can work from the screenshots or their isolated instances. Ask the source administrator and receiving administrator to say what each would check.
+        For a direct pull from C, C issues B's credential and B adds a server entry for C. If C handles private analysis, consider having C pull from a partner exchange with no push back.
+        For the external lab event, learners should name the move from level two to level one. Ask what that means for onward push.}
+\end{frame}
+
+\begin{frame}{References for the trainer and learners}
+    \begin{itemize}
+        \item \href{https://www.circl.lu/doc/misp/sharing/}{Synchronization and Sharing} for first pull, identities, distribution and collaboration.
+        \item \sharinglink{sync-topologies}{Synchronization topologies} for deployment diagrams, onward distribution and delivery strategies.
+        \item \href{https://www.circl.lu/doc/misp/first-synchronization/}{First Synchronization with a Large MISP Instance} for saved rules, backfill, and scheduled tasks.
+        \item \href{https://www.circl.lu/doc/misp/cryptographic-keys/}{Cryptographic keys} for protected event validation.
+        \item \href{https://www.circl.lu/doc/misp/administration/\#admin-background-jobs}{Background jobs and workers} for scheduler and task diagnosis.
+    \end{itemize}
+    \note{\textbf{Close (1 minute).}
+        Ask each learner to name the one action that proves their first sync succeeded.
+        Point to the linked screenshots and the two book chapters for controlled deployment.}
+\end{frame}
+
+\end{document}

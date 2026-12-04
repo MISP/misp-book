@@ -1,0 +1,333 @@
+% Based on MISP Training's Beamer template. Screenshots come from the MISP Book.
+\documentclass{misp-book-slides}
+\usetheme[numbering=progressbar]{misp}
+\usepackage{array}
+\usetikzlibrary{arrows.meta,positioning}
+
+\setbeamerfont{footnote}{size=\scriptsize}
+\setbeamertemplate{footnote}{\noindent\raggedright\insertfootnotetext\par}
+\newcommand{\sourcefootnote}[1]{\footnotetext[0]{#1}}
+\newcommand{\caselink}[2]{\href{https://www.circl.lu/doc/misp/ransomware/\#ransomware-#1}{#2}}
+\newcommand{\casescreen}[2][]{%
+    \includegraphics[width=\linewidth,height=.64\textheight,keepaspectratio,#1]{../../ransomware/figures/misp3-#2.png}%
+}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\tikzset{
+    trace box/.style={draw=mispTeal,fill=mispBlue!8,rounded corners=3pt,
+        align=center,inner sep=6pt,font=\small,text width=3.45cm},
+    trace arrow/.style={-{Stealth[length=2.3mm]},draw=mispTeal,thick}
+}
+
+\ifdefined\MISPTrainerNotes
+    \usepackage{pgfpages}
+    \setbeameroption{show notes on second screen=right}
+\fi
+
+\title{Handling a Ransomware Case}
+\subtitle{MISP 3.0 series -- From incident evidence to partner handoff}
+\author{MISP Book Training Companion}
+\institute{MISP Project \\ \url{https://www.misp-project.org/}}
+\date{}
+
+\begin{document}
+
+\begin{frame}[t,plain]
+    \titlepage
+    \sourcefootnote{\hypersetup{urlcolor=mispCyan}\href{https://www.circl.lu/doc/misp/ransomware/}{Handling a Ransomware Case in the MISP Book}}
+    \note{\textbf{Opening (1 minute).}
+        Allow 45--50 minutes. Familiarity with MISP events, objects and distribution helps.
+        Teach from the slides or use an isolated training instance. Download the inert note and example rules beforehand.
+        The screenshots show native MISP 3.0 with synthetic provider responses. The wallet activity is fictional. Use the screenshots to teach enrichment without contacting external services.}
+\end{frame}
+
+\begin{frame}{Open case RWC-031}
+    \textbf{Quarry Fabrication}, a fictional organisation, reports unreadable files on a Windows endpoint. The note displays the name \textbf{Example Granite}.
+    \par\medskip
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabular}{@{}lL{11.3cm}@{}}
+        \textbf{UTC} & \textbf{Case record on 24 November 2026} \\ \hline
+        08:42 & E1 records creation of the training note. \\
+        08:47 & E2 records file renames and unreadable content. \\
+        09:05 & E3 records endpoint isolation. \\
+        11:20 & A monitoring source discovers an extortion claim (E4). \\
+        12:15 & The exercise supplies a Bitcoin testnet output (E5). \\
+    \end{tabular}
+    \sourcefootnote{\caselink{intake}{Case chronology and evidence references}}
+    \note{\textbf{Introduce the case (2 minutes).}
+        Ask which entries describe local observations and which come from another source.
+        E4's claimed publication time is 11:00 UTC. Keep it separate from the provider's 11:20 discovery and the investigator's retrieval time.
+        Ask what additional records would support an assessment of encryption, exposure or attribution.}
+\end{frame}
+
+\begin{frame}{Keep the investigation event private}
+    \centering
+    \casescreen{case-evidence}
+    \par\smallskip\raggedright
+    Start with \textbf{Your organisation only}, \textbf{Ongoing} and unpublished. Use an Event Report for evidence references, the UTC cutoff and open questions.
+    \sourcefootnote{\caselink{intake}{Event setup and full Attributes capture}}
+    \note{\textbf{Create the event (2 minutes).}
+        Point out the observed filename, claimed group label, lookup selector and practice address.
+        Keep IDS off on the exercise attributes. For dated observations, use first and last seen where the record supports those times.
+        Ask which selector would leave the instance if enriched. Keep original evidence in the approved evidence store.}
+\end{frame}
+
+\begin{frame}{Collect a suspected sample with provenance}
+    \begin{enumerate}
+        \item Acquire it through authorised quarantine export, forensic imaging or a trusted incident partner.
+        \item Record the source, path, collector and acquisition time. Keep the original read-only, hash the copy and verify it after transfer.
+        \item Put hashes, size, type and the evidence reference in a \texttt{file} object. Record custody and handoffs in the evidence system.
+    \end{enumerate}
+    \par\medskip
+    For this exercise, use only the inert training note.
+    \sourcefootnote{\caselink{samples}{Acquisition, analysis and sample handling}}
+    \note{\textbf{Preserve integrity (2 minutes).}
+        Ask a learner to identify the minimum fields needed to find the original again. Include the evidence identifier and source artifact identifier.
+        If authorised to share sample bytes through MISP, use Attach with Malware sample and check event and attribute distribution and the receiving team's handling authority.
+        Review whether a lookup sends a hash, downloads a sample, or uploads it before using it.}
+\end{frame}
+
+\begin{frame}{Compare sample analysis with endpoint observations}
+    \begin{block}{From static or isolated analysis}
+        Record the report ID, file type, signer and relevant strings or behaviour. State which results support any family hypothesis.
+    \end{block}
+    \begin{block}{From the affected endpoint}
+        Compare those results with process, filesystem and network telemetry. Cite the source and time of each observation.
+    \end{block}
+    \sourcefootnote{\caselink{samples}{What to record from sample analysis} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/dfir/\#dfir-submission}{Lookups and submissions}}
+    \note{\textbf{Compare sources (2 minutes).}
+        A lab observation describes behaviour during that run. Ask which host record would support the same behaviour during this incident.
+        Use an approved isolated environment or specialist workflow when execution is necessary. There is no live malware in this exercise.}
+\end{frame}
+
+\begin{frame}{Preserve each ransom-note variant}
+    \centering
+    \casescreen[height=.65\textheight]{note-file}
+    \par\smallskip\raggedright
+    Preserve and hash the collected bytes before normalising them. Record the path, source and timestamps. Label OCR, screenshots and excerpts as derivatives.
+    \sourcefootnote{\caselink{notes}{Ransom-note preservation and full file-object capture}}
+    \note{\textbf{Capture the note (3 minutes).}
+        Use sha256sum on the downloaded RWC-031-READ-ME.txt. Compare the digest to the file object's SHA-256 and the value printed in the book.
+        The screenshot shows the 261-byte note and an E1 comment. If acquiring a banner or screenshot is the only option, document exactly what was captured and hash that artifact.
+        Ask what changes if a mail gateway normalises line endings before collection.}
+\end{frame}
+
+\begin{frame}{Summarise the note in a restricted record}
+    \begin{itemize}
+        \item Use a \texttt{ransom-note} object when installed, or a \texttt{file} object and Event Report excerpt.
+        \item Record title, format, source and the \textbf{claimed} group. Cite the original hash and evidence reference.
+        \item Keep sensitive contact details or payment instructions under restricted access. Release a reviewed excerpt or hash when it meets the recipient's need.
+    \end{itemize}
+    \sourcefootnote{\caselink{notes}{Object templates and derivative evidence}}
+    \note{\textbf{Summarise (2 minutes).}
+        Ask learners how they would record a second note variant received by email. Cite the original message or collection record and use a separate digest.
+        A displayed group label or repeated phrase can guide comparison. Other sources are needed for attribution.
+        In this exercise, the practice address comes from a partner. The note contains an inert reference only.}
+\end{frame}
+
+\begin{frame}{Choose the RansomLook module by input}
+    \renewcommand{\arraystretch}{1.4}
+    \begin{tabular}{@{}lL{3.05cm}L{6.5cm}@{}}
+        \textbf{Module} & \textbf{Input} & \textbf{Reported context} \\ \hline
+        \texttt{ransomlook} & Public name or domain & Posts, groups, markets, breach metadata, notes \\
+        \texttt{ransomlook\_group} & Group name & Group record, reported mirrors and posts \\
+        \texttt{ransomlook\_actor} & Actor handle & Public profile, aliases and reported relationships \\
+        \texttt{ransomlook\_wallet} & \texttt{btc}, \texttt{xmr} or group & Address lookup or wallets tracked for a named group \\
+    \end{tabular}
+    \par\medskip
+    Ask the site administrator to enable the advertised modules under \textbf{Integrations \(\rightarrow\) Enrichment modules}.
+    \sourcefootnote{\caselink{ransomlook}{Module inputs, settings and provider scope}}
+    \note{\textbf{Choose the query (2 minutes).}
+        The group and actor lookups accept text, freetext or threat-actor attributes. The wallet module treats a typed btc or xmr value as an address and text as a group selector.
+        The checked modules send the selector to the provider and need no RansomLook API key. Check who can run them and how hover or automation is configured.
+        Ask which query would reveal the least case information while still answering the question.}
+\end{frame}
+
+\begin{frame}{Run one approved enrichment}
+    \centering
+    \casescreen[height=.60\textheight]{ransomlook-picker}
+    \par\smallskip\raggedright
+    Use the approved \texttt{text} attribute \textbf{Quarry Fabrication}. On the row, choose \textbf{Enrich \(\rightarrow\) ransomlook}.
+    \sourcefootnote{\caselink{ransomlook}{Single-attribute workflow and full module picker}}
+    \note{\textbf{Walk through the picker (3 minutes).}
+        Point to the broad search. Ask when a group, actor or wallet lookup would answer a narrower question.
+        Approve the exact selector before any real query. These screenshots use synthetic responses and work for an offline class.
+        Empty results or timeouts leave a question open. Installed versions may provide different modules or fields.}
+\end{frame}
+
+\begin{frame}{Review the proposed objects before import}
+    \begin{columns}[c,onlytextwidth]
+        \begin{column}{.43\textwidth}
+            \begin{itemize}
+                \item Compare name, domain, and publication and discovery times.
+                \item Check references, distribution, correlation and IDS flags.
+                \item Remove unnecessary sensitive fields. Import approved results or choose \textbf{Discard}.
+            \end{itemize}
+        \end{column}
+        \begin{column}{.55\textwidth}
+            \centering
+            \casescreen[height=.73\textheight]{ransomlook-review}
+        \end{column}
+    \end{columns}
+    \sourcefootnote{\caselink{ransomlook}{Full post, breach and note review capture}}
+    \note{\textbf{Review before saving (3 minutes).}
+        The preview proposes ransomware-group-post, breach and ransom-note objects. Each comes from the same mock search, so they do not supply independent corroboration.
+        Point out that some correlation switches are active even though IDS is off. Review them separately.
+        Keep a short vetted claim summary with a source reference for this case. Ask what to remove before clicking Import, and when Discard is appropriate.}
+\end{frame}
+
+\begin{frame}{Assess the claim about employee data}
+    \begin{block}{Current judgment}
+        \textbf{External claim, exposure unverified.} E4 reports employee contact data. The case record has no independent evidence of transfer or disclosure.
+    \end{block}
+    \begin{itemize}
+        \item Check the organisation, domain, period and exact data categories.
+        \item Compare staging, egress and cloud access records. Record blind spots and duplicate reporting.
+        \item Escalate promptly to the incident, privacy and legal teams. Share a redacted summary with scope and evidence references.
+    \end{itemize}
+    \sourcefootnote{\caselink{leaks}{Assess alleged data exposure}}
+    \note{\textbf{Make a scoped judgment (2 minutes).}
+        Ask learners what evidence would move the assessment from a claim to collection, transfer or publication.
+        A second article citing the same listing is the same upstream claim. Keep raw listings or personal data only as approved, under restricted handling.
+        Discuss how the team would update recipients if additional evidence changes the judgment.}
+\end{frame}
+
+\begin{frame}{Record the address and its source}
+    \begin{columns}[c,onlytextwidth]
+        \begin{column}{.43\textwidth}
+            \begin{itemize}
+                \item Cite the supplying partner. Record the exact address, asset, network and time.
+                \item Use a typed \texttt{btc} attribute and review the \texttt{coin-address} proposal.
+                \item Label the group and activity values as provider reporting.
+            \end{itemize}
+        \end{column}
+        \begin{column}{.55\textwidth}
+            \centering
+            \casescreen[height=.73\textheight]{wallet-review}
+        \end{column}
+    \end{columns}
+    \sourcefootnote{\caselink{crypto}{Address provenance and full wallet enrichment capture}}
+    \note{\textbf{Read the wallet result (3 minutes).}
+        Show Enrich then ransomlook\_wallet on a typed BTC address. An XMR attribute also selects an address lookup.
+        The address has testnet format and all activity fields shown are fictional. Leave IDS off and keep handling restrictions on the address and case context.
+        Ask a learner where the group label and transaction count came from. The ledger check is a separate step.}
+\end{frame}
+
+\begin{frame}{Trace the spend through the specific output}
+    \centering
+    \begin{tikzpicture}[node distance=8mm]
+        \node[trace box] (a) {\textbf{12:15 UTC}\\Transaction A};
+        \node[trace box,right=of a] (o) {\textbf{Output A:1}\\0.01 testnet BTC};
+        \node[trace box,right=of o] (b) {\textbf{12:30 UTC}\\Transaction B\\Spends A:1};
+        \draw[trace arrow] (a) -- (o);
+        \draw[trace arrow] (o) -- (b);
+    \end{tikzpicture}
+    \par\bigskip\raggedright
+    Record the creation of A:1 and its spend as two observations. B creates two new outputs. The recipient, ownership and payment purpose remain open.
+    \sourcefootnote{\caselink{crypto}{Two-transaction Bitcoin testnet exercise}}
+    \note{\textbf{Walk the outpoint (3 minutes).}
+        In the scenario an authorised partner supplied the practice address. A's output at index 1 pays that destination. B cites the same transaction and index as an input.
+        Ask why recording A alone is insufficient to identify the spent output. Then ask which output of B represents change. The supplied records cannot tell us.
+        A and B are labels for this fictional exercise. No live chain lookup is needed.}
+\end{frame}
+
+\begin{frame}{Keep ledger evidence separate from hypotheses}
+    \begin{itemize}
+        \item If authorised, verify the address on the correct network with an approved source. Record transaction ID, output index where applicable, amount, timestamps, confirmation status, block and source.
+        \item Record provider tags and inferred ownership separately. Preserve each supported hop and its evidence reference.
+        \item Monero's privacy features limit public visibility into destinations and amounts. Escalate attribution and payment questions through the designated teams.
+    \end{itemize}
+    \sourcefootnote{\caselink{crypto}{Independent validation and limits of attribution}}
+    \note{\textbf{Test the inference (2 minutes).}
+        Present the claim that B's first output is an exchange deposit. Ask what additional evidence would support it and who can obtain that evidence.
+        Record amounts in the correct asset and distinguish chain event time from when the investigator observed it.
+        Route payment decisions to the designated incident, financial and legal authorities.}
+\end{frame}
+
+\begin{frame}{Validate the YARA and Sigma examples}
+    \begin{block}{YARA scans file bytes}
+        Match both literal markers in the inert note. Test the original, a copy with one marker removed, and known-good content.
+    \end{block}
+    \begin{block}{Sigma selects an endpoint log event}
+        Match the exact training filename at the end of \texttt{TargetFilename}. Validate the converted rule and field mapping in the recipient's backend.
+    \end{block}
+    \sourcefootnote{\caselink{detections}{Rule tests and packaging} \enspace\textbullet\enspace
+        \href{https://github.com/MISP/misp-book/tree/main/ransomware/examples}{Download the inert note and rules}}
+    \note{\textbf{Compare detections (3 minutes).}
+        YARA should match the inert note only in the given test set. Sigma should match the correct synthetic path and skip a different filename when the backend maps TargetFilename correctly.
+        Ask what a rename changes for each rule. Ask what a missing file-event sensor changes.
+        Explain the purpose of the exact-byte hash, the training signature, and the execution context of a log rule. Keep these teaching rules out of production deployment.}
+\end{frame}
+
+\begin{frame}{Prepare a separate partner draft}
+    \centering
+    \casescreen{detection-draft}
+    \par\smallskip\raggedright
+    Store the reviewed rules as \texttt{sigma} and \texttt{yara} attributes. Check who can receive the event and each included item.
+    \sourcefootnote{\caselink{detections}{Full detection draft and sharing checklist}}
+    \note{\textbf{Prepare the release (2 minutes).}
+        Compare the restricted investigation event with the smaller detection draft. Ask which victim evidence, notes, identifiers or attachments should be omitted.
+        Verify distribution, applicable handling markings and sharing-group membership. Review For IDS explicitly. The exercise leaves it off.
+        For production rules include an owner, revision, telemetry requirements, expected false positives and review date.}
+\end{frame}
+
+\begin{frame}{Export and inspect the rule package}
+    \centering
+    \casescreen[width=.61\linewidth,height=.26\textheight]{rule-export-options}
+    \par\medskip\raggedright
+    \begin{enumerate}
+        \item Use \textbf{All actions \(\rightarrow\) Download as} and choose the enabled Sigma or YARA export.
+        \item Verify the ZIP and manifest. Review which rules are stored or generated and validate the contents before release.
+    \end{enumerate}
+    \sourcefootnote{\caselink{detections}{Export settings and full download capture}}
+    \note{\textbf{Package the rules (3 minutes).}
+        The export uses the administrator's module settings. Where supported, set mode to rules for stored rules or use the dedicated rules-only event shown.
+        Sigma defaults to rules and YARA defaults to both. On other events, supported IDS-marked attributes can contribute generated rules. Inspect the actual ZIP.
+        For the lab each archive contained one stored rule or rule collection and a manifest. Rules still need recipient-side validation.}
+\end{frame}
+
+\begin{frame}{Assign actions and verify the outcome}
+    \renewcommand{\arraystretch}{1.35}
+    \begin{tabular}{@{}L{3.5cm}L{4.25cm}L{5.05cm}@{}}
+        \textbf{Owner} & \textbf{Action} & \textbf{Verification} \\ \hline
+        Endpoint lead & Confirm isolation & Check adjacent systems for the same observations. \\
+        Identity lead & Restrict compromised access & Check the previous access path and sessions. \\
+        Recovery lead and SOC & Restore and monitor & Validate a restore point and review detection hits. \\
+        Incident and privacy leads & Scope the partner notice & Record recipients, release time and corrections. \\
+    \end{tabular}
+    \sourcefootnote{\caselink{detections}{Countermeasures, owners and verification} \enspace\textbullet\enspace
+        \href{https://www.cisa.gov/stopransomware/ransomware-guide}{CISA StopRansomware Guide}}
+    \note{\textbf{Assign ownership (2 minutes).}
+        Ask who confirms that a containment action actually worked. Discuss evidence preservation, critical service dependencies and monitoring before any automated containment.
+        For a partner notice, identify what the recipient should do, what evidence they can check and how you will send a revision.}
+\end{frame}
+
+\begin{frame}{Exercise the partner handoff}
+    \begin{enumerate}
+        \item Hash the inert note and choose what goes into the restricted event.
+        \item Write one line each for the observed endpoint impact, the external claim and the A:1 spend.
+        \item Pick a rule for a partner SOC and explain how they should test it.
+        \item Name one countermeasure, its owner and the evidence that will show it worked.
+    \end{enumerate}
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/ransomware/}{Case walkthrough and downloads}}
+    \note{\textbf{Pair exercise (4 minutes).}
+        Use two minutes for pairs and two minutes to compare answers. If offline, use the captures and the digest from the chapter.
+        Look for an E1 reference with original bytes held separately, E2 for endpoint impact, E4 described as unverified, and B spending A:1 without an ownership claim.
+        Accept either rule if the recipient has the right engine and telemetry. For example, share the YARA rule with a request to test positive and negative files.}
+\end{frame}
+
+\begin{frame}{Close with four checks before release}
+    \begin{enumerate}
+        \item What did we observe and where is the source evidence?
+        \item Which claims and wallet associations still need corroboration?
+        \item Who is authorised to receive the rules and supporting context?
+        \item How will the recipient verify the action and get corrections?
+    \end{enumerate}
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/ransomware/}{Read or replay the full case} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/training-materials/}{MISP Book Training Materials}}
+    \note{\textbf{Debrief (2 minutes).}
+        Ask each pair to name one public claim or ledger observation that someone could overstate.
+        Finish by having the group give one next check and name its owner. Point to the chapter for the full images, exercise files, and links to DFIR and synchronization.}
+\end{frame}
+
+\end{document}

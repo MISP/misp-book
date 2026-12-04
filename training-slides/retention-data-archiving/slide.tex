@@ -1,0 +1,333 @@
+% Based on MISP Training's Beamer template. Screenshots come from the MISP Book.
+\documentclass{misp-book-slides}
+\usetheme[numbering=progressbar]{misp}
+\usepackage{array}
+\usetikzlibrary{arrows.meta,positioning}
+
+\setbeamerfont{footnote}{size=\scriptsize}
+\setbeamertemplate{footnote}{\noindent\raggedright\insertfootnotetext\par}
+\newcommand{\sourcefootnote}[1]{\footnotetext[0]{#1}}
+\newcommand{\retentionlink}[2]{\href{https://www.circl.lu/doc/misp/retention-data-archiving/#1}{#2}}
+\newcommand{\retentionscreen}[2][]{%
+    \includegraphics[width=\linewidth,height=.60\textheight,keepaspectratio,#1]{../../retention-data-archiving/figures/#2.png}%
+}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\tikzset{
+    retention stage/.style={draw=mispTeal,fill=mispBlue!8,rounded corners=3pt,
+        align=center,inner sep=6pt,font=\small,text width=3.35cm,minimum height=1.35cm},
+    retention arrow/.style={-{Stealth[length=2mm]},draw=mispTeal,thick}
+}
+
+\ifdefined\MISPTrainerNotes
+    \usepackage{pgfpages}
+    \setbeameroption{show notes on second screen=right}
+\fi
+
+\title{Retention and Data Archiving}
+\subtitle{MISP 3.0 series -- Turn a retention policy into an operational workflow}
+\author{MISP Book Training Companion}
+\institute{MISP Project \\ \url{https://www.misp-project.org/}}
+\date{}
+
+\begin{document}
+
+\begin{frame}[t,plain]
+    \titlepage
+    \sourcefootnote{\hypersetup{urlcolor=mispCyan}\retentionlink{}{Retention and Data Archiving in the MISP Book}}
+    \note{\textbf{Opening (1 minute).}
+        Allow 50--55 minutes. Learners should know events, attributes, and distribution. The audience can include policy owners, SOC leads, and MISP administrators.
+        Run this as a tabletop using the screenshots, or prepare the fictional chapter fixture on an isolated instance. The retention periods in the deck are case assumptions for discussion.
+        The screenshots are from the chapter. Feed Cache Search uses the updated UI at MISP 3.0 development commit e68f07cb6.}
+\end{frame}
+
+\begin{frame}{Decide which clock answers the question}
+    \begin{block}{How long may the organization hold the data?}
+        The retention clock starts from an agreed trigger such as case closure or acquisition. It governs copies as well as live records.
+    \end{block}
+    \begin{block}{How long is the data useful for detection?}
+        A model can weigh recent observations and sightings. A detection export can change while the records stay available for investigation.
+    \end{block}
+    \sourcefootnote{\retentionlink{}{Retention strategies} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/decaying-models/}{Decaying Models}}
+    \note{\textbf{Policy clock and detection clock (3 minutes).}
+        Ask what must remain searchable after the SOC stops using an indicator for detection. Discuss when a case closure date, acquisition date, or last observation answers that question.
+        Name which team owns each decision. A distinct backup schedule supports recovery and still needs treatment under the approved retention policy.}
+\end{frame}
+
+\begin{frame}{Write a policy the operator can apply}
+    \renewcommand{\arraystretch}{1.28}
+    \begin{tabular}{@{}L{3.35cm}L{9.5cm}@{}}
+        \textbf{Define} & \textbf{Record in the policy} \\ \hline
+        Scope and purpose & Data class, source, allowed uses, and who needs access \\
+        Trigger and deadlines & Start date, time online, and final retention deadline \\
+        Exceptions and owners & Hold authority, approval owner, and review date \\
+        Copies and verification & Archive, cache, backups, peers, and detections. Name the evidence that confirms each action.
+    \end{tabular}
+    \sourcefootnote{\retentionlink{}{Policy considerations in the chapter}}
+    \note{\textbf{Build the policy record (3 minutes).}
+        Have learners identify one owner who can answer each row. Examples include the incident owner for case closure, the feed owner for licensing terms, and the MISP administrator for change evidence.
+        Ask where the trigger date is recorded and how exceptions are approved. Give a retained audit entry its own scope and audience.}
+\end{frame}
+
+\begin{frame}{Choose what must remain available}
+    \begin{block}{Historical lookup with a smaller live database}
+        Move approved events to a restricted native MISP feed. Index approved values and remove the verified live copies.
+    \end{block}
+    \begin{block}{Live history with a narrower detection set}
+        Keep the records and use a local decay tag in detection queries. Reconcile what was already delivered.
+    \end{block}
+    \begin{block}{Erasure required at the deadline}
+        Apply the approved disposal process across the copies in scope, including archives and caches.
+    \end{block}
+    \note{\textbf{Choose the workflow (2 minutes).}
+        Ask which case requires full local event context and which can work from a retained feed preview. Some organizations apply both approaches to different classes of data.
+        If continued storage is prohibited, an archive extends storage and cannot satisfy that requirement by itself.}
+\end{frame}
+
+\begin{frame}{Case A keeps historical domain lookups}
+    \begin{block}{Fictional CSIRT policy}
+        Keep concluded case events live for 180 days from closure. Allow authorized historical lookups until 18 months from closure. Review holds before each transfer or disposal.
+    \end{block}
+    \medskip
+    \centering
+    \begin{tikzpicture}[node distance=8mm]
+        \node[retention stage] (live) {\textbf{Case closes}\\ Live event};
+        \node[retention stage,right=of live] (archive) {\textbf{180 days}\\ Restricted archive feed};
+        \node[retention stage,right=of archive] (expire) {\textbf{18 months}\\ Dispose of in-scope copies};
+        \draw[retention arrow] (live) -- (archive);
+        \draw[retention arrow] (archive) -- (expire);
+    \end{tikzpicture}
+    \note{\textbf{Apply the archive policy (3 minutes).}
+        Ask who records case closure and who approves the UUID list. The total period is 18 months from closure; it does not restart at archive time.
+        The book's script uses the event date as an extra bound. Build the approved list from the actual closure record and hold register. An older event can still contain a recent observation or link to an active case.}
+\end{frame}
+
+\begin{frame}[fragile]{Export an approved batch to a native MISP feed}
+    Use a reviewed UUID list and the owning and creator organization UUID. Index only the approved indicator types.
+    \begin{verbatim}
+python retention-data-archiving/examples/archive_feed.py \
+  approved-uuids.txt /srv/misp-archive/2024 \
+  --organisation "$ARCHIVE_ORG_UUID" \
+  --before 2025-01-01 --index-type domain
+    \end{verbatim}
+    Check \texttt{manifest.json}, one event JSON per UUID, and \texttt{hashes.csv}.
+    Keep a tested backup for recovery of instance data and any required attachments.
+    \sourcefootnote{\retentionlink{\#retention-archive-feed}{Download and run the archive example}}
+    \note{\textbf{Walk through the export (3 minutes).}
+        Supply MISP URL and key through the environment and use the key approved for this task. The example checks organization-only scope and an exclusive event-date cutoff, then writes a new feed directory.
+        Show the approved list and point to the event JSON as the evidence payload. The hashes form the lookup index. Local tags and cryptographic keys are omitted. For audit history, attachments, and instance state, confirm recovery coverage separately.
+        The Python helper prepares files. Perform any live deletion as a later approved step.}
+\end{frame}
+
+\begin{frame}{Cache the archive with ingestion disabled}
+    \centering
+    \retentionscreen{archive-cache}
+    \par\smallskip\raggedright
+    In \textbf{Sync \(\rightarrow\) Feeds}, use a restricted native MISP feed with \textbf{Enabled} off and \textbf{Caching enabled} on. From the row menu, choose \textbf{Cache feed}.
+    \sourcefootnote{\retentionlink{\#cache-the-feed-and-check-what-survives-deletion}{Cache the archive and check access}}
+    \note{\textbf{Set up the lookup (2 minutes).}
+        Point out the Disabled icon, the Caching check mark, and Cache feed. Caching indexes values with no import.
+        The sample keeps Lookup visible off. Site administrators and host-organization users with feed access can still search hidden feeds. Test the actual audience and use separate serving boundaries where needed.
+        Wait for a successful refresh, including completion of the job if background jobs are enabled.}
+\end{frame}
+
+\begin{frame}{Open the archived event from its matching value}
+    \centering
+    \retentionscreen[height=.36\textheight]{archive-search-cache}
+    \par\smallskip
+    \retentionscreen[height=.18\textheight]{archive-preview}
+    \par\smallskip\raggedright
+    Choose \textbf{Search Feed Caches} and search the exact domain in \textbf{Indicator value}. Follow the \textbf{Event} link under \textbf{Correlations}.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/managing-feeds/\#search-feed-caches}{Feed Cache Search and the full capture}}
+    \note{\textbf{Verify a sample match (2 minutes).}
+        Enter archived-history.example on a desktop-width window. Check the source name and the archived UUID. Open the link and point to the feed preview banner and date.
+        Check that an account outside the intended audience cannot use the archive. A cache hit depends on the indexed values, refresh age, and access.}
+\end{frame}
+
+\begin{frame}{Approve removal and verify the remaining pivot}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{.59\textwidth}
+            \small
+            \begin{enumerate}
+                \item Recheck holds, approved UUIDs, modification times, and sample recovery.
+                \item Delete the approved live events and confirm their UUIDs are absent from live search.
+                \item Repeat the cache lookup and open the archived event. Check active peers for reintroduction.
+            \end{enumerate}
+        \end{column}
+        \begin{column}{.37\textwidth}
+            \retentionscreen{archive-feed-hit}
+            \par\smallskip\small
+            Value Intelligence shows the archive under \textbf{Relationships \(\rightarrow\) Outside this instance}.
+        \end{column}
+    \end{columns}
+    \sourcefootnote{\retentionlink{\#retention-archive-feed}{Deletion and correlation checks}}
+    \note{\textbf{Authorize the change (3 minutes).}
+        Have the class say which evidence they would record before and after the delete. Separate sample recovery and content checks from exercising a full instance backup restore.
+        The native feed hit preserves an historical pivot. A locally correlated event, its sightings, and its live graph node require the underlying live data.
+        Teach the deletion with the verified chapter screenshots, or perform it only on a disposable training fixture.}
+\end{frame}
+
+\begin{frame}{Operate the archive through its own deadline}
+    \begin{itemize}
+        \item Keep sealed batches by period and audience. Record the approved UUIDs and the disposal date.
+        \item Measure feed-refresh time, source I/O, and Redis usage on a representative batch. The event JSON stays in archive storage.
+        \item Keep the verified hash file with its batch. MISP may derive hashes from event payloads when that file is missing or empty.
+        \item At expiry, apply the policy to files, snapshots, and cached state. Test that expired hits disappear.
+    \end{itemize}
+    \sourcefootnote{\retentionlink{\#retention-archive-feed}{Operating an archive batch}}
+    \note{\textbf{Check the operating cost (2 minutes).}
+        Ask which capacity moves from the database to archive storage and which capacity remains in Redis. Make the cache rebuildable from the approved index.
+        Ask how learners would distinguish an expired cache entry from a failed refresh or indexing a different spelling. Record a known-value lookup before and after expiry.}
+\end{frame}
+
+\begin{frame}{Case B keeps history online for investigations}
+    \begin{block}{Fictional SOC policy}
+        Retain internal phishing case records for a year from closure. Keep current indicators eligible for the detection feed while analysts continue to search the full case history.
+    \end{block}
+    \medskip
+    \begin{itemize}
+        \item Assign a decay model that covers the source's indicator types.
+        \item Reconcile a dedicated local tag against the model's result.
+        \item Filter the detection consumer and check its deployed indicators.
+    \end{itemize}
+    \note{\textbf{Separate access from detection eligibility (3 minutes).}
+        Ask which role owns the one-year storage clock and which role runs the short detection model. An old event can contain a fresh observation, so review the underlying evidence.
+        The process leaves case events, correlation, and IDS flags in place. Enforce the one-year disposal deadline through the approved retention process separately.}
+\end{frame}
+
+\begin{frame}{Check that the model covers the indicator type}
+    \centering
+    \retentionscreen{decay-model}
+    \par\smallskip\raggedright
+    In \textbf{Data models \(\rightarrow\) Decaying Models}, check that the model is enabled and maps to \texttt{domain}. Compare a year-old last-seen date with one from two hours ago.
+    \sourcefootnote{\retentionlink{\#retention-decay-tag}{The Phishing model and the two-domain fixture}}
+    \note{\textbf{Verify score applicability (2 minutes).}
+        The shipped Phishing model uses a three-day lifetime. The chapter's older domain is expected to decay and the recent one is expected to stay eligible.
+        Confirm the actual model result, including threshold and evidence. The absence of a score can indicate an unmapped type or model visibility change and requires separate handling.}
+\end{frame}
+
+\begin{frame}[fragile]{Preview additions and removals before applying the tag}
+    Create \texttt{retention:decayed} with \textbf{Local only} enabled and \textbf{Exportable} off in \textbf{Data models \(\rightarrow\) Tags}.
+    \begin{verbatim}
+python retention-data-archiving/examples/tag_decayed.py \
+  --event-id 30 --model-id 1 --tag-id 98
+    \end{verbatim}
+    Substitute the IDs from the training instance. Review the unscored count and proposed changes. Rerun with \texttt{--apply} after approval.
+    \sourcefootnote{\retentionlink{\#retention-decay-tag}{Download and run the local tagging example}}
+    \note{\textbf{Demonstrate the two modes (3 minutes).}
+        The helper reads applicable scores, selects the requested model, and skips unscored attributes. It requests includeAllTags so it can see its local markings on the next run.
+        Ask learners when a model outage or mapping change should stop a publishing job. Compare the preview before and after apply, then run a second preview to confirm there are no repeated changes.}
+\end{frame}
+
+\begin{frame}{The tag marks the older observation in the live event}
+    \centering
+    \retentionscreen{decay-tag}
+    \par\smallskip\raggedright
+    Both domains remain in \textbf{Attributes}. Only \texttt{expired-retention.example} carries the local decay tag. The event, attributes, and IDS flags are preserved.
+    \sourcefootnote{\retentionlink{\#retention-decay-tag}{The tagged and untagged attributes in the chapter}}
+    \note{\textbf{Read the two rows (2 minutes).}
+        Point to the LOCAL badge and identify the other domain. Compare the event before and after the run.
+        The tag applies to the attribute. An event-level tag would risk applying a single decision to attributes with different dates and model results.}
+\end{frame}
+
+\begin{frame}[fragile]{Exclude the tag in the detection consumer}
+    Compare the same event with and without the tag exclusion in
+    \texttt{POST /attributes/restSearch}.
+    \begin{verbatim}
+{
+  "returnFormat": "json",
+  "eventid": 30,
+  "tags": { "NOT": ["retention:decayed"] }
+}
+    \end{verbatim}
+    The filtered result contains \texttt{current-retention.example}. Add the consumer's normal publication, IDS, and source filters when testing the production selection.
+    \sourcefootnote{\retentionlink{\#retention-decay-tag}{REST query and downstream reconciliation}}
+    \note{\textbf{Verify the filter and what it changes (3 minutes).}
+        Compare two unfiltered UUIDs with one filtered UUID for the exercise. Scope the test to the exact event.
+        Ask what happens if a downstream tool is append-only. Check its managed detections and remove stale entries through the consumer's own reconciliation procedure.}
+\end{frame}
+
+\begin{frame}{A fresh sighting can change the decision}
+    \centering
+    \begin{tikzpicture}[node distance=8mm]
+        \node[retention stage] (observe) {\textbf{Record a new observation}\\ Add a positive sighting};
+        \node[retention stage,right=of observe] (score) {\textbf{Recheck the score}\\ Confirm the model result};
+        \node[retention stage,right=of score] (reconcile) {\textbf{Rerun the tagging job}\\ Remove the stale marking};
+        \draw[retention arrow] (observe) -- (score);
+        \draw[retention arrow] (score) -- (reconcile);
+    \end{tikzpicture}
+    \par\medskip\raggedright
+    In the exercise, both domains appear in the filtered result after reconciliation. Recheck the receiving tool and keep the original observation history.
+    \sourcefootnote{\retentionlink{\#retention-decay-tag}{Repeat the exercise with a new sighting}}
+    \note{\textbf{Demonstrate renewal (2 minutes).}
+        Use a real authorized observation in production. For the exercise, add a current positive sighting to the older domain, verify that it is no longer decayed, then run the tagging helper.
+        Ask why the tag can be stale between job runs. A new sighting changes relevance evidence and leaves the storage deadline governed by policy.}
+\end{frame}
+
+\begin{frame}{Case C has a contractual disposal deadline}
+    \begin{block}{Fictional licensed feed policy}
+        The source agreement allows storage for 90 days from acquisition and requires disposal at expiry.
+    \end{block}
+    \begin{itemize}
+        \item Track the acquired records and approved expiry by source.
+        \item Identify event copies, indexes, backups, partner copies, and detections derived from that source.
+        \item Coordinate disposal with each owner and verify that restore or sync procedures respect the deadline.
+    \end{itemize}
+    \note{\textbf{Apply the terms to copies (3 minutes).}
+        Ask whether the terms allow any of those copies to remain and who can answer. A restricted archive still stores the data.
+        A backup restore can reintroduce expired records. Have the responsible teams agree how to handle existing backups, restores, and any deletion notices before expiry.
+        The 90 days are a fictional contract condition. Apply the actual agreement and applicable retention requirements.}
+\end{frame}
+
+\begin{frame}{Escalate conflicting instructions to the policy owner}
+    \begin{block}{A case is on hold as its deadline approaches}
+        Record the affected UUIDs, hold authority, scope, and next review date. Ask the designated owner to resolve the conflict before moving or discarding those records.
+    \end{block}
+    \medskip
+    Follow the interim handling instructions from the designated authority. Recheck the exception before the next batch.
+    \note{\textbf{Discuss a hold (2 minutes).}
+        Give the class a held case and an unrelated, eligible record from the same feed. Ask what belongs in the approved batch.
+        Document whether a hold covers a dataset, an event, particular records, or related copies. Decide how to handle mixed-scope events before any whole-event archive or deletion.}
+\end{frame}
+
+\begin{frame}{Tabletop exercise with three retention decisions}
+    \renewcommand{\arraystretch}{1.35}
+    \begin{tabular}{@{}L{3.3cm}L{9.55cm}@{}}
+        \textbf{Record} & \textbf{Facts} \\ \hline
+        Closed CSIRT case & Closed 200 days ago. A later event repeats its domain. No hold. \\
+        SOC phishing event & One domain was seen last year, another two hours ago. Analysts still use the case. \\
+        Licensed source & Acquired 91 days ago. A backup and a receiving system still carry copies.
+    \end{tabular}
+    \par\medskip
+    For each record, name the workflow, owner, audience, and evidence of completion.
+    \note{\textbf{Discuss in pairs (6 minutes).}
+        Give pairs three minutes to choose a workflow and three minutes to justify their verification.
+        Case A is eligible for restricted archival under the exercise policy after the UUID and recovery checks. Prove the live event is absent and the archived match is readable to an authorized account.
+        Case B stays live; confirm the selected model, local tag, filtered UUIDs, and receiving detections. Case C goes through authorized disposal with the backup and receiving-system owners. A new hold or mixed scope sends the affected records back for review.}
+\end{frame}
+
+\begin{frame}{Record evidence that the policy worked}
+    \begin{description}
+        \item[Archive] Approved UUIDs, source timestamps, verified event file, and a post-removal cache lookup.
+        \item[Detection filter] Model and evaluation time, before-and-after UUIDs, and confirmation from the receiving tool.
+        \item[Disposal] Copy owners, disposition and date, plus checks for stale hits or reintroduced copies.
+    \end{description}
+    \medskip
+    Close the change with the approval, result, and next review date.
+    \note{\textbf{Compare completion evidence (2 minutes).}
+        Ask what would make each check fail and who follows up. Store the evidence according to its own retention and access rules.
+        End with the distinction between an approved policy decision, an operational change, and independent verification of that change.}
+\end{frame}
+
+\begin{frame}{References for the workshop}
+    \begin{itemize}
+        \item \retentionlink{}{Retention and Data Archiving chapter, screenshots and scripts}
+        \item \href{https://www.circl.lu/doc/misp/managing-feeds/\#search-feed-caches}{Feed Cache Search}
+        \item \href{https://www.circl.lu/doc/misp/decaying-models/}{Decaying Models}
+        \item \href{https://www.circl.lu/doc/misp/administration/\#admin-backup-recovery}{Back up and rehearse recovery}
+    \end{itemize}
+    \note{\textbf{Close (1 minute).}
+        Send participants to the chapter to repeat the exercises. Ask each team to take one data class and record its owner, start trigger, permitted audience, and verification evidence.}
+\end{frame}
+
+\end{document}

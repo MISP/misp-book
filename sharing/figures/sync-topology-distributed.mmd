@@ -1,0 +1,7 @@
+flowchart TB
+  accTitle: Distributed exchange with selective peering
+  accDescr: Peer B and Peer C each pull advisories directly from Peer A. Peer B also pushes its own approved research to Peer C. The peers administer their own connections and audiences.
+  A["MISP A<br/>Peer"] -->|"B pulls advisories"| B["MISP B<br/>Peer"]
+  A -->|"C pulls advisories"| C["MISP C<br/>Peer"]
+  B -->|"B pushes research"| C
+  class A,B,C accent;

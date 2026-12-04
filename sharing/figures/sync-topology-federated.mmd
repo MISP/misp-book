@@ -1,0 +1,13 @@
+flowchart LR
+  accTitle: Federated exchange between two regional hubs
+  accDescr: Members in Region A push events to Hub A. Hub A pushes a policy-approved subset to Hub B, and members in Region B pull eligible events from Hub B. The regional hubs manage their own member connections. The diagram shows one direction of inter-hub exchange.
+  subgraph west["Region A"]
+    direction LR
+    A["Member A"] -->|"A pushes"| HA["Hub A"]
+  end
+  subgraph east["Region B"]
+    direction LR
+    HB["Hub B"] -->|"B pulls"| B["Member B"]
+  end
+  HA -->|"Hub A pushes"| HB
+  class HA,HB accent;

@@ -101,6 +101,8 @@ named outputs to inputs. Configure each node, save, then inspect validation warn
 
 ### An isolated first exercise {#workflow-exercise}
 
+The [Consuming Existing Data workshop](../training-materials/index.qmd#training-consuming-existing-data) puts a disabled workflow exercise in the context of manual and recurring intake.
+
 Start with a condition that needs no external service:
 
 1. Keep **Event Before Save** disabled in the trigger list.

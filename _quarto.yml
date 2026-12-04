@@ -64,6 +64,7 @@ book:
         - event-templates/index.qmd
         - dashboards/index.qmd
         - value-intelligence/index.qmd
+        - curation-enrichment/index.qmd
         - analyst-profiles/index.qmd
         - extended-events/index.qmd
         - create-event-report/index.qmd
@@ -88,6 +89,7 @@ book:
         - disinformation/index.qmd
         - dfir/index.qmd
         - cloud-incident/index.qmd
+        - ransomware/index.qmd
         - false-positives/index.qmd
         - pivoting/index.qmd
         - geolocation/index.qmd
@@ -110,6 +112,7 @@ book:
     - part: "Administration"
       chapters:
         - administration/index.qmd
+        - retention-data-archiving/index.qmd
         - workflows/index.qmd
         - updating-python/index.qmd
     - part: "Reference & FAQ"

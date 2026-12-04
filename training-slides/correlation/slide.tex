@@ -1,0 +1,368 @@
+% Based on MISP Training's Beamer template. Screenshots come from the MISP Book.
+\documentclass{misp-book-slides}
+\usetheme[numbering=progressbar]{misp}
+\usepackage{array}
+\usetikzlibrary{positioning}
+
+\setbeamerfont{footnote}{size=\scriptsize}
+\setbeamertemplate{footnote}{\noindent\raggedright\insertfootnotetext\par}
+\newcommand{\sourcefootnote}[1]{\footnotetext[0]{#1}}
+\newcommand{\corrlink}[2]{\href{https://www.circl.lu/doc/misp/correlation/\#correlation-#1}{#2}}
+\newcommand{\corrscreen}[2][]{%
+    \includegraphics[width=\linewidth,height=.64\textheight,keepaspectratio,#1]{../../correlation/figures/misp3-#2.png}%
+}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\tikzset{
+    event box/.style={draw=mispTeal,fill=mispBlue!8,rounded corners=3pt,
+        align=center,inner sep=6pt,font=\small,text width=2.3cm},
+    event link/.style={draw=mispTeal,thick}
+}
+
+\ifdefined\MISPTrainerNotes
+    \usepackage{pgfpages}
+    \setbeameroption{show notes on second screen=right}
+\fi
+
+\title{Correlation}
+\subtitle{MISP 3.0 series -- Investigate shared values and manage scope}
+\author{MISP Book Training Companion}
+\institute{MISP Project \\ \url{https://www.misp-project.org/}}
+\date{}
+
+\begin{document}
+
+\begin{frame}[t,plain]
+    \titlepage
+    \sourcefootnote{\hypersetup{urlcolor=mispCyan}\href{https://www.circl.lu/doc/misp/correlation/}{Correlation in the MISP Book}}
+    \note{\textbf{Opening (1 minute).}
+        Allow 55--60 minutes. Learners should know events, attributes and object attributes.
+        Use the captured MISP 3.0 screens for an offline class. For live practice prepare the three small events in the chapter before class.
+        The screenshots show synthetic data. Use the existing captures for the advanced and instance-wide administration demonstrations.}
+\end{frame}
+
+\begin{frame}{Read a correlation as a lead between observations}
+    \begin{block}{Computed match}
+        MISP connects eligible attribute occurrences in different events using a shared value or a supported similarity rule. Object attributes can participate.
+    \end{block}
+    \begin{block}{Analyst's next step}
+        Open both records and review category, type, source, and observation window. Check whether the reports came from independent collection.
+    \end{block}
+    \sourcefootnote{\corrlink{model}{What MISP correlates} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/data-model/\#model-links}{Computed matches, object references, and relationships}}
+    \note{\textbf{Set expectations (2 minutes).}
+        Repeating a value in one event does not create an inter-event link with itself.
+        Occurrences keep distinct UUIDs and evidence context. Stored component matching can group comparison-equivalent spellings, while exact-text value hashes can differ.
+        Ask what additional evidence would support a claim about a common operator or maliciousness. An Analyst Data Relationship records a separate analyst assertion.}
+\end{frame}
+
+\begin{frame}{Predict what matches in the three-event lab}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{@{}L{1.7cm}L{5.7cm}L{5.9cm}@{}}
+        \textbf{Event} & \textbf{Add these types and values} & \textbf{Expected match from A} \\ \hline
+        A, seed & \texttt{domain} and \texttt{comment} with the shared name. \texttt{domain|ip} with the name and \texttt{192.0.2.225}. & The standalone domain and both components of the composite can match. The comment makes no match. \\
+        B, match & \texttt{hostname} with the shared name and \texttt{ip-src} \texttt{192.0.2.225}. & Both the name and address. \\
+        C, control & \texttt{domain} with the shared name. & The name. \\
+    \end{tabular}
+    \par\medskip
+    Use \texttt{correlation-lab.example}, organization-only distribution, and IDS off.
+    \sourcefootnote{\corrlink{practice}{Build the lab step by step}}
+    \note{\textbf{Predict before opening MISP (3 minutes).}
+        Use one organization for all three events and leave them unpublished, with correlation enabled. Add the composite exactly as correlation-lab.example|192.0.2.225.
+        Ask which A occurrence can link to B's address and whether the domain and hostname types can match. Keep the comment to test a non-correlating type.
+        The chapter's larger screenshot fixture adds objects, CIDR and other policy examples.}
+\end{frame}
+
+\begin{frame}{Check the type and the two independent flags}
+    \centering
+    \corrscreen[trim={0 185bp 0 180bp},clip,height=.56\textheight]{attribute-matches}
+    \par\smallskip\raggedright
+    \textbf{For IDS} marks intended detection use. The chain icon controls correlation for an eligible occurrence. A comment has a static non-correlating indicator.
+    \sourcefootnote{\corrlink{model}{Attribute matches, composite rules and full screenshot}}
+    \note{\textbf{Inspect the Attributes tab (2 minutes).}
+        Follow the Related column from an individual occurrence. Point out that the exercise matches with IDS off.
+        For domain|ip and filename|hash, inspect the useful components independently. For ip-src|port, ip-dst|port and hostname|port, only the primary component correlates.
+        Ask whether a standalone port 443 can create a native match with a composite on the strength of the port.}
+\end{frame}
+
+\begin{frame}{Open the graph from the seed event}
+    \centering
+    \corrscreen[trim={0 16bp 0 170bp},clip,height=.63\textheight]{event-graph}
+    \par\smallskip\raggedright
+    In the event's \textbf{Correlation} tab, start with the event list, graph and timeline. Follow a shared value to B or C.
+    \sourcefootnote{\corrlink{investigate}{Graph, timeline and correlated-event list}}
+    \note{\textbf{Orient learners (3 minutes).}
+        Find A and its two related events. Use the colors and labels to distinguish seed, values, and related events.
+        Ask what each visible edge connects. Graph weights, occurrence counts and event counts aggregate different things.
+        An assessment needs the underlying record and its source. Use the graph to decide where to look first.}
+\end{frame}
+
+\begin{frame}{Expand the related event and read the matching records}
+    \centering
+    \corrscreen[height=.56\textheight]{expanded-matches}
+    \par\smallskip\raggedright
+    Expand B in \textbf{Correlated events}. Inspect the type, category, object context and IDS state. Open the full attribute when a label displays only a component.
+    \sourcefootnote{\corrlink{investigate}{Expanded event row and underlying records}}
+    \note{\textbf{Read the evidence behind the edge (3 minutes).}
+        Ask which match is an eligible text component and which comes from the advanced address example.
+        Click through to the record to check stored spelling and context. In an advanced address match a graph label can show the queried address while the related attribute holds a CIDR range.
+        If two records repeat one report, identify that source before counting independent observations.}
+\end{frame}
+
+\begin{frame}{Narrow the display, then reset it}
+    \centering
+    \corrscreen[height=.57\textheight]{graph-filters}
+    \par\smallskip\raggedright
+    Open \textbf{Filters}, select a value or type, and inspect the resulting graph. Use the timeline brush for a period. Reset the filters before comparing results.
+    \sourcefootnote{\corrlink{filters}{Graph filters, warninglist display, and event dates}}
+    \note{\textbf{Demonstrate reversible display changes (3 minutes).}
+        Select a single IOC or related event, then clear the filter chip. Show Use timeline, Show publishers, Most recent events shown, and Hide warninglist hits where relevant.
+        The timeline uses event dates. Open the original attributes for first and last seen.
+        A graph filter changes the current view. An exclusion, rule, or correlation flag changes matching policy.}
+\end{frame}
+
+\begin{frame}{Compare value occurrences with related events}
+    \centering
+    \corrscreen[trim={0 150bp 0 270bp},clip,height=.58\textheight]{value-occurrences}
+    \par\smallskip\raggedright
+    In \textbf{Value Intelligence \(\rightarrow\) Occurrences}, inspect which events and types hold the shared value. Several occurrences can belong to A, including its comment.
+    \sourcefootnote{\corrlink{occurrences}{Occurrence counts and the full capture}}
+    \note{\textbf{Explain why counts differ (3 minutes).}
+        The Occurrences tab answers where a stored value appears. The Correlation tab answers which eligible records are linked to this event.
+        Ask learners to find a same-event occurrence and a comment. Neither is evidence of another correlated event.
+        Counts also depend on visibility and the active filters. Check the user and view scope before comparing numbers.}
+\end{frame}
+
+\begin{frame}{Distinguish local evidence from cached source hits}
+    \begin{block}{Native correlation}
+        Open the other event and inspect the matched occurrence in the local instance.
+    \end{block}
+    \begin{block}{Feed or peer cache hit}
+        Check the source, cache age and the evidence you can access. A hit can exist before a record is fetched or imported.
+    \end{block}
+    \sourcefootnote{\corrlink{cached-sources}{Cached feed and peer hits} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/pivoting/}{Pivoting use case}}
+    \note{\textbf{Check provenance (2 minutes).}
+        Feed caching, fetching an event, and having a locally stored event are different operations.
+        Ask how you would cite a cached lead when you cannot inspect the source record. A cache hit does not confer access.
+        Use a saved graph or Event Report to write down the evidence and unknowns. Keep the distinction between computed and asserted links.}
+\end{frame}
+
+\begin{frame}{Know when links change}
+    \renewcommand{\arraystretch}{1.42}
+    \begin{tabular}{@{}L{4cm}L{9.15cm}@{}}
+        \textbf{Operation} & \textbf{What to expect} \\ \hline
+        Attribute save, edit or deletion & Table-backed engines maintain affected matches on the application write path. \\
+        Explicit recorrelation & Rebuild the requested scope. If queued, verify completion in Jobs. \\
+        OnDemand read & MISP computes eligible relationships when asked for them. \\
+        Empty event & Matches depend on eligible attributes added to it. \\
+    \end{tabular}
+    \sourcefootnote{\corrlink{lifecycle}{Creation, removal and recorrelation lifecycle}}
+    \note{\textbf{Connect behavior to timing (2 minutes).}
+        Normal writes have no fixed polling interval. Bulk import paths can defer or bypass work, and direct database edits bypass callbacks.
+        Ask when a queued job becomes evidence of a finished rebuild. Keep value-dictionary retention separate from the visibility of an attribute.
+        Use targeted supported maintenance and verify the result in MISP.}
+\end{frame}
+
+\begin{frame}{Read an address-in-range match using its stored values}
+    \centering
+    \corrscreen[trim={0 140bp 0 175bp},clip,height=.57\textheight]{cidr-source}
+    \par\smallskip\raggedright
+    A's \texttt{192.0.2.226} falls inside B's \texttt{192.0.2.224/28}. Open B's range attribute when the graph label shows A's address.
+    \sourcefootnote{\corrlink{advanced}{Advanced settings and the CIDR exercise}}
+    \note{\textbf{Explain direction of the match (3 minutes).}
+        Check MISP.enable\_advanced\_correlations and the engine's advanced support first. The recorded demonstration enabled it and rebuilt the exercise events before observing the match.
+        Ask whether two overlapping CIDRs would be the same kind of observation. The documented address-in-range path matches a supported address and containing range.
+        Check source and packet direction separately. Seeing an address inside a range does not imply common ownership.}
+\end{frame}
+
+\begin{frame}{Compare fuzzy similarity with an exact match}
+    \centering
+    \corrscreen[trim={0 20bp 0 135bp},clip,height=.54\textheight]{ssdeep-match}
+    \par\smallskip\raggedright
+    Two distinct \texttt{ssdeep} signatures from harmless text matched at similarity 99 with a threshold of 40 in this fixture.
+    \sourcefootnote{\corrlink{advanced}{Benign ssdeep fixture, extension and index prerequisites}}
+    \note{\textbf{Interpret the score (2 minutes).}
+        The score describes similarity under the checked implementation. Ask what comparing the files' exact hashes would answer instead.
+        Check the selected engine, PHP extension, candidate index and configured threshold. Storing a fuzzy signature does not turn on the matching algorithm.
+        Keep similarity, shared exact values, and analytic confidence separate when reporting.}
+\end{frame}
+
+\begin{frame}{Choose the smallest scope that answers the problem}
+    \renewcommand{\arraystretch}{1.28}
+    \begin{tabular}{@{}L{4.2cm}L{8.95cm}@{}}
+        \textbf{I need to change} & \textbf{Use} \\ \hline
+        What I see in the graph & Filter, search, or period selection. \\
+        One attribute's participation & Attribute correlation flag. \\
+        All attributes in one event & Event correlation flag. \\
+        This value across the instance & Correlation exclusion. \\
+        Links within a set of events & Correlation rule. \\
+        Matching work on high-volume values & Over-correlation limit and review of blocked values. \\
+    \end{tabular}
+    \sourcefootnote{\corrlink{controls}{Scope and effect of each control}}
+    \note{\textbf{Choose the scope (2 minutes).}
+        Ask which control applies when a single source occurrence is unhelpful, but the same selector is useful elsewhere.
+        IDS, warninglists, tags and correlation policy answer different questions. For example, hiding warninglist hits changes the display.
+        Choose a filter before changing stored results when the underlying matches are still useful.}
+\end{frame}
+
+\begin{frame}{Disable one occurrence and check what still matches}
+    \centering
+    \corrscreen[height=.58\textheight]{lab-attribute-suppressed}
+    \par\smallskip\raggedright
+    In A's \textbf{Attributes}, disable the standalone domain's correlation. The composite stays enabled and still links to B and C. Restore the original flag after checking.
+    \sourcefootnote{\corrlink{practice}{Three-event exercise and full result}}
+    \note{\textbf{Verify one reversible change (3 minutes).}
+        With permission, use the standalone domain's chain button and confirm the change. Reload the Attributes tab and inspect the Related column.
+        The comment has a static indicator. IDS remains off on all rows, and the composite still leads to both other events through its name and to B through its address.
+        Ask why the event graph can still show B and C. Re-enable the standalone domain and verify its links return.}
+\end{frame}
+
+\begin{frame}{Use the event control when the whole case is in scope}
+    \begin{columns}[c,onlytextwidth]
+        \begin{column}{.46\textwidth}
+            \small
+            \begin{enumerate}
+                \item Open \textbf{Show all actions}.
+                \item Choose the event's correlation action and check its scope.
+                \item On re-enable, verify the eligible matches return.
+            \end{enumerate}
+        \end{column}
+        \begin{column}{.52\textwidth}
+            \centering
+            \corrscreen[height=.65\textheight]{event-toggle}
+        \end{column}
+    \end{columns}
+    \sourcefootnote{\corrlink{flags}{Attribute and event flags and permissions}}
+    \note{\textbf{Compare attribute and event scope (2 minutes).}
+        Use the captured confirmation for this demonstration. Re-enabling correlation rebuilds eligible matches under the remaining rules and exclusions.
+        A connection in another event can still exist through its own eligible data. Event-level disabling does not delete source records.
+        Explain the permission check and why an instance-wide setting would have much broader impact.}
+\end{frame}
+
+\begin{frame}{Exclude a noisy value and verify the cleanup}
+    \centering
+    \corrscreen[trim={0 15bp 0 70bp},clip,height=.52\textheight]{exclusions}
+    \par\smallskip\raggedright
+    In \textbf{Correlation exclusions}, review the exact value or pattern. Use \textbf{Clean up correlations} for existing stored links. After removing a policy, rebuild and verify the affected scope.
+    \sourcefootnote{\corrlink{exclusions}{Exact exclusions, wildcard forms and cleanup}}
+    \note{\textbf{Review an instance-wide change (3 minutes).}
+        Use an exact value when the problem is specific. A pattern can match by prefix, suffix or contained text, and it folds case. It does not take arbitrary regex syntax.
+        Exclusion affects matching policy. The cleanup removes recorded derived links while source attributes remain present.
+        Ask how to check both suppression and restoration. Only demonstrate administrative changes with prepared fixtures or screenshots.}
+\end{frame}
+
+\begin{frame}{A correlation rule suppresses edges within its event set}
+    \centering
+    \begin{tikzpicture}[node distance=24mm]
+        \node[event box] (a) {\textbf{A}\\Selected};
+        \node[event box,right=of a] (b) {\textbf{B}\\Selected};
+        \node[event box,left=of a] (c) {\textbf{C}\\Outside set};
+        \draw[event link] (c) -- node[above,font=\scriptsize]{Still eligible} (a);
+        \draw[event link,dashed,gray] (a) -- node[above,font=\scriptsize]{Suppressed} (b);
+    \end{tikzpicture}
+    \par\medskip
+    \corrscreen[width=.90\linewidth,height=.29\textheight]{rule-impact}
+    \par\smallskip\raggedright
+    Use \textbf{Correlation rules} to review the set before executing the rule on stored links.
+    \sourcefootnote{\corrlink{rules}{Rule selectors, existing links and restoration}}
+    \note{\textbf{Predict the edge that remains (3 minutes).}
+        A and B match the rule's set. Both ends are selected, so their relationship is suppressed. A and C still match when otherwise eligible.
+        The confirmation counts the selected events, not edges. Selectors can refer to an event ID, event info, creator organization or local owner.
+        OnDemand applies rules on reads. For stored rows, review the impact and plan a targeted rebuild after removing a rule if links need restoration.}
+\end{frame}
+
+\begin{frame}{Treat the top-correlation ranking as a review queue}
+    \centering
+    \corrscreen[trim={0 115bp 0 70bp},clip,height=.57\textheight]{top-correlations}
+    \par\smallskip\raggedright
+    In \textbf{Top correlations}, check cache age. Use \textbf{Regenerate cache} if you need a fresh ranking and investigate why a value ranks highly.
+    \sourcefootnote{\corrlink{volume}{Top correlations and cached ranking}}
+    \note{\textbf{Interpret rank carefully (2 minutes).}
+        A common resolver, shared hosting, copied report, or collection error may generate many entries. Ask which source check helps distinguish them.
+        A ranking counts correlation entries for this instance. It does not measure internet-wide frequency or analyst confidence.
+        The cache refresh updates the ranking view. Use the actual event record when judging specific relationships.}
+\end{frame}
+
+\begin{frame}{Check whether a limit blocked a value}
+    \centering
+    \corrscreen[trim={0 30bp 0 67bp},clip,height=.54\textheight]{over-correlating}
+    \par\smallskip\raggedright
+    In \textbf{Over-correlating values}, check the count and whether a threshold or exclusion explains the state. Review the value before changing policy.
+    \sourcefootnote{\corrlink{volume}{Blocked values, occurrence refresh and limits}}
+    \note{\textbf{Distinguish three limits (3 minutes).}
+        The recorded fixture used five events to exceed a temporary limit of three. The checked default generation limit is 20. The example is a demonstration of blocking, not deployment sizing advice.
+        MISP.correlation\_limit governs generation. MISP.max\_correlations\_per\_event is a retrieval cap in relevant paths. The graph's display limit is a separate choice.
+        Regenerate occurrence counts to refresh counts. A changed limit or refreshed count does not rebuild missing relationships.}
+\end{frame}
+
+\begin{frame}{Know which correlation engine is active}
+    \renewcommand{\arraystretch}{1.4}
+    \begin{tabular}{@{}L{3.1cm}L{10.05cm}@{}}
+        \textbf{Engine} & \textbf{Operational model} \\ \hline
+        Default & Stores derived matches and applies access checks when returning them. Use this model for a multi-organization sharing instance. \\
+        NoAcl & Stores a leaner representation with reduced correlation-level access checks. Intended for appropriate endpoint deployments. \\
+        OnDemand & Calculates eligible matches on reads. Supported on MySQL or MariaDB in this branch. \\
+    \end{tabular}
+    \sourcefootnote{\corrlink{operations}{Engine models and maintenance differences}}
+    \note{\textbf{Ask which engine matters (2 minutes).}
+        For a multi-organization hub, choose an engine that preserves the required access checks. Verify with a user representative of the intended audience.
+        An engine change can expose a dormant table whose rows need rebuilding. Understand behavior and plan verification before switching.
+        Ask which engine differs from the stored-write examples used earlier.}
+\end{frame}
+
+\begin{frame}{Inspect health and rebuild only the affected scope}
+    \centering
+    \corrscreen[trim={0 295bp 0 85bp},clip,height=.58\textheight]{engine-health}
+    \par\smallskip\raggedright
+    Open \textbf{Administration \(\rightarrow\) Server Settings \& Maintenance \(\rightarrow\) Correlations}. Check the active engine and metrics. For a single affected event, use \textbf{Recorrelate Event}.
+    \sourcefootnote{\corrlink{operations}{Health page, targeted rebuild and worker checks}}
+    \note{\textbf{Find the health controls (2 minutes).}
+        Point to the active engine and the state of dormant tables. Avoid switching, truncating or running an instance-wide rebuild for this classroom demonstration.
+        Explain why truncated derived rows need a rebuild plan. For queued work, verify job progress, worker status and completion before interpreting results.
+        Re-open the expected relationship under the intended user's permissions.}
+\end{frame}
+
+\begin{frame}{Diagnose a missing match in a repeatable order}
+    \begin{enumerate}
+        \item Check the original values, types, components and distinct parent events.
+        \item Check occurrence and event flags, exclusions, rules, volume blocking and permissions.
+        \item Check the active engine, prerequisites for advanced matching, and completed rebuild jobs.
+        \item Reset display filters. Compare the graph with the event's relationships using the intended user.
+    \end{enumerate}
+    \sourcefootnote{\corrlink{operations}{Troubleshooting checklist and event correlations API}}
+    \note{\textbf{Run the checklist (3 minutes).}
+        Ask learners to narrow a missing match before reaching for an administrative setting.
+        The eventCorrelations endpoint can cross-check results keyed by source attribute ID. Opt-in context parameters may change the response envelope. Use an account with the intended access.
+        Confirm the end result against the attributes and distinguish evidence of missing rows from evidence of why those rows are missing.}
+\end{frame}
+
+\begin{frame}{Practice an investigation and explain the result}
+    \begin{enumerate}
+        \item In A, expand B. Name which source attribute links to B's IP and which value links to C.
+        \item Open the shared value's occurrences. Explain the presence of the comment.
+        \item Predict what remains if only A's standalone domain is disabled. Compare with the screenshot or run the change and restore it in the lab.
+        \item Write one supported conclusion and name the next evidence check.
+    \end{enumerate}
+    \sourcefootnote{\corrlink{practice}{Exercise inputs, screenshot and worked judgment}}
+    \note{\textbf{Pair exercise (4 minutes).}
+        Give pairs two minutes and use two minutes for answers. A's domain|ip supplies the matching address and its domain component still links A to C.
+        The comment stores the shared text but has a non-correlating type. Disabling the standalone domain removes only its matches.
+        Accept a conclusion limited to the shared values, with next checks on original sources, observation windows, or another independent observation.}
+\end{frame}
+
+\begin{frame}{Record the match, its limits, and what you checked}
+    \begin{itemize}
+        \item Which stored values and source records support the relationship?
+        \item Which dates, access settings, or filters shaped the view?
+        \item Is the evidence specific and independently collected enough for the next action?
+        \item Which scope will you verify if a matching control changes?
+    \end{itemize}
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/correlation/}{Correlation chapter} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/training-materials/}{MISP Book Training Materials}}
+    \note{\textbf{Debrief (2 minutes).}
+        Ask pairs to name one common overstatement and a source check they would use to correct it.
+        Point to Pivoting for follow-up and to the false-positive use case for detection or warninglist decisions.
+        Verify a policy change with a positive control for an unrelated match as well as a suppressed example.}
+\end{frame}
+
+\end{document}

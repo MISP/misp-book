@@ -1,0 +1,488 @@
+% Based on MISP Training's Beamer template. Examples and captures come from the MISP Book.
+\documentclass{misp-book-slides}
+\usetheme[numbering=progressbar]{misp}
+\usetikzlibrary{arrows.meta,positioning}
+
+\setbeamerfont{footnote}{size=\scriptsize}
+\setbeamertemplate{footnote}{\noindent\raggedright\insertfootnotetext\par}
+\newcommand{\sourcefootnote}[1]{\footnotetext[0]{#1}}
+\newcommand{\geoscreenshot}[2][]{%
+    \includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio,#1]{../../geolocation/figures/#2.png}%
+}
+\tikzset{
+    geo box/.style={draw=mispTeal,fill=mispBlue!8,rounded corners=3pt,
+        align=center,inner sep=6pt,font=\small},
+    geo arrow/.style={-{Stealth[length=2mm]},draw=mispTeal,thick}
+}
+
+\ifdefined\MISPTrainerNotes
+    \usepackage{pgfpages}
+    \setbeameroption{show notes on second screen=right}
+\fi
+
+\title{Representing Geolocation and Movement}
+\subtitle{MISP 3.0 series -- From a recorded track to a verified export}
+\author{MISP Book Training Companion}
+\institute{MISP Project \\ \url{https://www.misp-project.org/}}
+\date{}
+
+\begin{document}
+
+\begin{frame}[t,plain]
+    \titlepage
+    \sourcefootnote{\hypersetup{urlcolor=mispCyan}\href{https://www.circl.lu/doc/misp/geolocation/}{Representing Geolocation and Movement in the MISP Book}}
+    \note{\textbf{Opening (1 minute).}
+        Allow 50--55 minutes for learners familiar with events and objects. Teach from the screenshots or use the chapter's public Morning Walk fixture on a training instance.
+        The screenshots show MISP 3.0.0 on the development branch. Keep a live exercise organization-only and unpublished, with For IDS off.}
+\end{frame}
+
+\begin{frame}{Decide what the source can establish}
+    \begin{block}{An observed position}
+        Pair the coordinates and the observation time with the source that measured them.
+    \end{block}
+    \begin{block}{A track or area}
+        Retain the original geometry, including the track's order or the area's boundary.
+    \end{block}
+    \begin{block}{A reported place or estimate}
+        Record where the estimate came from, what it refers to, and its uncertainty.
+    \end{block}
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/geolocation/\#geo-objects}{Choose the geographic object}}
+    \note{\textbf{Source semantics (2 minutes).}
+        Ask what can be learned from a GPS fix, a polygon, and an IP-to-city lookup. Each supports a different kind of statement.
+        Explain that the public walk is a representation exercise. An estimate attached to an IP is about that lookup, not someone's observed whereabouts.}
+\end{frame}
+
+\begin{frame}{Choose a template that fits the evidence}
+    \renewcommand{\arraystretch}{1.35}
+    \begin{tabular}{@{}p{3.1cm}p{10cm}@{}}
+        \textbf{Template} & \textbf{Evidence it represents} \\ \hline
+        \texttt{geolocation} & One point observation or a reported place. \\
+        \texttt{gpx} & GPS waypoints, routes, or tracks, with the original file. \\
+        \texttt{geojson} & Points, lines, areas, or geometry collections. \\
+        \texttt{nmea} & A receiver sentence log with linked position fixes. \\
+        \texttt{kml} & A KML or KMZ source, including its geometry and assets. \\
+        \texttt{uav} & An unmanned aircraft observation with an optional GPX flight path. \\
+    \end{tabular}
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/geolocation/\#geo-objects}{Geographic object templates} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/misp-objects/\#objects-maintenance}{Object template maintenance}}
+    \note{\textbf{Template choice (2 minutes).}
+        A country-only geolocation can represent a reported place. A map marker requires a coordinate pair.
+        For the Morning Walk fixture, choose GPX and retain linked geolocations for individual points.
+        Verify that the appropriate templates are available in MISP and in the importer. The NMEA and KML handlers bundle their own template copies.}
+\end{frame}
+
+\begin{frame}{Check the coordinate order and reference system}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{.48\textwidth}
+            \begin{block}{MISP geolocation object}
+                \texttt{latitude} = 37.981504\\
+                \texttt{longitude} = 23.760233\\
+                \texttt{epsg} = 4326\\
+                \texttt{spacial-reference} = WGS84 EPSG:4326
+            \end{block}
+        \end{column}
+        \begin{column}{.48\textwidth}
+            \begin{block}{GeoJSON coordinate order}
+                \texttt{[23.760233, 37.981504]}\\
+                Longitude comes first. Altitude is optional and follows both coordinates.
+            \end{block}
+        \end{column}
+    \end{columns}
+    \medskip
+    GPX names its \texttt{lat} and \texttt{lon} fields. Transform projected coordinates before using WGS84 exporters.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/geolocation/\#geo-coordinates}{Coordinates and reference systems} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/geolocation/\#geo-geojson}{GeoJSON example}}
+    \note{\textbf{Coordinate order (2 minutes).}
+        Have learners read the GeoJSON pair back as latitude and longitude and check the signs.
+        The template relation is spelled spacial-reference. Changing the EPSG tag alone leaves the coordinates unchanged.
+        Check the source's vertical reference before treating an elevation as WGS84 ellipsoid altitude.}
+\end{frame}
+
+\begin{frame}{Keep observation time and uncertainty with the point}
+    \begin{itemize}
+        \item GPX imports a point's timestamp into the \texttt{first-seen} and \texttt{last-seen} relations.
+        \item The generic \textbf{Seen} column and the record's creation time are separate fields.
+        \item Keep source and accuracy with the observation. The \texttt{accuracy-radius} relation is in kilometers.
+        \item Use a reference when the source ties a reported place to another object or attribute.
+    \end{itemize}
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/geolocation/\#geo-coordinates}{Times, provenance, and accuracy}}
+    \note{\textbf{Time and accuracy (2 minutes).}
+        One measured instant can supply both relations. The generic Seen column may still be empty after import.
+        Explain that decimal precision and GPS dilution of precision do not establish an accuracy radius.
+        An object reference can express what a place estimate describes. Coordinate equality alone does not establish a common entity. MISP correlation does not measure distance.}
+\end{frame}
+
+\begin{frame}{Four importers cover five geographic file formats}
+    \renewcommand{\arraystretch}{1.35}
+    \begin{tabular}{@{}p{2.65cm}p{3.35cm}p{7.1cm}@{}}
+        \textbf{Input} & \textbf{Handler} & \textbf{Linked observations} \\ \hline
+        GPX 1.0 or 1.1 & \texttt{gpx\_import} & Waypoints, route points, and track points. \\
+        GeoJSON & \texttt{geojson\_import} & Point and MultiPoint positions. \\
+        NMEA 0183 & \texttt{nmea\_import} & Valid GGA, RMC, and GLL fixes. \\
+        KML or KMZ & \texttt{kml\_import} & Points and nonempty \texttt{gx:Track} samples. \\
+    \end{tabular}
+    \par\medskip
+    All four retain the source file in a dataset object. GeoJSON lines and polygons stay in the dataset as geometry.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/geolocation/\#geo-file-modules}{Geographic file formats and module contracts}}
+    \note{\textbf{Supported imports (2 minutes).}
+        Explain that KML XML and KMZ archives share the same handler. KMZ assets remain with the preserved archive.
+        GeoJSON accepts a geometry, Feature, or FeatureCollection. The chapter covers how each handler interprets times and elevation.
+        Keep the templates available in MISP. Check the service's running catalogue for the actual handlers on the deployment.}
+\end{frame}
+
+\begin{frame}{Connect MISP to the Import module service}
+    {\small\textbf{Administration \(\rightarrow\) Server Settings \& Maintenance \(\rightarrow\) Integrations \(\rightarrow\) Import modules}\par}
+    \medskip\centering
+    \geoscreenshot[trim={0 0 407bp 0},clip,height=.49\textheight]{misp3-geo-import-service}
+    \par\medskip\raggedright
+    Enable the service and set its base URL and port. Check \texttt{GET /modules} for the required handlers.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/geolocation/\#geo-import-setup}{Geographic import setup and original capture} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/modules/\#modules-service-checks}{Module service checks}}
+    \note{\textbf{Connect the service (2 minutes).}
+        The installation guide covers starting misp-modules and installing handler dependencies. Run discovery from a host that can reach the service, and verify reachability from the MISP server.
+        The example runs the services in separate containers. The URL uses a reachable service name because localhost means the MISP container itself.
+        Point to the family settings Plugin.Import\_services\_enable, Plugin.Import\_services\_url, and Plugin.Import\_services\_port.}
+\end{frame}
+
+\begin{frame}{Enable each geographic importer}
+    \centering
+    \geoscreenshot[height=.65\textheight]{misp3-geo-import-handlers}
+    \par\medskip\raggedright
+    Switch on the needed handlers under \textbf{Import modules}. Open a training event and check that they appear in \textbf{Import from\ldots}.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/geolocation/\#geo-import-setup}{Importer switches and original capture} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/modules/\#modules-configuration}{Module family settings}}
+    \note{\textbf{Enable individual handlers (1 minute).}
+        The capture shows the four imports enabled for the training organization. Review organization restrictions for the session's account.
+        Enable export handlers separately under Export modules when needed. If a desired import is absent, check service discovery, the individual switch, and organization access.}
+\end{frame}
+
+\begin{frame}{Preview the module's result before saving it in MISP}
+    \centering
+    \begin{tikzpicture}[node distance=5mm]
+        \node[geo box,text width=2.7cm,minimum height=1.55cm] (input) {\textbf{Event action}\\ Choose file or text};
+        \node[geo box,text width=2.7cm,minimum height=1.55cm,right=of input] (module) {\textbf{Module service}\\ Parse with chosen handler};
+        \node[geo box,text width=2.7cm,minimum height=1.55cm,right=of module] (review) {\textbf{Import results}\\ Inspect the preview};
+        \node[geo box,text width=2.7cm,minimum height=1.55cm,right=of review] (save) {\textbf{Import}\\ Save results};
+        \draw[geo arrow] (input) -- (module);
+        \draw[geo arrow] (module) -- (review);
+        \draw[geo arrow] (review) -- (save);
+    \end{tikzpicture}
+    \par\bigskip\raggedright
+    MISP sends the input to the module service. The handler returns a dataset attachment and any linked observations for review in MISP.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/geolocation/\#geo-import-setup}{Geographic import setup} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/modules/\#modules-use}{Module entry points in MISP}}
+    \note{\textbf{Import flow (2 minutes).}
+        The service's GET /modules endpoint advertises handlers and inputs. The MISP server passes the chosen handler and base64-encoded data to POST /query.
+        Each geographic file importer runs locally on the module service. A direct module request returns a result without writing to the MISP event.
+        In the UI, review proposed objects, references, distribution, and For IDS before the final Import. Check the preview for warnings or errors.}
+\end{frame}
+
+\begin{frame}{One GPX file yields a dataset and 606 observations}
+    \centering
+    \begin{tikzpicture}
+        \node[geo box,text width=3.50cm,minimum height=1.6cm] (file) {\textbf{Morning Walk}\\ \texttt{Morning\_Walk.gpx}};
+        \node[geo box,text width=3.45cm,minimum height=1.6cm,right=7mm of file] (data) {\textbf{One \texttt{gpx} dataset}\\ Original attachment and metadata};
+        \node[geo box,text width=3.7cm,minimum height=1.6cm,right=1.55cm of data] (points) {\textbf{606 \texttt{geolocation} objects}\\ Individual track points};
+        \draw[geo arrow] (file) -- (data);
+        \draw[geo arrow] (data) -- node[above,font=\scriptsize\ttfamily] {contains} (points);
+    \end{tikzpicture}
+    \par\bigskip\raggedright
+    The public fixture has one track with one segment. Keep the GPX for its order, segment structure, and sensor extensions.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/geolocation/\#geo-gpx-import}{Download the public fixture and view its statistics}}
+    \note{\textbf{Input and derived data (2 minutes).}
+        Start with the file and ask what remains useful after the track has been broken into points.
+        The source timestamp range is 05:52:57 to 06:52:26 UTC. The source also has per-point sensor extensions that the simple point objects do not represent.
+        Draw attention to the direction of contains. The references express membership, while the attachment preserves ordering.}
+\end{frame}
+
+\begin{frame}{Upload the GPX in the training event}
+    \centering
+    \geoscreenshot[trim={0 200bp 0 323bp},clip]{misp3-gpx-upload}
+    \par\medskip\raggedright
+    Open \textbf{Import from\ldots} and choose \textbf{Gpx Import}. Select \textbf{Upload a file instead of pasting},
+    pick \texttt{Morning\_Walk.gpx}, and choose \textbf{Run Gpx Import}.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/geolocation/\#enable-the-handlers-and-review-the-results}{GPX upload and original capture} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/modules/\#modules-configuration}{Configure import and export modules}}
+    \note{\textbf{Run the import (2 minutes).}
+        Confirm that \texttt{gpx\_import} appears in the event dialog. It processes the file locally and needs no provider account.
+        Use an organization-only event. The run opens a preview, with a separate final save.}
+\end{frame}
+
+\begin{frame}{Review the preview before saving}
+    \centering
+    \geoscreenshot[trim={0 520bp 0 0},clip]{misp3-gpx-review}
+    \par\medskip\raggedright
+    Expect \textbf{607 objects} and \textbf{4,263 object attributes}.
+    Expand a point, check the dataset at the end of the preview, and review distribution and IDS. Then choose \textbf{Import}.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/geolocation/\#enable-the-handlers-and-review-the-results}{Import review and original capture}}
+    \note{\textbf{Review and save (2 minutes).}
+        Ask which record makes up the extra object beyond the 606 points.
+        Expand one location to inspect the paired coordinates, elevation, reference system and time.
+        Keep the intended locations with their dataset. Verify the audience and leave For IDS off in the exercise before committing the import.}
+\end{frame}
+
+\begin{frame}{Find the preserved attachment and track metadata}
+    \centering
+    \geoscreenshot[trim={0 656bp 160bp 370bp},clip,height=.62\textheight]{misp3-gpx-object}
+    \par\medskip\raggedright
+    In \textbf{Objects}, expand the \texttt{gpx} dataset to find the original file, metadata, and \textbf{606} links to point observations.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/geolocation/\#geo-gpx-inspect}{Saved dataset and original capture}}
+    \note{\textbf{Inspect the dataset (2 minutes).}
+        Point to the downloadable attachment and SHA-256. Explain why keeping the raw file preserves both the track structure and format-specific sensor extensions.
+        Locate the count, time extent, and references on the full object page.
+        Attribute categories on the filename and hashes are template defaults. Base any interpretation on the source evidence.}
+\end{frame}
+
+\begin{frame}{Inspect one location and trace it to the dataset}
+    \centering
+    \geoscreenshot[trim={0 180bp 205bp 380bp},clip,height=.62\textheight]{misp3-location-object}
+    \par\medskip\raggedright
+    The first point records \texttt{37.9815040, 23.7602330} and \texttt{2026-11-13T05:52:57Z} in both time relations.
+    Follow its incoming reference back to the GPX.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/geolocation/\#geo-gpx-inspect}{Derived observation and original capture}}
+    \note{\textbf{Inspect the point (2 minutes).}
+        Locate the latitude, longitude, reference-system field and date-time relations. The source reports an elevation of 135.8.
+        The comment identifies track 1, segment 1, point 1. Ask which fields came from the point and which source context is still in the attachment.}
+\end{frame}
+
+\begin{frame}{Enable map display in the Geolocation settings}
+    \textbf{Administration \(\rightarrow\) Server Settings \& Maintenance \(\rightarrow\) Integrations \(\rightarrow\) Geolocation}
+    \par\medskip\centering
+    \geoscreenshot[trim={0 0 407bp 98bp},clip,height=.48\textheight]{misp3-geo-map-settings}
+    \par\medskip\raggedright
+    Enable \texttt{Plugin.Geolocation\_enabled}. Set \texttt{Plugin.Geolocation\_url} to the approved tile service's base URL.
+    Check \textbf{Show on map} on a saved object.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/geolocation/\#geo-map}{Map settings, supported objects, and original capture}}
+    \note{\textbf{Enable the map (2 minutes).}
+        The map setting controls display separately from import. In this build the default tile base is https://geo.circl.lu and the client appends the hot tile path.
+        Check that the selected tile service is approved and reachable from the learner's browser. The browser requests tiles for the viewed area.
+        Try a saved geolocation with coordinates or a GPX object with an attachment. Use the existing maps for a screenshot-only lesson.}
+\end{frame}
+
+\begin{frame}{Open the object map for a point or the whole track}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{.48\textwidth}
+            \centering
+            \textbf{One geolocation}\\[3pt]
+            \geoscreenshot[height=.58\textheight]{misp3-location-map}
+        \end{column}
+        \begin{column}{.48\textwidth}
+            \centering
+            \textbf{GPX dataset}\\[3pt]
+            \geoscreenshot[height=.58\textheight]{misp3-gpx-map}
+        \end{column}
+    \end{columns}
+    \medskip
+    Choose \textbf{Show on map}. The dataset map reads the full attachment.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/geolocation/\#geo-map}{Map settings and captures} \enspace\textbullet\enspace
+        \href{https://www.openstreetmap.org/copyright}{\copyright\ OpenStreetMap contributors} \enspace\textbullet\enspace
+        \href{https://www.hotosm.org/}{HOT style} \enspace\textbullet\enspace
+        \href{https://www.openstreetmap.fr/}{OSM France tiles}}
+    \note{\textbf{Map views (2 minutes).}
+        Open Show on map from the object's action menu. Ask why a marker and a track from the same source answer different questions.
+        The General tab summary is bounded in the pinned build. Use the dataset's own map and counts to check the complete track.
+        Map display depends on enabled geolocation settings and a configured tile service. A missing basemap is a separate issue from the attachment geometry.}
+\end{frame}
+
+\begin{frame}{GeoJSON keeps the line geometry in the dataset}
+    \begin{columns}[c,onlytextwidth]
+        \begin{column}{.49\textwidth}
+            \begin{itemize}
+                \item The teaching derivative has a \textbf{Point} and a \textbf{LineString} of all 606 positions.
+                \item The preview returns one \texttt{geojson} dataset and one linked \texttt{geolocation}.
+                \item The line stays in the attachment. The Point's properties remain source context.
+            \end{itemize}
+        \end{column}
+        \begin{column}{.47\textwidth}
+            \centering
+            \geoscreenshot[trim={0 678bp 150bp 0},clip]{misp3-geojson-review}
+            \par\smallskip
+            \geoscreenshot[trim={0 115bp 150bp 598bp},clip]{misp3-geojson-review}
+        \end{column}
+    \end{columns}
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/geolocation/\#geo-geojson}{GeoJSON comparison, example file, and original capture}}
+    \note{\textbf{Compare GeoJSON (2 minutes).}
+        Point to the two object headers in the preview. Ask what would happen with a polygon or a MultiPoint.
+        Point and MultiPoint geometries can yield observations. Line and polygon vertices remain source geometry.
+        The \texttt{observed\_at} property stays text until deliberately mapped to a datetime relation. This derivative omits most GPX timestamps, as well as sensor extensions and segment semantics.}
+\end{frame}
+
+\begin{frame}{Preserve receiver logs and KML or KMZ packages}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{.48\textwidth}
+            \begin{block}{NMEA receiver log}
+                \texttt{nmea\_import} requires checksummed sentences and links valid positions.
+                Undated fixes keep time-of-day as context. The source log retains the original sentences.
+            \end{block}
+        \end{column}
+        \begin{column}{.48\textwidth}
+            \begin{block}{KML or KMZ}
+                \texttt{kml\_import} accepts both formats. It links Point and track observations.
+                Keep the KMZ archive to retain its styles and assets.
+            \end{block}
+        \end{column}
+    \end{columns}
+    \medskip
+    In the pinned MISP UI, map the derived points or open an exported dataset in a geographic tool.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/geolocation/\#geo-nmea-kml}{NMEA, KML, and KMZ contracts and fixtures}}
+    \note{\textbf{Other geographic sources (2 minutes).}
+        The chapter links to small upstream examples for both importers. For NMEA, ask how you would handle a fix without a date. Do not assign the host clock's date.
+        KML lines and polygons stay in the dataset. Complete timezone-qualified times can become datetime relations, and height modes stay contextual.
+        The pinned UI does not offer a dataset map action for nmea or kml.}
+\end{frame}
+
+\begin{frame}{Match the exporter to the source you selected}
+    \renewcommand{\arraystretch}{1.4}
+    \begin{tabular}{@{}p{4.3cm}p{9cm}@{}}
+        \textbf{Module} & \textbf{Selection and result} \\ \hline
+        \texttt{gpx\_export} & GPX datasets or standalone points as GPX. \\
+        \texttt{geojson\_export} & GeoJSON datasets or standalone points as GeoJSON. \\
+        \texttt{nmea\_export} & NMEA datasets as a ZIP of separate original logs. \\
+        \texttt{kml\_export} & One stored KML or standalone points as KML. \\
+        \texttt{kmz\_export} & KML/KMZ datasets or standalone points as KMZ. \\
+    \end{tabular}
+    \par\medskip
+    Dataset exporters skip their linked points to avoid duplication. Send only the selected location objects to export their current coordinates.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/geolocation/\#geo-file-modules}{Geographic file module table} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/geolocation/\#geo-export}{Exporter behavior}}
+    \note{\textbf{Exporter selection (2 minutes).}
+        Ask which exporter fits the original receiver logs, the original walk, and the edited point objects.
+        A change of extension does not convert an unsupported input. For several KML datasets or a dataset plus extra points, use KMZ.
+        A single unchanged dataset can round-trip byte for byte with the corresponding exporter. Combining datasets may change formatting. These exports can include context-only data with IDS off.}
+\end{frame}
+
+\begin{frame}{Supply the attachment bytes for a dataset export}
+    \begin{enumerate}
+        \item Use the chapter's event search to select the intended dataset objects. Leave attachments out of the initial search.
+        \item Download only the selected datasets' attachments. Add their base64-encoded bytes to the matching attachment attributes.
+        \item Send those objects to the approved module service's \texttt{/query} endpoint with \texttt{gpx\_export}.
+        \item Inspect module errors or warnings and decode the file. Verify the result before relying on it.
+    \end{enumerate}
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/geolocation/\#a-verified-api-export-path}{Verified attachment-aware API example and UI limitation}}
+    \note{\textbf{Attachment-aware export (3 minutes).}
+        Explain why the chapter's API path fetches only selected attachments. For standalone locations no attachment bytes are needed.
+        In the pinned 3.0 snapshot the event's GPX module download returned an empty file because attachment bytes were missing. Check the behavior of another deployment before relying on the UI action.
+        The chapter includes the full working example, environment variables, and response validation. Demonstrate with the test fixture and a key scoped to readable data.}
+\end{frame}
+
+\begin{frame}{Verify the round trip or export only the points}
+    \begin{block}{Morning Walk source round trip}
+        The checked export returned 197,419 bytes, the original SHA-256, 606 track points, and zero duplicate waypoints.
+    \end{block}
+    \begin{block}{Point-only export}
+        Select the desired \texttt{geolocation} objects. The checked export of one point produced one GPX waypoint.
+    \end{block}
+    \medskip
+    Editing the point records leaves the dataset attachment unchanged. Re-import a revised file when the source track itself must change.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/geolocation/\#geo-export}{Export verification and attachment behavior}}
+    \note{\textbf{Verify export (2 minutes).}
+        For byte preservation, compare the exported checksum to the published fixture. Then check the geometry and counts in a geographic tool.
+        Ask what checksum and geometry changes you would expect if combining several sources or editing a track.
+        The book checked a single-point export separately without retrieving an unrelated event attachment. Teach validation of the intended payload rather than the presence of a download alone.}
+\end{frame}
+
+\begin{frame}{Record IP geolocation as an estimate}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{.48\textwidth}
+            \begin{block}{City-level lookup}
+                \texttt{geoip\_city} can return city, region, country, coordinates, and an accuracy radius from a local City database.
+            \end{block}
+        \end{column}
+        \begin{column}{.48\textwidth}
+            \begin{block}{Country-level lookup}
+                \texttt{geoip\_country} can return a country. A place-only result may have no map marker.
+            \end{block}
+        \end{column}
+    \end{columns}
+    \medskip
+    Record the source IP, provider or database, lookup time, and available uncertainty. Keep a measured track as its own evidence.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/geolocation/\#geo-enrichment}{IP geolocation modules and interpretation} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/geolocation/\#geo-other-modules}{Other geographic context}}
+    \note{\textbf{Enrichment (2 minutes).}
+        Explain that the module inventory includes local databases and provider-backed modules. Check the running catalogue and what an external service receives.
+        None of the lesson's screenshots came from a live provider query. A country value in another template or in text is still context.
+        If two sources differ, keep their provenance and explain the assessment in a Note.}
+\end{frame}
+
+\begin{frame}{Run MMDB lookup from an IP attribute}
+    \begin{enumerate}
+        \item In \textbf{Integrations \(\rightarrow\) Enrichment modules}, connect and enable the Enrichment service, then switch on \texttt{mmdb\_lookup}.
+        \item Set \texttt{custom\_API} to an approved MMDB server when using your own service. Otherwise the module uses CIRCL's public \texttt{ip.circl.lu}.
+        \item In an event's \textbf{Attributes}, open an IP attribute's row menu, choose \textbf{Enrich}, and select \texttt{mmdb\_lookup}. Review the proposed objects before saving.
+    \end{enumerate}
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/geolocation/\#geo-enrichment}{IP geolocation modules} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/modules/\#modules-misp-attribute}{Single-attribute enrichment}}
+    \note{\textbf{MMDB lookup setup (2 minutes).}
+        Use a permitted address and service for a live lookup. The module sends the IP to an HTTP MMDB server. Local database modules such as geoip\_city read a file instead.
+        Set \texttt{db\_source\_filter} to select a database. The \texttt{max\_country\_info\_qt} setting caps country objects.
+        The pinned handler accepts ip-src, ip-dst, and their port pairs. For pairs it uses the IP portion of the value.}
+\end{frame}
+
+\begin{frame}{Read the database source, country estimate, and ASN}
+    \textbf{Synthetic example for \texttt{192.0.2.80}}
+    \par\medskip
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{.48\textwidth}
+            \begin{block}{Geolocation}
+                Example country (ZZ) with \textbf{country-average} coordinates. The text field records the database source and build.
+            \end{block}
+        \end{column}
+        \begin{column}{.48\textwidth}
+            \begin{block}{ASN when available}
+                AS64496 and its network organization, with database source and build.
+            \end{block}
+        \end{column}
+    \end{columns}
+    \medskip
+    Both results can link back to the input IP. Record the lookup time and treat any map marker as a country estimate.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/geolocation/\#geo-enrichment}{Geographic context from IP enrichment} \enspace\textbullet\enspace
+        \href{https://github.com/MISP/misp-modules/blob/84327b2c85062c048e7818c2d42cd8e19402f71b/misp_modules/modules/expansion/mmdb_lookup.py}{Pinned MMDB lookup handler}}
+    \note{\textbf{MMDB lookup interpretation (2 minutes).}
+        Use an example IP attribute such as 192.0.2.80 to discuss the shape of the result. The lesson does not query a public provider.
+        Compare the country-average marker with the measured point from Morning Walk. The marker alone cannot establish the location of a person or device.
+        An ASN provides network context. If sources disagree, retain their provenance and record the assessment in a Note.}
+\end{frame}
+
+\begin{frame}{Review the full file before sharing movement data}
+    \begin{itemize}
+        \item Inspect the original geometry, observation times, and sensor fields in the attachment.
+        \item Confirm audience settings for the event, dataset, and derived observations.
+        \item To remove details from a shared track, prepare a revised dataset. The original still includes its source observations.
+        \item Use the approved map tile service. Tile requests reveal the viewed area to that service.
+    \end{itemize}
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/geolocation/\#geo-map}{Map settings and disclosure} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/sharing/}{Sharing and distribution}}
+    \note{\textbf{Sharing review (2 minutes).}
+        Ask learners what remains in the downloaded GPX after an individual point is removed or restricted in MISP.
+        Confirm that the training event stays private. In a real handoff, review the complete payload, including any file or metadata the recipient can access.
+        Point out that the module service and the basemap service have separate roles.}
+\end{frame}
+
+\begin{frame}{Choose and verify a representation for the walk}
+    \begin{enumerate}
+        \item Choose a representation for the whole walk and one for the first observation.
+        \item Predict the preview counts for the GPX and GeoJSON examples.
+        \item Open the point map and the dataset map. Describe what each displays.
+        \item Choose an export for the source track and another for one current point. State how you would check each.
+    \end{enumerate}
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/geolocation/\#geo-gpx-import}{Morning Walk exercise and fixtures} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/geolocation/\#geo-export}{Expected export results}}
+    \note{\textbf{Recap (3 minutes).}
+        Ask learners to explain the 607 GPX objects and the two GeoJSON objects before revealing the screenshots.
+        Expect one marker for the first point and the full track from the GPX dataset.
+        A byte-preserving track export should match the source checksum. A point-only GPX should have one waypoint. Run the recap as a discussion if no instance is available.}
+\end{frame}
+
+\begin{frame}{Keep the geolocation references handy}
+    \begin{itemize}
+        \item \href{https://www.circl.lu/doc/misp/geolocation/}{Representing Geolocation and Movement} for the worked imports and map screenshots.
+        \item \href{https://www.circl.lu/doc/misp/geolocation/\#geo-file-modules}{Geographic modules} for input formats, outputs, and handler contracts.
+        \item \href{https://www.circl.lu/doc/misp/geolocation/\#a-verified-api-export-path}{Verified API export path} for the full attachment-aware example.
+        \item \href{https://www.circl.lu/doc/misp/misp-objects/}{MISP Objects} for templates and references.
+    \end{itemize}
+    \note{\textbf{Close (1 minute).}
+        Ask which evidence the learner would retain if handed a new movement file.
+        Point to the chapter's public fixtures, source pins, and verification notes.}
+\end{frame}
+
+\end{document}

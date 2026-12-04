@@ -1,0 +1,182 @@
+% Adapted from the MISP Project's training cheat sheets. See README.md for attribution.
+\documentclass[12pt]{article}
+\usepackage{misp-cheatsheet}
+\hypersetup{pdftitle={MISP 3.0 Quick Reference},pdflang={en}}
+\renewcommand{\sheetfooter}{\booklink{training-materials/\#training-cheatsheets}{MISP Book Training Materials}
+    \quad\textbullet\quad Adapted from \sourcecredit}
+
+\begin{document}
+\sheethead{MISP 3.0 \enspace / \enspace Quick reference}{Work in MISP}
+
+\sheetcolumns{
+    \begin{sheetcard}{Navigate the instance}
+        \entry{Data points}{Open Events, Attributes, Objects, Event Reports, Collections, or Analyst Data. Use Value Intelligence to examine a distinct stored value.}
+        \entry{Data models}{Find tags, taxonomies, galaxies, templates, warninglists, and noticelists.}
+        \entry{Sync}{Use Servers \& Feeds for peers or feeds and Sharing Groups for explicit audiences.}
+        \entry{Administration, Logs, and API}{Open settings and jobs, inspect logs, or use Open API and REST Client. Entries depend on your role.}
+        \sidenote{\booklink{general-layout/}{General Layout} \enspace\textbullet\enspace \booklink{searching-filtering/}{Searching and Filtering Intelligence}}
+    \end{sheetcard}
+    \begin{sheetcard}{Find and review intelligence}
+        \entry{Search at the right level}{Events find containers, Attributes find occurrences, and Value Intelligence finds distinct stored values. Searching the Attributes tab of an event stays within that event.}
+        \entry{Check a lead}{In an event, open Correlation, expand a related event, and compare the underlying type, provenance, and observation times. Use Filters to focus the view.}
+        \sidenote{\booklink{correlation/}{Correlation} \enspace\textbullet\enspace \booklink{value-intelligence/}{Value Intelligence}}
+    \end{sheetcard}
+}{
+    \begin{sheetcard}{From draft to publication}
+        \entry{Create}{Data points \go{} Events \go{} Add event. Choose the audience and make an unpublished draft.}
+        \entry{Populate}{Use Add attribute, Add object, Attach, or Import. Put meaningful details in typed fields and link them in an Event Report.}
+        \entry{Review}{Check source, times, distribution, tags, and \textbf{For IDS} for each item. Use All actions to find additional operations.}
+        \entry{Release}{Choose Publish and review Send notification email. Verify publication, then confirm receipt or check the export separately.}
+        \sidenote{\booklink{using-the-system/}{Using the System} \enspace\textbullet\enspace \booklink{event-reports/}{Event Reports}}
+    \end{sheetcard}
+    \begin{sheetcard}{Keyboard shortcuts by context}
+        \entry{Supported list}{\key{/} focuses search. \key{F} opens or closes Filters.}
+        \entry{Settings and panels}{\key{Ctrl+K} or \key{Cmd+K} searches server settings. \key{B} toggles Bookmarks and \key{N} toggles News where available.}
+        \entry{Edit Content}{\key{Ctrl+M} inserts a MISP element reference, \key{Ctrl+Space} opens suggestions, and \key{Ctrl+S} saves the report.}
+        \sidenote{\booklink{keyboard-shortcuts/}{Keyboard Shortcuts and scope}}
+    \end{sheetcard}
+}
+
+\newpage
+\sheethead{MISP 3.0 \enspace / \enspace Quick reference}{Share and synchronize}
+
+\sheetcolumns{
+    \begin{sheetcard}{Distribution controls the audience}
+        \entry{0 \enspace Your organisation only}{Share within the owning organization.}
+        \entry{1 \enspace This community only}{Share within the instance's community.}
+        \entry{2 \enspace Connected communities}{Share with this community and eligible connected communities. An ordinary external exchange can reduce the received event to level 1.}
+        \entry{3 \enspace All communities}{Eligible peers may share onward at level 3.}
+        \entry{4 \enspace Sharing group}{Use explicit organization and server membership. Review any all-organizations setting.}
+        \entry{Inherit event}{Children can inherit or narrow the allowed audience. Check the effective distribution where the data will be read.}
+        \sidenote{\booklink{sharing/\#distribution-mechanisms}{Distribution at a synchronization boundary}}
+    \end{sheetcard}
+    \begin{sheetcard}{Audience and release checks}
+        \entry{Orgc / Org}{Creator and local owner respectively. Review both when investigating a received event.}
+        \entry{Publication and handling}{Publication affects exchange eligibility. TLP describes handling expectations. Distribution and sharing groups govern access.}
+        \sidenote{\booklink{sharing/\#sharing-groups}{Sharing groups} \enspace\textbullet\enspace \booklink{using-the-system/\#publication-outcome}{Verify publication}}
+    \end{sheetcard}
+}{
+    \begin{sheetcard}{Push and pull from A to B}
+        \syncdiagram{A}{B}{A sends}{B requests}
+        \entry{Push}{A sends eligible data to B. B issues the key used by A's dedicated Sync user account on B.}
+        \entry{Pull}{B requests eligible data from A. A issues the key used by B's dedicated Sync user account on A.}
+        \entry{Verify}{Sync \go{} Servers \& Feeds. Check the peer, direction, compatible data switches, distribution, publication, and filters. Confirm the job and compare UUIDs on both ends.}
+        \entry{Cache}{Cached feed or peer values can provide lookup context without importing the source events. Fetch or pull to bring in eligible records.}
+        \sidenote{\booklink{sharing/\#sync-first-pull}{First pull} \enspace\textbullet\enspace \booklink{managing-feeds/}{Managing Feeds}}
+    \end{sheetcard}
+    \begin{sheetcard}{Changes to shared intelligence}
+        \entry{Proposal}{Suggest an attribute change for review by the event's creator.}
+        \entry{Delegation and extensions}{Use Delegate Publishing for an agreed local handover. Use an extended event to add your organization's observations in a separate event with its own audience.}
+        \entry{Deletion}{A soft-deleted record can propagate as a deletion when synchronization permits it. Hard deletion removes the local record. Verify revocation on peers.}
+        \sidenote{\booklink{delegation/}{Delegation} \enspace\textbullet\enspace \booklink{extended-events/}{Extended Events}}
+    \end{sheetcard}
+}
+
+\newpage
+\sheethead{MISP 3.0 \enspace / \enspace Quick reference}{Record and connect evidence}
+
+\sheetcolumns{
+    \begin{sheetcard}{Choose the right record}
+        \centering
+        \begin{tikzpicture}[node distance=4mm and 3mm]
+            \node[sheetnode,text width=3.35cm] (dns) {\textbf{Object}\\Domain and observed IP};
+            \node[sheetnode,text width=3.35cm,left=of dns] (url) {\textbf{Attribute}\\Observed sign-in URL};
+            \node[sheetnode,text width=3.35cm,right=of dns] (report) {\textbf{Event Report}\\Source and findings};
+            \node[sheetnode,text width=5.1cm,above=of dns] (event) {\textbf{Event}\\Fictional sign-in investigation};
+            \draw[sheetedge] (event.south west) -- (url.north);
+            \draw[sheetedge] (event) -- (dns);
+            \draw[sheetedge] (event.south east) -- (report.north);
+        \end{tikzpicture}\par\medskip
+        \raggedright
+        \entry{Event}{Group observations from one investigation, incident or report. Give it a source, date, analysis state and intended audience.}
+        \entry{Attribute}{Record one typed observation, such as a URL from a proxy log or a lone SHA-256 digest. The type identifies the data and the category describes its context.}
+        \entry{Object}{Group fields that describe one observation. Use \texttt{domain-ip} when \texttt{login.example} resolved to \texttt{192.0.2.10}, or \texttt{file} to keep a filename, size and digest together.}
+        \entry{Event Report}{Explain how the evidence was collected and what it supports. Use Markdown references to cite the structured attributes and objects.}
+        \sidenote{\booklink{data-model/\#model-example}{Worked data model example} \enspace\textbullet\enspace \booklink{categories-and-types/}{Categories and Types}}
+    \end{sheetcard}
+}{
+    \begin{sheetcard}{Standardize repeated intake}
+        \entry{Event template}{Use a guided form when teams repeatedly report a suspicious email or another common case. The template can produce several objects, attributes and reports.}
+        \entry{Object template}{Use the matching template to describe one entity or observation, such as an email or file. Its relations name the fields, and its constraints describe what belongs in them.}
+        \sidenote{\booklink{event-templates/\#templates-scope}{Choose a template} \enspace\textbullet\enspace \booklink{misp-objects/}{MISP Objects}}
+    \end{sheetcard}
+    \begin{sheetcard}{Record links with the right meaning}
+        \entry{Object Reference}{Use a directed \texttt{has-attachment} link from an email object to its file object. Cite the source evidence for the link.}
+        \entry{Correlation}{Use an eligible value match to find other reported observations. Compare record types, sources and times before asserting a relationship.}
+        \sidenote{\booklink{data-model/\#model-links}{References and computed matches} \enspace\textbullet\enspace \booklink{correlation/}{Correlation}}
+    \end{sheetcard}
+    \begin{sheetcard}{Work with values and occurrences}
+        \entry{Occurrence versus shared value}{Use the attribute UUID for a specific observation. Use the SHA-256 address of the stored value to locate its shared context in Value Intelligence.}
+        \entry{Detection}{Use \textbf{For IDS} for a reviewed selector suitable for detection. Keep it off for source links or context-only values. Correlation is a separate control.}
+        \sidenote{\booklink{data-model/\#model-identity}{Identity and values} \enspace\textbullet\enspace \booklink{value-intelligence/}{Value Intelligence}}
+    \end{sheetcard}
+}
+
+\newpage
+\sheethead{MISP 3.0 \enspace / \enspace Quick reference}{Add context and collaborate}
+
+\sheetcolumns{
+    \begin{sheetcard}{Classify the evidence}
+        \entry{Tag and taxonomy}{Use a taxonomy tag for a shared vocabulary, for example \texttt{tlp:amber} to express handling. Use a free tag for a local workflow label. Attach it to the event or the individual attribute it describes.}
+        \entry{Galaxy and cluster}{Use a cluster for a known technique, actor or tool. For example, use the ATT\&CK Spearphishing Link cluster (T1566.002) when evidence shows a phishing link was delivered. A galaxy groups related clusters.}
+        \entry{Warninglist and noticelist}{Check a warninglist for values such as public resolvers that may cause false positives. Check a noticelist for policy or technical context about what you are recording.}
+        \sidenote{\booklink{data-model/\#model-context}{Context and scope} \enspace\textbullet\enspace \booklink{taxonomy/}{Taxonomies} \enspace\textbullet\enspace \booklink{galaxy/}{Galaxies}}
+    \end{sheetcard}
+    \begin{sheetcard}{Group existing work and share it deliberately}
+        \entry{Collection}{Group references for research across events, for example the observations reviewed in a campaign. Use an extended event to add your own separately owned observations to another event.}
+        \entry{Sharing group}{Define a specific audience with organization and server membership. Review parent distribution, report prose and the distribution of Analyst Data before sharing.}
+        \sidenote{\booklink{collections/}{Collections} \enspace\textbullet\enspace \booklink{extended-events/}{Extended Events} \enspace\textbullet\enspace \booklink{sharing/\#sharing-groups}{Sharing groups}}
+    \end{sheetcard}
+}{
+    \begin{sheetcard}{Choose the Analyst Data that fits your judgment}
+        \entry{Note}{Explain reasoning or uncertainty. For example, document why a shared IP needs more corroboration.}
+        \entry{Opinion}{Record scored agreement and a reason. For example, express partial agreement with a prior assessment.}
+        \entry{Relationship}{Make a directed, labeled assertion between supported targets, for example two events you assess as related. Record your reasoning and distinguish the assertion from a computed match.}
+        \entry{Target}{Choose the attribute occurrence when discussing that source record. Choose the shared value when your analysis concerns the value across occurrences.}
+        \sidenote{\booklink{data-model/\#model-feedback}{Evidence, reasoning and feedback} \enspace\textbullet\enspace \booklink{analyst-data/}{Analyst Data}}
+    \end{sheetcard}
+    \begin{sheetcard}{Send feedback where it belongs}
+        \entry{Sighting}{Record a repeat observation, false positive or expiration on the attribute with the available source and time.}
+        \entry{Proposal}{Suggest an attribute addition, correction or deletion for the event's creator to review.}
+        \sidenote{\booklink{sightings/}{Sightings} \enspace\textbullet\enspace \booklink{using-the-system/\#proposal-review-sequence}{Proposal review}}
+    \end{sheetcard}
+}
+
+\newpage
+\sheethead{MISP 3.0 \enspace / \enspace Quick reference}{Use the API and maintain the instance}
+
+\sheetcolumns{
+    \begin{sheetcard}{Run a bounded read-only search}
+        \entry{Prepare}{Open API \go{} REST Client or use an HTTPS client. Send the raw key in \texttt{Authorization}. Set \texttt{Accept} and \texttt{Content-Type} to \texttt{application/json} for a JSON POST.}
+        \begin{tcolorbox}[colback=white,colframe=mispRule,boxrule=.35pt,arc=.7mm,
+            left=2mm,right=2mm,top=.8mm,bottom=.8mm,before skip=1mm,after skip=1.7mm]
+            \ttfamily\small
+            POST /attributes/restSearch\par
+            \{"returnFormat":"json", "type":"domain",\par
+            \hspace*{1em}"value":"example.org", "limit":25, "page":1\}
+        \end{tcolorbox}
+        \entry{Read the result}{Attribute JSON normally returns \texttt{response.Attribute}. Use \texttt{/events/restSearch} for event results. Page until done and retain UUIDs.}
+        \sidenote{\booklink{automation/\#api-search}{Automation and MISP API}}
+    \end{sheetcard}
+    \begin{sheetcard}{Select filters for the job}
+        \entry{Scope}{Use \texttt{value}, \texttt{type}, \texttt{uuid}, or \texttt{tags}. Check the endpoint's wildcard and tag syntax before combining filters.}
+        \entry{Time}{\texttt{timestamp} is modification time. \texttt{publish\_timestamp} is event publication time. \texttt{from}/\texttt{to} select event dates.}
+        \entry{Detection exports}{Select the intended audience, published data, eligible IDS attributes, and warninglist handling. Verify the destination's interpretation.}
+        \sidenote{\booklink{automation/\#api-search-filters}{Search filters and response shapes}}
+    \end{sheetcard}
+}{
+    \begin{sheetcard}{Operate from the right control}
+        \entry{Accounts and keys}{Administration \go{} Users \& Orgs. Check the user's role and organization before resetting a password. For integrations, use a dedicated account and scoped, expiring keys.}
+        \entry{Settings and health}{Administration \go{} Server Settings \& Maintenance. Search by setting name. Check database, Redis, services, and background jobs.}
+        \entry{Jobs and logs}{Check the job result before retrying. On Supervisor deployments, use \texttt{Worker status}. For runtime errors, check \path{app/tmp/logs/error.log} and the web or container logs.}
+        \sidenote{\booklink{administration/\#admin-troubleshooting}{Troubleshooting by symptom} \enspace\textbullet\enspace \booklink{user-management/}{User Management}}
+    \end{sheetcard}
+    \begin{sheetcard}{CLI and upgrades}
+        \entry{Inspect a setting}{From the MISP root, run \texttt{app/Console/cake Admin getSetting MISP.baseurl} under the configured application user. Adapt the path to your deployment.}
+        \entry{Refresh catalogs}{Use the relevant update action or the deployment's \texttt{Admin updateJSON} command for JSON catalogs.}
+        \entry{Upgrade}{Use the guide for your starting version and deployment. Back up, rehearse the migration and recovery, then verify services and data before reopening.}
+        \sidenote{\booklink{administration/\#automating-certain-console-tasks}{CLI reference} \enspace\textbullet\enspace \booklink{upgrade-2-5-to-3-0/}{Upgrade from 2.5 to 3.0}}
+    \end{sheetcard}
+}
+
+\end{document}

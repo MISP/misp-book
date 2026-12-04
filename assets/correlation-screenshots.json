@@ -785,6 +785,30 @@
         "height": 242
       },
       "sha256": "b08d75a76fae772bb41f11abec7b2b242541b4e1f94c65d960c49378d8c5f585"
+    },
+    {
+      "file": "correlation/figures/misp3-lab-attribute-suppressed.png",
+      "url": "/events/view/25",
+      "description": "Native Attributes tab after disabling correlation on the standalone domain. The enabled composite still shows B and C under Related.",
+      "role": "Site administrator",
+      "selector": null,
+      "clip": {
+        "x": 0,
+        "y": 60,
+        "width": 1440,
+        "height": 481
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "scale": 1,
+      "captured_at": "2026-12-03T06:36:30.428207+00:00",
+      "image_size": {
+        "width": 1440,
+        "height": 481
+      },
+      "sha256": "a46aaf38457ca0e37f8f096c4c464ba8b7a889dea8858059bb293a4a8c450497"
     }
   ],
   "diagram": {
@@ -801,5 +825,23 @@
     "Lifecycle create, value edit, soft attribute deletion and event deletion verified through normal API writes without polling delays or explicit rebuilds between operations.",
     "No external DNS, enrichment, feed download, mail, publication, engine switch, table truncation or production migration was performed.",
     "The warninglist display toggle is shown in its actual disabled state when the view has no applicable hits; it was not presented as an administrative exclusion."
-  ]
+  ],
+  "training_lab_capture": {
+    "runtime": "Same pinned MISP 3.0 commit and theme. Created three new organization-only, unpublished events using the smaller exercise.",
+    "events": {
+      "A": {
+        "event_id": 25,
+        "info": "Correlation lab A | Seed observations"
+      },
+      "B": {
+        "event_id": 26,
+        "info": "Correlation lab B | Matching observations"
+      },
+      "C": {
+        "event_id": 27,
+        "info": "Correlation lab C | Control event"
+      }
+    },
+    "verification": "The event correlations endpoint confirmed both composite components, the absence of a comment relationship and expected cross-event attribute pairs. Native attribute toggle removed and restored only the standalone domain matches. All IDS flags remained off."
+  }
 }

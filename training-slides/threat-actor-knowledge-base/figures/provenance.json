@@ -1,0 +1,177 @@
+{
+  "misp_version": "3.0.0 (development)",
+  "misp_branch": "3.0_wip",
+  "misp_commit": "40b5a0dca63d1e09ef114769849edb68c8187cb7",
+  "misp_galaxy_commit": "9ffb6ffbc7a54e6b15766da1441d33911dbec893",
+  "capture_method": "Chromium captures of native MISP UI on an isolated local instance. Cropped to the relevant interface without changing image contents.",
+  "fixture": "Cedar Lantern, Cedar Lantern - Local Research, Paper Quay, and Training case: Cedar Lantern review are fictional. The parent and fork were created as organization-only custom clusters in the shipped Threat Actor galaxy.",
+  "verification": [
+    "Created the fork with a new UUID and correct parent UUID and version.",
+    "Confirmed on a disposable second fork that Update this cluster submits a POST and advances the recorded parent revision without opening the comparison or importing the new elements.",
+    "Opened the comparison with GET, selected a reference, excluded an alias, and checked that the fork UUID and local reference were preserved and that the recorded parent version advanced.",
+    "Published the organization-only fork, attached it locally to an unpublished organization-only event in the picker, and verified the stored cluster UUID and attachment scope.",
+    "Checked native and misp-galaxy JSON export output. The native format retained the lineage and distribution and the definitions format omitted them."
+  ],
+  "screenshots": [
+    {
+      "file": "threat-actor-galaxy.png",
+      "path": "/galaxies/view/124",
+      "viewport": {
+        "width": 1360,
+        "height": 1150
+      },
+      "clip": {
+        "x": 0,
+        "y": 56,
+        "width": 1360,
+        "height": 809.1
+      },
+      "dimensions_px": [
+        1360,
+        809
+      ],
+      "sha256": "29ddbddc2047d4d70a3bb2a81300e701eee7addc1ab107d15c2c3128eeda1904",
+      "captured_at": "2026-12-03T14:57:33.868994+00:00"
+    },
+    {
+      "file": "fork-cluster.png",
+      "path": "/galaxy_clusters/add/124/forkUuid:cb8b6595-0cb4-4bb8-acb1-3bbbda9b198f",
+      "viewport": {
+        "width": 1360,
+        "height": 1150
+      },
+      "clip": {
+        "x": 110,
+        "y": 80.1,
+        "width": 1140,
+        "height": 676.6
+      },
+      "dimensions_px": [
+        1140,
+        676
+      ],
+      "sha256": "499e4492e08e5b96a3b841ae76bd14c6c8891b082e6bae0e4e3d5ca52816f601",
+      "captured_at": "2026-12-03T14:57:09.130297+00:00"
+    },
+    {
+      "file": "saved-fork.png",
+      "path": "/galaxy_clusters/view/58437",
+      "viewport": {
+        "width": 1360,
+        "height": 1150
+      },
+      "clip": {
+        "x": 0,
+        "y": 56,
+        "width": 1360,
+        "height": 674.8
+      },
+      "dimensions_px": [
+        1360,
+        674
+      ],
+      "sha256": "f4b416733512e54d045ff3f9bf4402a4495d0aa7b095fc9fda8462d9c91dc843",
+      "captured_at": "2026-12-03T14:57:36.219654+00:00"
+    },
+    {
+      "file": "parent-update-review.png",
+      "path": "/galaxy_clusters/updateCluster/58437",
+      "viewport": {
+        "width": 1360,
+        "height": 1150
+      },
+      "clip": {
+        "x": 195,
+        "y": 50,
+        "width": 1165,
+        "height": 527
+      },
+      "dimensions_px": [
+        1165,
+        527
+      ],
+      "sha256": "613cefa0f07f53fad45fe37626e8cf27d0b0c6526db77fd43d19524b2eb5b3c7",
+      "captured_at": "2026-12-03T14:57:39.293449+00:00"
+    },
+    {
+      "file": "reviewed-elements.png",
+      "path": "/galaxy_clusters/view/58437#tab-elements",
+      "viewport": {
+        "width": 1360,
+        "height": 1150
+      },
+      "clip": {
+        "x": 0,
+        "y": 56,
+        "width": 1360,
+        "height": 474.9
+      },
+      "dimensions_px": [
+        1360,
+        474
+      ],
+      "sha256": "48d56a51573ae9d7fc40ec44b2edf60b212d68653c3d6338e736764d457f64af",
+      "captured_at": "2026-12-03T14:58:36.221095+00:00"
+    },
+    {
+      "file": "local-attachment-picker.png",
+      "path": "/events/editEventGalaxies/28",
+      "viewport": {
+        "width": 1360,
+        "height": 1150
+      },
+      "clip": {
+        "x": 110,
+        "y": 152.7,
+        "width": 1140,
+        "height": 852.6
+      },
+      "dimensions_px": [
+        1140,
+        852
+      ],
+      "sha256": "0b5760e688292964610e63a77f50e38d555f023604d3476efa7d36d75c9a8598",
+      "captured_at": "2026-12-03T15:01:18.945233+00:00"
+    },
+    {
+      "file": "event-attachment.png",
+      "path": "/events/view/28",
+      "viewport": {
+        "width": 1360,
+        "height": 1150
+      },
+      "clip": {
+        "x": 0,
+        "y": 56,
+        "width": 1360,
+        "height": 643.9
+      },
+      "dimensions_px": [
+        1360,
+        643
+      ],
+      "sha256": "f5ce68a8e61ab205256f834b79537ab7c2f2e64fe062e9d0cb149f7d1c23536b",
+      "captured_at": "2026-12-03T15:01:17.759890+00:00"
+    },
+    {
+      "file": "galaxy-export.png",
+      "path": "/galaxies/export/124",
+      "viewport": {
+        "width": 1360,
+        "height": 1150
+      },
+      "clip": {
+        "x": 110,
+        "y": 214.5,
+        "width": 1140,
+        "height": 533.1
+      },
+      "dimensions_px": [
+        1140,
+        533
+      ],
+      "sha256": "9dc35e6a254ef46496d34ebbd83fa30dae027807a7d47f02c8da4c191326ad28",
+      "captured_at": "2026-12-03T15:00:09.842166+00:00"
+    }
+  ]
+}

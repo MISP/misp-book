@@ -10,8 +10,11 @@ or countries. Its **clusters** carry a name, UUID, description, metadata and rel
 Attach a cluster to an observation when the relationship is supported by your evidence;
 matching a familiar name is not sufficient attribution.
 
+The [Managing a Threat Actor Knowledge Base workshop](../training-materials/index.qmd#training-threat-actor-knowledge-base)
+uses a fictional actor to practice forking a cluster, reviewing a parent update and maintaining the local extension.
+
 ::: {.callout-note}
-This chapter follows MISP **3.0.0**, `3.0_wip` commit `99ebee729`.
+The refreshed catalogue, galaxy and cluster views were captured on MISP **3.0.0** at [`3.0_wip` commit `1d0c4830`](https://github.com/MISP/MISP/commit/1d0c483024d9372a00ea7cc2692b157003270313).
 The community library comes from [misp-galaxy](https://github.com/MISP/misp-galaxy).
 Examples use a neutral country attachment and private unpublished custom knowledge.
 :::
@@ -43,20 +46,20 @@ rather than constructing a tag string or assuming every suffix is a UUID.
 ## Browse galaxies and clusters {#galaxy-management}
 
 Open **Data models → Galaxies** (`/galaxies/index`). Search/filter the catalogue and inspect
-enabled/local-only status. A disabled galaxy is not normally offered by the attachment picker.
+enabled/local-only status. Switch between **Table view** and **Card view** for the same filtered catalogue. A disabled galaxy is not normally offered by the attachment picker.
 Use a local-only galaxy when its attachments must remain local; this is distinct from an
 individual cluster's distribution.
 
-![The MISP 3.0 galaxy catalogue, loaded from the pinned local definition files.](figures/misp3-galaxies.png)
+![Card view in the galaxy catalogue shows each galaxy's name, description, status and scope.](figures/misp3-galaxies.png)
 
-Open a galaxy to inspect its metadata and clusters. The MISP 3.0 interface's **General** and other context
-tabs, searchable cluster list and related views replace the old left-menu walkthrough.
+Open a galaxy and use **General** to review its metadata, **Composition** to compare shipped and locally created clusters, and **Most used** to see how clusters are tagged on events visible to you. Open **Clusters** to search and filter the entries.
 Use exact identifiers, descriptions, sources and synonyms to distinguish similarly named entries.
 
-![The Country galaxy, its cluster list and usage context in the MISP 3.0 interface.](figures/misp3-galaxy-detail.png)
+![The Country galaxy's General tab shows its metadata, composition and visible usage.](figures/misp3-galaxy-detail.png)
 
-A cluster view exposes its **Elements**, relationships and activity alongside source/identity
-information. Synonyms and references help discovery; they are not independent confirmation of
+![The Clusters tab has its own search, filters and display controls.](figures/misp3-cluster-catalogue.png)
+
+A cluster's **General** tab shows its source, usage, relations and **Elements**. Filter the keys and values there, or use **JSON** to inspect the structured metadata. Synonyms and references help discovery; they are not independent confirmation of
 a source's assessment. In 3.0, **In investigations** lists collections that hold the cluster and saved graphs kept on it. Those records retain their own ownership and visibility rules.
 
 ![A neutral country cluster with its metadata and relationships. The example does not assert attribution to a real incident.](figures/misp3-cluster-detail.png)

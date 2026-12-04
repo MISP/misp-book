@@ -2,30 +2,30 @@
   "misp_version": "3.0.0",
   "repository": "https://github.com/MISP/MISP",
   "branch": "3.0_wip",
-  "commit": "99ebee729702c560528f9788953719bda68aa1c1",
-  "generated_at": "2026-11-08T06:03:31.365409+00:00",
+  "commit": "dcfb4493ef66509bd3bfd271b0adf8e7cdfb8f0a",
+  "generated_at": "2026-12-04T15:01:29.471735+00:00",
   "scope_chapters": [
     "value-intelligence"
   ],
   "runtime_image": "ghcr.io/misp/misp-docker/misp-core:latest",
   "runtime_note": "Compatible container runtime with the pinned MISP 3.0 application mounted over it; this tag is not presented as a published MISP 3.0 image.",
-  "capture_method": "Genuine Chromium viewport and DOM-element screenshots at scale 1. Native tabs, filters, parser execution, retained-answer display and review-only New event dialog. No application patches, fabricated UI, image editing or annotation arrows.",
+  "capture_method": "Native Chromium screenshots at scale 1, using viewport regions or DOM elements. No application source changes, UI mockups or annotations.",
   "source_files": [
     {
       "file": "app/Controller/ValuesController.php",
-      "sha256": "5d433c66087b6b6302d028001071088e2aca86ce04b255f8a8af09ccbb521674"
+      "sha256": "9f83b8618e781ae4e7d49e444d5cd904c2ada2e0fb401e90d1fe3779fc84e5c3"
     },
     {
       "file": "app/Model/Value.php",
-      "sha256": "e895b981e033cc2207143c2cb48711adc5a7605762e33526bbdd31e27fa5424a"
+      "sha256": "7bce6e9c2d059ba92c24bbd348d2b3e8070fcf0434061c0340a2e66ad7625b2c"
     },
     {
       "file": "app/Model/ValueIntelligence.php",
-      "sha256": "1bd0989df7d7b38b8faed389dcea1a5ebf04a2633c81e1837b277d724c65f315"
+      "sha256": "35d24f1d373518a2f49fcc4a6d2d55e76ff262e4b262c5ef61c794924d66b885"
     },
     {
       "file": "app/Model/ValueEnrichmentRun.php",
-      "sha256": "ec7e6c192aa856266966c708a90f6ee7aba71534c9b28e532b215c86cbc6acfb"
+      "sha256": "cbe0e9ee5dcb2c9a86ad0783f34f5a5ec2c78a5d4c73e1546fd71fd927798b9c"
     },
     {
       "file": "app/Model/AnalystProfile.php",
@@ -33,57 +33,86 @@
     },
     {
       "file": "app/Lib/Tools/ValueIntelligence/ValueEnrichmentTool.php",
-      "sha256": "ed2375c31ee6c918521d2a5ed17dbfe7e299d23845ff00f08848bc0c21e4fc8b"
+      "sha256": "1121bc562a0548c85bd930a76a6d11888e8793298b2e06db31c30002e304c787"
     },
     {
       "file": "app/Controller/SightingsController.php",
       "sha256": "03840ffaa2a7531996b43520c6a6bff1770451a90285307db77ac23000447488"
     },
     {
-      "file": "app/Model/UserSetting.php",
-      "sha256": "4b2d6477c585351fd87489649abc56e1d2c0e2b268ae3716b46931555312ea9b"
+      "file": "app/View/Themed/Overmind/Values/view.ctp",
+      "sha256": "82f2bdcc2d2db0d8bad6b3c942b791e65334668d7c0d106849bfb05dbdb626f5"
+    },
+    {
+      "file": "app/View/Themed/Overmind/Elements/Values/View/value_occurrence_table.ctp",
+      "sha256": "aa08278b7b4bdd3818abe0fe29329ea9df14d1337d1acc19490eba967311eabb"
+    },
+    {
+      "file": "app/View/Themed/Overmind/Elements/Values/View/value_occurrences.ctp",
+      "sha256": "7599c8bfb3202087709b0f80e11481cac540bb7f534576159a58de307c728b15"
     },
     {
       "file": "app/webroot/js/value-intelligence.js",
-      "sha256": "e393cd09ca7549cf37a9afc1f01186b6f119fb9c7b759a05ba5623e11dfafe6c"
+      "sha256": "31898b7a04c3dff351daa08dccbf10c148add5fa8a7cc83773c6625bf272b571"
     },
     {
       "file": "app/webroot/js/value-new-event.js",
-      "sha256": "d15ce1fedf15a7f140a2f38633b7d88b95b6275ecbef6c493c394d0c9f9d1428"
+      "sha256": "9453b55afb4190bcff09bda4dceb02779928e43694e35e869d5c6d37e50bb45f"
+    },
+    {
+      "file": "app/View/Themed/Overmind/Elements/Values/Index/worklist.ctp",
+      "sha256": "2cc9631afedbab58f48f2cfe2f158bea3d77be28e0d7acb33aea369233946017"
+    },
+    {
+      "file": "app/View/Themed/Overmind/Elements/Values/View/value_enrichment.ctp",
+      "sha256": "2fd44dd5ba64e02f9070cfdb9d83ed7a822702ac83b2a3af71d9547210740bc4"
+    },
+    {
+      "file": "app/webroot/js/value-findings.js",
+      "sha256": "084a3225efff78b39747826ba2868e8f24dbc6d59001e80986915513df1b0c0c"
+    },
+    {
+      "file": "app/webroot/js/value-enrichment-timeline.js",
+      "sha256": "5634d98a3160f43a25989db42f1a446b41811dcb6ddc3c3b4ec19645cdd8f0c7"
+    },
+    {
+      "file": "app/webroot/js/value-index.js",
+      "sha256": "e558c54eb212806a4b0e51890f0733e75c05a262ab5b7fa53ec7fa2cc66988d8"
     }
   ],
   "fixture": {
-    "source_commit": "99ebee729702c560528f9788953719bda68aa1c1",
+    "source_commit": "dcfb4493ef66509bd3bfd271b0adf8e7cdfb8f0a",
     "value": "https://portal-invoice.example/signin?case=DOC-VALUE-001",
     "domain": "portal-invoice.example",
     "value_sha256": "addb469eb4a81657d6dc37feff96855adb025f48378603225154e1dc0fa52398",
     "value_path": "/values/view/aHR0cHM6Ly9wb3J0YWwtaW52b2ljZS5leGFtcGxlL3NpZ25pbj9jYXNlPURPQy1WQUxVRS0wMDE",
     "events": {
       "A": {
-        "id": "37",
-        "uuid": "ee53549c-1e75-44d6-b030-34e3a8081a11",
-        "title": "reported sign-in link",
+        "id": 29,
+        "uuid": "9fea70bf-2313-4186-9483-bc86d03fe811",
         "date": "2026-11-01",
+        "info": "Value Intelligence A: reported sign-in link",
+        "title": "reported sign-in link",
         "attributes": [
           {
-            "id": "125",
-            "uuid": "db025bd0-a4a7-4d10-9511-d2640d2d82b9",
+            "id": 136,
+            "uuid": "8c4cbdd2-bdc1-413a-8395-becef9e28d22",
             "type": "url",
             "value": "https://portal-invoice.example/signin?case=DOC-VALUE-001",
-            "first_seen": "2026-11-01T09:00:00Z",
-            "last_seen": "2026-11-01T09:10:00Z"
+            "first_seen": "2026-11-01T09:00:00.000000+00:00",
+            "last_seen": "2026-11-01T09:10:00.000000+00:00"
           },
           {
-            "id": "126",
-            "uuid": "d00bcd2d-0069-4de1-ad26-773668a35a04",
+            "id": 137,
+            "uuid": "5be0ca3c-02d6-46fa-ab18-cb66007eb69d",
             "type": "domain",
             "value": "portal-invoice.example",
             "first_seen": null,
             "last_seen": null
           },
           {
-            "id": "127",
-            "uuid": "c5a6b8c5-06ed-410a-8c75-b996b3b1befc",
+            "id": 138,
+            "uuid": "d0bbf8c8-0df9-4d3c-82dc-3e452dc05a15",
             "type": "ip-dst",
             "value": "192.0.2.180",
             "first_seen": null,
@@ -92,30 +121,31 @@
         ]
       },
       "B": {
-        "id": "38",
-        "uuid": "333d0c60-a6fc-4c9f-865b-a5042f669076",
-        "title": "gateway follow-up",
+        "id": 30,
+        "uuid": "142e7462-98a4-4706-bdea-70906503d932",
         "date": "2026-11-03",
+        "info": "Value Intelligence B: gateway follow-up",
+        "title": "gateway follow-up",
         "attributes": [
           {
-            "id": "128",
-            "uuid": "e4d91a8a-20c1-4133-b115-0607f5480ed7",
+            "id": 139,
+            "uuid": "26e18e74-98b0-4d2f-9c86-dbb8ca481088",
             "type": "url",
             "value": "https://portal-invoice.example/signin?case=DOC-VALUE-001",
-            "first_seen": "2026-11-03T14:00:00Z",
-            "last_seen": "2026-11-03T14:30:00Z"
+            "first_seen": "2026-11-03T14:00:00.000000+00:00",
+            "last_seen": "2026-11-03T14:30:00.000000+00:00"
           },
           {
-            "id": "129",
-            "uuid": "58200cd3-89cd-448e-a52f-3064d869365b",
+            "id": 140,
+            "uuid": "b4c9b03a-a074-4e51-a235-48e08472341b",
             "type": "domain",
             "value": "portal-invoice.example",
             "first_seen": null,
             "last_seen": null
           },
           {
-            "id": "130",
-            "uuid": "121f5484-1c90-4b4c-8d42-c8b2965a7f8b",
+            "id": 141,
+            "uuid": "5bdc7ee2-b341-45ee-b069-d7b8cba6f1cd",
             "type": "ip-dst",
             "value": "198.51.100.90",
             "first_seen": null,
@@ -124,22 +154,23 @@
         ]
       },
       "C": {
-        "id": "39",
-        "uuid": "000e728c-2efc-4b49-8cde-390765ccfe1f",
-        "title": "quoted benign control",
+        "id": 31,
+        "uuid": "b92fd45d-845c-4f87-8b93-0844b3b69bb7",
         "date": "2026-11-06",
+        "info": "Value Intelligence C: quoted benign control",
+        "title": "quoted benign control",
         "attributes": [
           {
-            "id": "131",
-            "uuid": "ce9c5549-24b7-4820-ad46-5397eac8a054",
+            "id": 142,
+            "uuid": "aba243bf-f2bc-489a-afc6-39807eee334f",
             "type": "comment",
             "value": "https://portal-invoice.example/signin?case=DOC-VALUE-001",
             "first_seen": null,
             "last_seen": null
           },
           {
-            "id": "132",
-            "uuid": "cab1b59f-77de-4d9e-9825-34945ed8a044",
+            "id": 143,
+            "uuid": "61b066dd-810b-43ba-bfc3-1f242d6ac42f",
             "type": "domain",
             "value": "portal-invoice.example",
             "first_seen": null,
@@ -150,32 +181,34 @@
     },
     "sightings": [
       {
-        "attribute_id": "125",
+        "attribute_id": 136,
         "date": "2026-11-01T09:05:00+00:00",
         "type": 0,
         "source": "Documentation email simulation",
-        "id": "12",
-        "uuid": "435a6ebc-c268-464c-8e88-39c8d22407c9"
+        "id": 9,
+        "uuid": "a81c7451-24e8-493d-a7f7-ef17dfe5901c"
       },
       {
-        "attribute_id": "128",
+        "attribute_id": 139,
         "date": "2026-11-03T14:15:00+00:00",
         "type": 0,
         "source": "Documentation gateway simulation",
-        "id": "13",
-        "uuid": "5ef664f7-7397-4357-b85b-b7884905e6cc"
+        "id": 10,
+        "uuid": "e237001b-da97-4e19-8390-62b43cf722ba"
       },
       {
-        "attribute_id": "128",
+        "attribute_id": 139,
         "date": "2026-11-07T12:00:00+00:00",
         "type": 1,
         "source": "Documentation benign-control assessment",
-        "id": "14",
-        "uuid": "c44dfa00-20a0-4941-950d-8d05c9dfae91"
+        "id": 11,
+        "uuid": "c3368ae9-363f-488d-8911-9f54fe517fb2"
       }
     ],
-    "note_uuid": "119fedd4-9d5f-4a10-a461-c9c6fab3e979",
-    "report_id": "10"
+    "note_uuid": "0a4db0a9-a983-4509-add4-4cc2c7410c95",
+    "report_id": 7,
+    "look_up_value_with_no_matches": "https://portal-invoice.example/signin?case=DOC-VALUE-NEW",
+    "request_preview_url": "https://portal-invoice.example/signin?case=DOC-VALUE-PREVIEW"
   },
   "verification": {
     "url_occurrences": 3,
@@ -185,7 +218,10 @@
       "url": 2,
       "comment": 1
     },
-    "type_chip_filters_to_two_url_rows": true,
+    "overview_type_badge_filters_preview_to_two_and_opens_overview_from_other_tabs": true,
+    "full_table_type_filter_keeps_two_and_remove_chip_restores_three": true,
+    "occurrence_comment_search_finds_gateway_row": true,
+    "last_seen_date_range_excludes_undated_comment": true,
     "native_event_correlation": {
       "event_A_to_B": [
         "url",
@@ -193,359 +229,384 @@
       ],
       "event_A_to_C": [
         "domain"
-      ],
-      "C_comment_not_a_url_correlation": true
+      ]
     },
     "sighting_timestamps_verified_in_api": true,
     "positive_sightings": 2,
     "false_positive_reports": 1,
     "manual_module": "extract_url_components",
-    "manual_module_requests": 1,
-    "automatic_run_gate": "off (unset/default)",
+    "misp_modules_version": "3.1.3",
     "external_provider_queries": 0,
     "returned_url_objects": 1,
     "returned_object_attributes": 8,
-    "reopening_and_showing_stored_rows_made_no_new_module_request": true,
-    "new_event_dialog": "Opened with a picked URL object; never submitted. It also proposes a standalone attribute for the investigated value. Suggested IDS flags in this preview are not saved attributes.",
-    "new_audit_log": "Disabled throughout; History screenshot records the limitation.",
+    "reopening_stored_answer_did_not_execute_module_again": true,
+    "new_event_dialog": "Reviewed a picked URL object and the original value. Verified organization-only distribution, turned off For IDS in the draft and discarded the preview without creating an event.",
+    "new_audit_log": "Disabled in this fixture. History explains the limitation.",
     "timeline": {
-      "full_window": "2026-11-01 \u2192 2026-11-08",
-      "drag_selected_window": "2026-11-01 \u2192 2026-11-04",
-      "reset_restored_full_window": true
+      "chart_span": "2026-11-01 to 2026-12-04",
+      "drag_selected_window": "2026-11-01 to 2026-11-04",
+      "reset_restored_default_window": "2026-11-05 to 2026-12-04"
     },
-    "browser_page_errors": [],
-    "cleanup": {
-      "all_three_exercise_events_remain_organization_only_unpublished_ids_off": true,
-      "no_enrichment_object_or_attribute_was_imported": true,
-      "all_original_user_settings_restored_exactly_including_recent_values_and_timestamp": true,
-      "tracked_application_source_unchanged": true,
-      "application_configuration_analyst_profiles_and_auditing_settings_not_modified": true,
-      "stopped_only_the_four_services_started_for_this_task": [
-        "misp3-capture",
-        "misp3-automation-modules",
-        "misp3-redis",
-        "misp3-db"
-      ]
-    },
-    "book_output_checks": {
-      "complete_html_pdf_epub_render": true,
-      "offline_internal_links_and_anchors": {
-        "total": 5742,
-        "unique": 1027,
-        "errors": 0
-      },
-      "browser": {
-        "images_and_lightboxes_checked": 14,
-        "widths": [
-          1440,
-          390
-        ],
-        "modes": [
-          "light",
-          "dark"
-        ],
-        "using_misp_navigation_order": true,
-        "horizontal_page_overflow": false,
-        "javascript_errors": []
-      },
-      "artifacts": {
-        "html_images": 14,
-        "diagram_hashes_checked": 29,
-        "all_14_screenshot_hashes_and_sizes_valid": true,
-        "html_epub_assets_match_sources": true,
-        "all_14_original_screenshot_pixel_sets_embedded_in_pdf": true,
-        "pdf_pages": 341,
-        "chapter_pages": [
-          76,
-          77,
-          78,
-          79,
-          80,
-          81,
-          82,
-          83,
-          84,
-          85,
-          86,
-          87
-        ],
-        "pdf_text_within_page_bounds": true
-      }
+    "value_enrichment_views": {
+      "summary": "Confirmed one module answered and the parser yielded no usable dates.",
+      "findings": "Confirmed the known-value event badge lists the three exercise events.",
+      "sources": "Inspected the URL request and the eight attributes of the retained answer.",
+      "manual_and_stored": "Selecting a module did not execute it. Run executed the selected parser. Reopening the retained answer did not run the module again."
     }
   },
   "limitations": [
-    "Reserved URL/domain and TEST-NET addresses are constructed context, not live DNS, reputation or maliciousness claims.",
-    "All three source events belong to the same organization; event count does not establish independent corroboration.",
-    "Only one local parser was enabled for this workflow; the screenshots do not demonstrate remote-provider results.",
-    "No configuration, analyst profile or global auditing changes were made.",
-    "Value enrichment retains an organization-local answer; no returned object was imported into an event."
+    "The reserved URL, domain and TEST-NET addresses are fictional. Addresses in the related events are co-occurrences supplied for this exercise.",
+    "All three organization-only, unpublished events were created by the same organization. IDS was off on all exercise attributes.",
+    "The local URL parser was the only module used. The screenshots do not demonstrate external provider results."
   ],
   "shots": [
     {
       "file": "value-intelligence/figures/misp3-lookup.png",
-      "url": "/values",
-      "description": "Values entry with the exercise URL, before lookup",
+      "url": "/values/index",
+      "description": "Look up a supplied URL from the Value Intelligence entry page",
       "role": "User",
       "selector": null,
-      "clip": null,
+      "clip": {
+        "x": 16,
+        "y": 72,
+        "width": 1408,
+        "height": 315
+      },
       "viewport": {
         "width": 1440,
-        "height": 1000
+        "height": 1050
       },
       "scale": 1,
-      "captured_at": "2026-11-08T05:55:39.531110+00:00",
+      "captured_at": "2026-12-04T14:54:01.714764+00:00",
       "image_size": {
-        "width": 1440,
-        "height": 1000
+        "width": 1408,
+        "height": 315
       },
-      "sha256": "fc959af784273ef66cd6faa78956361cd6512586a4e527cc390e3f8aca450f1b"
-    },
-    {
-      "file": "value-intelligence/figures/misp3-enrichment-question.png",
-      "url": "/values/view/aHR0cHM6Ly9wb3J0YWwtaW52b2ljZS5leGFtcGxlL3NpZ25pbj9jYXNlPURPQy1WQUxVRS0wMDE#tab-enrichment",
-      "description": "URL parser request context before the first manual run",
-      "role": "User",
-      "selector": null,
-      "clip": null,
-      "viewport": {
-        "width": 1440,
-        "height": 1000
-      },
-      "scale": 1,
-      "captured_at": "2026-11-08T05:56:48.138084+00:00",
-      "image_size": {
-        "width": 1440,
-        "height": 1000
-      },
-      "sha256": "648609dcf8e50a9801db314b6436e33bb2e2341c607556d9174b1f89485f5dc3"
-    },
-    {
-      "file": "value-intelligence/figures/misp3-enrichment-result.png",
-      "url": "/values/view/aHR0cHM6Ly9wb3J0YWwtaW52b2ljZS5leGFtcGxlL3NpZ25pbj9jYXNlPURPQy1WQUxVRS0wMDE#tab-enrichment",
-      "description": "Manually obtained URL parser answer, with structured components and local matches",
-      "role": "User",
-      "selector": null,
-      "clip": null,
-      "viewport": {
-        "width": 1440,
-        "height": 1000
-      },
-      "scale": 1,
-      "captured_at": "2026-11-08T05:56:51.823065+00:00",
-      "image_size": {
-        "width": 1440,
-        "height": 1000
-      },
-      "sha256": "623a70e5adc6527c1c0952698826ba9c536fe3ded2a81902884892e30fcbb387"
-    },
-    {
-      "file": "value-intelligence/figures/misp3-history.png",
-      "url": "/values/view/aHR0cHM6Ly9wb3J0YWwtaW52b2ljZS5leGFtcGxlL3NpZ25pbj9jYXNlPURPQy1WQUxVRS0wMDE#tab-history",
-      "description": "Native history panel after verified exercise sighting timestamps",
-      "role": "User",
-      "selector": null,
-      "clip": null,
-      "viewport": {
-        "width": 1440,
-        "height": 1000
-      },
-      "scale": 1,
-      "captured_at": "2026-11-08T05:57:01.638942+00:00",
-      "image_size": {
-        "width": 1440,
-        "height": 1000
-      },
-      "sha256": "7b435dc4549e3cd13e7d7d387c16fcafcf218b12b2d533c4f7453080b0994d5d"
-    },
-    {
-      "file": "value-intelligence/figures/misp3-analyst.png",
-      "url": "/values/view/aHR0cHM6Ly9wb3J0YWwtaW52b2ljZS5leGFtcGxlL3NpZ25pbj9jYXNlPURPQy1WQUxVRS0wMDE#tab-analyst",
-      "description": "Native analyst panel after verified exercise sighting timestamps",
-      "role": "User",
-      "selector": null,
-      "clip": null,
-      "viewport": {
-        "width": 1440,
-        "height": 1000
-      },
-      "scale": 1,
-      "captured_at": "2026-11-08T05:57:03.637083+00:00",
-      "image_size": {
-        "width": 1440,
-        "height": 1000
-      },
-      "sha256": "f20b04fe3067a8b47bcdf24ea079feab8f74142209d9d3765379e3662ec90696"
+      "sha256": "7e134d251c641c988de149b094046b6584c1f676edff0155fc51f37e36a0d2da"
     },
     {
       "file": "value-intelligence/figures/misp3-overview.png",
       "url": "/values/view/aHR0cHM6Ly9wb3J0YWwtaW52b2ljZS5leGFtcGxlL3NpZ25pbj9jYXNlPURPQy1WQUxVRS0wMDE",
-      "description": "Value overview with three visible occurrences, three events and one organization",
+      "description": "Value header, three-row Overview occurrence preview and assessment summary",
       "role": "User",
       "selector": null,
-      "clip": null,
+      "clip": {
+        "x": 16,
+        "y": 67,
+        "width": 1408,
+        "height": 535
+      },
       "viewport": {
         "width": 1440,
-        "height": 1000
+        "height": 1050
       },
       "scale": 1,
-      "captured_at": "2026-11-08T05:58:24.404314+00:00",
+      "captured_at": "2026-12-04T14:54:03.117284+00:00",
       "image_size": {
-        "width": 1440,
-        "height": 1000
+        "width": 1408,
+        "height": 535
       },
-      "sha256": "d0560089564b81d5d5ac9ce87f96e89fd89f35f61c2d14e425b7a97253f5ae6d"
+      "sha256": "f95b59aba3f2f7633bbd09fd49052c41f63d8dbb7d49c6e0e2b236901a5eee79"
     },
     {
       "file": "value-intelligence/figures/misp3-occurrences.png",
       "url": "/values/view/aHR0cHM6Ly9wb3J0YWwtaW52b2ljZS5leGFtcGxlL3NpZ25pbj9jYXNlPURPQy1WQUxVRS0wMDE#tab-occurrences",
-      "description": "Native occurrences panel for the final exercise data",
+      "description": "Full Occurrences table with the two URL attributes, quoted comment, filter bar and time strip",
       "role": "User",
       "selector": null,
+      "clip": {
+        "x": 8,
+        "y": 262,
+        "width": 1424,
+        "height": 495
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1050
+      },
+      "scale": 1,
+      "captured_at": "2026-12-04T14:54:04.870255+00:00",
+      "image_size": {
+        "width": 1424,
+        "height": 495
+      },
+      "sha256": "da38350d040786f562adacb857a8792b00c2da90a1022a6214f1153b200bf6ba"
+    },
+    {
+      "file": "value-intelligence/figures/misp3-occurrences-filters.png",
+      "url": "/values/view/aHR0cHM6Ly9wb3J0YWwtaW52b2ljZS5leGFtcGxlL3NpZ25pbj9jYXNlPURPQy1WQUxVRS0wMDE#tab-occurrences",
+      "description": "Filters drawer with the Type choices and Period control",
+      "role": "User",
+      "selector": "'internal:role=tabpanel >> visible=true >> internal:role=region[name=/^Filters(?: |$)/]'",
       "clip": null,
       "viewport": {
         "width": 1440,
-        "height": 1000
+        "height": 1050
       },
       "scale": 1,
-      "captured_at": "2026-11-08T05:58:25.922086+00:00",
+      "captured_at": "2026-12-04T14:54:05.518155+00:00",
       "image_size": {
-        "width": 1440,
-        "height": 1000
+        "width": 1390,
+        "height": 389
       },
-      "sha256": "1f76f31e20d870e1fcb71bd5b6a0b4725063e9a95287e2df537233f959f1265f"
+      "sha256": "6f06ce8179feb408cd2e31c3fed854afdcddea74b40510f4b936f22f25223e1b"
     },
     {
-      "file": "value-intelligence/figures/misp3-assessment.png",
-      "url": "/values/view/aHR0cHM6Ly9wb3J0YWwtaW52b2ljZS5leGFtcGxlL3NpZ25pbj9jYXNlPURPQy1WQUxVRS0wMDE#tab-assessment",
-      "description": "Native assessment panel for the final exercise data",
+      "file": "value-intelligence/figures/misp3-occurrences-filtered.png",
+      "url": "/values/view/aHR0cHM6Ly9wb3J0YWwtaW52b2ljZS5leGFtcGxlL3NpZ25pbj9jYXNlPURPQy1WQUxVRS0wMDE#tab-occurrences",
+      "description": "Occurrences after selecting Type → url, with the removable filter and both URL rows",
       "role": "User",
       "selector": null,
-      "clip": null,
+      "clip": {
+        "x": 8,
+        "y": 262,
+        "width": 1424,
+        "height": 455
+      },
       "viewport": {
         "width": 1440,
-        "height": 1000
+        "height": 1050
       },
       "scale": 1,
-      "captured_at": "2026-11-08T05:58:27.620582+00:00",
+      "captured_at": "2026-12-04T14:54:06.069098+00:00",
       "image_size": {
-        "width": 1440,
-        "height": 1000
+        "width": 1424,
+        "height": 455
       },
-      "sha256": "d7ae3a2ccb90601b209adab01e45e6084f4ca0800e24920e6b87b719014d97c1"
-    },
-    {
-      "file": "value-intelligence/figures/misp3-timeline-lanes.png",
-      "url": "/values/view/aHR0cHM6Ly9wb3J0YWwtaW52b2ljZS5leGFtcGxlL3NpZ25pbj9jYXNlPURPQy1WQUxVRS0wMDE#tab-timeline",
-      "description": "Timeline source lanes distinguish observation intervals from recorded changes",
-      "role": "User",
-      "selector": "[data-vp-tl] .vp-tl-card:has([data-vp-tl-window-label])",
-      "clip": null,
-      "viewport": {
-        "width": 1440,
-        "height": 1000
-      },
-      "scale": 1,
-      "captured_at": "2026-11-08T05:58:31.202746+00:00",
-      "image_size": {
-        "width": 1382,
-        "height": 725
-      },
-      "sha256": "ef81e11ab692d9e8e7e53ec0481e79a2be5690a089c7aacea615481eb8d0e953"
-    },
-    {
-      "file": "value-intelligence/figures/misp3-timeline-chronology.png",
-      "url": "/values/view/aHR0cHM6Ly9wb3J0YWwtaW52b2ljZS5leGFtcGxlL3NpZ25pbj9jYXNlPURPQy1WQUxVRS0wMDE#tab-timeline",
-      "description": "Chronology orders the dated sightings, observation spans, report and note",
-      "role": "User",
-      "selector": "[data-vp-tl-list]",
-      "clip": null,
-      "viewport": {
-        "width": 1440,
-        "height": 1000
-      },
-      "scale": 1,
-      "captured_at": "2026-11-08T05:58:31.691834+00:00",
-      "image_size": {
-        "width": 1382,
-        "height": 596
-      },
-      "sha256": "554f280910afb8693eff2cca738c1c7cdb8cb257dac918e324e56de468384e82"
-    },
-    {
-      "file": "value-intelligence/figures/misp3-new-event.png",
-      "url": "/values/view/aHR0cHM6Ly9wb3J0YWwtaW52b2ljZS5leGFtcGxlL3NpZ25pbj9jYXNlPURPQy1WQUxVRS0wMDE#tab-enrichment",
-      "description": "Native new-event review with a selected URL object; not submitted",
-      "role": "User",
-      "selector": ".modal.show .modal-content",
-      "clip": null,
-      "viewport": {
-        "width": 1440,
-        "height": 1000
-      },
-      "scale": 1,
-      "captured_at": "2026-11-08T05:58:36.210572+00:00",
-      "image_size": {
-        "width": 1140,
-        "height": 934
-      },
-      "sha256": "b97b633cbd64c34647328ea0d7d29f8cc5a2902ec3b6d57b003ffc1a02540c09"
+      "sha256": "6025dc2132098f999e715493602779ddeabff8ea604a5ca96f38859653e3fae5"
     },
     {
       "file": "value-intelligence/figures/misp3-event-correlation.png",
-      "url": "/events/view/37#tab-correlation",
-      "description": "Expanded native correlation evidence: B matches URL and domain, C matches domain only",
+      "url": "/events/view/29#tab-correlation",
+      "description": "Expanded Correlated events table showing the URL and domain evidence for B and the domain for C",
       "role": "User",
-      "selector": ".card:has(.corr-row)",
+      "selector": "'internal:role=tabpanel >> visible=true >> internal:role=table >> nth=0'",
       "clip": null,
       "viewport": {
         "width": 1440,
-        "height": 1000
+        "height": 1050
       },
       "scale": 1,
-      "captured_at": "2026-11-08T06:01:40.543049+00:00",
+      "captured_at": "2026-12-04T14:54:10.532848+00:00",
       "image_size": {
-        "width": 1416,
-        "height": 412
+        "width": 1414,
+        "height": 342
       },
-      "sha256": "3d9976a996c4096264ac1a46928561ed3982c872fde3b9afad9609d393499945"
+      "sha256": "14b4fd97c06cc5e7a561f8a73370d2d90e120ef0697f10f0f8cc6fe8dc4b272d"
     },
     {
       "file": "value-intelligence/figures/misp3-relationships.png",
       "url": "/values/view/aHR0cHM6Ly9wb3J0YWwtaW52b2ljZS5leGFtcGxlL3NpZ25pbj9jYXNlPURPQy1WQUxVRS0wMDE#tab-relationships",
-      "description": "Complete co-occurrence table with domain and both constructed IP addresses",
+      "description": "Relationship co-occurrences grouped by value for the domain and both TEST-NET addresses",
       "role": "User",
-      "selector": ".vp-rel-k-co[data-vp-narrow-url]",
+      "selector": "'internal:role=tabpanel >> visible=true >> [data-vp-rel-summary=cooccurrence]'",
       "clip": null,
       "viewport": {
         "width": 1440,
-        "height": 1000
+        "height": 1050
       },
       "scale": 1,
-      "captured_at": "2026-11-08T06:01:44.033586+00:00",
+      "captured_at": "2026-12-04T14:54:08.911530+00:00",
       "image_size": {
         "width": 1056,
-        "height": 594
+        "height": 388
       },
-      "sha256": "3d5e82266137e88a5f0aff5a380d6d488942137ed7f0b9b6cad29a14968e75ec"
+      "sha256": "802760c69a4f07d06990d02b2301fd534e0282d519a2e0342194bd6165ca4cde"
+    },
+    {
+      "file": "value-intelligence/figures/misp3-enrichment-question.png",
+      "url": "/values/view/aHR0cHM6Ly9wb3J0YWwtaW52b2ljZS5leGFtcGxlL3NpZ25pbj9jYXNlPURPQy1WQUxVRS1QUkVWSUVX#tab-enrichment",
+      "description": "Sources request for the local URL parser, with input type, timeout and run control",
+      "role": "User",
+      "selector": "'#tab-enrichment'",
+      "clip": null,
+      "viewport": {
+        "width": 1440,
+        "height": 1050
+      },
+      "scale": 1,
+      "captured_at": "2026-12-04T14:59:56.161993+00:00",
+      "image_size": {
+        "width": 1416,
+        "height": 394
+      },
+      "sha256": "9c2627f8f7406ab377f833e8cbd2a8079eb29eb86bf8fea38b9883179a544891"
+    },
+    {
+      "file": "value-intelligence/figures/misp3-enrichment-result.png",
+      "url": "/values/view/aHR0cHM6Ly9wb3J0YWwtaW52b2ljZS5leGFtcGxlL3NpZ25pbj9jYXNlPURPQy1WQUxVRS0wMDE#tab-enrichment",
+      "description": "Sources displays the expanded URL object returned by the local parser",
+      "role": "User",
+      "selector": "'#tab-enrichment'",
+      "clip": null,
+      "viewport": {
+        "width": 1440,
+        "height": 1050
+      },
+      "scale": 1,
+      "captured_at": "2026-12-04T15:00:01.854949+00:00",
+      "image_size": {
+        "width": 1416,
+        "height": 728
+      },
+      "sha256": "5ec1fcf653caf52f41ce70be128f3aba34fae04ea58f537e19e670ea254be5c9"
+    },
+    {
+      "file": "value-intelligence/figures/misp3-enrichment-summary.png",
+      "url": "/values/view/aHR0cHM6Ly9wb3J0YWwtaW52b2ljZS5leGFtcGxlL3NpZ25pbj9jYXNlPURPQy1WQUxVRS0wMDE#tab-enrichment",
+      "description": "Summary readout and answer-date panel for the local parser",
+      "role": "User",
+      "selector": "'#tab-enrichment'",
+      "clip": null,
+      "viewport": {
+        "width": 1440,
+        "height": 1050
+      },
+      "scale": 1,
+      "captured_at": "2026-12-04T15:00:00.981838+00:00",
+      "image_size": {
+        "width": 1416,
+        "height": 339
+      },
+      "sha256": "62f54e521f058f3ad5326050394a867e56e00770a94914d32b561ef1d86ee6b3"
+    },
+    {
+      "file": "value-intelligence/figures/misp3-new-event.png",
+      "url": "/values/view/aHR0cHM6Ly9wb3J0YWwtaW52b2ljZS5leGFtcGxlL3NpZ25pbj9jYXNlPURPQy1WQUxVRS0wMDE#tab-enrichment",
+      "description": "New event preview, with the original URL and picked enrichment object, before creation",
+      "role": "User",
+      "selector": "'internal:role=dialog >> visible=true'",
+      "clip": null,
+      "viewport": {
+        "width": 1440,
+        "height": 1050
+      },
+      "scale": 1,
+      "captured_at": "2026-12-04T15:00:03.417319+00:00",
+      "image_size": {
+        "width": 1440,
+        "height": 1050
+      },
+      "sha256": "a55f6955176a127906fd55604f3dfc9efe47ebd27edaf6212b0432796f61bcfc"
     },
     {
       "file": "value-intelligence/figures/misp3-timeline-chart.png",
       "url": "/values/view/aHR0cHM6Ly9wb3J0YWwtaW52b2ljZS5leGFtcGxlL3NpZ25pbj9jYXNlPURPQy1WQUxVRS0wMDE#tab-timeline",
-      "description": "Native activity chart with source key and draggable period selection",
+      "description": "Timeline activity chart spanning source observations and later records",
       "role": "User",
-      "selector": ".vp-tl-card:has([data-vp-tl-spine])",
+      "selector": "'internal:role=tabpanel >> visible=true >> .vp-tl-card >> nth=0'",
       "clip": null,
       "viewport": {
         "width": 1440,
-        "height": 1000
+        "height": 1050
       },
       "scale": 1,
-      "captured_at": "2026-11-08T06:02:25.392082+00:00",
+      "captured_at": "2026-12-04T14:54:16.562028+00:00",
       "image_size": {
         "width": 1382,
         "height": 278
       },
-      "sha256": "feca99b4df8719fdbc328ca7866b2c7db6db732e2060e607984ec1475f2e97ab"
+      "sha256": "d1c5e4fd992a6b03727470503a904a76ec8f37bfe59cec2632ecd5d48f7dc57e"
+    },
+    {
+      "file": "value-intelligence/figures/misp3-timeline-lanes.png",
+      "url": "/values/view/aHR0cHM6Ly9wb3J0YWwtaW52b2ljZS5leGFtcGxlL3NpZ25pbj9jYXNlPURPQy1WQUxVRS0wMDE#tab-timeline",
+      "description": "Timeline lanes showing which sources supplied each date",
+      "role": "User",
+      "selector": "'internal:role=tabpanel >> visible=true >> .vp-tl-card >> nth=1'",
+      "clip": null,
+      "viewport": {
+        "width": 1440,
+        "height": 1050
+      },
+      "scale": 1,
+      "captured_at": "2026-12-04T14:54:16.922655+00:00",
+      "image_size": {
+        "width": 1382,
+        "height": 725
+      },
+      "sha256": "e0699b6e9197f7c0c6ccc4cf97ab9b5ee7c2fe8f391d8e14a73561695f435820"
+    },
+    {
+      "file": "value-intelligence/figures/misp3-timeline-chronology.png",
+      "url": "/values/view/aHR0cHM6Ly9wb3J0YWwtaW52b2ljZS5leGFtcGxlL3NpZ25pbj9jYXNlPURPQy1WQUxVRS0wMDE#tab-timeline",
+      "description": "Chronology lists the dated source entries and their timestamps",
+      "role": "User",
+      "selector": "'internal:role=tabpanel >> visible=true >> [data-vp-tl-list]'",
+      "clip": null,
+      "viewport": {
+        "width": 1440,
+        "height": 1050
+      },
+      "scale": 1,
+      "captured_at": "2026-12-04T14:54:17.293610+00:00",
+      "image_size": {
+        "width": 1382,
+        "height": 577
+      },
+      "sha256": "16f6efc1a83b2c9d3dcf2be34026d8442721ec0dc4d514444c2f33a51372edaf"
+    },
+    {
+      "file": "value-intelligence/figures/misp3-history.png",
+      "url": "/values/view/aHR0cHM6Ly9wb3J0YWwtaW52b2ljZS5leGFtcGxlL3NpZ25pbj9jYXNlPURPQy1WQUxVRS0wMDE#tab-history",
+      "description": "History reports that auditing is disabled and identifies available timestamps",
+      "role": "User",
+      "selector": "'internal:role=tabpanel >> visible=true'",
+      "clip": null,
+      "viewport": {
+        "width": 1440,
+        "height": 1050
+      },
+      "scale": 1,
+      "captured_at": "2026-12-04T14:54:18.592595+00:00",
+      "image_size": {
+        "width": 1416,
+        "height": 501
+      },
+      "sha256": "9630fa4d424703a4c1edf13c125eab1e0d0232f60c329b50ffd8271f8582039c"
+    },
+    {
+      "file": "value-intelligence/figures/misp3-assessment.png",
+      "url": "/values/view/aHR0cHM6Ly9wb3J0YWwtaW52b2ljZS5leGFtcGxlL3NpZ25pbj9jYXNlPURPQy1WQUxVRS0wMDE#tab-assessment",
+      "description": "Default assessment stance, strength, shelf life and contributing organisations",
+      "role": "User",
+      "selector": null,
+      "clip": {
+        "x": 16,
+        "y": 260,
+        "width": 1408,
+        "height": 520
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1050
+      },
+      "scale": 1,
+      "captured_at": "2026-12-04T14:54:19.822775+00:00",
+      "image_size": {
+        "width": 1408,
+        "height": 520
+      },
+      "sha256": "80148f0bdf86de88046acc1df61530090b42690c69dd4516fa8cf3d64eff4d33"
+    },
+    {
+      "file": "value-intelligence/figures/misp3-analyst.png",
+      "url": "/values/view/aHR0cHM6Ly9wb3J0YWwtaW52b2ljZS5leGFtcGxlL3NpZ25pbj9jYXNlPURPQy1WQUxVRS0wMDE#tab-analyst",
+      "description": "Collaboration with the analyst note, contextual attribute comments and the linked event report",
+      "role": "User",
+      "selector": "'internal:role=tabpanel >> visible=true'",
+      "clip": null,
+      "viewport": {
+        "width": 1440,
+        "height": 1050
+      },
+      "scale": 1,
+      "captured_at": "2026-12-04T14:54:21.109185+00:00",
+      "image_size": {
+        "width": 1416,
+        "height": 490
+      },
+      "sha256": "029e4073d6836400dc83496f176ed4f311c44eebd7273070acd6c8498270ac49"
     }
   ]
 }

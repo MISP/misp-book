@@ -150,6 +150,9 @@ Use a Note for additional analysis and an Opinion for an assessment; disagreemen
 
 ## Keep detection content current {#collaboration-and-lifecycle}
 
+Follow the [Curation and Enrichment walkthrough](../curation-enrichment/index.qmd) to practise
+intake, source comparison, module review and detection decisions on a fictional case.
+
 <a id="make-use-of-the-2.5-collaboration-and-lifecycle-features"></a>
 
 - **Choose IDS eligibility deliberately.** Enable `to_ids` for indicators suitable for detection, and leave contextual or unverified values out of detection exports. Publication, distribution, export filters, and the consuming tool's configuration also affect what is delivered.

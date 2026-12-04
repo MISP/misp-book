@@ -5,6 +5,12 @@ title: "Training Materials"
 These modules accompany the **MISP 3.0** User Guide and can be taught without a live instance.
 Use the 16:9 classroom slides for projection and the trainer PDFs for timings, discussion prompts, and presenter notes beside each slide.
 
+## Printable MISP 3.0 cheat sheets {#training-cheatsheets}
+
+Five A4 landscape pages cover MISP navigation and shortcuts, sharing and synchronization, and API and administration tasks. Two pages use examples to help you choose the right data model for evidence, context, and collaboration. Both editions use the menu labels from the English interface.
+
+[English cheat sheet (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/cheatsheets/misp-cheatsheet-en.pdf) · [Aide-mémoire en français (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/cheatsheets/misp-cheatsheet-fr.pdf) · [LaTeX sources](https://github.com/MISP/misp-book/tree/main/training-slides/cheatsheets)
+
 ## MISP community history {#training-history}
 
 **20–25 minutes.** Trace MISP's origins in the response to targeted attacks and see how community input, project governance, and open standards shape it.
@@ -24,12 +30,111 @@ Present from the screenshots or demonstrate on a training instance.
 
 [Using the System slides (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/using-the-system/misp-using-the-system.pdf) · [Using the System trainer edition (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/using-the-system/misp-using-the-system-trainer.pdf) · [General Layout](../general-layout/index.qmd) · [Using the System chapter](../using-the-system/index.qmd) · [Worked report exercise](../create-event-report/index.qmd)
 
+## Pivot Explorer {#training-pivot-explorer}
+
+**40–45 minutes plus a 15–20 minute lab.** Use Pivotick to find evidence, review pivot candidates, and filter the graph. Parse a fictional URL, keep the reviewed result in a private graph, then reopen and update its layout.
+Familiarity with MISP events, attributes, and distribution helps. Teach from the screenshots or use the Portal triage fixture on an isolated MISP 3.0 instance with the local URL parser enabled.
+
+[Pivot Explorer slides (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/pivot-explorer/misp-pivot-explorer.pdf) · [Pivot Explorer trainer edition (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/pivot-explorer/misp-pivot-explorer-trainer.pdf) · [Pivot Explorer walkthrough](../using-the-system/index.qmd#pivot-explorer)
+
+## Consuming Existing Data {#training-consuming-existing-data}
+
+**80–90 minutes.** Start with manual attributes and Freetext Import, then create and verify event data with cURL. Pilot a feed or peer pull, review recurring jobs, and test a workflow intake decision with the trigger disabled.
+Familiarity with MISP events, attributes, and distribution helps. Teach from the screenshots or use the fictional fixtures on an isolated MISP 3.0 instance. The live REST exercise uses Bash, cURL, and jq.
+
+[Consuming Existing Data slides (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/consuming-existing-data/misp-consuming-existing-data.pdf) · [Consuming Existing Data trainer edition (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/consuming-existing-data/misp-consuming-existing-data-trainer.pdf) · [Workshop instructions and fixtures](https://github.com/MISP/misp-book/tree/main/training-slides/consuming-existing-data/examples) · [Using the System](../using-the-system/index.qmd#populating-an-event-with-data)
+
+## API Advanced {#training-api-advanced}
+
+**85–95 minutes plus a 30–40 minute lab.** Read the OpenAPI contract, search and export by policy, page and recover incremental reads, and verify private writes. Compare cURL and PyMISP, then work with MISP 3.0 values, Analyst Data, collections and MispQL.
+Familiarity with HTTP, JSON, events, attributes and distribution helps. The lab uses an isolated MISP 3.0 instance with Bash, cURL, jq and optional PyMISP.
+
+[API Advanced slides (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/api-advanced/misp-api-advanced.pdf) · [API Advanced trainer edition (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/api-advanced/misp-api-advanced-trainer.pdf) · [Workshop instructions and fixtures](https://github.com/MISP/misp-book/tree/main/training-slides/api-advanced) · [Automation API chapter](../automation/index.qmd) · [PyMISP chapter](../pymisp/index.qmd) · [MispQL chapter](../mispql/index.qmd)
+
 ## Searching and Filtering Intelligence {#training-searching-filtering}
 
 **40–45 minutes.** Use three fictional events to search across events, attributes, objects, values, and reports. Practice reading filters and reproducing a selection.
 Familiarity with events and attributes helps.
 
 [Searching and Filtering slides (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/searching-filtering/misp-searching-filtering.pdf) · [Searching and Filtering trainer edition (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/searching-filtering/misp-searching-filtering-trainer.pdf) · [Searching and Filtering Intelligence chapter](../searching-filtering/index.qmd)
+
+## Value Intelligence {#training-value-intelligence}
+
+**65–70 minutes.** Investigate a URL with zero visible occurrences and pivot from its parsed domain in **Findings**. Review module answers in **Summary** and **Sources**, pick material for a workspace or event, and compare the evidence, timeline, and assessment behind a known value.
+
+[Value Intelligence slides (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/value-intelligence/misp-value-intelligence.pdf) · [Value Intelligence trainer edition (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/value-intelligence/misp-value-intelligence-trainer.pdf) · [Value Intelligence chapter](../value-intelligence/index.qmd)
+
+## Curation and Enrichment {#training-curation-enrichment}
+
+**60–65 minutes.** Triage a fictional report, trace repeated reports to their source, review a warninglist match, and parse a URL with a local module. Decide what to keep as context, what needs more evidence, and how to verify a downstream correction.
+Teach from the screenshots or use an isolated MISP 3.0 instance with the URL Components Extractor enabled.
+
+[Curation and Enrichment slides (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/curation-enrichment/misp-curation-enrichment.pdf) · [Curation and Enrichment trainer edition (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/curation-enrichment/misp-curation-enrichment-trainer.pdf) · [Curation and Enrichment walkthrough](../curation-enrichment/index.qmd) · [Workshop exercise](https://github.com/MISP/misp-book/tree/main/training-slides/curation-enrichment#readme)
+
+## Correlation {#training-correlation}
+
+**55–60 minutes.** Trace shared values and composite matches across three synthetic events, narrow the graph, and compare it with Value Intelligence. Practice changing one occurrence, then review advanced matches, exclusion and rule scope, and how to diagnose missing links.
+Familiarity with MISP events and attributes helps. Use the screenshots for a classroom demonstration or run the exercise in an isolated MISP 3.0 instance.
+
+[Correlation slides (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/correlation/misp-correlation.pdf) · [Correlation trainer edition (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/correlation/misp-correlation-trainer.pdf) · [Correlation chapter and exercise](../correlation/index.qmd#correlation-practice)
+
+## Managing a Threat Actor Knowledge Base {#training-threat-actor-knowledge-base}
+
+**60–65 minutes.** Use the Threat Actor galaxy to distinguish reusable actor knowledge from case-level assessments. Fork a fictional cluster, review a parent update, and verify what can be attached or shared. Practice maintaining a private extension and preparing an approved public correction.
+Familiarity with MISP events and distribution helps. Teach from the screenshots and review exercise or use an isolated MISP 3.0 instance with a Galaxy editor and an authorized publisher for the optional attachment demonstration.
+
+[Threat Actor Knowledge Base slides (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/threat-actor-knowledge-base/misp-threat-actor-knowledge-base.pdf) · [Threat Actor Knowledge Base trainer edition (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/threat-actor-knowledge-base/misp-threat-actor-knowledge-base-trainer.pdf) · [Workshop exercise and fixture](https://github.com/MISP/misp-book/tree/main/training-slides/threat-actor-knowledge-base#readme) · [Galaxies chapter](../galaxy/index.qmd)
+
+## Analyst Profiles {#training-analyst-profiles}
+
+**70–75 minutes.** Find the profile in force, work through its assessment, enrichment and display settings, and compare a personal draft against the evidence in a fictional case.
+Practice reading stance, signal strength, and relevance, then plan a small pilot for a SOC, CSIRT, or another team.
+Familiarity with Value Intelligence helps.
+
+[Analyst Profiles slides (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/analyst-profiles/misp-analyst-profiles.pdf) · [Analyst Profiles trainer edition (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/analyst-profiles/misp-analyst-profiles-trainer.pdf) · [Analyst Profiles chapter](../analyst-profiles/index.qmd)
+
+## Dashboards {#training-dashboards}
+
+**50–55 minutes.** Build a personal review board with the events your account can already see. Compare two widget settings, try shared filters, and practice backing up and restoring a layout.
+Present from the screenshots or use a regular MISP account for the hands-on exercise.
+
+[Dashboards slides (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/dashboards/misp-dashboards.pdf) · [Dashboards trainer edition (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/dashboards/misp-dashboards-trainer.pdf) · [Dashboards chapter](../dashboards/index.qmd)
+
+## Representing Geolocation and Movement {#training-geolocation}
+
+**50–55 minutes.** Enable geographic import modules and map display, then use the public Morning Walk fixture to review a GPX import, compare point and track maps, and verify an export.
+Review how MMDB lookup adds country and network context to an IP attribute.
+Familiarity with MISP events and objects helps.
+
+[Geolocation slides (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/geolocation/misp-geolocation.pdf) · [Geolocation trainer edition (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/geolocation/misp-geolocation-trainer.pdf) · [Representing Geolocation and Movement chapter](../geolocation/index.qmd)
+
+## Synchronization and Sharing {#training-synchronization-sharing}
+
+**80–85 minutes.** Start by pulling one event between two MISP instances, then add a second peer. Compare direct exchange, hub and spoke, selective peering, federated hubs, and a partner exchange with private analysis. Practice checking distribution across hops and choosing sync rules, schedules and recovery steps.
+The first 20 minutes can stand alone as an introduction. Present from the screenshots or use isolated training instances with site administrator access.
+
+[Synchronization and Sharing slides (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/synchronization-sharing/misp-synchronization-sharing.pdf) · [Synchronization and Sharing trainer edition (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/synchronization-sharing/misp-synchronization-sharing-trainer.pdf) · [Synchronization and Sharing chapter](../sharing/index.qmd) · [Synchronization topologies](../sharing/index.qmd#sync-topologies) · [First synchronization with a large instance](../first-synchronization/index.qmd)
+
+## Retention and Data Archiving {#training-retention-data-archiving}
+
+**50–55 minutes.** Turn a policy into a MISP workflow. Compare a CSIRT archive with searchable feed correlations, a SOC detection set filtered by local decay tags, and a licensed source with a disposal deadline.
+Familiarity with MISP events, attributes, and distribution helps. Teach from the screenshots and tabletop exercise, or use the chapter's fictional fixtures on an isolated instance.
+
+[Retention and Data Archiving slides (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/retention-data-archiving/misp-retention-data-archiving.pdf) · [Retention and Data Archiving trainer edition (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/retention-data-archiving/misp-retention-data-archiving-trainer.pdf) · [Retention and Data Archiving chapter and Python examples](../retention-data-archiving/index.qmd)
+
+## Digital Forensics and Incident Response {#training-dfir}
+
+**75–80 minutes.** Import and review selected Windows findings, directory metadata, a Sleuth Kit timeline, and a DNS/HTTP capture. Read native observation timelines and turn validated findings into a scoped hunt or responder handoff.
+Familiarity with MISP events, objects, and reports helps. Teach from the screenshots and fixtures, or prepare the relevant importers on an isolated MISP 3.0 instance.
+
+[DFIR slides (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/dfir/misp-dfir.pdf) · [DFIR trainer edition (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/dfir/misp-dfir-trainer.pdf) · [DFIR chapter and fixtures](../dfir/index.qmd)
+
+## Handling a Ransomware Case {#training-ransomware}
+
+**45–50 minutes.** Follow a fictional case through sample and ransom-note preservation, RansomLook enrichment, review of an exposure claim, and a Bitcoin testnet tracing exercise. Prepare a partner handoff with validated Sigma and YARA rules and named countermeasure owners.
+Familiarity with MISP events, objects, and distribution helps. Teach from the screenshots and inert files or use an isolated training instance.
+
+[Handling a Ransomware Case slides (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/ransomware/misp-ransomware.pdf) · [Handling a Ransomware Case trainer edition (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/ransomware/misp-ransomware-trainer.pdf) · [Handling a Ransomware Case chapter](../ransomware/index.qmd)
 
 ## LaTeX source and builds {#training-slide-sources}
 

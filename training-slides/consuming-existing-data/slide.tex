@@ -1,0 +1,423 @@
+% Based on MISP Training's Beamer template. Screenshots come from the MISP Book
+% and the fictional intake workshop.
+\documentclass{misp-book-slides}
+\usetheme[numbering=progressbar]{misp}
+\usepackage{array}
+\usetikzlibrary{arrows.meta,positioning}
+
+\setbeamerfont{footnote}{size=\scriptsize}
+\setbeamertemplate{footnote}{\noindent\raggedright\insertfootnotetext\par}
+\newcommand{\sourcefootnote}[1]{\footnotetext[0]{#1}}
+\newcommand{\booklink}[2]{\href{https://www.circl.lu/doc/misp/#1}{#2}}
+\newcommand{\intakescreen}[2][]{%
+    \includegraphics[width=\linewidth,height=.60\textheight,keepaspectratio,#1]{#2}%
+}
+\newcommand{\lablink}{\href{https://github.com/MISP/misp-book/tree/main/training-slides/consuming-existing-data/examples}{Workshop instructions and fixtures}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\tikzset{
+    intake stage/.style={draw=mispTeal,fill=mispBlue!8,rounded corners=3pt,
+        align=center,inner sep=6pt,font=\small,text width=3.35cm,minimum height=1.35cm},
+    intake arrow/.style={-{Stealth[length=2mm]},draw=mispTeal,thick}
+}
+
+\ifdefined\MISPTrainerNotes
+    \usepackage{pgfpages}
+    \setbeameroption{show notes on second screen=right}
+\fi
+
+\title{Consuming Existing Data}
+\subtitle{MISP 3.0 series -- Bring in one observation, then build repeatable intake}
+\author{MISP Book Training Companion}
+\institute{MISP Project \\ \url{https://www.misp-project.org/}}
+\date{}
+
+\begin{document}
+
+\begin{frame}[t,plain]
+    \titlepage
+    \sourcefootnote{\hypersetup{urlcolor=mispCyan}\lablink}
+    \note{\textbf{Opening (2 minutes).}
+        Allow 80--90 minutes. Learners should recognize events, attributes, and distribution. The practical session uses an isolated MISP 3.0 instance, Bash, cURL, and jq.
+        Use an account with training event permissions for the manual and REST sections. A site administrator should prepare the feed and workflow demonstrations.
+        Screenshots support offline delivery. The workshop uses only fictional, reserved values and keeps exercise events unpublished.}
+\end{frame}
+
+\begin{frame}{Choose an intake path that fits the source}
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular}{@{}L{4.5cm}L{8.65cm}@{}}
+        \textbf{What you received} & \textbf{Start here} \\ \hline
+        One observation or a short report & Add an attribute or review Freetext Import suggestions. \\
+        A structured file & Use the native MISP import or an enabled format-specific importer. \\
+        Data from an internal application & Map the fields and send them through the REST API. \\
+        A recurring indicator list or event feed & Register a feed. Preview, cache, or fetch according to purpose. \\
+        Events from a trusted MISP peer & Configure a scoped pull. Test one event before scheduling.
+    \end{tabular}
+    \sourcefootnote{\booklink{using-the-system/\#populating-an-event-with-data}{Event intake} \enspace\textbullet\enspace
+        \booklink{sharing/\#sharing-overview}{Sharing choices}}
+    \note{\textbf{Choose the first useful route (3 minutes).}
+        Ask which source already has MISP event UUIDs and which source only has values. File format, cadence, authority and revision behavior determine the destination path.
+        Explain where MISP Workflows fit. They handle logic and actions once the trigger or caller supplies data.}
+\end{frame}
+
+\begin{frame}{Agree on intake rules before the first write}
+    \begin{itemize}
+        \item Record the source, collection time, and permission to use it.
+        \item Choose the receiving organization and distribution. Check all inherited child records.
+        \item Agree what an update, a duplicate, and an item withdrawn at the source mean.
+        \item Review publication and \textbf{For IDS} independently. Keep both off in the exercise.
+    \end{itemize}
+    \sourcefootnote{\booklink{best-practices/}{Best practices} \enspace\textbullet\enspace
+        \booklink{administration/\#admin-ingestion-controls}{Incoming-data controls}}
+    \note{\textbf{Write down the trust boundary (3 minutes).}
+        Ask where origin, date, and uncertainty would be recorded. An event report can hold source narrative. An attribute comment can explain one observation.
+        Publication, audience, and IDS eligibility are separate controls. For private training data explicitly use organization-only distribution. A marker or tag does not replace effective access control.}
+\end{frame}
+
+\begin{frame}{Create a private event for the first observations}
+    \centering
+    \intakescreen[trim={0 305bp 0 170bp},clip]{../../quick-start/figures/misp3-event-add.png}
+    \par\smallskip\raggedright
+    Create an event named \textbf{Intake workshop: manual observations}. Set \textbf{Your organisation only} and leave the event unpublished.
+    \sourcefootnote{\booklink{quick-start/\#your-first-event}{Your first event} \enspace\textbullet\enspace \lablink}
+    \note{\textbf{Set the parent fields (2 minutes).}
+        The screenshot shows the chapter's event form. Use the workshop title on the live instance and verify the owner and distribution after saving.
+        Use the event date for the selected case time and keep observation timestamps on the relevant attributes where known.}
+\end{frame}
+
+\begin{frame}{Add one typed observation and explain its source}
+    \centering
+    \intakescreen[trim={0 180bp 0 410bp},clip]{../../using-the-system/figures/misp3-add-attribute.png}
+    \par\smallskip\raggedright
+    In the workshop add \texttt{manual-intake.example} as \textbf{domain} in \textbf{Network activity}. Inherit distribution, add a source comment, and turn \textbf{For IDS} off.
+    \sourcefootnote{\booklink{using-the-system/\#add-attribute}{Add Attribute}}
+    \note{\textbf{Map one value (3 minutes).}
+        The screenshot shows audience and IDS controls for an illustrative source link. Use domain for the live exercise and explain how a category describes context, while the type describes the value's representation.
+        Show where to confirm the flag in the saved table. Group related properties in an appropriate MISP object when the source provides structured relationships.}
+\end{frame}
+
+\begin{frame}{Give a short indicator list to Freetext Import}
+    \centering
+    \intakescreen{../../quick-start/figures/misp3-freetext-input.png}
+    \par\smallskip\raggedright
+    From the event, choose \textbf{Import \(\rightarrow\) Freetext Import}. Paste the workshop's two-line list and choose \textbf{Run Freetext Import}.
+    \sourcefootnote{\booklink{quick-start/\#free-text-import-tool}{Freetext import walkthrough} \enspace\textbullet\enspace \lablink}
+    \note{\textbf{Extract candidates (2 minutes).}
+        Paste example.net and 192.0.2.80 from indicators.txt. The book screenshot shows a separate three-indicator fixture.
+        Ask what information the pasted text cannot establish on its own. A parser can interpret a spelling or type, while source provenance and operational relevance depend on the input context.}
+\end{frame}
+
+\begin{frame}{Review the suggestions before creating attributes}
+    \centering
+    \intakescreen{../../quick-start/figures/misp3-freetext-review.png}
+    \par\smallskip\raggedright
+    Confirm the domain and IPv4 candidates. Correct a type or category if needed, inherit the event's distribution, and keep \textbf{For IDS} off.
+    \sourcefootnote{\booklink{create-event-report/\#freetext-import-tool}{Review freetext results}}
+    \note{\textbf{Make the learner review visible (3 minutes).}
+        Ask for one reason to reject a syntactically valid candidate. Examples include an unrelated email signature, a placeholder, or an observation with insufficient context.
+        Save the reviewed rows and verify that the manual event has three attributes. Use the original report to preserve facts the parser cannot represent.}
+\end{frame}
+
+\begin{frame}{Choose a parser for structured files}
+    \begin{block}{Native MISP JSON}
+        Use the native option when the source already supplies a MISP representation. Review event identity, target, attachments and audience.
+    \end{block}
+    \begin{block}{Enabled import module}
+        Use a parser suited to the file, such as a configured CSV importer. Inspect its required headers or parameters and review the converted records.
+    \end{block}
+    \sourcefootnote{\booklink{using-the-system/\#populate-from}{The Import menu} \enspace\textbullet\enspace
+        \booklink{modules/\#modules-misp-exchange}{Import modules}}
+    \note{\textbf{Compare structured input (2 minutes).}
+        Open the Import chooser. Available formats depend on installed modules and MISP version. For a STIX bundle or another interchange format, check the importer available on the training instance and inspect its output.
+        A native event export can carry identities and context that a flat two-column list cannot express. Review what the proposed import will add or update.}
+\end{frame}
+
+\begin{frame}{Map a CSV import module's input contract}
+    \centering
+    \intakescreen{../../modules/figures/misp3-module-import.png}
+    \par\smallskip\raggedright
+    Check the format the selected module expects, then inspect the proposed rows. The workshop's recurring CSV feed uses a separate parser and value-column setting.
+    \sourcefootnote{\booklink{modules/\#modules-misp-exchange}{CSV module options and file contents}}
+    \note{\textbf{Distinguish two CSV paths (2 minutes).}
+        In the screenshot, point to the selected module and input options. The module needs its expected file contents and mappings. A feed reads its own configured source and column layout.
+        The service and the module must both be available. Teach using a fictional file and verify which event will receive the data.}
+\end{frame}
+
+\begin{frame}[fragile]{Set up a REST client for the training instance}
+    Load \texttt{MISP\_URL} and a training API key. Keep certificate verification enabled and send a JSON body for writes.
+    \begin{verbatim}
+misp() {
+  curl --silent --show-error --fail-with-body \
+    --header "Authorization: $MISP_KEY" \
+    --header 'Accept: application/json' \
+    --header 'Content-Type: application/json' "$@"
+}
+    \end{verbatim}
+    Give the key only the access and write permissions needed for this exercise.
+    \sourcefootnote{\booklink{automation/\#api-authentication}{API account, headers and TLS} \enspace\textbullet\enspace \lablink}
+    \note{\textbf{Prepare the client (3 minutes).}
+        The handout includes a hidden prompt for the key and shell error handling. Use the approved CA chain and avoid logging credentials or private response bodies.
+        Use a key that can write to the training organization. Check scope for an unexpected 403 and validate HTTP and JSON before assuming a write succeeded.}
+\end{frame}
+
+\begin{frame}[fragile]{Create the event and keep its UUID}
+    \begin{verbatim}
+event_uuid=$(
+  misp --data-binary @event.json "$MISP_URL/events/add" |
+    jq -er '.Event.uuid |
+      select(type == "string" and length > 0)'
+)
+    \end{verbatim}
+    \begin{itemize}
+        \item \texttt{event.json} supplies an \texttt{Event} envelope.
+        \item \texttt{distribution: 0} limits the event to its owning organization.
+        \item \texttt{threat\_level\_id: 4} is Undefined. \texttt{published: false} keeps it unpublished.
+    \end{itemize}
+    \sourcefootnote{\booklink{automation/\#api-create-event}{Create an event through the API} \enspace\textbullet\enspace \lablink}
+    \note{\textbf{Run the first write (3 minutes).}
+        Run from the examples directory. The request creates a fresh event for the exercise and the JSON check captures its UUID.
+        Stop on an HTTP error or a missing UUID. If the response was lost, inspect the instance before resending. The event may already exist.}
+\end{frame}
+
+\begin{frame}[fragile]{Add the observation to that event}
+    \begin{verbatim}
+attribute_uuid=$(
+  misp --data-binary @attribute.json \
+    "$MISP_URL/attributes/add/$event_uuid" |
+    jq -er '.Attribute.uuid |
+      select(type == "string" and length > 0)'
+)
+    \end{verbatim}
+    The \texttt{Attribute} envelope sets \texttt{api-intake.example} as a \texttt{domain},
+    with \texttt{distribution: 5} (inherit) and \texttt{to\_ids: false}.
+    \sourcefootnote{\booklink{automation/\#api-attribute-management}{Add attributes and objects} \enspace\textbullet\enspace \lablink}
+    \note{\textbf{Run the child write (3 minutes).}
+        Show the fixture's Network activity category and fictional source comment. Read the returned attribute UUID.
+        For an object, use the object endpoint and populate the chosen template's relations. A list of standalone attributes has a different structure.}
+\end{frame}
+
+\begin{frame}{Read back and verify the API-created event}
+    \centering
+    \intakescreen{figures/api-created-event.png}
+    \par\smallskip\raggedright
+    Read \texttt{GET /events/view/\{uuid\}}. Check the event and attribute UUIDs, value, publication, distribution, and IDS state. Inspect the same event in the UI.
+    \sourcefootnote{\lablink}
+    \note{\textbf{Check saved state (3 minutes).}
+        Use the jq read-back check in the handout. Expect one domain, inherited distribution, an organization-only unpublished parent, and IDS off.
+        The UI screenshot shows the result of the training request. If the event read succeeds but the attribute is missing, verify the attribute response, event UUID, and account scope.}
+\end{frame}
+
+\begin{frame}{Make repeats update the intended records}
+    \begin{itemize}
+        \item Map each stable source identity to MISP event and attribute UUIDs. Record the source's revision or timestamp when provided.
+        \item Persist success per write. After a timeout, read back before retrying.
+        \item Decide how to handle changed values and withdrawals. Review the effects of updating an already published event.
+        \item Compare expected and stored counts, then reconcile any partial run.
+    \end{itemize}
+    \sourcefootnote{\booklink{automation/\#api-updates-and-tags}{Update, tag and publish deliberately} \enspace\textbullet\enspace
+        \booklink{connectors/\#connectors-contract}{Connector contract}}
+    \note{\textbf{Walk through an interrupted batch (3 minutes).}
+        Pose a timeout after the attribute request. Ask which identity or source marker lets the operator decide whether the write persisted.
+        The two writes in this lab are separate. A real integration needs a way to resume after partial progress. Avoid general retries of create calls without reconciling existing data.}
+\end{frame}
+
+\begin{frame}{Choose preview, cache, or fetch for a recurring source}
+    \begin{block}{Preview}
+        Inspect the remote source or parsed rows and validate the scope.
+    \end{block}
+    \begin{block}{Cache}
+        Index values for lookups and overlap analysis. A cached hit can point to source context.
+    \end{block}
+    \begin{block}{Fetch}
+        Create or update local records according to the feed settings. Verify the destination event and publication state.
+    \end{block}
+    \sourcefootnote{\booklink{managing-feeds/\#feeds}{Choose cache or import}}
+    \note{\textbf{Choose the purpose (2 minutes).}
+        Ask whether a team evaluating a feed needs a local copy. Show that the ingestion Enabled flag is separate from caching.
+        A feed definition points to a source. Current contents, cached values, and locally imported history are different states with different refresh and visibility rules.}
+\end{frame}
+
+\begin{frame}{Register a small CSV source for a pilot}
+    \centering
+    \intakescreen[trim={0 945bp 0 595bp},clip]{../../managing-feeds/figures/misp3-feed-form.png}
+    \par\smallskip\raggedright
+    Review source, parser and destination. Use the workshop's first CSV column, organization-only distribution, \textbf{Auto publish} off, and \textbf{Override IDS flag} on.
+    \sourcefootnote{\booklink{managing-feeds/\#adding-feeds}{Feed form and source settings} \enspace\textbullet\enspace \lablink}
+    \note{\textbf{Configure a bounded feed (3 minutes).}
+        Use an approved reachable training location or an allowed server-side local path. Set comma delimiter and value column 1. Type inference and destination settings need review.
+        Compare a fixed target event with creating a new event per pull. Keep Lookup visible off for the restricted training source and check access with the intended role. Leave Delta merge off in the lab. If enabled for a fixed parsed-feed event it can soft-delete attributes absent from the latest fetch.}
+\end{frame}
+
+\begin{frame}{Check cached matches before fetching}
+    \centering
+    \intakescreen{../../managing-feeds/figures/misp3-feed-cache.png}
+    \par\smallskip\raggedright
+    Use \textbf{Cache feed}, then open \textbf{Search Feed Caches}. Enter an exact value. Follow the source link under \textbf{Correlations}.
+    \sourcefootnote{\booklink{managing-feeds/\#search-feed-caches}{Current Feed Cache Search}}
+    \note{\textbf{Demonstrate the lookup (2 minutes).}
+        The screenshot shows the book's example.org source on a desktop-width window. Use feed-intake.example for the live workshop and verify no event was fetched by caching.
+        Check search visibility and refresh age. A hit is a lead to inspect, and the feed's data and your permissions define its scope.}
+\end{frame}
+
+\begin{frame}{Fetch once and verify what entered MISP}
+    \begin{enumerate}
+        \item Enable ingestion for the approved training feed and fetch that source once.
+        \item Wait for the job to complete when background jobs are enabled.
+        \item Open the destination event and compare the UUID, two parsed values, source context, audience, and IDS flags.
+        \item Choose what a repeat fetch should update. Test it before scheduling.
+    \end{enumerate}
+    \sourcefootnote{\booklink{managing-feeds/\#fetching-feeds}{Fetching feeds} \enspace\textbullet\enspace
+        \booklink{automation/\#api-feed-operations}{Feed operations through the API}}
+    \note{\textbf{Verify import rather than download (3 minutes).}
+        Expect feed-intake.example and 198.51.100.42. In the verified pilot the CSV parser classified the reserved name as filename and the address as ip-dst. Use that result to have learners check the recorded type and category as well as the value.
+        On native MISP feeds, UUIDs and timestamps help determine what to add, update, or skip. The fixed-event CSV option has different semantics. Check the behavior you actually selected.}
+\end{frame}
+
+\begin{frame}{Use a scoped pull for an authorized MISP peer}
+    \centering
+    \intakescreen{../../first-synchronization/figures/test-sync-rules.png}
+    \par\smallskip\raggedright
+    Confirm the connection and remote audience, save the pull rules, test the matches, then pull a small approved set. Compare source and destination UUIDs.
+    \sourcefootnote{\booklink{first-synchronization/\#test-the-rules-and-run-a-pilot}{Test the rules and run a pilot}}
+    \note{\textbf{Choose synchronization for event exchange (3 minutes).}
+        With pull, the local instance requests events available to its account on the remote peer. Publication, ownership, distribution and saved rules govern what the connection can exchange.
+        Point to the rule-test screenshot. Keep the scope small, inspect successful and excluded events, and verify revisions with the expected UUID. Use the Synchronization and Sharing workshop for a full two-instance lab.}
+\end{frame}
+
+\begin{frame}{Schedule the operation that passed the pilot}
+    \centering
+    \intakescreen[trim={0 90bp 0 675bp},clip]{../../first-synchronization/figures/scheduled-pull-form.png}
+    \par\smallskip\raggedright
+    In \textbf{Administration \(\rightarrow\) System jobs \(\rightarrow\) Scheduled Tasks},
+    choose the operation, source, user context, interval, and next execution.
+    \sourcefootnote{\booklink{administration/\#admin-scheduled-tasks}{Scheduled task types} \enspace\textbullet\enspace
+        \booklink{first-synchronization/\#schedule-recurring-pull}{Schedule a recurring pull}}
+    \note{\textbf{Schedule the intended task (2 minutes).}
+        The screenshot is a peer pull. Feed fetch and cache are distinct supported tasks. Use a single approved source or peer during the pilot.
+        Confirm the queued job, its result and the next run. Check duration against interval, permissions and what happens if a run is retried or overlaps.}
+\end{frame}
+
+\begin{frame}{Choose the module family that matches the operation}
+    \renewcommand{\arraystretch}{1.28}
+    \begin{tabular}{@{}L{3.1cm}L{9.9cm}@{}}
+        \textbf{Module family} & \textbf{Intake example} \\ \hline
+        Import & Parse supplied CSV or other supported input and review converted records. \\
+        Expansion & Enrich an existing observation, then decide which findings to keep. \\
+        Gathering & Produce a recurring native MISP feed. The feed process handles updates using stable identity and revision timestamps.
+    \end{tabular}
+    \sourcefootnote{\booklink{modules/\#modules-families}{Module families} \enspace\textbullet\enspace
+        \booklink{modules/\#modules-gathering}{Gather a source into a feed}}
+    \note{\textbf{Locate the source connector (2 minutes).}
+        Ask which operation needs external access and what information would be sent. The local CSV lab exercises the standard feed parser without a provider request.
+        For recurring gathering, review the provider's source terms, module settings, and output event identity. Validate a small result before polling routinely.}
+\end{frame}
+
+\begin{frame}{Put workflow decisions at the right boundary}
+    \centering
+    \begin{tikzpicture}[node distance=8mm]
+        \node[intake stage] (collect) {\textbf{Deliver data}\\ UI, API, feed, or peer};
+        \node[intake stage,right=of collect] (trigger) {\textbf{Invoke a workflow}\\ Core hook or ad-hoc call};
+        \node[intake stage,right=of trigger] (act) {\textbf{Decide and act}\\ Test input, then route the action};
+        \draw[intake arrow] (collect) -- (trigger);
+        \draw[intake arrow] (trigger) -- (act);
+    \end{tikzpicture}
+    \par\medskip\raggedright
+    A schedule decides when a task runs. A workflow evaluates data provided by its trigger or caller. Review the workflow's privileged execution context.
+    \sourcefootnote{\booklink{workflows/\#workflow-execution}{Triggers, roaming data and actions}}
+    \note{\textbf{Assign each responsibility (3 minutes).}
+        Ask which component obtains the next source record, and which evaluates a condition after an applicable operation starts.
+        Ad-hoc workflows run on demand with an explicit input mode. Core hooks can fire repeatedly during ingestion. Workflows run under a privileged context, so check data scope and every outbound action before enabling it.}
+\end{frame}
+
+\begin{frame}{Check whether the trigger can stop the operation}
+    \centering
+    \intakescreen{../../workflows/figures/misp3-workflow-triggers.png}
+    \par\smallskip\raggedright
+    In \textbf{Administration \(\rightarrow\) Workflows \(\rightarrow\) Triggers}, check the hook, scope, blocking status, enabled state, and associated graph.
+    \sourcefootnote{\booklink{workflows/\#workflow-blocking}{Blocking and non-blocking workflows}}
+    \note{\textbf{Find the enforcement point (3 minutes).}
+        A blocking Event Before Save condition can reject a save. Background actions respond after the core operation and need their own retry and monitoring strategy.
+        Confirm the feature, workers, module enablement and trigger configuration. Saving a graph does not enable its core trigger. An instance-wide hook can affect multiple input routes.}
+\end{frame}
+
+\begin{frame}{Rehearse a private-intake condition with the trigger disabled}
+    \centering
+    \intakescreen[trim={540bp 0 25bp 252bp},clip]{figures/intake-workflow.png}
+    \par\smallskip\raggedright
+    Set \textbf{IF :: Generic} to \texttt{Event.distribution} \textbf{Equals} \texttt{0}.
+    Connect \textbf{else} to \textbf{Stop execution} and keep \textbf{Event Before Save} disabled.
+    \sourcefootnote{\booklink{workflows/\#workflow-editor}{Build and inspect a graph} \enspace\textbullet\enspace \lablink}
+    \note{\textbf{Build the three-node workshop graph (4 minutes).}
+        This graph models a private-only training intake condition. The allowed branch is then; the else branch reaches Stop execution. The demonstration uses a disabled trigger.
+        Inspect the actual roaming-data shape and check the branches before considering a rollout. Scope any real rule to approved routes and preserve a recovery procedure.}
+\end{frame}
+
+\begin{frame}[fragile]{Test the IF node before running a graph}
+    In \textbf{Test module}, use synthetic inputs for the private case, the broader audience, and a missing field.
+    \begin{verbatim}
+{"Event":{"distribution":"0"}}
+{"Event":{"distribution":"3"}}
+{"Event":{}}
+    \end{verbatim}
+    Expect \textbf{then} for the first input and \textbf{else} for the other two. Check each outcome and confirm the trigger remains disabled.
+    \sourcefootnote{\booklink{workflows/\#workflow-exercise}{Isolated module tests} \enspace\textbullet\enspace \lablink}
+    \note{\textbf{Probe the boundaries (3 minutes).}
+        Test module executes the selected node. Use only the logical condition in this exercise. Nodes that publish, send messages, or call external systems can have real effects when tested.
+        Ask why a missing path and a genuine mismatch need separate investigation even when both select else. Test both branches with the actual operation's inputs before accepting a rollout.}
+\end{frame}
+
+\begin{frame}{Follow the evidence when intake fails}
+    \renewcommand{\arraystretch}{1.28}
+    \begin{tabular}{@{}L{3.7cm}L{9.2cm}@{}}
+        \textbf{Symptom} & \textbf{First check} \\ \hline
+        Request rejected & HTTP status, credentials, permissions, format and validation response \\
+        Source matched in the cache & Whether ingestion was enabled and fetched, and which target was selected \\
+        A run stays queued & Worker status, scheduler, job ID, and logs \\
+        Workflow reports success & Module outcome, graph, trigger state, and actual saved result
+    \end{tabular}
+    \sourcefootnote{\booklink{automation/\#api-errors}{API errors} \enspace\textbullet\enspace
+        \booklink{workflows/\#workflow-debugging}{Workflow debugging}}
+    \note{\textbf{Debug by stage (3 minutes).}
+        A queued job is an intermediate state. A disabled trigger can produce a no-op response. Read the actual saved data or workflow outcome.
+        Pause the affected pilot if needed. Review logs in the appropriate access scope, reconcile what already persisted, and retest a small set before resuming.}
+\end{frame}
+
+\begin{frame}{Lab handoff with checks from source to event}
+    \begin{enumerate}
+        \item Create the private event, add one domain, and review the two Freetext Import candidates.
+        \item Create the REST event and record both returned UUIDs. Verify the saved attribute and the event's flags.
+        \item For one recurring source, show a preview or cache match, then explain the destination and checks for a fetch or pull.
+        \item Explain the two workflow branches and what evidence you would need before enabling the trigger.
+    \end{enumerate}
+    \sourcefootnote{\lablink}
+    \note{\textbf{Hands-on verification or tabletop (8 minutes).}
+        In pairs, check that the manual event has three observations and the REST event has one. Ask for the publication state, effective audience, and saved IDS flags.
+        Use the screenshots if you have no live feed or peer. Ask for the UUID check and a plan for a repeat delivery. Give one pair a missing workflow field and another a report of a timed-out create. Compare how they verify the outcome before proceeding.}
+\end{frame}
+
+\begin{frame}{Start small before moving from a pilot to production}
+    \begin{itemize}
+        \item Agree on destination, audience, source identity, and approval owner.
+        \item Confirm a repeat run yields the expected update and preserves earlier evidence.
+        \item Monitor success, rejects, duplicates, and drift. Keep a way to pause the source, its task, or its workflow.
+        \item Reconcile the first scheduled runs before expanding scope.
+    \end{itemize}
+    \sourcefootnote{\booklink{first-synchronization/\#expand-the-backfill-and-schedule-ongoing-sync}{Scale after a pilot} \enspace\textbullet\enspace
+        \booklink{retention-data-archiving/}{Retention and Data Archiving}}
+    \note{\textbf{Set the rollout criteria (2 minutes).}
+        Ask for one outcome and one failure condition that would cause the team to pause. Include a human owner and the expected source-to-event count.
+        Decide what to do when a source withdraws data, an older snapshot reappears, or a parser changes. Tie recovery to the actual stored data and the organization's retention policy.}
+\end{frame}
+
+\begin{frame}{References for the workshop}
+    \begin{itemize}
+        \item \lablink
+        \item \booklink{using-the-system/\#populating-an-event-with-data}{Using the System and the Import menu}
+        \item \booklink{automation/\#api-event-management}{REST event and attribute management}
+        \item \booklink{managing-feeds/}{Managing Feeds} and \booklink{first-synchronization/}{First Synchronization}
+        \item \booklink{modules/}{Modules} and \booklink{workflows/}{Workflows}
+    \end{itemize}
+    \note{\textbf{Close (1 minute).}
+        Direct learners to the relevant chapter by source type. Ask them to choose one input they currently use and identify the first small pilot they can verify.}
+\end{frame}
+
+\end{document}

@@ -9,6 +9,8 @@ A dashboard brings the information you need for a recurring decision onto one pa
 Choose a few widgets that lead to action, give them clear names, and keep their scope visible.
 Open **Data points → Dashboard** to work with MISP's integrated dashboard.
 
+Use the [Dashboards slides and presenter notes](../training-materials/index.qmd#training-dashboards) for a guided workshop.
+
 ::: {.callout-note}
 This chapter follows MISP **3.0.0**, [`3.0_wip` commit `99ebee729`](https://github.com/MISP/MISP/commit/99ebee729702c560528f9788953719bda68aa1c1).
 Screenshots show the real interface on an isolated instance with constructed, organization-only, unpublished events.
@@ -18,6 +20,7 @@ The separate [misp-dashboard application](https://github.com/MISP/misp-dashboard
 :::
 
 <!-- Capture provenance, source checks and runtime verification: ../assets/dashboard-screenshots.json -->
+<!-- Personal dashboard exercise captures: ../assets/dashboard-training-screenshots.json -->
 
 ## Build a useful first dashboard {#dashboard-first-board}
 
@@ -56,6 +59,20 @@ A total of 29 there and two cards in the queue is expected.
 Use tags and criteria appropriate to your team's workflow; these exercise labels are not a built-in triage taxonomy.
 See [Using MISP](../using-the-system/index.qmd), [Analyst Data](../analyst-data/index.qmd) and [Event Reports](../event-reports/index.qmd) for the work that follows a dashboard result.
 
+### Try the controls with events you can already see {#dashboard-personal-exercise}
+
+This exercise uses your personal layout and the events you can already see. The captures use fictional events from the [pivoting exercise](../pivoting/index.qmd).
+If you intend to keep the changes, [export your current layout](#dashboard-templates) first.
+
+1. Open **Edit layout → Add widget**, search for **Event Card Stream**, and select it. Set **limit** to `3`. Leave **tags** blank and **published** off. Give the tile the name *Training - recent visible events*. If the Add form has no **alias** field, use **Advanced → Add row** and enter `alias` as the key. Check the live preview, then select **Save** to place the tile in the editing grid.
+2. Add **Event Card Stream** again as *Training - published only*. Keep the same limit and turn **published** on. Compare the two previews or add both tiles to compare them directly. A board with no accessible published events can show an empty second tile.
+3. If a card is available, open its event link in a new tab to keep the draft board open. If both tiles are empty, use the [event list](../using-the-system/index.qmd) to check what your account can access.
+4. Drag a new tile by its header and try a resize handle. Use **Discard** and confirm to drop the staged tiles, or choose **Save changes** to keep them in your personal layout. For a discard-only trial, set each tile up in the Add form. Once the tile is in the grid, use layout controls for the rest of the trial.
+
+![The Event Card Stream editor shows the live preview beside its alias, tag field, publication switch and result limit.](figures/misp3-training-event-card-config.png)
+
+![Two draft Event Card Stream tiles compare what a regular user can see with what the same user can see when published-only is enabled.](figures/misp3-training-two-streams.png)
+
 ## Add, arrange and configure widgets {#dashboard-editing}
 
 The gallery groups widgets by category and supports search.
@@ -82,8 +99,9 @@ Preview changes before saving, particularly with expensive queries or external d
 
 ::: {.callout-important}
 **Layout saving and widget configuration saving are separate.**
-A widget's **Save**, or an applied shared filter, persists settings independently of the staged layout.
-**Discard** is not a general undo for settings you already saved.
+When you add a tile in **Edit layout**, the widget form's **Save** places it in the editing grid. **Save changes** keeps the new tile and its settings in your personal layout.
+For tiles already in a saved layout, the widget form's **Save** and applied shared filters can persist their settings independently of staged layout changes.
+Use **Discard** to undo staged layout work. Restore saved settings in the widget or import your baseline.
 Save a baseline layout before experimenting, and export its configuration if you want a recoverable copy.
 :::
 

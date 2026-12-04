@@ -17,9 +17,9 @@ Check the running server's discovery endpoints as described below; an older depl
 
 Use an API account whose organisation, role, and visibility match the intended report or integration.
 Create its key following [Configure an automation account](../automation/index.qmd#api-authentication).
-The role needs the **Complex query** permission (`perm_complex_query`), unless it is a site administrator.
-The permission is off by default and is required for every `WHERE`, `SHOW TABLES`, and `DESCRIBE`, and for all searches outside attributes, events, objects, and galaxy clusters.
-A read-only authentication key can be used for these searches; it does not replace the role permission.
+Check the role's **Complex queries** permission (`perm_complex_query`). MISP requires this permission or site administrator access for every `WHERE`, `SHOW TABLES`, and `DESCRIBE`, and for all searches outside attributes, events, objects, and galaxy clusters.
+In the reviewed MISP 3.0 branch, the authentication key's **Read only** switch masks **Complex queries**. A structured search then returns HTTP 403 even if the underlying role has that permission. For a query-only integration, use a standard key on a role that grants **Complex queries** and omits write permissions. Test a query and a denied write on a disposable instance with the same role and key configuration.
+[MISP 3.0 auth key permission handling](https://github.com/MISP/MISP/blob/8fb1d9072e937f85d9435931daa84103a6002e47/app/Model/AuthKey.php#L235-L252)
 
 Install from the upstream source in a virtual environment:
 
@@ -339,7 +339,7 @@ These techniques can be combined: the choice of query language does not replace 
 - A **404 from `GET /attributes/queryDescribe`** indicates missing complex-query support at that URL.
   Check the instance URL and version. On deployments without support, use classic REST or PyMISP filters.
 - A **403 from `GET /attributes/queryDescribe`** can indicate missing support or that the key lacks permission to use it.
-  Check the selected profile, key restrictions, API account, and **Complex query** role permission.
+  Check the selected profile, key restrictions, API account, and **Complex queries** role permission. On the reviewed MISP 3.0 branch, use the [role and key setup above](#mispql-setup) to avoid masking this permission.
   A 403 on an organization search can also come from organization-index restrictions.
 - **Invalid field, operator, or sort:** use `DESCRIBE` for that table and check the highlighted condition.
   Response column names are not automatically valid filters or sort fields.

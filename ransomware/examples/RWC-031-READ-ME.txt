@@ -1,0 +1,6 @@
+RWC-031-TRAINING-NOTE
+This is fictional case evidence for the MISP User Guide.
+Displayed group label: Example Granite
+Fictional payment reference: RWC-031-DEMO
+Reserved case website: quarry.example
+This file contains no executable code or payment instructions.

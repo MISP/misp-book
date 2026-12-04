@@ -1,0 +1,587 @@
+% Based on MISP Training's Beamer template. Screenshots come from the MISP Book.
+\documentclass{misp-book-slides}
+\usetheme[numbering=progressbar]{misp}
+\usepackage{array}
+\usetikzlibrary{arrows.meta,positioning}
+
+\setbeamerfont{footnote}{size=\scriptsize}
+\setbeamertemplate{footnote}{\noindent\raggedright\insertfootnotetext\par}
+\newcommand{\sourcefootnote}[1]{\footnotetext[0]{#1}}
+\newcommand{\profilelink}[2]{\href{https://www.circl.lu/doc/misp/analyst-profiles/\##1}{#2}}
+\newcommand{\profilescreen}[2][]{%
+    \includegraphics[width=\linewidth,height=.60\textheight,keepaspectratio,#1]{../../analyst-profiles/figures/misp3-#2.png}%
+}
+\tikzset{
+    profile scope/.style={draw=mispTeal,fill=mispBlue!8,rounded corners=3pt,
+        align=center,inner sep=6pt,font=\small,text width=3.45cm},
+    profile fallback/.style={-{Stealth[length=2mm]},draw=mispTeal,thick}
+}
+
+\ifdefined\MISPTrainerNotes
+    \usepackage{pgfpages}
+    \setbeameroption{show notes on second screen=right}
+\fi
+
+\title{Analyst Profiles}
+\subtitle{MISP 3.0 series -- Tune how a team reads intelligence}
+\author{MISP Book Training Companion}
+\institute{MISP Project \\ \url{https://www.misp-project.org/}}
+\date{}
+
+\begin{document}
+
+\begin{frame}[t,plain]
+    \titlepage
+    \sourcefootnote{\hypersetup{urlcolor=mispCyan}\href{https://www.circl.lu/doc/misp/analyst-profiles/}{Analyst Profiles in the MISP Book}}
+    \note{\textbf{Opening (1 minute).}
+        Allow 70--75 minutes. Learners should know events, attributes, and the Value Intelligence Assessment tab.
+        Present from the captures or use a training account. The profile exercise uses personal scope and fictional, unpublished intelligence with IDS off.
+        Ask what decision the team would like to make more consistently.}
+\end{frame}
+
+\begin{frame}{Use a profile to interpret the available evidence}
+    \begin{block}{Profile rules}
+        Choose which signals contribute, how to weigh them, how long the assessment stays relevant, and which context or modules to offer first.
+    \end{block}
+    \begin{block}{Source evidence}
+        Open the occurrences, sightings, comments, and analyst contributions to see what the record actually says.
+    \end{block}
+    \begin{block}{Operational decision}
+        Use the reading to explain your next step. Review access, detection and publication through their own controls.
+    \end{block}
+    \sourcefootnote{\profilelink{profiles-editor}{Profile settings} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/value-intelligence/\#value-intelligence-assessment}{Value Intelligence Assessment}}
+    \note{\textbf{Purpose (2 minutes).}
+        Ask whether a responder recalling an older incident and a SOC analyst clearing a live queue need the same context first.
+        Both can consult the underlying records. Their active profiles can surface different priorities or relevance.
+        Separate the assessment clock from login roles and from scoring with MISP's decaying models.}
+\end{frame}
+
+\begin{frame}{Find which scope answers first}
+    \centering
+    \begin{tikzpicture}[node distance=8mm]
+        \node[profile scope] (personal) {\textbf{Yours}\\Enabled copy or selection};
+        \node[profile scope,right=of personal] (organisation) {\textbf{Your organisation}\\Its copy or selection};
+        \node[profile scope,right=of organisation] (instance) {\textbf{Instance default}\\Instance selection};
+        \draw[profile fallback] (personal) -- (organisation);
+        \draw[profile fallback] (organisation) -- (instance);
+    \end{tikzpicture}
+    \par\bigskip\raggedright
+    MISP checks the scopes in order and uses the first eligible answer.
+    Open \textbf{Data models \(\rightarrow\) Analyst Profiles} to see how it resolved for you.
+    \sourcefootnote{\profilelink{profiles-effective}{Find the effective profile}}
+    \note{\textbf{Scope resolution (2 minutes).}
+        Ask which profile applies to a colleague with an enabled personal copy after the organisation selects a profile.
+        A selection that is disabled or unreadable can fall through. If no profile resolves, scoring can be off.
+        Use the banner to distinguish that state from an assessment with no contributing evidence.}
+\end{frame}
+
+\begin{frame}{Read the effective profile and instance capabilities}
+    \centering
+    \profilescreen[trim={8bp 579bp 8bp 55bp},clip,height=.64\textheight]{index}
+    \par\medskip\raggedright
+    The banner shows \textbf{default} in force via the instance fallback. Use the status panel to check available modules, automatic enrichment, hover cards, and pinned examples.
+    \sourcefootnote{\profilelink{profiles-effective}{Profile list and original capture}}
+    \note{\textbf{Read the list (2 minutes).}
+        Point to the effective name, the winning scope, and the separate enrichment and hover-card capability lines.
+        In the list, use owner, standing, and version to identify the profile under discussion.
+        A profile marked overridden for this reader can still be active for others.}
+\end{frame}
+
+\begin{frame}{Start with the profiles MISP ships}
+    \begin{block}{Use default for general analysis}
+        It weighs independent reporting, sightings, warninglist evidence, and recency. A single-source cap limits the strength band when corroboration is thin.
+    \end{block}
+    \begin{block}{Try a shipped preset for a focused workflow}
+        SOC Triage uses a shorter URL review lifetime. Incident Response \& Investigation uses a longer one for file hashes.
+    \end{block}
+    \begin{block}{Keep the shipped profile when it fits}
+        Fork when you have a specific policy change to test. Compare it on representative values before adopting it.
+    \end{block}
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/analyst-profiles/}{Shipped profiles in the MISP Book} \enspace\textbullet\enspace
+        \profilelink{profiles-team-workflows}{Examples by workflow}}
+    \note{\textbf{Use the shipped settings (1 minute).}
+        Tell learners they can use the shipped profiles as they are. Ask them to inspect the effective profile and try one familiar value before considering a change.
+        Selecting a shipped profile keeps following its updates. The later fork demonstrates the editing and comparison tools for a specific local need.}
+\end{frame}
+
+\begin{frame}{Try a shipped profile for your account}
+    \centering
+    \profilescreen[height=.62\textheight]{select-confirm}
+    \par\medskip\raggedright
+    Open the \textbf{SOC Triage} row menu and choose \textbf{Use for me}.
+    Read what the confirmation says it replaces, then confirm the personal selection.
+    \sourcefootnote{\profilelink{profiles-choose}{Personal selection and original capture}}
+    \note{\textbf{Select for yourself (2 minutes).}
+        Ask the group which account is affected before pressing the button.
+        Choosing the shipped profile keeps following its updates. Use Stop using for me to clear the selection.
+        Keep this demonstration in personal scope even if the trainer has organisation-wide permissions.}
+\end{frame}
+
+\begin{frame}{Verify the selection and restore the fallback}
+    \centering
+    \profilescreen[trim={8bp 591bp 8bp 62bp},clip,height=.63\textheight]{selected-index}
+    \par\medskip\raggedright
+    Check that \textbf{SOC Triage} appears under \textbf{Yours}. Use \textbf{Stop using for me} to return to the next eligible scope, then verify the banner again.
+    \sourcefootnote{\profilelink{profiles-choose}{Selection in force and original capture}}
+    \note{\textbf{Verify and clear (2 minutes).}
+        In the capture, Yours answers SOC Triage and the instance still offers default as its fallback.
+        Ask learners to predict what will happen when the personal selection is removed.
+        Restore the training account to default before starting the fork exercise. On another instance a closer organisation scope may answer.}
+\end{frame}
+
+\begin{frame}{Fork when you need rules you can edit}
+    \centering
+    \profilescreen[height=.65\textheight]{fork-confirm}
+    \par\medskip\raggedright
+    Choose \textbf{Fork to me} on \textbf{default}. The copy becomes active as soon as you fork it.
+    Your copy has its own update history.
+    \sourcefootnote{\profilelink{profiles-choose}{Personal fork and original capture}}
+    \note{\textbf{Select or fork (2 minutes).}
+        Use a shipped selection when you want to follow the catalogue. A fork snapshots the settings and lets you change them.
+        Explain the three actions in sequence: select a profile, fork a copy, and save parameter changes.
+        If a confirmation names another owned profile, check which copy it will disable and retain.}
+\end{frame}
+
+\begin{frame}{Find the setting that answers your question}
+    \renewcommand{\arraystretch}{1.35}
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.5cm} >{\raggedright\arraybackslash}p{8.8cm}@{}}
+        \textbf{If you want to understand} & \textbf{Open} \\ \hline
+        How evidence counts & \textbf{Signals}, \textbf{Thresholds} and its \textbf{Conflict rules}, and \textbf{Exclusions}. \\
+        Where it came from & \textbf{Sources \& reputation} and \textbf{What counts as an attribution}. \\
+        How long it holds & \textbf{Relevance} to check the clock and type lifetimes. \\
+        Which context comes first & \textbf{Enrichment} and \textbf{What you look at first}. \\
+    \end{tabular}
+    \par\medskip
+    Open \textbf{Edit}. Use field help and \textbf{Try it on a value} before saving.
+    \sourcefootnote{\profilelink{profiles-editor}{Editor and parameter reference}}
+    \note{\textbf{Editor tour (2 minutes).}
+        Show the Save, View, Compare, and JSON actions. Begin with the typed controls.
+        Signals and thresholds govern the assessment. Exclusions narrow evidence considered there. Context priorities order existing labels.
+        Use raw JSON for reviewing parameters or controlled exchange, and check validation before applying it.}
+\end{frame}
+
+\begin{frame}{Set which signals count and how much they contribute}
+    \centering
+    \profilescreen[trim={0 828bp 0 0},clip,height=.62\textheight]{training-signals}
+    \par\medskip\raggedright
+    In \textbf{Signals}, review enabled rules, point values, caps, and conditions. Use \textbf{How it works} to trace a result to the evidence it read.
+    \sourcefootnote{\profilelink{profiles-scoring-rules}{Signals and the reporting rules}}
+    \note{\textbf{Signals (2 minutes).}
+        Point to the independently reporting organisations rule and the separate single-organisation penalty. Scope and provenance matter when counting sources.
+        Show the signal families: reporting and confidence, sightings, attribution, lifecycle, and enrichment. Lifecycle includes warninglists, recency and feed evidence.
+        Read the axis for each signal. Some signals weigh strength. Warninglist hits, false-positive reports and some enrichment evidence can inform stance.}
+\end{frame}
+
+\begin{frame}{Set the bands and protect against thin evidence}
+    \centering
+    \profilescreen[trim={0 315bp 0 309bp},clip,height=.60\textheight]{training-thresholds}
+    \par\medskip\raggedright
+    \textbf{Thresholds} sets the points for medium and high and the agreeing share for a clear stance. Use \textbf{Fine-tuning} for the cap and other safeguards.
+    \sourcefootnote{\profilelink{profiles-scoring-rules}{Signal-strength bands and safeguards}}
+    \note{\textbf{Thresholds (2 minutes).}
+        The shipped default starts medium at 30 and high at 60 points, with four contributing signals required for high.
+        Show the supermajority share and the treatment of a dispute that predates an independent reassertion.
+        The thin-record cap checks both the reporting voices and independent support. Grade-specific caps can allow particular reporters a different maximum band.
+        Test a record close to a band boundary and another with weak corroboration.}
+\end{frame}
+
+\begin{frame}{Use conflict rules to surface contradictory evidence}
+    \centering
+    \profilescreen[height=.55\textheight]{training-conflict-rules}
+    \par\medskip\raggedright
+    Under \textbf{Thresholds}, review \textbf{Conflict rules}. An eligible warninglist match and enough opposing reports can produce a \textbf{Contested} stance.
+    \sourcefootnote{\profilelink{profiles-scoring-rules}{Conflict rules and shipped examples}}
+    \note{\textbf{Conflict rules (2 minutes).}
+        The first default rule checks for shared infrastructure and at least three eligible organisations flagging it for detection.
+        The second checks for a false-positive list hit and a qualifying threat assertion from at least two eligible organisations. Read its configured share as well.
+        Have learners identify the sources on both sides. A contested stance calls for review in the team's escalation process.}
+\end{frame}
+
+\begin{frame}{Review the evidence set and the rules that narrowed it}
+    \centering
+    \profilescreen[height=.62\textheight]{training-exclusions}
+    \par\medskip\raggedright
+    Use \textbf{Exclusions} to handle self-sightings, repeated feed evidence, local reporting, and the evidence window. Check \textbf{Not counted} on the assessment.
+    \sourcefootnote{\profilelink{profiles-exclusions}{Exclusions and evidence accounting}}
+    \note{\textbf{Exclusions (2 minutes).}
+        Explain the short self-sighting window, folding feeds by provider or URL, and recognizing a feed whose publisher already reports the value.
+        The own-organisation rule can show what others contributed. Ask learners to compare that with a reading that includes local records.
+        The evidence window bounds row-by-row work on very large values. Check the displayed scope before interpreting the result. Review correlation exclusions separately.}
+\end{frame}
+
+\begin{frame}{Choose what starts the relevance clock and how it ages}
+    \begin{block}{Clock}
+        Measure from an independent confirmation, the latest sighting, or the newest occurrence. Verify the date and any assumed age for undated evidence.
+    \end{block}
+    \begin{block}{Lifetime}
+        Set a default, assign types to buckets, or override an individual type. For several types, choose shortest, longest, or most common.
+    \end{block}
+    \begin{block}{Decay and aging}
+        Use speed and the aging cutoff to shape the transition from current to aging to expired. Compare examples with different dates.
+    \end{block}
+    \sourcefootnote{\profilelink{profiles-relevance-clock}{Clock, lifetime and aging controls}}
+    \note{\textbf{Relevance settings (2 minutes).}
+        The captured default uses independent corroboration and the shortest applicable type lifetime.
+        Show when the date falls back to the stored record and how assumed age is indicated.
+        Ask what would extend the clock in each mode. Check apparent expiry against actual observation and sighting dates.}
+\end{frame}
+
+\begin{frame}{Establish a baseline on a value with known provenance}
+    \begin{block}{Fictional exercise value}
+        \texttt{https://portal-invoice.example/signin?case=DOC-VALUE-001}
+    \end{block}
+    \begin{itemize}
+        \item Two URL observations and one quoted control, from a single organisation.
+        \item Two positive sightings and a later false-positive report.
+        \item Captured default reading is \textbf{benign}, \textbf{24} signal strength, and a \textbf{60-day} URL lifetime.
+    \end{itemize}
+    \sourcefootnote{\profilelink{profiles-example}{Profile exercise} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/value-intelligence/\#value-intelligence-exercise}{Events, sightings and fixture setup}}
+    \note{\textbf{Baseline (2 minutes).}
+        Use the chapter's setup if teaching live, including the exercise observations and the dated false-positive report. Otherwise read the screenshots.
+        The shipped default already gives a useful reading here. The next edits demonstrate how to test a hypothetical local policy.
+        Ask why three records from one organisation give one reporting organisation and what the quoted control represents.
+        The screenshots are dated November 8, 2026. A live check can differ with the clock, visibility, configuration, or data.}
+\end{frame}
+
+\begin{frame}{Read stance, strength, and relevance separately}
+    \begin{block}{Stance}
+        What the record asserts about the value. Read the supporting evidence, including any false-positive report.
+    \end{block}
+    \begin{block}{Signal strength}
+        How strongly the profile's evidence rules back its reading. Inspect the contributions that produced the band.
+    \end{block}
+    \begin{block}{Relevance}
+        Whether the assessment still holds under its clock and lifetime. Inspect the date that starts or resets that clock.
+    \end{block}
+    \sourcefootnote{\profilelink{profiles-example}{Three readings in the exercise}}
+    \note{\textbf{Interpret the assessment (2 minutes).}
+        Ask learners to explain what a lower score says about the amount or weight of evidence.
+        Have them find the false-positive report underlying this example's benign stance.
+        Discuss how stale evidence can still help reconstruct an incident. Review detection policy and event retention separately.}
+\end{frame}
+
+\begin{frame}{Preview a shorter URL lifetime}
+    \begin{columns}[c,onlytextwidth]
+        \begin{column}{.54\textwidth}
+            \profilescreen[trim={19bp 156bp 964bp 986bp},clip]{lifetime-preview}
+        \end{column}
+        \begin{column}{.43\textwidth}
+            \profilescreen[trim={1098bp 146bp 18bp 980bp},clip]{lifetime-preview}
+        \end{column}
+    \end{columns}
+    \medskip
+    In the personal fork, try the URL. Open \textbf{Relevance \(\rightarrow\) Types with their own lifetime} and change \texttt{url} from \textbf{60} to \textbf{14} days.
+    \sourcefootnote{\profilelink{profiles-example}{Relevance preview and original capture}}
+    \note{\textbf{Draft relevance (2 minutes).}
+        Select Try it after entering the full URL. Point to the proposed override and the assessment preview.
+        In this capture the preview has a 14-day lifetime and signal strength of 24. Look at the clock and the type rule when an observable has several types.
+        The 14 days are a lab setting. Ask what the team's own review window ought to capture.}
+\end{frame}
+
+\begin{frame}{Compare a draft against the profile in force}
+    \centering
+    \profilescreen[trim={24bp 588bp 24bp 139bp},clip,height=.19\textheight]{comparison}
+    \par\smallskip
+    \profilescreen[trim={24bp 0 24bp 468bp},clip,height=.48\textheight]{comparison}
+    \par\medskip\raggedright
+    Keep the lifetime draft. In \textbf{Signals}, set \textbf{Only you report it} to \textbf{\( -10 \)} points. Open \textbf{Compare} and find the changed ledger row.
+    \sourcefootnote{\profilelink{profiles-example}{Full comparison and original capture}}
+    \note{\textbf{Compare signal weighting (3 minutes).}
+        The signal ID is reporting.self\_reported\_only and the changed field is only\_you.
+        Ask learners to identify each column. The in-force side uses the saved copy. The candidate side evaluates the unsaved form.
+        A six-point change, from minus four to minus ten, takes signal strength from 24 to 18. Both are low. The exercise still reads benign on the false-positive evidence.
+        Ask learners which of the three readings each edit affects before discussing Save.}
+\end{frame}
+
+\begin{frame}{Save the personal copy and verify it on the value}
+    \centering
+    \profilescreen[trim={16bp 337bp 365bp 325bp},clip,height=.60\textheight]{applied-assessment}
+    \par\medskip\raggedright
+    Choose \textbf{Save}, then reopen \textbf{Value Intelligence \(\rightarrow\) Assessment}.
+    Verify the effective profile, \textbf{18} signal strength, and the \textbf{14-day} lifetime in the capture.
+    \sourcefootnote{\profilelink{profiles-example}{Saved assessment and original capture}}
+    \note{\textbf{Verify what was saved (2 minutes).}
+        Inspect default (copy) and the evidence summary. Ask learners to name the one organisation, held sightings, and the source of the false-positive evidence.
+        Once the copy is saved and in force, compare it with another profile to see a difference again, or replay a new draft.
+        Use Stop using on the owned copy to restore fallback after the exercise.}
+\end{frame}
+
+\begin{frame}{Keep a comparison set that can catch regressions}
+    \begin{itemize}
+        \item Use \textbf{Pin} in the value test area to keep examples available across profile pages.
+        \item Include a supported threat, a confirmed false positive, a single-source report, an old observation, and a value with missing dates.
+        \item Record the expected outcome and why the source supports it. Compare each value when changing the profile.
+    \end{itemize}
+    \sourcefootnote{\profilelink{profiles-comparison-set}{Pinned values and what Compare uses}}
+    \note{\textbf{Build the test set (2 minutes).}
+        The captured build supports up to eight pinned values per user. Use Unpin to retire one.
+        Have each learner nominate one case whose handling should be preserved and one case the team wants to improve.
+        A focused set exposes surprises. Broader claims about accuracy need broader evaluation.}
+\end{frame}
+
+\begin{frame}{Grade the source and verify what the grade does}
+    \centering
+    \profilescreen[trim={12bp 65bp 357bp 355bp},clip,height=.60\textheight]{sources}
+    \par\medskip\raggedright
+    In \textbf{Sources \& reputation}, review organisation and module grades, their multipliers, and warninglist category overrides.
+    \sourcefootnote{\profilelink{profiles-source-grades}{Grading workflow and original capture} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/warninglists/}{Warninglists}}
+    \note{\textbf{Grade evidence sources (2 minutes).}
+        This screenshot shows a draft grade for the fictional exercise organisation. The organisation override is keyed by UUID.
+        An F grade means reliability cannot be judged. Unrated means there is no recorded opinion. Read multipliers and test contribution changes.
+        Review the raw answer before giving weight to a module verdict. A known infrastructure category and a false positive describe different evidence.
+        Quick grading may prompt for a personal fork when another scope owns the profile.}
+\end{frame}
+
+\begin{frame}{Choose enrichment behavior for each input type}
+    \centering
+    \profilescreen[trim={12bp 83bp 360bp 313bp},clip,height=.60\textheight]{enrichment}
+    \par\medskip\raggedright
+    Review \textbf{Nothing}, \textbf{Pre-select}, \textbf{Block}, or \textbf{Auto} for each type. Check instance availability and the auto-run setting before trying a declaration.
+    \sourcefootnote{\profilelink{profiles-enrichment}{Enrichment controls and original capture} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/modules/\#modules-misp-value}{Value enrichment configuration}}
+    \note{\textbf{Offer the right question (2 minutes).}
+        Nothing leaves the eligible module unselected. Pre-select ticks it for a manual run. Block refuses the run.
+        Auto requires the instance setting to permit the current reader. The options are Off, Site administrators only, and On.
+        Availability depends on the module service, instance enablement, credentials, and organisation restrictions.
+        Check what is sent before allowing external lookups. Max age controls automatic reuse. A manual refresh deliberately asks again.
+        Visualization priorities order held answers. The screenshot records editor configuration with no module run.}
+\end{frame}
+
+\begin{frame}{Decide which galaxy evidence counts as attribution}
+    \centering
+    \profilescreen[trim={0 55bp 0 0},clip,height=.63\textheight]{training-attribution}
+    \par\medskip\raggedright
+    In \textbf{What counts as an attribution}, choose which galaxy types can contribute to the attribution signal. Open the source cluster and event to assess the claim.
+    \sourcefootnote{\profilelink{profiles-context-and-attribution}{Galaxy eligibility and original capture}}
+    \note{\textbf{Attribution evidence (2 minutes).}
+        Compare a threat actor, a campaign, and a sector label. Ask which ones assert attribution and which provide background.
+        A profile sets eligible galaxy types. Check the event or value carrying the cluster and the evidence it cites before drawing links between incidents.}
+\end{frame}
+
+\begin{frame}{Choose the labels, markings, and assessment readers see}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{.50\textwidth}
+            \profilescreen[trim={0 328bp 340bp 0},clip,height=.55\textheight]{training-context}
+        \end{column}
+        \begin{column}{.47\textwidth}
+            \profilescreen[trim={0 0 340bp 514bp},clip,height=.55\textheight]{training-context}
+        \end{column}
+    \end{columns}
+    \medskip
+    In \textbf{What you look at first}, set assessment visibility and rank taxonomy and galaxy context. Use \textbf{Markings} for the event header.
+    \sourcefootnote{\profilelink{profiles-context-and-attribution}{Display settings and SOC Triage capture}}
+    \note{\textbf{Presentation (2 minutes).}
+        Pinned labels get priority and can show an explicit absence. Preferred labels come before unranked ones. Demoted labels come later.
+        Show the assessment controls computation and display of stance, strength, and relevance on supported value views such as the worklist and hover card.
+        Event markings appear near distribution. Check the actual tags and event distribution when acting on sharing guidance. The assessment display switch applies to this profile's readers.}
+\end{frame}
+
+\begin{frame}{Export and import a reviewed profile}
+    \centering
+    \profilescreen[trim={322bp 555bp 319bp 153bp},clip,height=.60\textheight]{import}
+    \par\medskip\raggedright
+    Use \textbf{Export JSON}, then \textbf{Import JSON} on the destination. Check the activation notice, owner, standing, and local dependencies.
+    \sourcefootnote{\profilelink{profiles-exchange}{Profile exchange and original capture}}
+    \note{\textbf{Exchange a profile (2 minutes).}
+        An export carries the profile definition, including UUID, version, and parameters. Readers' assignments are local.
+        When the UUID already exists, import gives the copy a new one. The example arrives disabled because the reader already owns an enabled profile.
+        An import can take effect immediately at a scope with no enabled owned profile. Plan the import accordingly and review referenced organisations and modules.}
+\end{frame}
+
+\begin{frame}{Choose a shipped profile by the question you need to answer}
+    \renewcommand{\arraystretch}{1.37}
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.6cm} >{\raggedright\arraybackslash}p{7.7cm}@{}}
+        \textbf{Starting profile} & \textbf{Question to test with your team} \\ \hline
+        default & How does the shipped general-purpose profile read this evidence? \\
+        SOC Triage & Should we ask for a fresh observation before escalation? \\
+        Incident Response \& Investigation & Which older evidence is still useful in this case? \\
+        Fraud \& Abuse & Should we investigate reuse before requesting a block? \\
+        Risk \& Reporting & Can we explain our sources and uncertainty? \\
+        Disinformation \& Influence & Is there evidence for continuity across reports? \\
+    \end{tabular}
+    \sourcefootnote{\profilelink{profiles-team-workflows}{Team pilot examples} \enspace\textbullet\enspace
+        \href{https://github.com/MISP/MISP/tree/99ebee729702c560528f9788953719bda68aa1c1/app/files/analyst-profiles}{Shipped definitions at the chapter's revision}}
+    \note{\textbf{Pick a starting point (2 minutes).}
+        Open the relevant preset to read its settings and run Compare over your own examples before adopting it.
+        At the chapter revision, the presets inherit the baseline signal and threshold settings. Some adjust lifetimes, context priorities, or module grades.
+        A preset supplies an assessment and context. Take resulting operational decisions through the team's existing work queue or incident process.}
+\end{frame}
+
+\begin{frame}{Compare a shipped profile before selecting it}
+    \begin{enumerate}
+        \item Open the preset's row menu and choose \textbf{Try it on a value}.
+        \item Enter a test value. Check the names above the \textbf{in force} and \textbf{candidate} columns.
+        \item Inspect the dates, contributions, and context. Decide whether the reading would help the team act on that value.
+    \end{enumerate}
+    \sourcefootnote{\profilelink{profiles-team-workflows}{Compare a candidate on team examples}}
+    \note{\textbf{Compare a preset (2 minutes).}
+        Ask learners to keep default in force and inspect SOC Triage as the candidate before deciding whether to select it.
+        From the profile's View page, enter a value under Try it on a value and open Compare. This is a simulation against the reader's current profile.
+        A team might judge two similar readings differently once it considers the evidence it needs for escalation. Record the expected next action.}
+\end{frame}
+
+\begin{frame}{Check whether a SOC alert needs fresh evidence}
+    \begin{block}{Case}
+        A sign-in URL from a fresh alert matches a month-old report that includes a false-positive finding.
+    \end{block}
+    \begin{block}{Compare}
+        The shipped SOC Triage URL lifetime is \textbf{21 days}, versus \textbf{60} in default. Check the clock and why the false-positive report was filed.
+    \end{block}
+    \begin{block}{Use the result}
+        Seek a current endpoint or gateway observation and review it against the earlier report. Record why you escalate or close the alert.
+    \end{block}
+    \sourcefootnote{\profilelink{profiles-team-workflows}{SOC alert triage} \enspace\textbullet\enspace
+        \href{https://github.com/MISP/MISP/blob/99ebee729702c560528f9788953719bda68aa1c1/app/files/analyst-profiles/soc-triage-v1.json}{SOC Triage definition}}
+    \note{\textbf{SOC application (2 minutes).}
+        Ask what would make the clock anchor newer. Read the dates in the profile and check for independent corroboration.
+        Run the pilot on a stale example, a confirmed false positive, and a recent true alert. Compare whether responders ask for the right evidence next.
+        Have learners phrase the disposition in the queue, with a source and timestamp.}
+\end{frame}
+
+\begin{frame}{Revisit older evidence in a CSIRT investigation}
+    \begin{block}{Case}
+        A file hash from a current incident matches a record from an investigation three years earlier.
+    \end{block}
+    \begin{block}{Compare}
+        Incident Response \& Investigation gives the shipped hash bucket \textbf{1,825 days}, versus \textbf{730} in default. Open the prior event and check what was observed.
+    \end{block}
+    \begin{block}{Use the result}
+        Include a sourced lead in the incident handoff. Verify chronology and independent corroboration before linking the incidents.
+    \end{block}
+    \sourcefootnote{\profilelink{profiles-team-workflows}{CSIRT incident response} \enspace\textbullet\enspace
+        \href{https://github.com/MISP/MISP/blob/99ebee729702c560528f9788953719bda68aa1c1/app/files/analyst-profiles/incident-response-v1.json}{Incident Response \& Investigation definition}}
+    \note{\textbf{CSIRT application (2 minutes).}
+        The pinned default assigns MD5, SHA-1, and SHA-256 to the very-long bucket. Verify the input type and clock when testing.
+        Give learners an old documented hash and a newly reported single-source value. Ask which source events each profile helps them revisit.
+        A shared hash is a lead to examine in its source context. Different incident claims need their own evidence.}
+\end{frame}
+
+\begin{frame}{Check domain reuse and collateral impact}
+    \begin{block}{Case}
+        A domain appears in new abuse reports, and one prior sighting was tied to a legitimate shared service.
+    \end{block}
+    \begin{block}{Compare}
+        The shipped Fraud \& Abuse domain bucket is \textbf{30 days}, versus \textbf{120} in default. Review recent observations, warninglist evidence, and available fraud context.
+    \end{block}
+    \begin{block}{Use the result}
+        Validate the affected service and scope with the abuse team before requesting a block or asking for more evidence.
+    \end{block}
+    \sourcefootnote{\profilelink{profiles-team-workflows}{Fraud and abuse} \enspace\textbullet\enspace
+        \href{https://github.com/MISP/MISP/blob/99ebee729702c560528f9788953719bda68aa1c1/app/files/analyst-profiles/fraud-abuse-v1.json}{Fraud \& Abuse definition}}
+    \note{\textbf{Abuse response application (2 minutes).}
+        The change shown is the medium bucket used by domain in this revision. Multi-type values can use a different applicable lifetime.
+        Compare a repeatedly abused domain and shared infrastructure with a documented false-positive case.
+        Ask what narrower intervention the evidence would support, and who should review its collateral impact.}
+\end{frame}
+
+\begin{frame}{Explain the evidence in reports and research}
+    \begin{block}{Risk \& Reporting}
+        For a sector brief, inspect available confidence and sector markings. Explain the observation window, source coverage, and uncertainty of the claim.
+    \end{block}
+    \begin{block}{Disinformation \& Influence}
+        For a recurring narrative, inspect available DISARM context and source dates. Compare reports for independence before describing continuity.
+    \end{block}
+    \sourcefootnote{\profilelink{profiles-team-workflows}{Reporting and influence research} \enspace\textbullet\enspace
+        \href{https://github.com/MISP/MISP/blob/99ebee729702c560528f9788953719bda68aa1c1/app/files/analyst-profiles/risk-reporting-v1.json}{Risk \& Reporting} \enspace\textbullet\enspace
+        \href{https://github.com/MISP/MISP/blob/99ebee729702c560528f9788953719bda68aa1c1/app/files/analyst-profiles/disinformation-v1.json}{Disinformation \& Influence}}
+    \note{\textbf{Reporting applications (2 minutes).}
+        Ask the reporting group to compare a current, well-documented claim with an old or weakly sourced one. The shipped Risk and Reporting profile inherits the default relevance settings.
+        Ask the research group to distinguish primary observations from reports repeating another source.
+        Explain how context priorities surface available tags or clusters. Use source review and analyst wording to document the actual claim.}
+\end{frame}
+
+\begin{frame}{Choose the smallest scope that serves the team}
+    \renewcommand{\arraystretch}{1.4}
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{4.4cm} >{\raggedright\arraybackslash}p{4.9cm}@{}}
+        \textbf{Scope} & \textbf{Who applies it} & \textbf{Who receives it} \\ \hline
+        Personal & Analyst, subject to role access & Your account. \\
+        Organisation & Organisation admin or authorized site admin & Colleagues without a personal answer. \\
+        Instance default & Site admin & Readers without a nearer answer. \\
+    \end{tabular}
+    \par\medskip
+    Read each confirmation and verify the outcome with a reader who uses that scope.
+    \sourcefootnote{\profilelink{who-can-change-which-scope}{Authority and affected readers}}
+    \note{\textbf{Pilot scope (2 minutes).}
+        Keep early experiments personal. Read the confirmation before assigning a profile to the organisation because it may displace an enabled choice.
+        Instance sharing makes a profile available for others to choose. Instance selection sets the fallback.
+        Have a colleague with no personal answer check the expected organisation choice on the banner.}
+\end{frame}
+
+\begin{frame}{Inspect site-wide capabilities before changing them}
+    \begin{block}{Catalogue}
+        In \textbf{Shipped profiles}, a site administrator can use \textbf{Load} for available definitions. Review named local edits and save any needed exports before replacing them.
+    \end{block}
+    \begin{block}{Diagnostics}
+        Open \textbf{Details}. Check requested modules and taxonomies, service availability, credentials, organisation restrictions, and recent run outcomes.
+    \end{block}
+    \begin{block}{Sharing and fallback}
+        \textbf{Share with everyone} makes an eligible profile available for others to read, fork, or choose. \textbf{Run on this instance} sets the fallback.
+    \end{block}
+    \sourcefootnote{\profilelink{profiles-enrichment}{Enrichment and instance checks} \enspace\textbullet\enspace
+        \profilelink{profiles-exchange}{Profile exchange and maintenance}}
+    \note{\textbf{Site administration (2 minutes).}
+        A site administrator can apply offered fixes for the modules service or a module or taxonomy requested by an enabled profile. Verify the intended instance-wide effect first.
+        The automatic enrichment and hover-card controls are separate instance capabilities. Check status and any user restrictions.
+        Review the scope before withdrawing sharing or deleting an editable copy. Stop using keeps an owned copy for later.}
+\end{frame}
+
+\begin{frame}{Roll out only after a comparison the team can explain}
+    \begin{enumerate}
+        \item Describe a decision the new profile should support and choose representative test values.
+        \item Compare each candidate reading and inspect unexpected changes. Record the evidence and expected next action.
+        \item Save the reviewed definition and version. Apply the agreed scope and verify with a colleague.
+        \item Keep an export of the prior profile. Restore the reviewed choice and recheck the banner and examples if you need to roll back.
+    \end{enumerate}
+    \sourcefootnote{\profilelink{profiles-team-workflows}{Team pilot and validation} \enspace\textbullet\enspace
+        \profilelink{profiles-exchange}{Export and rollback}}
+    \note{\textbf{Adoption and rollback (2 minutes).}
+        Ask who approves the profile and who will revisit it after catalogue or module updates.
+        Record the build and profile version, intended readers, test values, and source records. Capture the old assignment separately from its exported rules.
+        Review profiles over time, including personal forks which carry their own settings. Write any workflow changes in the team's runbook.}
+\end{frame}
+
+\begin{frame}{Practice the decision and explain its evidence}
+    \begin{enumerate}
+        \item Find the effective profile. Predict who will be affected by a personal fork.
+        \item Reproduce the \textbf{60 to 14 days} lifetime preview and the \textbf{24 to 18} signal-strength comparison.
+        \item Choose a SOC, CSIRT, or another team workflow. Give one realistic test value and the follow-up action it should inform.
+        \item Explain what you would verify before rollout and how you would restore the prior choice.
+    \end{enumerate}
+    \sourcefootnote{\profilelink{profiles-example}{Worked lab} \enspace\textbullet\enspace
+        \profilelink{profiles-team-workflows}{Team pilot prompts}}
+    \note{\textbf{Practice and debrief (5 minutes).}
+        Use pairs. One person plays the analyst and the other reviews the source and the scope.
+        The lifetime edit changes relevance. The minus-six ledger difference changes signal strength. Both example readings draw on the same false-positive evidence for the benign stance.
+        Accept different next actions if the team names its evidence, scope, and uncertainty.
+        For live teaching, restore the original personal selection or fallback when finished.}
+\end{frame}
+
+\begin{frame}{Keep the profile and its evidence together in a handoff}
+    \begin{itemize}
+        \item Name the value, effective profile, scope, and version used for your assessment.
+        \item Cite the records and dates behind stance, strength, and relevance.
+        \item Record the next action and what evidence would trigger another review.
+    \end{itemize}
+    \sourcefootnote{\profilelink{profiles-team-workflows}{Team comparison records} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/value-intelligence/\#value-intelligence-collaboration}{Record a conclusion in Value Intelligence}}
+    \note{\textbf{Handoff (2 minutes).}
+        Ask learners to write one sentence containing the profile and scope, and a second with the evidence and their next step.
+        A colleague may see another reading based on their effective scope. Include enough context to reproduce the conclusion under the chosen rules.}
+\end{frame}
+
+\begin{frame}{References for the trainer and learners}
+    \begin{itemize}
+        \item \href{https://www.circl.lu/doc/misp/analyst-profiles/}{Analyst Profiles} for the worked exercise, original screenshots, and exchange behavior.
+        \item \href{https://www.circl.lu/doc/misp/value-intelligence/\#value-intelligence-exercise}{Value Intelligence} for the sample events and sightings.
+        \item \href{https://www.circl.lu/doc/misp/modules/\#modules-misp-value}{Value enrichment} for module service and capability setup.
+        \item \href{https://www.circl.lu/doc/misp/decaying-models/}{Decaying models} for the separate attribute scoring workflow.
+    \end{itemize}
+    \note{\textbf{Close (1 minute).}
+        Ask what profile is in force for the learner and what they would try before asking for a change.
+        Point to the full examples and pinned source references in the book.}
+\end{frame}
+
+\end{document}

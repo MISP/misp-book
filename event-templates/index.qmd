@@ -11,7 +11,7 @@ A reporter supplies the observations without having to reconstruct that structur
 Use templates for repeatable intake, such as a suspicious email, exposed credentials or a vulnerability disclosure; leave room for uncertainty and subsequent analysis.
 
 ::: {.callout-note}
-This chapter follows MISP **3.0.0**, [`3.0_wip` commit `99ebee729`](https://github.com/MISP/MISP/commit/99ebee729702c560528f9788953719bda68aa1c1).
+This chapter follows MISP **3.0.0** at [`3.0_wip` commit `1d0c4830`](https://github.com/MISP/MISP/commit/1d0c483024d9372a00ea7cc2692b157003270313).
 Screenshots come from an isolated instance using constructed, organization-only, unpublished events and harmless training values.
 IDS flags were reviewed and disabled on the resulting exercise attributes.
 Select a figure to enlarge it.
@@ -58,11 +58,11 @@ It deliberately leaves the threat level **Undefined** and the analysis **Initial
 A report being suspicious is not a conclusion that its sender or attachment is malicious.
 
 ::: {.content-visible when-format="html" unless-format="epub"}
-A creator can import the [complete email-intake example](examples/email-intake.json), review it, and enable **Active** before the reporter starts.
+A creator can import the [complete email-intake example](examples/email-intake.json), review it, and use **Enable template** before the reporter starts.
 :::
 
 ::: {.content-hidden when-format="html" unless-format="epub"}
-A creator can import the [complete email-intake example](https://github.com/MISP/misp-book/blob/main/event-templates/examples/email-intake.json), review it, and enable **Active** before the reporter starts.
+A creator can import the [complete email-intake example](https://github.com/MISP/misp-book/blob/main/event-templates/examples/email-intake.json), review it, and use **Enable template** before the reporter starts.
 :::
 
 The downloadable template is organization-only, inactive and locally managed by default.
@@ -80,9 +80,9 @@ The [authoring walkthrough](#templates-create) below builds the same structure i
 
 This exercise records the reported attachment filename in a `file` object; it does not upload a binary, hash a file or run extraction.
 Only record properties you have observed.
-In **Email and attachment**, expand **Reported email** and **Attachment metadata**, then enter the observed values.
+In **Email and attachment**, enter the values under **Reported email** and **Attachment metadata**.
 The creator has limited the form to the sender and subject for the email, and the filename for the file.
-**Add another instance** adds another complete file object, rather than another hash on the first file.
+**Add another file** adds a second file object.
 
 ![The attachment object field asks only for its observed filename and provides a control for another complete object.](figures/misp3-form-evidence.png)
 
@@ -135,15 +135,15 @@ For the email example, the questions are: which case is this, what message was r
 Avoid a form that forces speculative attribution or asks for every possible email header.
 
 Open **Data models → Templates → Event Templates → Add Event Template**.
-The visual builder has an element palette, an ordered structure and a properties pane.
-Click a palette item to add it, select it in the structure to edit its properties, and use its drag handle to reorder it.
+The visual builder has four steps: **Identity**, **Form**, **Event defaults**, and **Review**.
+In **Form**, use **Section** to add a step for the reporter. Use the **Add** controls inside each section to insert fields and notes. Choose **Edit** on a field to change it in place. Drag a field or section by its handle to reorder it.
 
-Set a clear **Template name** and a description that explains when to use the form.
+In **Identity**, set a clear **Template name** and a description that explains when to use the form.
 Choose **Your organisation only** for the exercise.
 Keep **Library-managed** and **Expose to Draugnet** off.
-Leave a draft inactive while reviewing it; enable **Active** when it is ready to appear in the event picker.
+Check the saved template's **Status** on **General**. Use **Disable template** while revising a form that should be withdrawn and **Enable template** when it is ready for reporters.
 
-![The visual builder assembles a three-section intake form. Element properties explain what the reporter should enter and how MISP stores it.](figures/misp3-builder.png)
+![The Form step groups fields into sections, with inline editing and a checklist.](figures/misp3-builder.png)
 
 ### Build the example structure
 
@@ -152,14 +152,14 @@ Add these elements in order:
 | Element | Configuration |
 |---|---|
 | **Section** | Label **Case and source**; explain the need for a traceable source reference. |
-| **Text block** | Explain that the exercise uses reserved addresses and harmless content, and that the form does not establish maliciousness. |
-| **Attribute field** | Label **Case reference**; category **Internal reference**, type **text**, **Mandatory** on, **Default to_ids** off. Give an example of the case-number format. |
+| **Note** | Explain that the exercise uses reserved addresses and harmless content, and that the form does not establish maliciousness. |
+| **Attribute** | Label **Case reference**; category **Internal reference**, type **text**, **Mandatory** on, **For IDS** off. Give an example of the case-number format. |
 | **Section** | Label **Email and attachment**. |
-| **Object field** | Label **Reported email**; choose `email`, **Mandatory** on. Select only `from` and `subject` in its relations list. |
-| **Object field** | Label **Attachment metadata**; choose `file`, **Repeatable** on, **Mandatory** off. Select only `filename`. |
-| **Object reference** | Select the reported-email field as **From**, the attachment field as **To**, and enter `has-attachment` as the relationship type. |
+| **Object** | Label **Reported email**; choose `email`, **Mandatory** on. Select only `from` and `subject` in its attributes list. |
+| **Object** | Label **Attachment metadata**; choose `file`, **Repeatable** on, **Mandatory** off. Select only `filename`. |
+| **Object link** | Edit **Reported email** and choose **Add a link** under **Links to other objects**. Set **Relationship** to `has-attachment` and **Linked object field** to **Attachment metadata**. |
 | **Section** | Label **Analyst assessment**. |
-| **Event report** | Label **Initial triage note**, **Mandatory** on; provide a Markdown outline for source, assessment and next action. |
+| **Report** | Label **Initial triage note**, **Mandatory** on. Provide a Markdown outline for source, assessment and next action. |
 
 The builder generates stable element IDs and displays them read-only.
 These identify fields in the definition and in relationship endpoints; the label is what the reporter reads.
@@ -189,7 +189,7 @@ Do not assume one template reference fans out to every repeated object.
 | **Tag field** | Let the reporter select classification/handling tags; restrict the available taxonomies and decide whether multiple choices are appropriate. |
 | **Galaxy field** | Let the reporter supply supported galaxy context from selected galaxy types. Require attribution only when the intake genuinely needs established evidence for it. |
 | **File field** | Upload file content as an `attachment` or `malware-sample`, according to the creator's choice. This differs from describing a file's metadata in an object field. Follow the normal [attachment-handling workflow](../using-the-system/index.qmd#add-attachment). |
-| **Text block / Section** | Supply instructions and group the work. Neither creates an intelligence record by itself. |
+| **Note / Section** | Supply instructions and group the work. Neither creates an intelligence record by itself. |
 
 Use labels that describe evidence, and help text that says where to find it, how to preserve its meaning and what to do when it is unknown.
 Make only essential fields mandatory.
@@ -201,9 +201,11 @@ Default values and prefilled report text must not silently stand in for observat
 **Event distribution** controls the audience of each newly created event.
 They are separate settings; sharing a form with the community does not require sharing its reports with the community.
 
-The definition's `event_defaults` can set event distribution, sharing-group ID, threat level, analysis, default tags, galaxy clusters and an event-title pattern.
-In the checked 3.0 visual builder, these advanced defaults are retained in the definition but do not have a dedicated editor.
-Use the validated JSON export/import or authenticated API to change them, then review the **General** and **Definition** tabs.
+Use the **Event defaults** step to set the event title pattern, distribution, analysis, threat level, tags and galaxy clusters. Use the title's **Insert** controls to add the event date, reporter or a form field, and check **Reads as** for the pattern.
+The definition's `event_defaults` can also carry a sharing-group ID, which must be valid and usable by the reporter. Check the saved defaults on **General** before enabling the template.
+
+![Event defaults shows the title pattern, event distribution and controls for labels that will be applied to the new event.](figures/misp3-builder-defaults.png)
+
 The example JSON contains:
 
 ```json
@@ -227,13 +229,13 @@ Tags and galaxy context also depend on that user's permissions and installed dat
 
 ## Validate, preview and test {#templates-validation}
 
-**Validate** checks the current definition against the server's schema and semantic rules.
+Open **Review** to check the current definition against the server's schema and semantic rules.
 It checks IDs, required labels, valid attribute category/type combinations, object-template dependencies and reference endpoints.
 Correct the reported errors before saving.
 A successful validation does not test every possible answer or prove that the form captures the right evidence.
 
 **Save** persists the definition and advances its version.
-**Preview** opens the reporter form for the **last saved version**, with event creation disabled.
+**Preview the saved form in a new tab** opens the reporter form for the **last saved version**, with event creation disabled.
 Save before previewing a change; preview is not an unsaved live version of the builder.
 
 ![Preview displays the saved guided form with a clear banner and event creation disabled.](figures/misp3-preview.png)
@@ -244,7 +246,7 @@ Report/audit creation occurs after the event's main transaction on this branch; 
 
 ## Reuse, maintain and exchange templates {#templates-maintenance}
 
-The catalogue's **General**, **Structure**, **Dependencies** and **Definition** tabs let a reviewer inspect the purpose, defaults, fields, installed requirements and full JSON.
+The template's **General**, **Structure**, and **Dependencies** tabs show its purpose, event defaults, fields, and installed requirements. Use **Export as JSON** to inspect or exchange the full definition.
 An active flag makes a visible template available in the picker; it is not a replacement for organization visibility or role permissions.
 Template editing is limited to authorized creators in the owning organization and site administrators.
 
@@ -262,7 +264,7 @@ The recipient must install compatible dependencies.
 | **overwrite** | Replace an existing template in place, preserving its ownership. You must be authorized to edit it. Export a backup first. |
 | **duplicate_as_new** | Create an independent copy with a fresh UUID when the supplied UUID already exists. |
 
-![The import form accepts an exported JSON file and requires an explicit choice about UUID collisions. The exercise uses overwrite for its own local template.](figures/misp3-import.png)
+![The import form accepts pasted JSON or a file. The default collision policy refuses an existing UUID.](figures/misp3-import.png)
 
 ### Use the shared library carefully
 
@@ -295,7 +297,7 @@ Leave it off unless your organization uses that reporting workflow.
 
 Implementation and library references for this chapter:
 
-- [Event-template controller: access, authoring, import/export and instantiation](https://github.com/MISP/MISP/blob/99ebee729702c560528f9788953719bda68aa1c1/app/Controller/EventTemplatesController.php).
-- [Definition schema](https://github.com/MISP/MISP/blob/99ebee729702c560528f9788953719bda68aa1c1/app/files/schemas/event-template-v1.schema.json), [validator](https://github.com/MISP/MISP/blob/99ebee729702c560528f9788953719bda68aa1c1/app/Lib/Tools/EventTemplateValidator.php) and [instantiator](https://github.com/MISP/MISP/blob/99ebee729702c560528f9788953719bda68aa1c1/app/Lib/Tools/EventTemplateInstantiator.php).
-- [Event-template model and library reconciliation](https://github.com/MISP/MISP/blob/99ebee729702c560528f9788953719bda68aa1c1/app/Model/EventTemplate.php), [export format](https://github.com/MISP/MISP/blob/99ebee729702c560528f9788953719bda68aa1c1/app/Lib/Tools/EventTemplateExporter.php) and [import behavior](https://github.com/MISP/MISP/blob/99ebee729702c560528f9788953719bda68aa1c1/app/Lib/Tools/EventTemplateImporter.php).
+- [Event-template controller: access, authoring, import/export and instantiation](https://github.com/MISP/MISP/blob/1d0c483024d9372a00ea7cc2692b157003270313/app/Controller/EventTemplatesController.php).
+- [Definition schema](https://github.com/MISP/MISP/blob/1d0c483024d9372a00ea7cc2692b157003270313/app/files/schemas/event-template-v1.schema.json), [validator](https://github.com/MISP/MISP/blob/1d0c483024d9372a00ea7cc2692b157003270313/app/Lib/Tools/EventTemplateValidator.php) and [instantiator](https://github.com/MISP/MISP/blob/1d0c483024d9372a00ea7cc2692b157003270313/app/Lib/Tools/EventTemplateInstantiator.php).
+- [Event-template model and library reconciliation](https://github.com/MISP/MISP/blob/1d0c483024d9372a00ea7cc2692b157003270313/app/Model/EventTemplate.php), [export format](https://github.com/MISP/MISP/blob/1d0c483024d9372a00ea7cc2692b157003270313/app/Lib/Tools/EventTemplateExporter.php) and [import behavior](https://github.com/MISP/MISP/blob/1d0c483024d9372a00ea7cc2692b157003270313/app/Lib/Tools/EventTemplateImporter.php).
 - [Library snapshot shipped by the checked MISP revision](https://github.com/MISP/misp-event-templates/tree/9ed997a05d2db71c93c2c37f832e2859eb1c5f8d).

@@ -1,0 +1,106 @@
+{
+  "misp_version": "3.0.0",
+  "repository": "https://github.com/MISP/MISP",
+  "branch": "3.0_wip",
+  "commit": "dcfb4493ef66509bd3bfd271b0adf8e7cdfb8f0a",
+  "misp_modules_version": "3.1.3",
+  "interface": "Overmind",
+  "account": "Reader in the same organization as the three fictional events.",
+  "capture_method": "Native Chromium screenshots at scale 1, using viewport regions or DOM elements. No application source changes, UI mockups or annotations.",
+  "viewport_px": [
+    1440,
+    1050
+  ],
+  "known_exercise": "assets/value-intelligence-screenshots.json",
+  "fixture": {
+    "known_url": "https://portal-invoice.example/signin?case=DOC-VALUE-001",
+    "unseen_url": "https://portal-invoice.example/signin?case=DOC-VALUE-NEW",
+    "domain": "portal-invoice.example",
+    "event_scope": "Organization only, unpublished, with IDS disabled on each exercise attribute."
+  },
+  "verified": {
+    "worklist_rows": 2,
+    "known_url_accessible_occurrences": 3,
+    "unseen_url_accessible_occurrences_before_and_after_enrichment": 0,
+    "domain_accessible_occurrences": 3,
+    "enrichment_module": "extract_url_components",
+    "enrichment_input_type": "url",
+    "enrichment_result": "One URL object with the parsed domain as its key value in Findings. The 3 events button lists each exercise event holding that domain.",
+    "automatic_enrichment": false,
+    "external_provider_queried": false,
+    "created_event_for_unseen_url": false,
+    "batch_handoff_scope": "All selected both URLs before either was opened. After dismissing one, the not dismissed scope added only the retained URL to a new organization-only collection."
+  },
+  "screenshots": [
+    {
+      "file": "value-intelligence/figures/misp3-vi-training-worklist.png",
+      "description": "Worklist comparing known and unseen URL strings",
+      "dimensions_px": [
+        1416,
+        192
+      ],
+      "captured_at": "2026-12-04T14:54:11.440098+00:00",
+      "sha256": "4cc768d2032243d4a6294dc91c1f4524494ba226e35786355c4b147235b0de8c"
+    },
+    {
+      "file": "value-intelligence/figures/misp3-vi-training-batch-handoff.png",
+      "description": "Take from this batch after dismissing one URL, with the remaining value selected for handoff",
+      "dimensions_px": [
+        662,
+        50
+      ],
+      "captured_at": "2026-12-04T15:00:04.918377+00:00",
+      "sha256": "abf16dc155a2471d1ad732804b62f8c841dd3d5947384b0b2db0543a49298563"
+    },
+    {
+      "file": "value-intelligence/figures/misp3-vi-training-unseen-lookup.png",
+      "description": "Lookup shows no accessible record and a link to the new value page",
+      "dimensions_px": [
+        1386,
+        87
+      ],
+      "captured_at": "2026-12-04T14:54:12.535528+00:00",
+      "sha256": "b00acbece6ec8ec501a0dfdc51e02c5106197ad0aa40b86283989efe13cc0294"
+    },
+    {
+      "file": "value-intelligence/figures/misp3-vi-training-unseen.png",
+      "description": "Value page with zero accessible occurrences, events, organisations and sightings",
+      "dimensions_px": [
+        1424,
+        252
+      ],
+      "captured_at": "2026-12-04T14:54:13.540975+00:00",
+      "sha256": "aadfa7640054a3be2fafdaea9175ce53e003897e304f5b9425f2fb34b61edb4e"
+    },
+    {
+      "file": "value-intelligence/figures/misp3-vi-training-unseen-result.png",
+      "description": "Findings for the unseen URL, with the three accessible events holding the parsed domain",
+      "dimensions_px": [
+        1416,
+        327
+      ],
+      "captured_at": "2026-12-04T14:59:57.949864+00:00",
+      "sha256": "da9915011cadea4f80f53e9b5b70bd6d6a4b84b5ea18ed5a9b29823560ef8197"
+    },
+    {
+      "file": "value-intelligence/figures/misp3-vi-training-known-events.png",
+      "description": "Three accessible exercise events that contain the parsed domain",
+      "dimensions_px": [
+        345,
+        176
+      ],
+      "captured_at": "2026-12-04T15:01:14.311757+00:00",
+      "sha256": "3f3322673b88bc3646cac51be2dafb0db143f10ab28ab71ceb82e0376cebefec"
+    },
+    {
+      "file": "value-intelligence/figures/misp3-vi-training-domain-pivot.png",
+      "description": "Separate domain lookup with three accessible occurrences",
+      "dimensions_px": [
+        1408,
+        522
+      ],
+      "captured_at": "2026-12-04T14:54:14.948018+00:00",
+      "sha256": "a78f599b39cc91735caa3792b5a057e6a944c34f1cc8f5ad9c84e68a9587daa9"
+    }
+  ]
+}

@@ -75,6 +75,8 @@ See [Event Templates](../event-templates/index.qmd) to use or create a reusable 
 
 ## Populating an event with data
 
+The [Consuming Existing Data workshop](../training-materials/index.qmd#training-consuming-existing-data) starts with manual entry and imports, then covers REST intake, feeds, synchronization, and workflow checks.
+
 The event's action card offers shortcuts such as **Object**, **Attach**, **Report**, **Import**, and **Edit**.
 Its **All actions** control exposes additional operations and can be searched by name.
 The **Attributes** tab also provides **Add attribute**.
@@ -271,7 +273,7 @@ It is not a statement that its indicators are benign or independently verified; 
 | **Attributes** | Inspect standalone values, tags, distribution, IDS flags, sightings, and available row actions. |
 | **Reports** | Open and manage the event's Markdown reports. |
 | **Correlation** | Investigate other events sharing values with this one. |
-| **Pivot Explorer** | Explore relationships between event entities. |
+| **[Pivot Explorer](#pivot-explorer)** | Explore event records, review pivots and enrichment, and save a graph. |
 | **Timeline** | Compare Seen, Modified and Created clocks; see the [DFIR timeline exercise](../dfir/index.qmd#dfir-misp-timeline) for interpretation and screenshots. |
 | **History** | Review changes and their authorship. |
 
@@ -301,6 +303,130 @@ For one value across events, use [**Data points → Value Intelligence**](../val
 A workspace connection used while exploring is not automatically an asserted Analyst Data Relationship.
 
 For a worked investigation using infrastructure, favicon, DOM and cookie-name selectors, see [Pivoting from One Observation to Related Infrastructure](../pivoting/index.qmd).
+
+### Pivot Explorer {#pivot-explorer}
+
+Open an event's **Pivot Explorer** tab to investigate its records on a graph. MISP uses
+Pivotick for the graph controls, selection, filters, and pivot review. You can start with one
+attribute, fetch related records or module results, and save the graph for another analyst.
+The screenshots below use MISP 3.0 from [`3.0_wip` at `dcfb4493`](https://github.com/MISP/MISP/commit/dcfb4493ef66509bd3bfd271b0adf8e7cdfb8f0a).
+
+Trainers can use the [Pivot Explorer slides and trainer edition](../training-materials/index.qmd#training-pivot-explorer) to teach this exercise.
+
+<!-- Capture source, fixture and hashes: ../assets/pivot-explorer-using-system-screenshots.json -->
+
+#### Start with a small set of evidence {#pivot-explorer-start}
+
+For the exercise, create an unpublished, organisation-only event named **Pivot Explorer
+exercise - Portal triage**. Add the following fictional **Network activity** attributes and
+leave **For IDS** off.
+
+| Type | Value |
+|---|---|
+| `url` | `https://portal.pivot-training.example/status` |
+| `domain` | `mail.pivot-training.example` |
+| `ip-dst` | `192.0.2.27` |
+
+An event with no links may open on an empty canvas. Choose **Browse event elements**. If the
+canvas already has nodes, open **Pivot → Event elements**. Use **Search** to find
+`portal.pivot-training.example`, or narrow the candidates by element or category. Choose
+**Fetch** to bring the matches into **Review**. Check the URL row and ingest it. To compare
+items later, clear the search and fetch and ingest the remaining two training attributes.
+
+![Event elements searches for the portal hostname and shows the matching URL in Review before it is added to the canvas.](figures/misp3-pivot-explorer-event-elements.png){fig-alt="The Event elements panel is narrowed to the portal URL. Review contains one matching attribute."}
+
+A pivot has two steps. **Fetch** gathers candidates into Review. **Ingest** places the
+chosen candidates on the canvas. With several results, select the rows you need and use
+**Ingest selected**. Use the Review table's search and column filters when the result set
+is large. **Fetch & ingest** skips that review. The **Correlations** pivot also starts
+from a selected node. Check the matching occurrences and their source events before
+interpreting a correlation.
+
+#### Navigate and filter with Pivotick {#pivot-explorer-filters}
+
+Pan and zoom to inspect part of the graph. Use **Fit and center** to bring the visible
+nodes back into view. Select a node and expand the detail sidebar to see the underlying
+record, context, and available actions. Use the **Select** tool for several nodes or
+drag nodes to arrange the view. The graph's **Search** finds nodes already on the canvas.
+Expand the bottom dock and choose **Table** to compare those nodes as rows. Use **Event
+elements** to bring in an attribute that has yet to be drawn.
+Use **Simplify** to collapse a dense graph into groups, and open a group to inspect its
+individual nodes.
+
+| Control | Scope |
+|---|---|
+| **Search**, **Element**, and **Category** inside a pivot | Narrow the candidate records before **Fetch**. |
+| Legend categories | Toggle displayed elements, provenance, or relationship kinds. Hover or read the label to see which layer an edge belongs to. |
+| **Filter Graph** | Filter the nodes and edges already on the canvas. Available fields include **Attribute type**, **Value**, **Provenance**, and **Relationship**. |
+
+For the exercise, open **Filter Graph**, set **Attribute type** to **url**, and verify
+that the URL remains visible while the domain and IP are hidden. Use **Reset** in the
+filter panel to restore the full view. The underlying observations are still in the event.
+A hidden node or edge can explain why a graph looks incomplete.
+
+![The graph filter leaves the portal URL visible and hides the other two event attributes.](figures/misp3-pivot-explorer-filter.png){fig-alt="Filter Graph has an Attribute type filter set to url. The canvas shows the portal URL."}
+
+Inspect the origin and meaning of each link. A correlation, an enrichment edge and an
+asserted Analyst Data Relationship carry different evidence. Record an explicit
+[Relationship](../analyst-data/index.qmd) when the evidence supports an assertion.
+
+#### Enrich an attribute and review the result {#pivot-explorer-enrich}
+
+This example uses [misp-modules](../modules/index.qmd) with the
+`extract_url_components` expansion module enabled. The parser reads the URL string
+locally without retrieving the page. Other modules may send the value to a provider.
+Check the service and the event's handling requirements before choosing one.
+
+1. Select the portal URL attribute on the canvas. Open **Pivot**, then **Enrich**.
+2. Select **extract_url_components** and choose **Fetch**. If the pivot is ticked in
+   the selection tray, use **Run 1**. Review the returned URL object and check the
+   module, origin, and fields before choosing **Ingest all 1**.
+3. Select the result and inspect its details. The object carries the host
+   `portal.pivot-training.example` and the path `/status`. Its enrichment edge
+   links the result to the observation you asked about.
+
+![Pivot Explorer has fetched one URL object from the local parser and is waiting for review.](figures/misp3-pivot-explorer-enrich-review.png){fig-alt="The Enrich pivot shows the selected module and one URL object in the Review panel before ingestion."}
+
+![The graph shows the ingested enrichment linked to the source URL and the result's provenance.](figures/misp3-pivot-explorer-enriched-graph.png){fig-alt="The original URL and a module answer are connected. The answer's details identify the parser and the original input."}
+
+If **Enrich** is absent, select an attribute with a supported type and check the account's
+permissions and whether the module service is enabled and reachable. A module may return
+no results, a stored response, or a failure. Review the message and result before retrying.
+The graph can show a candidate and its provenance while the event's attributes and objects
+remain as they were. To add a reviewed result to an editable event, use the result's **Save
+this element** action. Check the resulting record's type, distribution, and **For IDS**
+flags. The module can propose its own flags even when the source attribute has **For IDS** off.
+
+#### Save the graph and reopen it {#pivot-explorer-save}
+
+1. Arrange the relevant nodes and choose **Save as graph** in the graph's top bar.
+2. Name it **Portal triage - URL enrichment review** and review **Distribution**. The
+   initial choice follows the source event. Keep **Your organisation only** for this
+   exercise. Graphs have their own sharing settings, so check the audience separately.
+3. Under **Module answers**, use **Keep in the graph** to preserve the reviewed output in
+   this saved graph. **Leave out** excludes those answers. On an editable event, **Add to
+   this event first** writes reviewed findings to the event before saving the graph.
+   Review the list of elements kept or left out, then select **Save**.
+4. Choose **Open graph** in the confirmation or return through the event's
+   **In investigations** card. You can also find the graph under **Data points → Analyst
+   Data → Saved graphs**. Confirm that the graph has the intended layout, origin, audience
+   and retained results.
+
+![The graph save dialog shows the source event's audience and which module answers will be retained.](figures/misp3-pivot-explorer-save.png){fig-alt="Save as graph on this event shows the graph name, organisation-only distribution and Keep in the graph selected."}
+
+![The saved graph is open with the original event, graph distribution, and retained enrichment.](figures/misp3-pivot-explorer-saved.png){fig-alt="The saved Portal triage graph displays its source event, organisation-only scope, and the URL enrichment relationship."}
+
+Use **Update graph** on the event canvas after its first save, or **Save** while editing
+the opened graph. Saving a new version requires the relevant add and Analyst Data
+permissions. If another organisation owns a graph, use **Fork** where available to keep a
+copy you can edit. Before handing over the graph, verify what a colleague can see on both
+the graph and its referenced records.
+
+For work that crosses events and keeps members as a shared investigation, use
+[Collections and workspaces](../collections/index.qmd#workspace-investigation). See
+[Saved graphs](../analyst-data/index.qmd#saved-graphs) for editing and sharing, and
+[Pivoting from one observation](../pivoting/index.qmd#pivot-graph) for a correlation exercise.
+
 
 ### Event discussion
 
@@ -460,6 +586,10 @@ In 3.0, open **Sync → Sharing Groups → List Sharing Groups**; creating or ed
 Group extenders can help maintain membership according to the group's permissions.
 
 ![The sharing-group editor in MISP 3.0, showing the group's purpose and access configuration.](figures/misp3-sharing-group.png)
+
+After saving, open the group and review **Member organisations** and **Instances**. The member table shows local and remote organisations and identifies the group's creator and extenders. **Instances** shows where the group can reach, including example peers that are excluded. Check both before using the group as a distribution.
+
+![The Training Exchange group reaches two local organisations on this instance. Its example peer is not listed in the group.](figures/misp3-sharing-group-detail.png)
 
 Review the following before selecting a sharing group as an event's distribution:
 

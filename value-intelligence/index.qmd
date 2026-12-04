@@ -9,8 +9,10 @@ Value Intelligence answers a question that starts with an observable: **what doe
 Use it to investigate a URL from an alert, compare a domain's appearances in different events, enrich a hash, or review how an assessment changed over time.
 The event remains the source context; Value Intelligence brings those contexts together without merging them.
 
+Trainers can use the [Value Intelligence slides and presenter notes](../training-materials/index.qmd#training-value-intelligence) alongside this chapter.
+
 ::: {.callout-note}
-This chapter follows MISP **3.0.0**, [`3.0_wip` commit `99ebee729`](https://github.com/MISP/MISP/commit/99ebee729702c560528f9788953719bda68aa1c1).
+This chapter follows MISP **3.0.0** at [`3.0_wip` commit `dcfb4493`](https://github.com/MISP/MISP/commit/dcfb4493ef66509bd3bfd271b0adf8e7cdfb8f0a).
 Screenshots show the real interface with fictional, organization-only, unpublished exercise events and IDS disabled on every exercise attribute.
 Only the local URL parser was run; no external intelligence provider was queried.
 Counts, available modules and assessments depend on your data, permissions, configuration and analyst profile.
@@ -18,6 +20,7 @@ Select a figure to enlarge it.
 :::
 
 <!-- Capture provenance and verification: ../assets/value-intelligence-screenshots.json -->
+<!-- Unseen-value training captures: ../assets/value-intelligence-training-screenshots.json -->
 
 ## Open intelligence for a value {#value-intelligence-lookup}
 
@@ -84,20 +87,58 @@ Three events from one organization do not establish three independent sources, a
 
 ![The overview brings together the three source contexts and the single reporting organization, alongside enrichment and assessment summaries.](figures/misp3-overview.png)
 
+## Continue when a lookup has no visible matches {#value-intelligence-new-value}
+
+After preparing the three exercise events above, compare the existing URL ending in `case=DOC-VALUE-001` with this fictional URL:
+
+```text
+https://portal-invoice.example/signin?case=DOC-VALUE-NEW
+```
+
+Paste the two full URLs on separate lines in **Look up** to triage them together. Open each row for its source context.
+
+![The two-value worklist lists the existing exercise URL and the URL with a new query parameter.](figures/misp3-vi-training-worklist.png)
+
+When you want to collect more than one value, use **Take from this batch** at the bottom of the worklist. Pick **All**, the values **not dismissed**, or the values you have **opened**, then choose the workspace or collection. You can hand over the batch before opening its rows. Check the destination and who can see it before adding the values.
+
+![The batch controls show the scope choices before adding values to a workspace or collection.](figures/misp3-vi-training-batch-handoff.png)
+
+For a single lookup of the new URL, choose **Open intelligence**, then **Open the Value Intelligence anyway** when MISP reports that no accessible record contains the exact value.
+
+![The lookup reports no visible record for the exact URL and offers to open its Value Intelligence page.](figures/misp3-vi-training-unseen-lookup.png)
+
+![The new URL's overview shows zero accessible occurrences, events, organizations, and sightings.](figures/misp3-vi-training-unseen.png)
+
+Open **Enrichment → Sources**, select the local `extract_url_components` parser with type `url`, and run it as in the [enrichment exercise](#value-intelligence-enrichment).
+Go to **Findings** and find `portal-invoice.example` in the **Key value** column. The event-count badge lists the accessible events that already contain the domain.
+
+![The unseen URL's Findings table shows the parsed domain as a key value, its source module, and an event count.](figures/misp3-vi-training-unseen-result.png)
+
+![Selecting the event count lists the three accessible events that hold the parsed domain.](figures/misp3-vi-training-known-events.png)
+
+Use the link next to the domain to open its value page and investigate its three accessible occurrences. When **Enrich it** is available for a returned value, it opens that value's Enrichment tab. Review the input type and choose a module there before running it.
+The parser reads the URL string locally. The domain match supplies a lead, while the full new URL still has zero accessible occurrences.
+Opening the value and running the parser creates no event. The organization can review its retained answer before deciding what evidence to save.
+
+![A separate lookup for the domain shows three accessible occurrences and their source events.](figures/misp3-vi-training-domain-pivot.png)
+
 ## Compare occurrences and correlate with other events {#value-intelligence-occurrences}
 
-Open **Occurrences** and inspect each event link, type, comment and observation window.
-Use the type chips beside the value or the table's filters to narrow to `url`; in this exercise, that leaves A and B.
-Clear the filter to restore the quoted comment from C.
-A filter changes the display, not the attributes or the correlation policy.
+The **Overview** tab shows a short occurrence preview. Its type badges beside the value narrow that preview. Use the **Occurrences** tab or **View the full table** when the preview is truncated to inspect the full set of accessible records.
 
-The time controls distinguish attribute creation/modification and event times from **first/last seen**.
-Filtering on first/last seen removes occurrences that have neither field set; it does not assign them an observation time.
-Use **Columns** to expose additional context and follow an event link when a shortened comment or row summary needs explanation.
+In **Occurrences**, check the event link, reporting organization, context, type and **Last seen** for each row. The search box matches event details, attribute comments or UUIDs. Sort by a linked column heading or use the page controls when there are more rows. Follow an event link to read the original record and check both **first_seen** and **last_seen**.
 
-![Occurrences lists two URL records and a non-correlating comment. The filter panel explicitly identifies the occurrence without first/last-seen data.](figures/misp3-occurrences.png)
+![The full Occurrences tab shows the search box, Filters, the When strip and three rows. The quoted comment has no Last seen date.](figures/misp3-occurrences.png)
 
-Next, open **event A → Correlation** and inspect the matching values behind each related event.
+1. Select **Filters**, then choose **url** under **Type** to keep the observations from A and B. The table shows two results.
+2. Remove the **Type: url** filter chip to see C's quoted comment again.
+3. In **When**, choose **Last seen** and drag over the dates to filter on recorded observation time. For exact dates and presets, use **Filters → Period**. A Last seen period excludes rows with that field unset. **Changed**, **Created**, and **Event published** use different timestamps.
+
+![The Filters drawer shows the Type choices, as well as filters for the reporting organization, context, IDS, category, distribution, tags, galaxy and period.](figures/misp3-occurrences-filters.png)
+
+![With Type set to url, the table shows the two observation records. Remove the filter chip to restore the comment.](figures/misp3-occurrences-filtered.png)
+
+Next, open **event A → Correlation**. Under **Correlated events**, expand each row with **Show the correlating attributes** to see the matching values.
 The URL provides the native match to B.
 C's `comment` occurrence does not provide a native URL correlation, but **C can still appear as a related event because its domain matches A's domain**.
 An event-level count summarizes all its matching attributes; it is not the URL's occurrence count.
@@ -110,7 +151,7 @@ See [Correlation](../correlation/index.qmd) for matching rules, exclusions and t
 
 Return to the value's **Relationships** tab.
 **In the same events** lists the domain and the two constructed IP addresses.
-Group by value, event or object and use the available type, event and organization filters to understand which context produces a neighbor.
+Group by value or event, or by object when that context is available, and use the available filters to understand which context produces a neighbor.
 Follow the domain into its own value page to continue a pivot.
 
 ![The co-occurrence table shows the domain shared across three events and the two addresses present in one event each.](figures/misp3-relationships.png)
@@ -136,24 +177,36 @@ This parser works locally and requires no reputation-provider account.
 If it is missing, check module-service availability, instance enablement, accepted types, organization restrictions and the effective analyst profile with your administrator.
 A profile cannot enable a module the instance does not offer.
 
-1. Open **Enrichment** and select **extract_url_components** in the module list to inspect its request.
-2. Confirm the input is being asked as **`url`**. This value also has a `comment` occurrence; that does not make `comment` the right parser input.
-3. Press **Run extract_url_components**. Selecting a module or ticking its checkbox alone does not run it. **Run … selected** runs the checked modules.
-4. Expand the returned **url** object and read its attributes. Here it contains the original URL, `https`, `/signin`, `case=DOC-VALUE-001` and the parsed domain, among other components.
+1. Open **Enrichment → Sources** and select **extract_url_components** to inspect its request and timeout.
+2. Confirm the request says **as `url`**. The `comment` occurrence describes the quoted control. Use `url` to parse the string.
+3. Press **Run extract_url_components**. To run several compatible sources, use **Modules** in the Enrichment header, check the ones you want, and choose **Run**. The selection count shows how many modules will run.
+4. In **Sources**, use **Show its attributes** to read the returned `url` object. The known URL's answer contains the original URL, `https`, `/signin`, `case=DOC-VALUE-001` and the parsed domain.
 
-![Before execution, the module pane states the input type, request format and timeout. Inspecting this pane has not asked the module.](figures/misp3-enrichment-question.png)
+![In Sources, the request for the local URL parser shows the input type, timeout and the run action. The header offers the Modules selector.](figures/misp3-enrichment-question.png)
 
-![The real parser answer contains one URL object with eight attributes. The domain's in MISP badges provide pivots to existing accessible occurrences.](figures/misp3-enrichment-result.png)
+![In Sources, the expanded parser answer shows the returned URL object and its component attributes.](figures/misp3-enrichment-result.png)
 
 Parsing does not contact the destination, resolve its current IP address or establish its reputation.
-The domain's **in MISP** badge means an accessible stored value matches; inspect its event and type context before calling that corroboration.
-Known-value indicators are resolved for the current reader, rather than granting access to another user's matches.
 A failed request, missing provider key or timeout supplies no clean bill of health.
+
+### Read Summary, Findings and Sources {#value-intelligence-enrichment-views}
+
+| View | Use it to answer |
+|---|---|
+| **Summary** | Which modules answered and what do those answers say together? Check source coverage, agreement or disagreement where available, and the dates carried by the returned evidence. Use **View in Findings** to inspect the rows behind a statement. |
+| **Findings** | What came back and what should I investigate or keep? Filter the table by topic, module, text or a selected time window when available. Expand a row to inspect the objects and sources behind its key value. |
+| **Sources** | What was each module asked and what did it return? Review the input type, freshness, status, and full response from one module. |
+
+**Dates in the answers** uses dates MISP can interpret in structured module output. This is separate from the value's **Timeline**, which brings together occurrences, sightings and other activity already recorded in MISP. The URL parser supplies structure without dates. When a result has no Summary widget, open it in **Findings** or **Sources**.
+
+![Summary reports one answering module, links to Findings for the value already in MISP, and explains that the parser answer contains no usable dates.](figures/misp3-enrichment-summary.png)
+
+In **Findings**, **Known to MISP** and the event-count badge refer to matches visible to the current reader. Open the list and check the event and attribute type before treating a match as corroboration. A badge on a returned component says nothing about whether the original full URL was observed.
 
 ### Reuse answers and decide what to save
 
 The answer is retained **for your organization**, separately from event attributes.
-Reopen the value, select the module and choose **Show the rows** to read the held answer without asking again.
+Reopen the value and go to **Enrichment → Sources**. Select the module to read its retained answer, and **Show its attributes** to expand the returned object.
 Check its age and input type before relying on it.
 A manual **Run again** or **Ask again** requests a fresh answer even when one is already held; the store retains the latest answer for that organization/value/module/type, not a complete sequence of every response.
 
@@ -162,9 +215,9 @@ The profile's **`max_age_hours`** reuse window governs automatic reuse; it does 
 Profile-selected checkboxes and a stored-answer display are different from automatic execution.
 See [module integration](../modules/index.qmd#modules-misp-value) for the surrounding service configuration and other enrichment entry points.
 
-A result is **not automatically imported into an event**.
-To turn a finding into a new record, use **Pick** on the desired result and open **New event** to review the proposed content and event settings.
-An object is picked as a whole, so inspect all its component attributes and suggested IDS flags.
+To prepare a result for a collection or event, use **Pick** in **Findings** or on the returned object in **Sources**. **Pick all** takes the rows that match the current filters, including matching rows beyond the visible page. When a date window is active, read the dates in the button before using it. **Pick suggested** selects findings the answers state directly, across the current filters. Review the selection and its sources before carrying it forward.
+
+In **Picked findings**, use **Add to workspace** when available to keep working on the findings in a collection. Use **New event…** to review the proposed event, value and objects before creating event records. A selected object brings its component attributes with it, so inspect each component and its suggested IDS flag.
 Check the audience, provenance and detection flags before creating the event; then review its tags and full context before publication.
 Parser defaults are not a detection decision.
 For an existing event, use the [attribute enrichment and review workflow](../modules/index.qmd#modules-misp-attribute) appropriate to that event.
@@ -176,7 +229,7 @@ For an existing event, use the [attribute enrichment and review workflow](../mod
 Open **Timeline** to compare activity across the value's accessible records.
 The activity chart, source lanes and chronology describe different kinds of dated evidence.
 Drag across the chart to select a period; the lanes and chronology follow that window.
-Select a source in the key or a lane to focus the chronology, and use **Reset window** to return to the broader period.
+Select a source in the key or a lane to focus the chronology, and use **Reset window** to return to the default period.
 Open a chronology entry to inspect its source record.
 
 ![The activity chart stacks dated entries by source and supports a draggable period selection.](figures/misp3-timeline-chart.png)
@@ -187,7 +240,7 @@ In the exercise, answer these questions:
 
 1. **When was the URL reportedly observed?** A's span is 1 November, 09:00–09:10 UTC; B's is 3 November, 14:00–14:30 UTC. These are the attribute `first_seen`/`last_seen` claims.
 2. **When were sightings recorded as having occurred?** The positive sightings fall inside those windows; the false-positive report is dated 7 November. A false-positive report contradicts a detection interpretation; it is not another positive sighting.
-3. **When was the information entered here?** The exercise records, note and report were created on 8 November. Their creation/edit times are later than the observation windows. A header recency date does not replace an individual attribute's observation time.
+3. **When was the information entered here?** The record, note and report timestamps reflect when the exercise was entered into this instance. Their creation and edit times are later than the observation windows. A header recency date does not replace an individual attribute's observation time.
 4. **What remains undated or incomplete?** C's quoted comment has no observation span. The events were never published, so their publication lane is empty. The instance did not record a full audit trail.
 
 ![The chronology puts the 1 and 3 November observations and sightings before the later false-positive report, note and report. Source labels explain what each timestamp means.](figures/misp3-timeline-chronology.png)
@@ -230,7 +283,7 @@ See the [false-positive use case](../false-positives/index.qmd) for choosing the
 
 ## Leave a reusable conclusion {#value-intelligence-collaboration}
 
-Use **Collaboration → Add note** to record reasoning that applies to the value across occurrences.
+Under **Collaboration**, open **Add** in **Notes and opinions** and choose **Note** to record reasoning that applies to the value across occurrences.
 For this exercise, a useful note is:
 
 > Fictional exercise: A and B contain URL observations; C quotes the text as a control. All three events come from one organization. Local URL parsing confirms structure only. Review the source reports, observation windows and B's false-positive assessment before making a detection decision.

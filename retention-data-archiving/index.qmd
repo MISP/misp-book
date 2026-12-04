@@ -1,0 +1,189 @@
+---
+title: "Retention and Data Archiving"
+format:
+  html:
+    lightbox: true
+---
+
+Organisations retain intelligence for different lengths of time. A CSIRT may need older
+observations to link incidents, while another team may have contractual limits, privacy
+obligations, legal holds or restrictions on where it can store data. Start with the rules
+that apply to your data and the purpose for which you still need it. Decide which date
+starts the retention period, who can approve deletion, who may search historical data,
+and how the policy applies to copies in archives, backups and partner instances.
+
+Use the [Retention and Data Archiving slides and presenter notes](../training-materials/index.qmd#training-retention-data-archiving) to teach the workflows and compare policy decisions in a tabletop exercise.
+
+::: {.table-responsive}
+
+| Strategy | What stays available | What changes |
+|---|---|---|
+| Archive selected events to a native MISP feed | The archived event payload and feed-cache matches for authorised users | The selected events leave the live database after verification. Indexed values can still produce feed hits. |
+| Keep the events and tag decayed attributes | Full live event context and ordinary local correlation | Searches and exports can exclude the tagged attributes when the consumer applies the filter. |
+
+:::
+
+Use the first approach when you are allowed to keep a historical copy and want to reduce
+the live dataset. Use the second when analysts need the full dataset online and only the
+detection or review selection should change. If a policy requires erasure, include the
+feed payloads, caches, backups and other copies in that policy.
+
+::: {.callout-note}
+The examples use fictional, organisation-only events on MISP 3.0
+[`3.0_wip` at `79f3aced2`](https://github.com/MISP/MISP/commit/79f3aced2b7542000e807eb88dd56a8c7ac1d290).
+The **Feed Cache Search** screenshot uses the updated interface at
+[`3.0_wip` commit `e68f07cb6`](https://github.com/MISP/MISP/commit/e68f07cb660088205f6c6b1cff2683211470ddfd).
+Select a figure to enlarge it. The Python examples use [PyMISP](../pymisp/index.qmd).
+Install it in a Python virtual environment and provide `MISP_URL` and `MISP_KEY` through your environment or secret
+manager. Use a key scoped to the task and keep TLS verification enabled.
+:::
+
+<!-- Capture source, fixtures and verification: ../assets/retention-data-archiving-screenshots.json -->
+
+## Archive selected events and keep feed correlation {#retention-archive-feed}
+
+### Select and export a batch
+
+For example, archive concluded 2024 investigations owned and created by one organisation.
+To reproduce the lookup, create one event dated 3 June 2024 and a second recent event
+with the domain `archived-history.example` in both. Put only the older event on the list.
+
+Make a reviewed list of event UUIDs, one per line. Check legal holds, newer observations in
+older events, sharing agreements, and references to other events before approving a batch.
+If an event mixes material with different retention periods, resolve that scope before
+using a whole-event workflow.
+
+The [archive feed example](examples/archive_feed.py) reads only the approved UUIDs.
+It checks the owning and creator organisation, an exclusive **event date** cutoff, and
+organisation-only or inherited distribution on the included records. It creates a new
+private directory and writes the native feed's `manifest.json`, one `<uuid>.json` file per
+event, and `hashes.csv` for fast cache refresh. Choose which indicator types are
+approved for the index with `--index-type`. The example indexes domain attributes
+with correlation enabled. The script does not delete or publish events.
+Set `ARCHIVE_ORG_UUID` to the owning and creator organisation UUID, then run the
+command from a checkout of the book.
+
+```bash
+python retention-data-archiving/examples/archive_feed.py \
+  approved-uuids.txt /srv/misp-archive/2024 \
+  --organisation "$ARCHIVE_ORG_UUID" --before 2025-01-01 --index-type domain
+```
+
+Create the parent directory in protected archive storage. Give the service reading the
+feed access to the batch while keeping it inaccessible to other users. Treat the JSON,
+manifest and hash list as sensitive. The native feed preserves event UUIDs and the
+exported event content. It is a selective export. Audit history, per-instance ACLs,
+some analyst and sighting data, and binary attachments may be required separately.
+This script omits local tags and cryptographic keys and stops on protected events,
+which require their signatures to be handled separately. If you need complete recovery,
+keep an approved [MISP backup and test restoring it](../administration/index.qmd#admin-backup-recovery).
+
+### Cache the feed and check what survives deletion
+
+1. Serve the batch from a restricted HTTPS endpoint, or place it on an approved path
+   on the MISP server for a **Local** feed. Under **Sync → Feeds → Add Feed**, set
+   **Source format** to **MISP Feed**. Keep **Enabled** off to prevent ingestion,
+   enable **Caching enabled**, and keep **Lookup visible** off for the restricted
+   example. A feed's access controls apply to the source as a whole. Site
+   administrators and users from the host organisation with feed access can still
+   search a hidden feed. Test access with the roles that will use it, and keep
+   separate batches and serving boundaries for different audiences.
+2. Save the feed, then select **Cache feed** from its **Actions** menu. Check the
+   refresh result. If your instance uses background jobs, wait for the cache job to
+   complete. On the Feeds page, select **Search Feed Caches**, enter the exact value
+   `archived-history.example` in **Indicator value** and select **Search**. Follow the
+   **Event** link under **Correlations** to confirm the archived event's UUID and
+   context.
+3. Before deleting, verify a sample in a separate recovery environment and keep the
+   approved UUID list with the batch. Compare the archived and live event UUIDs and
+   modification times. If an event changed after export, review and archive the new
+   version before deleting it. Keep the batch stable during verification and recheck
+   holds when you remove the live records.
+4. Use **Delete Event** on only the approved events and verify the result.
+   Run the cache lookup again. To pivot from a remaining event with the same value,
+   look up the value in **Value Intelligence**, then open **Relationships → Outside
+   this instance**. In the example, `archived-history.example` still has a feed hit
+   after its 2024 event is removed. Review sync and downstream policy
+   separately, including whether another instance could reintroduce a removed event.
+
+![Caching the native archive feed with ingestion disabled.](figures/archive-cache.png)
+
+![Feed Cache Search shows the exact domain lookup and its archived event UUID under Correlations after the live event was removed.](figures/archive-search-cache.png)
+
+![The cache link opens the original event context as a feed preview.](figures/archive-preview.png)
+
+![Value Intelligence lists the archive under Outside this instance after deletion from the live database.](figures/archive-feed-hit.png){width=45%}
+
+See [Search feed caches](../managing-feeds/index.qmd#search-feed-caches) for the cache
+search page and [Feed correlation](../managing-feeds/index.qmd#feed-correlation) for
+visibility and correlation settings. A feed hit links to the archived context
+and does not recreate a live relationship, sighting history or graph node. A cache miss
+can reflect a stale cache, an inaccessible source or a value that the feed did not index.
+
+For a large archive, start with sealed batches by period and audience. Measure refresh
+time, source I/O and Redis memory with a representative batch. The JSON lives in archive
+storage, while MISP keeps a rebuildable index of value hashes for the batches you cache.
+Keep the checked `hashes.csv` with the feed. A missing or empty hash file can cause
+MISP to build the cache from the event payloads instead.
+When a batch expires, follow the policy for its source files, snapshots and cached data,
+then check that the expired matches have disappeared.
+
+## Keep the dataset and tag decayed attributes {#retention-decay-tag}
+
+A decay model estimates current relevance from its formula and evidence. An old event
+can contain a recent observation, and attributes without an applicable model have no
+score. [Decaying Models](../decaying-models/index.qmd) explains the formula and type
+mappings. Under **Data models → Decaying Models**, select an enabled model whose
+assigned types match your workflow, then test it against recent and older attributes.
+The example uses the shipped **Phishing model** and two domain attributes in one event.
+Set **Last seen** to a year ago on `expired-retention.example` and two hours ago on
+`current-retention.example`. With the shipped three-day lifetime, the first is decayed
+and the second is still current. Use the actual model result to confirm this on your instance.
+
+![The enabled Phishing model and its assigned attribute types, including domain.](figures/decay-model.png)
+
+Create a dedicated tag named `retention:decayed` under **Data models → Tags**, with
+**Local only** enabled and **Exportable** off. Use the tag for the decay job so it
+can remove its own stale markings when new evidence changes the score.
+
+The [decay tagging example](examples/tag_decayed.py) reads one event at a time,
+selects the specified model's result from applicable scores, and previews additions
+and removals. Attributes with no score from that model are reported and skipped.
+The helper requests `includeAllTags` so it can see the existing local marking.
+After reviewing the preview, rerun with `--apply` to update the local tag.
+Substitute the event, model and tag IDs from your instance.
+
+```bash
+python retention-data-archiving/examples/tag_decayed.py \
+  --event-id 30 --model-id 1 --tag-id 98
+
+python retention-data-archiving/examples/tag_decayed.py \
+  --event-id 30 --model-id 1 --tag-id 98 --apply
+```
+
+![Two attributes remain in the event. The older observation carries the local retention:decayed tag.](figures/decay-tag.png)
+
+The helper leaves the event, attributes and IDS flags in place. Periodically repeat the
+job over an approved event scope to catch new decay and renewed observations. Run one
+writer for a given scope and tag. Review the unscored count and investigate it if a
+mapping or permission changed. A kept tag expresses the last successful evaluation.
+To test renewal, add a current positive sighting to the older domain. Check that the
+model no longer marks it as decayed, then rerun the helper to remove the tag.
+
+Apply the exclusion to the consumer's selection explicitly. For example, submit
+this JSON to `POST /attributes/restSearch` to compare a test event with and without
+the tag exclusion.
+
+```json
+{
+  "returnFormat": "json",
+  "eventid": 30,
+  "tags": { "NOT": ["retention:decayed"] }
+}
+```
+
+The example keeps `current-retention.example` in the filtered result and leaves
+`expired-retention.example` in the event for historical use. For detection exports,
+combine the exclusion with the consumer's normal publication, IDS and source filters.
+If a downstream system already has a detection for a newly tagged attribute, reconcile
+its managed detection set separately. The tag is local to this instance.

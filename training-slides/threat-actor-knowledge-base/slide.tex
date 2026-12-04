@@ -1,0 +1,320 @@
+% Based on the MISP Training Beamer template.
+\documentclass{misp-book-slides}
+\usetheme[numbering=progressbar]{misp}
+\usepackage{array}
+\usetikzlibrary{arrows.meta,positioning}
+
+\setbeamerfont{footnote}{size=\scriptsize}
+\setbeamertemplate{footnote}{\noindent\raggedright\insertfootnotetext\par}
+\newcommand{\sourcefootnote}[1]{\footnotetext[0]{#1}}
+\newcommand{\galaxybook}[2]{\href{https://www.circl.lu/doc/misp/galaxy/#1}{#2}}
+\newcommand{\actorscreen}[1]{%
+    \centering\includegraphics[width=\linewidth,height=.74\textheight,keepaspectratio]{figures/#1.png}\par
+}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\tikzset{
+    actor box/.style={draw=mispTeal,fill=mispBlue!8,rounded corners=3pt,align=center,
+        inner sep=6pt,font=\small,text width=3.45cm,minimum height=1.2cm},
+    actor arrow/.style={-{Stealth[length=2mm]},draw=mispTeal,thick}
+}
+
+\ifdefined\MISPTrainerNotes
+    \usepackage{pgfpages}
+    \setbeameroption{show notes on second screen=right}
+\fi
+
+\title{Managing a Threat Actor Knowledge Base}
+\subtitle{MISP 3.0 series -- Extend, review and maintain Galaxy clusters}
+\author{MISP Book Training Companion}
+\institute{MISP Project \\ \url{https://www.misp-project.org/}}
+\date{}
+
+\begin{document}
+
+\begin{frame}[t,plain]
+    \titlepage
+    \sourcefootnote{\hypersetup{urlcolor=mispCyan}\galaxybook{}{Galaxies in the MISP Book}}
+    \note{\textbf{Opening (1 minute).}
+        Allow 60--65 minutes. Analysts, knowledge-base maintainers and reviewers should know how events, attributes and distribution work.
+        Teach from the screenshots and tabletop, or prepare the fictional workshop on an isolated instance.
+        Live authoring requires a Galaxy editor. Ask an authorized publisher to run the optional attachment demonstration.}
+\end{frame}
+
+\begin{frame}{The case of Cedar Lantern}
+    \begin{block}{An actor entry and a new observation}
+        Our catalogue already has \textbf{Cedar Lantern}. A new case includes
+        \texttt{checkin.cedar-lantern.example}. One report calls the actor \textbf{Paper Quay}.
+    \end{block}
+    \begin{itemize}
+        \item Decide which existing entry, if any, the case supports.
+        \item Keep source-backed local research in a reviewable cluster.
+        \item Review an update from the parent and decide what to carry forward.
+    \end{itemize}
+    \medskip\small Names, reports and the domain are fictional.
+    \note{\textbf{Set up the case (2 minutes).}
+        The catalogue and observation start at different levels. The domain is an observation. A claim about who used it requires a source and supporting facts.
+        Say that different groups can reuse infrastructure and two reports may repeat one original source.
+        The screenshots show a fictional custom parent inside the shipped Threat Actor galaxy so the class can edit both sides of the comparison.}
+\end{frame}
+
+\begin{frame}{Four records answer different questions}
+    \renewcommand{\arraystretch}{1.27}
+    \begin{tabular}{@{}L{3.05cm}L{9.7cm}@{}}
+        \textbf{Record} & \textbf{Question it answers} \\ \hline
+        Galaxy & Which collection organizes the entries? \\
+        Cluster & Which actor or activity group does this UUID identify? \\
+        Cluster relationship & What directional claim links two knowledge entries? \\
+        Event or attribute attachment & Which observation did the analyst associate with the entry?
+    \end{tabular}
+    \sourcefootnote{\galaxybook{\#galaxy-concepts}{Galaxy concepts in the MISP Book}}
+    \note{\textbf{Build the mental model (3 minutes).}
+        Give the class the same name in two collections. Ask what they would save in an integration to disambiguate it.
+        Show that an attachment uses an underlying tag. Store the cluster UUID and use its actual tag name when needed.
+        A relationship could express a connection between groups. A fork records a derivative of a particular entry and parent version.}
+\end{frame}
+
+\begin{frame}{Search the Threat Actor galaxy before authoring}
+    \actorscreen{threat-actor-galaxy}
+    \small Open \textbf{Data models $\rightarrow$ Galaxies}, choose \textbf{Threat Actor} and search the cluster list.
+    \note{\textbf{Find the collection (2 minutes).}
+        Search for Cedar Lantern and open the result. Inspect the description and references, then record the UUID.
+        In your normal catalogue, also check aliases and other collections or advisory sources before deciding two names refer to the same group.
+        Menu visibility depends on the viewer's role and the installed galaxy.}
+\end{frame}
+
+\begin{frame}{Choose how to represent the finding}
+    \renewcommand{\arraystretch}{1.29}
+    \begin{tabular}{@{}L{4.0cm}L{8.75cm}@{}}
+        \textbf{If you have\ldots} & \textbf{Use\ldots} \\ \hline
+        A suitable existing entry & Attach it once the observation supports the association. \\
+        A provisional case hypothesis & Record an Analyst Note or Opinion with evidence, scope and confidence. \\
+        Reusable local detail for one entry & Fork the cluster and record the additions and evidence. \\
+        A genuinely distinct actor & Add a cluster in the appropriate galaxy. Use a separate custom galaxy for a collection you govern independently.
+    \end{tabular}
+    \note{\textbf{Choose the record (4 minutes).}
+        Ask each learner to pick a row for the unverified Paper Quay claim.
+        A case note should name the proposed actor and what evidence would change the assessment. Apply the relevant visibility rules to Analyst Data.
+        Distinguish an independent collection, with its own type and review policy, from a fork in Threat Actor. Shipped defaults are read-only in MISP.}
+\end{frame}
+
+\begin{frame}{Start a fork from the cluster}
+    \actorscreen{fork-cluster}
+    \small Select \textbf{Fork} and check the parent and distribution before saving a private draft.
+    \note{\textbf{Demonstrate the fork form (4 minutes).}
+        A Galaxy editor opens Cedar Lantern and selects Fork. The form carries over parent information and points to the source entry.
+        Check every copied element, use Cedar Lantern -- Local Research in the Name field and select Your organisation only. Name the source and authors.
+        Use the workshop's two references or example evidence text. Call out the control before saving, because the default distribution may be broader.}
+\end{frame}
+
+\begin{frame}{Keep a stable identity for the fork}
+    \centering
+    \begin{tikzpicture}[node distance=10mm]
+        \node[actor box] (parent) {\textbf{Parent cluster}\\Cedar Lantern\\Own UUID and version};
+        \node[actor box,right=of parent] (fork) {\textbf{Local fork}\\Cedar Lantern -- Local Research\\New UUID};
+        \node[actor box,right=of fork] (event) {\textbf{Case event}\\A scoped observation};
+        \draw[actor arrow] (fork.west) -- (parent.east);
+        \draw[actor arrow] (event.west) -- (fork.east);
+    \end{tikzpicture}
+    \par\medskip
+    \begin{itemize}
+        \item \texttt{extends\_uuid} identifies the parent.
+        \item \texttt{extends\_version} records which parent revision the fork has incorporated or reviewed.
+        \item Use the fork's own UUID for future edits and attachments.
+    \end{itemize}
+    \note{\textbf{Trace the identity (3 minutes).}
+        Follow the arrows in their direction. A fork has its own identity and a link back to its parent, while the case displays an attachment to the exact cluster chosen.
+        MISP does not migrate attachments from parent to fork when you create a fork. Keep the fork UUID on subsequent revisions.}
+\end{frame}
+
+\begin{frame}{Verify the saved draft and its lineage}
+    \actorscreen{saved-fork}
+    \small In \textbf{General}, check \textbf{Forked from}, the parent revision, distribution and publication status.
+    \note{\textbf{Read back the save (2 minutes).}
+        Compare the actor value, organization, source, UUID, and parent fields with the plan. Inspect Elements for the references and any copied aliases.
+        The original entry's UUID and contents should be unchanged. The local fork should start unpublished.
+        Use the assigned reviewer account or handoff procedure to check that the record is visible to the intended team.}
+\end{frame}
+
+\begin{frame}{Record what the sources actually establish}
+    \renewcommand{\arraystretch}{1.26}
+    \begin{tabular}{@{}L{3.45cm}L{9.3cm}@{}}
+        \textbf{Where} & \textbf{What to record} \\ \hline
+        Description & What the entry represents, the analytical scope and explicit uncertainty. \\
+        Source, authors & Who curated the entry and where the assessment came from. \\
+        \texttt{synonyms} & Names you have reviewed as referring to the same group. \\
+        \texttt{refs} & Checkable original URLs. Follow the collection's guidance for supporting sources. \\
+        Analyst Data & Case-specific support, disagreement, or an assessment that still needs testing.
+    \end{tabular}
+    \note{\textbf{Separate claims from provenance (4 minutes).}
+        The example has a fictional source for Cedar Lantern and a separate local research reference. A repeated URL or quotation is not a second independent source.
+        Ask for first-hand evidence, time range and contrary evidence. Put the unresolved Paper Quay assertion in the review record.
+        In upstream Threat Actor data, attribution-confidence specifically describes country-of-origin confidence. Keep overall case confidence with the relevant assessment.}
+\end{frame}
+
+\begin{frame}{Review relationships as claims}
+    \begin{block}{Start with the exact source and target}
+        Choose the source cluster, target UUID, relationship type and direction.
+        Document where the claim came from and who may see it.
+    \end{block}
+    \begin{itemize}
+        \item Check both cluster identities when a name is ambiguous.
+        \item Review inbound and outbound relationships and their scope.
+        \item Use a fork for lineage. Add a relationship only when the evidence supports its specific meaning.
+    \end{itemize}
+    \sourcefootnote{\galaxybook{\#galaxy-custom}{Custom clusters and relationships}}
+    \note{\textbf{Review a proposed link (2 minutes).}
+        Ask whether a single mention of Cedar Lantern next to Paper Quay supports an alias or any link. It needs further evidence.
+        Try a directional example such as a fictional actor using a malware family. Ask the reviewer to read the edge in both directions and check its audience.}
+\end{frame}
+
+\begin{frame}{See exactly what a parent update proposes}
+    \actorscreen{parent-update-review}
+    \small Open the comparison with \texttt{/galaxy\_clusters/updateCluster/<fork-id>}. Clear any elements you reject.
+    \note{\textbf{Demonstrate the update (5 minutes).}
+        The source owner added one original reference and the disputed Paper Quay synonym after the fork was made.
+        The compare view shows parent and current elements plus the elements available to import. Choices can start selected.
+        On development commit 40b5a0dca, the General tab shortcut submits immediately and advances the recorded parent revision without showing the comparison. Open the path on the slide directly in the browser before applying the update.
+        Keep the reviewed reference only. Record why the alias was excluded. If a parent correction removes old content or changes a description, review and edit the fork separately.
+        Leave the update unapplied when the overall parent revision still needs review.}
+\end{frame}
+
+\begin{frame}{Verify the update before closing the review}
+    \actorscreen{reviewed-elements}
+    \small Confirm the accepted reference and the retained local research. Check the fork's new parent revision in \textbf{General}.
+    \note{\textbf{Read back the update (3 minutes).}
+        Verify the fork UUID is unchanged, local evidence remains, and Paper Quay is absent from the Elements tab.
+        The merge advances the recorded parent revision and leaves the fork unpublished. Consider the parent reference, not the fork's own version number, when checking whether this specific update was applied.
+        MISP's merge is based on selected missing elements. It does not remove existing elements on your behalf.
+        If an excluded element merits later review, record it explicitly. The parent revision has already been acknowledged.}
+\end{frame}
+
+\begin{frame}{Give an editor and reviewer separate decisions}
+    \renewcommand{\arraystretch}{1.28}
+    \begin{tabular}{@{}L{3.4cm}L{9.35cm}@{}}
+        \textbf{Check} & \textbf{Review question} \\ \hline
+        Identity & Did the editor confirm the parent and rule out duplicates? \\
+        Evidence & Is each new claim tied to a source that supports it? \\
+        Disagreement & Did the editor record rejected elements and when to revisit them? \\
+        Target audience & May recipients see the cluster, relationships and referenced material? \\
+        Release record & Who approved which UUID, parent revision and changes?
+    \end{tabular}
+    \note{\textbf{Run the review (3 minutes).}
+        Assign an editor and a reviewer. Require the reviewer to challenge one source and one audience assumption before approval.
+        A SOC may need a practical detection context with narrowly scoped attribution. A CSIRT may emphasize source disclosure limits and attribution confidence before a partner handoff.
+        Record the decision in your change log or approved review system.}
+\end{frame}
+
+\begin{frame}{Check sharing at every layer}
+    \renewcommand{\arraystretch}{1.28}
+    \begin{tabular}{@{}L{3.65cm}L{9.1cm}@{}}
+        \textbf{Layer} & \textbf{Review before use} \\ \hline
+        Cluster & Distribution, owner, creator, sharing group and publication state. \\
+        Relationship & Distribution and visibility of the two cluster records. \\
+        Attachment & Local or global and event or attribute level. \\
+        Event & Event distribution and its separate publication state.
+    \end{tabular}
+    \sourcefootnote{\galaxybook{\#galaxy-attachments}{Attachment scope} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/sharing/}{Synchronization and Sharing}}
+    \note{\textbf{Check actual readers (4 minutes).}
+        A local attachment keeps that attachment on the instance in normal synchronization. It does not change the distribution of the cluster or event.
+        A global attachment may propagate with the event according to sharing and synchronization rules.
+        Publishing a custom cluster can start propagation where sharing permits. Verify with a recipient account or test peer and verify manual exports independently.
+        This exercise keeps the cluster organization-only and the event unpublished.}
+\end{frame}
+
+\begin{frame}{Set the attachment to local in the picker}
+    \begin{columns}[c,onlytextwidth]
+        \begin{column}{.50\textwidth}
+            \actorscreen{local-attachment-picker}
+        \end{column}
+        \begin{column}{.46\textwidth}
+            \small Open \textbf{Context $\rightarrow$ Galaxy $\rightarrow$ Edit Galaxy Clusters}.
+            Select the fork and use \textbf{Make it local}.
+            \medskip
+
+            \includegraphics[width=\linewidth,trim=14bp 93bp 714bp 611bp,clip]{figures/local-attachment-picker.png}
+        \end{column}
+    \end{columns}
+    \note{\textbf{Use the cluster picker (1 minute).}
+        Look for the exercise's distinct local name in Threat Actor. Compare the selected cluster with the approved UUID.
+        Confirm the selection appears in Local Clusters before using Save Clusters.}
+\end{frame}
+
+\begin{frame}{Attach the approved version to a case}
+    \actorscreen{event-attachment}
+    \small The private event shows a \textbf{local} attachment to the published, organization-only exercise fork.
+    \note{\textbf{Demonstrate local use (3 minutes).}
+        The normal picker offers shipped defaults and published custom clusters. On a disconnected lab, have the authorized publisher publish the approved organization-only fork.
+        Open the private event, navigate to its galaxy picker, find Cedar Lantern -- Local Research, and attach it locally at event level. Use an attribute attachment instead when the assessment only covers one observable.
+        An approved cluster can be used after you have evidence for the observation-to-actor association. Retain the rationale in the case record.}
+\end{frame}
+
+\begin{frame}{Maintain an extension across releases}
+    \begin{enumerate}
+        \item Assign a maintainer and a review schedule. Track upstream changes and incoming corrections.
+        \item Pin the parent UUID and reviewed revision. Keep a change log for the local UUID.
+        \item Compare elements, descriptions, relationships and scope before adoption. Review corrections and removals explicitly.
+        \item Export the approved state, test the next revision or recovery in staging, and record any republication.
+    \end{enumerate}
+    \note{\textbf{Build a maintenance rhythm (3 minutes).}
+        Start with a monthly review and an immediate trigger for corrections or changes in permitted sharing.
+        Keep one authoritative editing location, such as a MISP authoring instance or a version-controlled private definitions repository.
+        An edit can return a cluster to unpublished. Review affected cases separately and update their attachments or assessments when the corrected scope calls for it.}
+\end{frame}
+
+\begin{frame}{Choose the export for the job}
+    \actorscreen{galaxy-export}
+    \small Use \textbf{MISP format} for instance transfer and \textbf{misp-galaxy format} for library JSON.
+    \note{\textbf{Choose a format and inspect it (3 minutes).}
+        In the galaxy's Export dialog, select custom clusters and limit the distributions. Inspect the actual output for individual UUIDs, relationships and sensitive fields.
+        The Galaxy import UI accepts the MISP export structure. Check the target galaxy, parent and related clusters, UUID collisions and permissions in staging.
+        Keep the native export as a controlled data snapshot. Test restore separately. Definitions JSON has a different shape and serves a different purpose.}
+\end{frame}
+
+\begin{frame}{Review definitions in a private repository}
+    \begin{itemize}
+        \item For a separate collection, keep matching \texttt{galaxies/<type>.json} and
+              \texttt{clusters/<type>.json} with consistent collection identifiers.
+        \item Keep each cluster UUID stable across edits. Track collection versions and inspect the specific cluster changes in the diff.
+        \item Validate against the schemas for the installed library. Test loading the definitions and checking scope in staging.
+        \item Keep private evidence and native instance exports within their approved audience.
+    \end{itemize}
+    \sourcefootnote{\galaxybook{\#galaxy-definition-updates}{Definition updates} \enspace\textbullet\enspace
+        \href{https://github.com/MISP/misp-galaxy/blob/main/CONTRIBUTE.md}{misp-galaxy contribution guide}}
+    \note{\textbf{Review as code (3 minutes).}
+        A private definitions collection is an alternative to managing it as MISP custom data. Definitions loaded through the library path are defaults and have separate sharing and lifecycle implications.
+        If you maintain MISP instance forks, keep native exports and a lineage/change manifest. Do not rely on the misp-galaxy export to preserve instance ownership, distribution or lineage.
+        Choose one source of truth for edits and rehearse loading the result. Keep a reviewable diff with actors, metadata, sources and relationship targets.}
+\end{frame}
+
+\begin{frame}{Contribute an approved public correction}
+    \begin{enumerate}
+        \item Find the same UUID in the upstream \texttt{clusters/threat-actor.json}.
+        \item Propose the smallest public change with primary source URLs and a clear reason. Follow the collection's metadata guidance.
+        \item Check the JSON, run the repository validation, and ask maintainers to review the PR.
+        \item After a release, update the local library and review the deployed result and any forks.
+    \end{enumerate}
+    \sourcefootnote{\href{https://github.com/MISP/misp-galaxy/blob/main/CONTRIBUTE.md}{Contribution and validation instructions}}
+    \note{\textbf{Explain upstream review (3 minutes).}
+        Demo the cluster's Contribute action if useful. It prepares Galaxy-format JSON for review.
+        Show the fixture's reserved domain as a reason the classroom data must stay local. For a real correction, check licensing, public references and authorization before opening the PR.
+        The upstream Threat Actor collection is manually curated. Use its contribution guidance for validation scripts, refs and \texttt{additional\_refs}.}
+\end{frame}
+
+\begin{frame}{Exercise: decide what to merge}
+    \begin{block}{A parent update offers two elements}
+        One new primary reference documents Cedar Lantern. Another report calls it Paper Quay and cites a shared hostname as its only evidence.
+    \end{block}
+    \begin{enumerate}
+        \item Decide what to accept, defer and explain in the review record.
+        \item Verify the fork's identity, parent revision, retained records and sharing scope.
+        \item Explain what would justify updating the incident assessment or contributing upstream.
+    \end{enumerate}
+    \note{\textbf{Pair exercise and debrief (7 minutes).}
+        Give pairs four minutes with the worksheet, then ask for three decisions.
+        Accept the in-scope reference after checking it. Defer the synonym, document the objection and identify evidence that would change the decision.
+        Check the fork UUID, parent revision, retained local reference, rejected alias and publication state. Ask who may later approve a local attachment and what target evidence they need.}
+\end{frame}
+
+\end{document}

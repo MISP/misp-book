@@ -1,0 +1,10 @@
+{
+  "returnFormat": "json",
+  "type": "domain",
+  "value": "api-workshop.example",
+  "published": 0,
+  "to_ids": 0,
+  "includeEventUuid": true,
+  "limit": 1,
+  "page": 1
+}
