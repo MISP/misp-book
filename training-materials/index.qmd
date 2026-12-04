@@ -37,6 +37,13 @@ Familiarity with MISP events, attributes, and distribution helps. Teach from the
 
 [Consuming Existing Data slides (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/consuming-existing-data/misp-consuming-existing-data.pdf) · [Consuming Existing Data trainer edition (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/consuming-existing-data/misp-consuming-existing-data-trainer.pdf) · [Workshop instructions and fixtures](https://github.com/MISP/misp-book/tree/main/training-slides/consuming-existing-data/examples) · [Using the System](../using-the-system/index.qmd#populating-an-event-with-data)
 
+## API Advanced {#training-api-advanced}
+
+**85–95 minutes plus a 30–40 minute lab.** Read the OpenAPI contract, search and export by policy, page and recover incremental reads, and verify private writes. Compare cURL and PyMISP, then work with MISP 3.0 values, Analyst Data, collections and MispQL.
+Familiarity with HTTP, JSON, events, attributes and distribution helps. The lab uses an isolated MISP 3.0 instance with Bash, cURL, jq and optional PyMISP.
+
+[API Advanced slides (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/api-advanced/misp-api-advanced.pdf) · [API Advanced trainer edition (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/api-advanced/misp-api-advanced-trainer.pdf) · [Workshop instructions and fixtures](https://github.com/MISP/misp-book/tree/main/training-slides/api-advanced) · [Automation API chapter](../automation/index.qmd) · [PyMISP chapter](../pymisp/index.qmd) · [MispQL chapter](../mispql/index.qmd)
+
 ## Searching and Filtering Intelligence {#training-searching-filtering}
 
 **40–45 minutes.** Use three fictional events to search across events, attributes, objects, values, and reports. Practice reading filters and reproducing a selection.
