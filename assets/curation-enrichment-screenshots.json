@@ -1,0 +1,143 @@
+{
+  "misp_version": "3.0.0 (development)",
+  "misp_branch": "3.0_wip",
+  "misp_commit": "ad9b05ea448b3b11b8fd7f4e334c8496d87814d9",
+  "theme": "Overmind, light",
+  "fixture": "Northbridge invoice review, synthetic NB-021 ticket and its forwarded copy. All use reserved example names. Both events remained unpublished, organisation-only and For IDS off.",
+  "capture_method": "Native local MISP interface in Chromium, cropped to the controls under discussion.",
+  "module": "extract_url_components via local misp-modules",
+  "verified": [
+    "Created and opened two scoped events. Their URL occurrences preserve ticket lineage and the same reported observation window.",
+    "Confirmed the example.org match against the enabled RFC 6761 Special-Use Domain Names warninglist.",
+    "Ran the local parser against a URL input and read the host and /invoice resource path in the expanded answer.",
+    "Saved and reopened a scoped Analyst Note. Verified that the source event records, attribute UUIDs, distributions and detection flags remained unchanged."
+  ],
+  "screenshots": [
+    {
+      "file": "curation-enrichment/figures/misp3-curation-intake.png",
+      "url_path": "/events/view/28#tab-attributes",
+      "viewport": {
+        "width": 1500,
+        "height": 1080
+      },
+      "clip": {
+        "x": 0,
+        "y": 56,
+        "width": 1500,
+        "height": 482.2
+      },
+      "dimensions_px": [
+        1500,
+        482
+      ],
+      "sha256": "a9a2ef7534df976fbdf8f195ab5525b4b05147fe05b131623abc8d8c192b9e89",
+      "captured_at": "2026-12-04T09:21:48.922684+00:00",
+      "description": "The original ticket event shows the URL, the quoted hostname, and the documentation domain as separate attributes."
+    },
+    {
+      "file": "curation-enrichment/figures/misp3-curation-occurrences.png",
+      "url_path": "/values/view/aHR0cHM6Ly9iaWxsaW5nLm5vcnRoYnJpZGdlLmV4YW1wbGUvaW52b2ljZQ%3D%3D#tab-occurrences",
+      "viewport": {
+        "width": 1500,
+        "height": 1080
+      },
+      "clip": {
+        "x": 12,
+        "y": 305.7,
+        "width": 1476,
+        "height": 343.0
+      },
+      "dimensions_px": [
+        1476,
+        343
+      ],
+      "sha256": "2c22796258eba19fc5b89a07e9c343b023165f129df233a451f804a575b2c6d0",
+      "captured_at": "2026-12-04T09:23:51.668890+00:00",
+      "description": "Two accessible URL occurrences with their original and forwarded NB-021 comments."
+    },
+    {
+      "file": "curation-enrichment/figures/misp3-curation-warning.png",
+      "url_path": "/warninglists/index/matchValue:example.org",
+      "viewport": {
+        "width": 1500,
+        "height": 1080
+      },
+      "clip": {
+        "x": 0,
+        "y": 56,
+        "width": 1500,
+        "height": 302.0
+      },
+      "dimensions_px": [
+        1500,
+        302
+      ],
+      "sha256": "69c67b37cf30b1c4c61362a4878bca3722f431da918deed4b97fe0b44b636e6e",
+      "captured_at": "2026-12-04T09:23:05.141671+00:00",
+      "description": "The warninglist search shows example.org matches the enabled RFC 6761 special-use list."
+    },
+    {
+      "file": "curation-enrichment/figures/misp3-curation-module-request.png",
+      "url_path": "/values/view/aHR0cHM6Ly9iaWxsaW5nLm5vcnRoYnJpZGdlLmV4YW1wbGUvaW52b2ljZQ%3D%3D#tab-enrichment",
+      "viewport": {
+        "width": 1500,
+        "height": 1080
+      },
+      "clip": {
+        "x": 12,
+        "y": 305.7,
+        "width": 1476,
+        "height": 310.1
+      },
+      "dimensions_px": [
+        1476,
+        310
+      ],
+      "sha256": "85e9c7a0dc6731c9cb6b334f4fd29250c30b68c9346f009c9022258e02aa2aee",
+      "captured_at": "2026-12-04T09:21:52.327038+00:00",
+      "description": "The local URL Components Extractor request before execution."
+    },
+    {
+      "file": "curation-enrichment/figures/misp3-curation-module-result.png",
+      "url_path": "/values/view/aHR0cHM6Ly9iaWxsaW5nLm5vcnRoYnJpZGdlLmV4YW1wbGUvaW52b2ljZQ%3D%3D#tab-enrichment",
+      "viewport": {
+        "width": 1500,
+        "height": 1080
+      },
+      "clip": {
+        "x": 12,
+        "y": 305.7,
+        "width": 1476,
+        "height": 673.0
+      },
+      "dimensions_px": [
+        1476,
+        672
+      ],
+      "sha256": "7bfd24b3abddad142ff5acf13e4ea08e9a45165af62abdf80c9982739ef7bc67",
+      "captured_at": "2026-12-04T09:23:02.821795+00:00",
+      "description": "The expanded URL object returned by the parser, including host and resource path."
+    },
+    {
+      "file": "curation-enrichment/figures/misp3-curation-assessment.png",
+      "url_path": "/analystData/view/Note/e1e224c0-6135-4575-8909-a96b828397b0",
+      "viewport": {
+        "width": 1500,
+        "height": 1080
+      },
+      "clip": {
+        "x": 0,
+        "y": 56,
+        "width": 1500,
+        "height": 474.3
+      },
+      "dimensions_px": [
+        1500,
+        474
+      ],
+      "sha256": "4d144c5ff868570ad6d9de42394ebb9d9da961e4951b5707a2458ec1ecc79213",
+      "captured_at": "2026-12-04T09:23:04.118973+00:00",
+      "description": "The saved organisation-only note qualifies the source lineage, parser result and follow-up."
+    }
+  ]
+}

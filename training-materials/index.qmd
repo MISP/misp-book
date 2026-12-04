@@ -51,6 +51,13 @@ Practice reading timelines and assessments, reviewing enrichment, and writing a 
 
 [Value Intelligence slides (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/value-intelligence/misp-value-intelligence.pdf) · [Value Intelligence trainer edition (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/value-intelligence/misp-value-intelligence-trainer.pdf) · [Value Intelligence chapter](../value-intelligence/index.qmd)
 
+## Curation and Enrichment {#training-curation-enrichment}
+
+**60–65 minutes.** Triage a fictional report, trace repeated reports to their source, review a warninglist match, and parse a URL with a local module. Decide what to keep as context, what needs more evidence, and how to verify a downstream correction.
+Teach from the screenshots or use an isolated MISP 3.0 instance with the URL Components Extractor enabled.
+
+[Curation and Enrichment slides (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/curation-enrichment/misp-curation-enrichment.pdf) · [Curation and Enrichment trainer edition (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/curation-enrichment/misp-curation-enrichment-trainer.pdf) · [Curation and Enrichment walkthrough](../curation-enrichment/index.qmd) · [Workshop exercise](https://github.com/MISP/misp-book/tree/main/training-slides/curation-enrichment#readme)
+
 ## Correlation {#training-correlation}
 
 **55–60 minutes.** Trace shared values and composite matches across three synthetic events, narrow the graph, and compare it with Value Intelligence. Practice changing one occurrence, then review advanced matches, exclusion and rule scope, and how to diagnose missing links.
