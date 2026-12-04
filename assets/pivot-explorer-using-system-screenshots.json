@@ -1,0 +1,116 @@
+{
+  "misp_version": "3.0.0 (development)",
+  "misp_branch": "3.0_wip",
+  "misp_commit": "dcfb4493ef66509bd3bfd271b0adf8e7cdfb8f0a",
+  "theme": "Overmind, light",
+  "role": "Site administrator on an isolated training instance",
+  "runtime_image": "ghcr.io/misp/misp-docker/misp-core@sha256:03c0b1d0b9e2e3c8261b987e9e911e8efec139d0ece4337285e5175b68817a31",
+  "capture_method": "Playwright screenshots of native MISP controls in Chromium at scale 1. Captures use the relevant interface element or current browser viewport.",
+  "fixture": "The published instructions describe the three fictional attributes in one unpublished organisation-only event. The local extract_url_components expansion module parsed the fictional URL.",
+  "verification": [
+    "Event elements fetched one URL after narrowing by hostname. Cleared the narrowing and ingested the other two attributes.",
+    "The Attribute type filter left one node visible and reported two hidden. Reset restored all three.",
+    "Enrich returned one URL object from the enabled local parser. The answer was ingested with one labelled enrichment edge.",
+    "Saved the graph with Keep in the graph and verified the source event still had three attributes and no objects.",
+    "Reopened the graph and checked the module answer, enrichment edge, and organisation-only scope.",
+    "Moved the address node and saved a new graph revision. The source event content remained unchanged."
+  ],
+  "screenshots": [
+    {
+      "file": "using-the-system/figures/misp3-pivot-explorer-event-elements.png",
+      "url_path": "/events/view/28#tab-pivot-explorer",
+      "viewport": {
+        "width": 1500,
+        "height": 1000
+      },
+      "selector": "#pivot-explorer-graph",
+      "dimensions_px": [
+        1474,
+        741
+      ],
+      "sha256": "531fe6b70989ee2fa703400f2a12e680dffe2255e8e7fc2b72de7550727d54fe",
+      "captured_at": "2026-12-04T13:59:10.913513+00:00",
+      "description": "Event elements narrows the source event to the URL and lists one fetched candidate in Review."
+    },
+    {
+      "file": "using-the-system/figures/misp3-pivot-explorer-filter.png",
+      "url_path": "/events/view/28#tab-pivot-explorer",
+      "viewport": {
+        "width": 1500,
+        "height": 1000
+      },
+      "selector": "#pivot-explorer-graph",
+      "dimensions_px": [
+        1474,
+        741
+      ],
+      "sha256": "b2a33afd64ee84259fa6f7afd27cf996252eb2654e2dc171d3068b8ac54215e0",
+      "captured_at": "2026-12-04T14:02:21.854742+00:00",
+      "description": "The Attribute type filter keeps the URL visible. The top bar shows two hidden nodes."
+    },
+    {
+      "file": "using-the-system/figures/misp3-pivot-explorer-enrich-review.png",
+      "url_path": "/events/view/28#tab-pivot-explorer",
+      "viewport": {
+        "width": 1500,
+        "height": 1000
+      },
+      "selector": "#pivot-explorer-graph",
+      "dimensions_px": [
+        1474,
+        741
+      ],
+      "sha256": "70a20e5629c88cbdb59ccc90b43cf56ece3be68560a2e46f5577931c4a709d7f",
+      "captured_at": "2026-12-04T14:04:09.192811+00:00",
+      "description": "The local URL parser is selected for the URL origin and one object is staged in Review."
+    },
+    {
+      "file": "using-the-system/figures/misp3-pivot-explorer-enriched-graph.png",
+      "url_path": "/events/view/28#tab-pivot-explorer",
+      "viewport": {
+        "width": 1500,
+        "height": 1000
+      },
+      "selector": "#pivot-explorer-graph",
+      "dimensions_px": [
+        1474,
+        741
+      ],
+      "sha256": "87e6fbe9a8e6aa56914bd809f634478a18064b5fd3981d51f46a25ef00e64713",
+      "captured_at": "2026-12-04T14:04:10.492908+00:00",
+      "description": "The ingested parser object has an enrichment edge and a sidebar with the module provenance and proposed fields."
+    },
+    {
+      "file": "using-the-system/figures/misp3-pivot-explorer-save.png",
+      "url_path": "/events/view/28#tab-pivot-explorer",
+      "viewport": {
+        "width": 1500,
+        "height": 1000
+      },
+      "selector": ".pvt-modal:visible",
+      "dimensions_px": [
+        520,
+        598
+      ],
+      "sha256": "8d4fc36d2578e30d3c1fd5682b075ce7acdd5e14b7dd550d46bede2fcd399013",
+      "captured_at": "2026-12-04T14:03:28.710506+00:00",
+      "description": "The graph save dialog shows the source event scope and the choices for retaining module answers."
+    },
+    {
+      "file": "using-the-system/figures/misp3-pivot-explorer-saved.png",
+      "url_path": "/analyst_graphs/view/9eafa9fe-db12-4d62-bb3a-e7d54780b2f9",
+      "viewport": {
+        "width": 1500,
+        "height": 1000
+      },
+      "selector": null,
+      "dimensions_px": [
+        1500,
+        1000
+      ],
+      "sha256": "3667a41a970a052ba99c8fa4af54cb982a12a85257b9f3986d73f8b9d15204c9",
+      "captured_at": "2026-12-04T14:03:30.772288+00:00",
+      "description": "The reopened graph shows its name, source event, private distribution, and retained URL enrichment."
+    }
+  ]
+}
