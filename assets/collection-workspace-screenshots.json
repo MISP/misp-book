@@ -28,88 +28,93 @@
   "shots": [
     {
       "file": "collections/figures/misp3-collection-element.png",
-      "url": "/collections/view/1",
+      "url": "/collections/view/3#tab-elements",
       "description": "The collection’s manual Add element dialog for known record addresses.",
       "role": "Site administrator",
       "selector": ".modal.show .modal-content",
       "clip": null,
       "viewport": {
-        "width": 1440,
-        "height": 1050
+        "width": 1500,
+        "height": 1080
       },
       "scale": 1,
-      "captured_at": "2026-11-25T14:17:40.474120+00:00",
+      "captured_at": "2026-12-04T13:31:30.482805+00:00",
       "image_size": {
         "width": 1140,
         "height": 546
       },
-      "sha256": "a327137a907f8b7829c2359761587f8949e75ebe94b6a86dc3e3a728ef6be8ea",
-      "commit": "200ca2b3114a7bdc7ae4a21abfdcb088319c800c"
+      "sha256": "e1831f97699c12c73de1ee725f2fc0e73d5bc757c14aeaebde0e4ad250d51d37",
+      "commit": "8743bd99f471af325797fda858c9d8833a71fc69"
     },
     {
       "file": "collections/figures/misp3-collection-publish-review.png",
-      "url": "/collections/view/3",
+      "url": "/collections/view/5",
       "description": "Publication review showing new members and a value held in a narrower source event.",
       "role": "Site administrator",
       "selector": ".modal.show .modal-content",
       "clip": null,
       "viewport": {
-        "width": 1440,
-        "height": 1050
+        "width": 1500,
+        "height": 1080
       },
       "scale": 1,
-      "captured_at": "2026-11-25T14:17:45.678269+00:00",
+      "captured_at": "2026-12-04T13:31:32.085766+00:00",
       "image_size": {
         "width": 800,
         "height": 764
       },
-      "sha256": "cf79fb4734436b3b076ec2e0cf7badbb2b2618068c241a1d43f9fb71bfc788f1",
-      "commit": "200ca2b3114a7bdc7ae4a21abfdcb088319c800c"
+      "sha256": "3cde8f753128c5295c6144b9c057e0ce658ef6701dcc00d711806893dcafa3f4",
+      "commit": "8743bd99f471af325797fda858c9d8833a71fc69"
     },
     {
       "file": "collections/figures/misp3-collection-working-view.png",
-      "url": "/collections/view/1#tab-pivot-explorer",
+      "url": "/collections/view/3#tab-pivot-explorer",
       "description": "Collection Pivot Explorer in Both mode with the saved layout, event and attribute members, and a raw value.",
       "role": "Site administrator",
-      "selector": "[data-igw-page]",
-      "clip": null,
+      "selector": null,
+      "clip": {
+        "x": 12,
+        "y": 241.1,
+        "width": 1476,
+        "height": 830.6
+      },
       "viewport": {
-        "width": 1440,
-        "height": 1050
+        "width": 1500,
+        "height": 1080
       },
       "scale": 1,
-      "captured_at": "2026-11-25T14:17:42.736932+00:00",
+      "captured_at": "2026-12-04T13:25:35.467073+00:00",
       "image_size": {
-        "width": 1416,
-        "height": 802
+        "width": 1476,
+        "height": 830
       },
-      "sha256": "5eb0a54bfc67600b29783586ef3b8b0a8d26f7654df58d021ddf4488d7a5393c",
-      "commit": "200ca2b3114a7bdc7ae4a21abfdcb088319c800c"
+      "sha256": "8d0a06dd406df8457219f848d5d9b4d172e98bd3f4ec05f483b435a6fabfa455",
+      "commit": "8743bd99f471af325797fda858c9d8833a71fc69"
     },
     {
       "file": "collections/figures/misp3-collection.png",
-      "url": "/collections/view/1",
-      "description": "Collection overview with the member list, organization-only distribution, and the Pivot Explorer tab.",
+      "url": "/collections/view/3",
+      "description": "Collection overview with inventory, organisation-only distribution, actions, and the Pivot Explorer tab.",
       "role": "Site administrator",
       "selector": null,
       "clip": {
         "x": 0,
         "y": 56,
-        "width": 1440,
-        "height": 770
+        "width": 1500,
+        "height": 603.8
       },
       "viewport": {
-        "width": 1440,
-        "height": 1050
+        "width": 1500,
+        "height": 1080
       },
       "scale": 1,
-      "captured_at": "2026-11-25T14:17:40.090091+00:00",
+      "captured_at": "2026-12-04T13:25:33.693976+00:00",
       "image_size": {
-        "width": 1440,
-        "height": 770
+        "width": 1500,
+        "height": 603
       },
-      "sha256": "b51f972d20aa0259591d9c2a749a92db4d598f9e0806cbc65a18b56e88f5edca",
-      "commit": "200ca2b3114a7bdc7ae4a21abfdcb088319c800c"
+      "sha256": "45eaacf6f9ea483254554088a5d6414e31aef4d27d0f2127ffb775b0c6bf3c0c",
+      "commit": "8743bd99f471af325797fda858c9d8833a71fc69"
     },
     {
       "file": "pivoting/figures/misp3-pivot-correlations.png",
@@ -241,5 +246,12 @@
       "sha256": "89279c5d8d9ee637dd05bf7f266c587062b67acf0701940578ee657c981bfe0b",
       "commit": "200ca2b3114a7bdc7ae4a21abfdcb088319c800c"
     }
-  ]
+  ],
+  "collection_chapter_refresh": {
+    "commit": "8743bd99f471af325797fda858c9d8833a71fc69",
+    "theme": "Overmind, light",
+    "capture_method": "Chromium through Playwright on an isolated instance using the current 3.0_wip source.",
+    "fixture": "Harbourview DNS triage, a private research collection, and a separate pending partner release review. All records and values are synthetic.",
+    "verification": "Opened the overview, manual Add element form, Pivot Explorer and publication review. The review flagged a value held by narrower source events. No publication was submitted. A separate manual add stored a hash reference when given value text. The older end-to-end synchronization checks above remain tied to the original commit."
+  }
 }

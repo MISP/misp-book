@@ -10,8 +10,8 @@ The **workspace** is the collection you have selected for current work in Overmi
 A [**saved graph**](../analyst-data/index.qmd#saved-graphs) keeps a view of that work, including node positions and the nodes retained from pivots.
 
 ::: {.callout-note}
-This chapter follows MISP 3.0.0 in light Overmind, after [MISP #11321](https://github.com/MISP/MISP/pull/11321) merged into `3.0_wip`.
-Screenshots use synthetic data at [`200ca2b3`](https://github.com/MISP/MISP/commit/200ca2b3114a7bdc7ae4a21abfdcb088319c800c).
+This chapter follows MISP 3.0.0 in light Overmind. The screenshots use synthetic data at
+[`3.0_wip` commit `8743bd99`](https://github.com/MISP/MISP/commit/8743bd99f471af325797fda858c9d8833a71fc69).
 Select a screenshot to enlarge it.
 :::
 
@@ -58,7 +58,10 @@ Use **Say why…** or **Edit why…** in a member's actions to record or revise 
 
 ![The collection overview shows its members, distribution, actions, and the Pivot Explorer tab.](figures/misp3-collection.png){fig-alt="The DNS investigation is an organization-only collection with an event, an attribute, and a value."}
 
-To enter a known record address directly, use **Add element** in the collection's elements card.
+To enter a known record address directly, open the collection's **Elements** tab and choose **Add element**.
+The dialog can also take a value as text and store its SHA-256 reference. Readers need a
+visible attribute to resolve the text. To keep the text of a new lead, use **Add to workspace**
+from Value Intelligence as shown [below](#workspace-investigation).
 Removing a member removes the entry from the collection and leaves the source record available under its existing access rules.
 
 ![The Add element dialog accepts a supported type and record address.](figures/misp3-collection-element.png){fig-alt="The manual Add element dialog asks for an element type, address, and optional description."}
@@ -104,8 +107,7 @@ The saved graph is a layout your colleague can reopen to see how you organized t
 The **Harbourview DNS triage** example starts with two fictional events. Both contain
 the domain `dns-relay.harbourview.example`. A third lead, `followup.harbourview.example`,
 comes from a simulated ticket and has no attribute in MISP. The exercise keeps the
-collection and resulting event within the analyst's organisation. The intake and handover screenshots use
-[`3.0_wip` commit `40b5a0dca`](https://github.com/MISP/MISP/commit/40b5a0dca63d1e09ef114769849edb68c8187cb7).
+collection and resulting event within the analyst's organisation.
 
 ### Gather records without leaving the pages you are reading
 
@@ -170,7 +172,7 @@ list for the new reference. The two original events remain available in the coll
 for evidence and context. For a selection of two or more members, you can instead use
 **Add the selection to an event…** and review the destination and its distribution.
 
-![The follow-up event contains one attribute and is restricted to the analyst's organisation.](figures/misp3-workspace-followup-event.png)
+![The follow-up event's Attributes tab shows the new domain with For IDS inactive.](figures/misp3-workspace-followup-event.png)
 
 ### Add selected elements from a source event {#workspace-cherry-pick}
 
@@ -196,8 +198,10 @@ two observations with different timestamps or context.
 Use the workspace graph to ask an enabled module about a specific observation. For the
 Harbourview URL, the local **extract_url_components** module extracts the host and path
 without fetching the URL. This example requires [misp-modules](../modules/index.qmd#modules-misp-value)
-and the enabled URL parser. For modules that query an external provider, check what the
-service receives and whether the source allows that disclosure before running the request.
+and the enabled URL parser. If **Enrich** does not appear for the URL, check that the
+module service is reachable, the parser is enabled for the URL type, and the account
+has permission to run it. For modules that query an external provider, check what the service
+receives and whether the source allows that disclosure before running the request.
 
 1. Open the collection's **Pivot Explorer**. Click the URL's row in the workspace list to
    select it on the graph. Open **Pivot**, select **Enrich**, tick **extract_url_components**,
@@ -216,7 +220,6 @@ service receives and whether the source allows that disclosure before running th
 
 ![The workspace records the retained URL object and the module that produced it.](figures/misp3-workspace-enrichment.png)
 
-The selection and enrichment screenshots use [`3.0_wip` commit `ad9b05ea4`](https://github.com/MISP/MISP/commit/ad9b05ea448b3b11b8fd7f4e334c8496d87814d9).
 When you later choose **Create an event with what is not in MISP yet…**, review the
 complete plan. A retained standalone object can be included alongside any remaining
 unrecorded leads. A parsed host can support a subsequent comparison. Record independent
@@ -258,7 +261,7 @@ A wider collection requires publication before sync can deliver its current vers
 Edits to the collection or its membership put it back in a pending state, as can changes to shareable graphs or links associated with it.
 A publisher needs edit access to the collection and publication permission.
 
-1. Select **Publish** to open **Review and publish**.
+1. From the collection's **Actions** card, open **Review and publish**. The compact action is labelled **Publish**.
 2. Review member additions and removals, included graphs and links, and any values or module requests associated with narrower source events.
 3. Set the investigation status under **Still ongoing?** and confirm.
    Publication makes the version eligible for synchronization and starts delivery attempts to configured push peers.
@@ -294,7 +297,7 @@ A receiver older than MISP 3.0 can receive **Event** and **GalaxyCluster** membe
 Attribute, object, value, and standalone object members are withheld from it.
 A 3.0 peer without standalone object capability receives the collection without those objects.
 To send or receive saved graphs, also enable the corresponding **Analyst data** direction and check that the peer advertises `analyst_graph`.
-See the [collection synchronization reference](https://github.com/MISP/MISP/blob/200ca2b3114a7bdc7ae4a21abfdcb088319c800c/docs/dev/collection_sync.md) for the wire behavior.
+See the [collection synchronization reference](https://github.com/MISP/MISP/blob/8743bd99f471af325797fda858c9d8833a71fc69/docs/dev/collection_sync.md) for the wire behavior.
 
 ## API
 
@@ -333,4 +336,4 @@ For example, use `POST /collection_elements/addItems/{collection}` to add an exi
 
 The single-element endpoint `POST /collection_elements/add/{collection_id}` also accepts `element_type` and `element_uuid`, or `AttributeValue` with `element_sha256`.
 Compute a value address from the UTF-8 text stored by MISP after normalization.
-For active-workspace, conversion, and saved-graph payloads, see the [upstream workflow and API reference](https://github.com/MISP/MISP/blob/200ca2b3114a7bdc7ae4a21abfdcb088319c800c/docs/workspace-and-saved-graphs.md).
+For active-workspace, conversion, and saved-graph payloads, see the [upstream workflow and API reference](https://github.com/MISP/MISP/blob/8743bd99f471af325797fda858c9d8833a71fc69/docs/workspace-and-saved-graphs.md).
