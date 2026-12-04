@@ -58,6 +58,13 @@ Familiarity with MISP events and attributes helps. Use the screenshots for a cla
 
 [Correlation slides (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/correlation/misp-correlation.pdf) · [Correlation trainer edition (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/correlation/misp-correlation-trainer.pdf) · [Correlation chapter and exercise](../correlation/index.qmd#correlation-practice)
 
+## Collections and Workspaces {#training-collections}
+
+**50–55 minutes plus a 15–20 minute lab.** Gather source events and selected occurrences, keep a raw lead, save a handover graph, and turn reviewed findings into an event. Review a local enrichment result and check what a partner could see before publishing a shared collection.
+Familiarity with MISP events, attributes, and distribution helps. Teach from the screenshots or use the fictional Harbourview fixture on an isolated MISP 3.0 instance.
+
+[Collections and Workspaces slides (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/collections/misp-collections.pdf) · [Collections and Workspaces trainer edition (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/collections/misp-collections-trainer.pdf) · [Collections chapter](../collections/index.qmd) · [Harbourview investigation walkthrough](../collections/index.qmd#workspace-investigation)
+
 ## Managing a Threat Actor Knowledge Base {#training-threat-actor-knowledge-base}
 
 **60–65 minutes.** Use the Threat Actor galaxy to distinguish reusable actor knowledge from case-level assessments. Fork a fictional cluster, review a parent update, and verify what can be attached or shared. Practice maintaining a private extension and preparing an approved public correction.

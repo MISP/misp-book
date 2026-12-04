@@ -1,7 +1,7 @@
 {
   "misp_version": "3.0.0 (development)",
   "misp_branch": "3.0_wip",
-  "misp_commit": "40b5a0dca63d1e09ef114769849edb68c8187cb7",
+  "misp_commit": "8743bd99f471af325797fda858c9d8833a71fc69",
   "theme": "Overmind, light",
   "capture_method": "Native MISP views captured in Chromium on an isolated local instance. Images are cropped to the relevant interface.",
   "fixture": "Harbourview DNS triage uses fictional events, roles, and reserved .example domains.",
@@ -11,7 +11,8 @@
     "Saved a reason for each member and confirmed the raw value was marked not in MISP yet.",
     "Saved a graph, checked its organisation-only scope, and confirmed it was linked to the active collection.",
     "Created an unpublished organisation-only event with one domain attribute in Network activity and For IDS disabled.",
-    "Confirmed both original event references remained and the new attribute reference replaced the raw value in the collection."
+    "Confirmed both original event references remained and the new attribute reference replaced the raw value in the collection.",
+    "A reader from the owning organisation could open the private collection. A reader from another organisation was excluded."
   ],
   "screenshots": [
     {
@@ -22,17 +23,17 @@
         "height": 1080
       },
       "clip": {
-        "x": 1051.4,
+        "x": 1050,
         "y": 58,
-        "width": 448.6,
-        "height": 492.8
+        "width": 450,
+        "height": 470.2
       },
       "dimensions_px": [
-        448,
-        492
+        450,
+        470
       ],
-      "sha256": "4d8aeb892a611196adaa7298f838f616396630fe41d7e9dd72928189c40e6a1a",
-      "captured_at": "2026-12-03T16:32:56.135731+00:00",
+      "sha256": "86cfbcc2982fc4402e4cf3be405733e8f7b029f6e1e2b1aea9c82d37e4ebbb3d",
+      "captured_at": "2026-12-04T13:28:12.801708+00:00",
       "description": "Workspace picker with the fictional collection name entered and the default research and organisation-only scope."
     },
     {
@@ -53,7 +54,7 @@
         185
       ],
       "sha256": "71f68f73a6757ebbf5006fbb7d5a7031e9cbafed05da555229e494b76b94bdfa",
-      "captured_at": "2026-12-03T16:36:24.670193+00:00",
+      "captured_at": "2026-12-04T13:25:23.583443+00:00",
       "description": "Value Intelligence with zero visible occurrences and confirmation that the lead is in the workspace."
     },
     {
@@ -73,13 +74,13 @@
         1500,
         1015
       ],
-      "sha256": "a557cbd5e68cd7fb1e65937a2b1cdd6f0e9102f7ee7910b93db3e64de1cea970",
-      "captured_at": "2026-12-03T16:36:22.702056+00:00",
+      "sha256": "4652a9d92fdece802681a2be512c28479fdb46b440ebd8a67178ff7f89e87a19",
+      "captured_at": "2026-12-04T13:25:35.582217+00:00",
       "description": "Pivot Explorer alongside the collection member list and reasons before promoting the lead."
     },
     {
       "file": "collections/figures/misp3-workspace-saved-handover.png",
-      "url_path": "/analyst_graphs/view/d728c565-c4d9-4061-abdc-e2aedb0e28a2",
+      "url_path": "/analyst_graphs/view/a1fc60ee-0180-402d-b2ba-f6028a37e0a3",
       "viewport": {
         "width": 1500,
         "height": 1080
@@ -88,15 +89,15 @@
         "x": 0,
         "y": 56,
         "width": 1500,
-        "height": 113.5
+        "height": 996.5
       },
       "dimensions_px": [
         1500,
-        113
+        996
       ],
-      "sha256": "5b3aff1e151334a252d3ca53dc0ea877bffb624bf26342047f679c3dcaf4d3db",
-      "captured_at": "2026-12-03T16:37:57.581129+00:00",
-      "description": "The saved graph header confirms the source collection and organisation-only scope."
+      "sha256": "6196e4495d289f26ffa4515442408b2121815f7143175207b05f95387a8bdf68",
+      "captured_at": "2026-12-04T13:29:22.549314+00:00",
+      "description": "Saved graph page showing the full layout name, source collection and organisation-only scope."
     },
     {
       "file": "collections/figures/misp3-workspace-event-plan.png",
@@ -115,13 +116,13 @@
         1140,
         498
       ],
-      "sha256": "4d425f508ea77b3dc58d9173e354a2bf7551eec327c27fafd6a5995db7290752",
-      "captured_at": "2026-12-03T16:37:03.233319+00:00",
+      "sha256": "cc159f74eabc7913a2620b62260f12c0594d8e1216cda421d02b8a2f47a22622",
+      "captured_at": "2026-12-04T13:25:48.649024+00:00",
       "description": "What goes in shows the domain with For IDS off before the event distribution is set in the next step."
     },
     {
       "file": "collections/figures/misp3-workspace-followup-event.png",
-      "url_path": "/events/view/30",
+      "url_path": "/events/view/30#tab-attributes",
       "viewport": {
         "width": 1500,
         "height": 1080
@@ -130,15 +131,15 @@
         "x": 0,
         "y": 56,
         "width": 1500,
-        "height": 242.1
+        "height": 381.1
       },
       "dimensions_px": [
         1500,
-        242
+        381
       ],
-      "sha256": "22b529574697b9826611aae8bcccf664741f886655336e02b24ef3e6217d350c",
-      "captured_at": "2026-12-03T16:37:54.740998+00:00",
-      "description": "The resulting organisation-only event with one attribute."
+      "sha256": "a801e7e6506a92f1285988cf4150e6c9ef540d3e12275f640c19f9285714153c",
+      "captured_at": "2026-12-04T13:31:28.608591+00:00",
+      "description": "The follow-up event Attributes tab shows the promoted domain and its inactive IDS flag."
     },
     {
       "file": "collections/figures/misp3-workspace-cherry-pick.png",
@@ -157,9 +158,8 @@
         1500,
         856
       ],
-      "sha256": "85b51712b91532507feee79313da3d141f5908da1830e31d2e3d186275ddc6c1",
-      "captured_at": "2026-12-03T16:54:06.632299+00:00",
-      "misp_commit": "ad9b05ea448b3b11b8fd7f4e334c8496d87814d9",
+      "sha256": "2b1ff568f4229bcc4b6beff4afa9d4b3fa58324fa072fe1c9e282fe4c05c36ad",
+      "captured_at": "2026-12-04T13:25:28.890365+00:00",
       "description": "The source event’s Attributes tab shows Add to workspace for the selected URL attribute."
     },
     {
@@ -173,15 +173,14 @@
         "x": 0,
         "y": 56,
         "width": 1500,
-        "height": 1009.7
+        "height": 1014.7
       },
       "dimensions_px": [
         1500,
-        1009
+        1014
       ],
-      "sha256": "95fcbe13212828f5cb73a4d3dd2128b9d99e970568db6487848421787f774a40",
-      "captured_at": "2026-12-03T16:57:40.229088+00:00",
-      "misp_commit": "ad9b05ea448b3b11b8fd7f4e334c8496d87814d9",
+      "sha256": "3c54f090cf08839f3857eb38f0bd15a51fcc66b0428a6128d1bb13472696ab4e",
+      "captured_at": "2026-12-04T13:28:02.610624+00:00",
       "description": "Pivot Explorer reviews the synthetic URL parser result before graph ingestion."
     },
     {
@@ -193,7 +192,7 @@
       },
       "clip": {
         "x": 326.5,
-        "y": 476.9,
+        "y": 481.9,
         "width": 416,
         "height": 408.2
       },
@@ -201,14 +200,13 @@
         416,
         408
       ],
-      "sha256": "6743283bd78f466a34ccde8c70563737e589f9c997a8b0eb92de21137006d46f",
-      "captured_at": "2026-12-03T16:57:40.919430+00:00",
-      "misp_commit": "ad9b05ea448b3b11b8fd7f4e334c8496d87814d9",
+      "sha256": "bcb556dd0c40e1b12f1816bcc2dea3f9225455345661587dacc7725d162a31d4",
+      "captured_at": "2026-12-04T13:28:03.253294+00:00",
       "description": "The retained standalone URL object shows its parsed fields, module, and source input."
     }
   ],
   "enrichment_followup": {
-    "misp_commit": "ad9b05ea448b3b11b8fd7f4e334c8496d87814d9",
+    "misp_commit": "8743bd99f471af325797fda858c9d8833a71fc69",
     "module": "extract_url_components from the local misp-modules service",
     "verified": [
       "Added only the selected source event URL attribute by UUID. The other attribute remained outside the collection.",
@@ -216,5 +214,6 @@
       "Ingested the candidate onto the graph, then added it to the workspace as a standalone object.",
       "Read back the retained object, module name, original input, and parsed fields. The source event and its attributes were unchanged."
     ]
-  }
+  },
+  "runtime_image": "ghcr.io/misp/misp-docker/misp-core@sha256:03c0b1d0b9e2e3c8261b987e9e911e8efec139d0ece4337285e5175b68817a31"
 }

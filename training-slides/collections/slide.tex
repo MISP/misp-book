@@ -1,0 +1,328 @@
+% Based on the MISP Training Beamer template and the Collections chapter.
+\documentclass{misp-book-slides}
+\usetheme[numbering=progressbar]{misp}
+\usepackage{array}
+\usetikzlibrary{arrows.meta,positioning}
+
+\setbeamerfont{footnote}{size=\scriptsize}
+\setbeamertemplate{footnote}{\noindent\raggedright\insertfootnotetext\par}
+\newcommand{\sourcefootnote}[1]{\footnotetext[0]{#1}}
+\newcommand{\booklink}[2]{\href{https://www.circl.lu/doc/misp/#1}{#2}}
+\newcommand{\collectionlink}[2]{\booklink{collections/\##1}{#2}}
+\newcommand{\workspacescreen}[2][]{%
+    \includegraphics[width=\linewidth,height=.60\textheight,keepaspectratio,#1]{../../collections/figures/misp3-#2.png}%
+}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\tikzset{
+    stage/.style={draw=mispTeal,fill=mispBlue!8,rounded corners=3pt,
+        align=center,inner sep=6pt,font=\small,text width=3.85cm,minimum height=1.18cm},
+    flow/.style={-{Stealth[length=2mm]},draw=mispTeal,thick}
+}
+
+\ifdefined\MISPTrainerNotes
+    \usepackage{pgfpages}
+    \setbeameroption{show notes on second screen=right}
+\fi
+
+\title{Collections and Workspaces}
+\subtitle{MISP 3.0 series -- Gather evidence, follow leads, and hand over an investigation}
+\author{MISP Book Training Companion}
+\institute{MISP Project \\ \url{https://www.misp-project.org/}}
+\date{}
+
+\begin{document}
+
+\begin{frame}[t,plain]
+    \titlepage
+    \sourcefootnote{\hypersetup{urlcolor=mispCyan}\booklink{collections/}{Collections in the MISP Book}}
+    \note{\textbf{Opening (2 minutes).}
+        Learners should recognise events, attributes, and distribution. Use the screenshots to teach offline, or use an isolated MISP 3.0 instance in the light theme.
+        Enable the local URL parser for the enrichment exercise. The live fixture uses reserved domains and unpublished training events. Use an account with permission to modify its own data.}
+\end{frame}
+
+\begin{frame}{Know which record you are changing}
+    \small\renewcommand{\arraystretch}{1.35}
+    \begin{tabular}{@{}L{3.75cm}L{9.35cm}@{}}
+        \textbf{Record or view} & \textbf{What it keeps} \\ \hline
+        Collection & Named membership, member reasons, investigation status, and distribution. \\
+        Workspace & Your active collection selection while you work across pages. \\
+        Saved graph & A named view of the collection or another record, including node positions and retained pivots. It has its own distribution. \\
+        Event & A separately managed record for observations, objects, and a report or narrative.
+    \end{tabular}
+    \sourcefootnote{\collectionlink{what-a-collection-contains}{What a collection contains}
+        \enspace\textbullet\enspace \booklink{analyst-data/\#saved-graphs}{Saved graphs}}
+    \note{\textbf{Name what persists (3 minutes).}
+        Switch between two investigations in your own account. The selected workspace changes while both collections persist.
+        Explain the role of a sharing group as a named audience. Ask where the handover graph URL and the source event records belong.}
+\end{frame}
+
+\begin{frame}{Match each lead to a member type}
+    \small\renewcommand{\arraystretch}{1.28}
+    \begin{tabular}{@{}L{4.1cm}L{9cm}@{}}
+        \textbf{Need} & \textbf{Member to keep} \\ \hline
+        Full source report or actor entry & Event or galaxy cluster, by UUID. \\
+        One specific occurrence & Attribute, by UUID. Keep its event context and timestamps. \\
+        Several related fields from one source & Object, by UUID. \\
+        A string to compare across sources & Value. MISP addresses stored normalized text by SHA-256. \\
+        A new structured finding & Standalone object from a module or template.
+    \end{tabular}
+    \sourcefootnote{\collectionlink{what-a-collection-contains}{Member types and addresses}}
+    \note{\textbf{Compare an occurrence and a value (3 minutes).}
+        Two events can store one domain in different attributes. Add the network event's occurrence when the observation itself matters. Add the value when you want to track the shared string or an unrecorded lead.
+        Existing records retain their access checks. A collection can store value text and standalone object fields even without a source record.}
+\end{frame}
+
+\begin{frame}{Start a private investigation}
+    \centering
+    \begin{tikzpicture}[node distance=.48cm]
+        \node[stage] (collect) {Collect selected records and say why};
+        \node[stage,right=of collect] (review) {Compare sources and review enrichment};
+        \node[stage,right=of review] (handover) {Save a handover or create a follow-up event};
+        \draw[flow] (collect) -- (review);
+        \draw[flow] (review) -- (handover);
+    \end{tikzpicture}
+    \par\medskip\raggedright
+    \begin{itemize}
+        \item Two fictional events report \texttt{dns-relay.harbourview.example}.
+        \item A ticket adds a lead with no matching attribute, \texttt{followup.harbourview.example}.
+        \item Keep the investigation inside your organisation while you verify the evidence.
+    \end{itemize}
+    \sourcefootnote{\collectionlink{workspace-investigation}{Harbourview DNS triage walkthrough}}
+    \note{\textbf{Define the investigation question (2 minutes).}
+        Ask what each event can establish and what a matching string cannot establish by itself. Use the same Harbourview names throughout. Teach with the supplied screenshots or prepare the two events in the lab. Keep For IDS off for these observations.}
+\end{frame}
+
+\begin{frame}{Create and activate a Research collection}
+    \begin{columns}[c,onlytextwidth]
+        \begin{column}{.59\textwidth}
+            \begin{enumerate}
+                \item Open the workspace chip in the top navigation.
+                \item Choose \textbf{New collection…} and name it \textbf{Harbourview DNS triage}.
+                \item Keep \textbf{Research}, \textbf{Your organisation only}, and \textbf{Make it my workspace}.
+            \end{enumerate}
+        \end{column}
+        \begin{column}{.38\textwidth}
+            \centering
+            \workspacescreen[height=.72\textheight]{workspace-create}
+        \end{column}
+    \end{columns}
+    \sourcefootnote{\collectionlink{workspace-investigation}{Create a workspace}
+        \enspace\textbullet\enspace \booklink{general-layout/\#workspaces}{Workspace controls}}
+    \note{\textbf{Create or switch (3 minutes).}
+        The same chip opens, switches, or creates workspaces. Data points, Collections also has an Add Collection form. Activate an existing editable collection with Make it my workspace.
+        Check the selected name before adding anything from another browser tab. Closing the dock keeps the selection.}
+\end{frame}
+
+\begin{frame}{Add source events and record why they matter}
+    \centering
+    \workspacescreen{collection}
+    \par\smallskip\raggedright
+    Add the helpdesk and network events using the workspace action. Keep one reason per member, such as \textbf{Compare DNS observations}.
+    \sourcefootnote{\collectionlink{creating-and-populating-a-collection}{Create and populate a collection}}
+    \note{\textbf{Collect whole source reports (2 minutes).}
+        The helpdesk event records the original report. The network event provides another place to check the observation.
+        Use Why, Say why, or Edit why to record what evidence adds. The split control can add the item to another collection for a one-off handover without switching your workspace.}
+\end{frame}
+
+\begin{frame}{Pick only the relevant occurrence from an event}
+    \centering
+    \workspacescreen{workspace-cherry-pick}
+    \par\smallskip\raggedright
+    In the event's \textbf{Attributes} tab, open the URL row's menu and choose \textbf{Add to workspace}. Check the member type and source event afterward.
+    \sourcefootnote{\collectionlink{workspace-cherry-pick}{Select elements from a source event}}
+    \note{\textbf{Verify what the workspace actually added (3 minutes).}
+        Use the URL ending in /status. Verify the workspace contains the selected Attribute reference. The other occurrence remains in its source event.
+        For several elements, use the selection toolbar. Add the object as a unit when its fields need to stay together. The Members list can show the source event and reason.}
+\end{frame}
+
+\begin{frame}{Attach a known record from the Elements tab}
+    \centering
+    \workspacescreen{collection-element}
+    \par\smallskip\raggedright
+    Choose \textbf{Add element}. Enter the source UUID, check its type, and explain why it belongs. To keep a new lead as text, use Value Intelligence.
+    \sourcefootnote{\collectionlink{creating-and-populating-a-collection}{Add an element by address}}
+    \note{\textbf{Read the manual form (2 minutes).}
+        This path helps when a colleague gives you the UUID of an existing record. Use the record UUID rather than its instance-local numeric ID.
+        The manual form hashes the text of a value. Readers need a visible attribute to resolve it. The Add to workspace action from Value Intelligence can store raw text on the collection member. Review the audience before using it.}
+\end{frame}
+
+\begin{frame}{Keep a lead before it appears in an event}
+    \centering
+    \workspacescreen{workspace-collect-lead}
+    \par\smallskip\raggedright
+    Look up \texttt{followup.harbourview.example} in \textbf{Value Intelligence}. Open its page, check the occurrence count, and add the value to the workspace.
+    \sourcefootnote{\collectionlink{workspace-investigation}{Collect a value from a ticket}
+        \enspace\textbullet\enspace \booklink{value-intelligence/}{Value Intelligence}}
+    \note{\textbf{Keep a follow-up task with the lead (2 minutes).}
+        Open Value Intelligence even if the lookup has no visible record. Zero visible occurrences is scoped to the current account. Record Ticket lead. Check resolver logs as the reason.
+        The member is marked Not in MISP yet when the instance has no attribute behind it. Saving the lead does not create an attribute or an IDS indicator.}
+\end{frame}
+
+\begin{frame}{Review the graph and list together}
+    \centering
+    \workspacescreen{collection-working-view}
+    \par\smallskip\raggedright
+    Open the collection's \textbf{Pivot Explorer} or the workspace dock. Use the graph to trace connections and the list to check membership, sources, and reasons.
+    \sourcefootnote{\collectionlink{collection-working-view}{Graph and list controls}}
+    \note{\textbf{Switch views (3 minutes).}
+        Use Both, Graph or List where offered. Filter by Members, Not in MISP yet, On the graph not in the collection, or Hidden on this graph.
+        A pivot can surface a new node without adding a member. Hide a member on the graph when it obscures the layout. Use Show on this graph to bring it back. Removing a collection member does not delete the source record.}
+\end{frame}
+
+\begin{frame}{Save the handover layout separately}
+    \centering
+    \workspacescreen{workspace-saved-handover}
+    \par\smallskip\raggedright
+    Arrange the relevant nodes and choose \textbf{Save as graph…}. Share the collection link and the name of the layout the next analyst should open.
+    \sourcefootnote{\collectionlink{workspace-investigation}{Save the handover view}
+        \enspace\textbullet\enspace \booklink{analyst-data/\#saved-graphs}{Saved graphs}}
+    \note{\textbf{Check saved state (3 minutes).}
+        Name the graph Harbourview triage - Shift handover. Use Save layout for an editable saved graph already laying out the workspace. Membership changes are written when you add or remove a member. Saving the layout records positions and graph state.
+        Open the handover as the next analyst and check the collection, saved graph, and source event permissions.}
+\end{frame}
+
+\begin{frame}{Turn reviewed findings into an event}
+    \centering
+    \workspacescreen{workspace-event-plan}
+    \par\smallskip\raggedright
+    Use \textbf{Create an event with what is not in MISP yet…}. Review \textbf{What goes in}, \textbf{Which event}, and \textbf{Review}.
+    \sourcefootnote{\collectionlink{collection-to-event}{Conversion options}
+        \enspace\textbullet\enspace \collectionlink{workspace-investigation}{Worked example}}
+    \note{\textbf{Review each proposed item (3 minutes).}
+        Run this first with the raw ticket lead as the only member not in MISP yet. Choose domain, Network activity, and For IDS off. Set the destination to Your organisation only.
+        The command gathers all unrecorded members. If a standalone parser object already exists, confirm that it belongs in the plan. To act on a selected subset or add to an existing event, use the selection actions and verify the destination.}
+\end{frame}
+
+\begin{frame}{Verify the event and the updated collection}
+    \centering
+    \workspacescreen{workspace-followup-event}
+    \par\smallskip\raggedright
+    Verify the unpublished event, distribution, member types and \textbf{For IDS} flags. Check that the original source records still have their references.
+    \sourcefootnote{\collectionlink{collection-to-event}{Verify conversion and membership}}
+    \note{\textbf{Explain what conversion saved (2 minutes).}
+        The raw value becomes an attribute and the collection points to it. A standalone object can become an event object. Existing event attributes and objects retain the source audience as an upper bound when copied.
+        A cluster can become a galaxy tag or a source event can be linked when permitted. Review what the event will carry before publishing it separately.}
+\end{frame}
+
+\begin{frame}{Enrich a selected observation using a local parser}
+    \centering
+    \workspacescreen{workspace-enrichment-review}
+    \par\smallskip\raggedright
+    Select the URL in \textbf{Pivot Explorer}. Open \textbf{Pivot}, choose \textbf{Enrich}, select \texttt{extract\_url\_components}, and choose \textbf{Fetch}.
+    \sourcefootnote{\collectionlink{workspace-enrichment}{Enrich a workspace record}
+        \enspace\textbullet\enspace \booklink{modules/}{Module setup}}
+    \note{\textbf{Check the enrichment input (3 minutes).}
+        Enable misp-modules and \texttt{extract\_url\_components}. The local parser reads the URL string without contacting its host. Ask what would be sent if a third-party module were used.
+        Review the parser answer before ingesting it onto the graph. Use Ingest selected when there are several answers. A partial match is a lead to verify with independent evidence.}
+\end{frame}
+
+\begin{frame}{Retain a reviewed answer in the workspace}
+    \begin{columns}[c,onlytextwidth]
+        \begin{column}{.50\textwidth}
+            \begin{itemize}
+                \item Inspect the parsed host and path.
+                \item Use \textbf{Add to workspace} on the answer's row to keep it as a standalone object.
+                \item Check its module and original input before sharing.
+            \end{itemize}
+        \end{column}
+        \begin{column}{.47\textwidth}
+            \centering
+            \workspacescreen[height=.72\textheight]{workspace-enrichment}
+        \end{column}
+    \end{columns}
+    \sourcefootnote{\collectionlink{workspace-enrichment}{Review and keep an enrichment result}}
+    \note{\textbf{Distinguish graph ingestion from retention (2 minutes).}
+        Ingest brings the answer onto the graph. Add to workspace places the object in the collection, where it is marked Not in MISP yet. The object can be inspected with its stored fields and provenance.
+        The parser supplies URL components. Have learners compare these with the actual observation before writing a conclusion.}
+\end{frame}
+
+\begin{frame}{Check what each recipient can actually read}
+    \small\renewcommand{\arraystretch}{1.29}
+    \begin{tabular}{@{}L{4.45cm}L{8.65cm}@{}}
+        \textbf{Item} & \textbf{Audience to verify} \\ \hline
+        Referenced event, attribute, object, or cluster & The collection and the source record each have access rules. \\
+        Stored value and standalone object & A collection reader can see stored text and fields. Check narrower source events and enrichment inputs. \\
+        Member reason and graph & Review the reasons for disclosure and check the graph's separate distribution.
+    \end{tabular}
+    \par\smallskip
+    Compare an intended reader's view with an excluded reader's view.
+    \sourcefootnote{\collectionlink{distribution-and-sharing}{Collection and source visibility}
+        \enspace\textbullet\enspace \booklink{sharing/\#sharing-groups}{Sharing groups}}
+    \note{\textbf{Run the audience check (3 minutes).}
+        Point to the collection distribution, the event distribution and the graph distribution. A restricted reference stays restricted. Stored value text, object fields, and reasons may carry information about a source even if the reader cannot open it.
+        Share these too can offer separately scoped graphs or links. Verify each item and confirm who received it.}
+\end{frame}
+
+\begin{frame}{Review changes before publishing to a wider audience}
+    \begin{columns}[c,onlytextwidth]
+        \begin{column}{.45\textwidth}
+            \begin{itemize}
+                \item On a shared collection, open the publication review.
+                \item Check member changes, graphs, links and narrower-source warnings.
+                \item Confirm status and audience before publishing.
+            \end{itemize}
+        \end{column}
+        \begin{column}{.52\textwidth}
+            \centering
+            \workspacescreen[height=.76\textheight]{collection-publish-review}
+        \end{column}
+    \end{columns}
+    \sourcefootnote{\collectionlink{publish-a-collection}{Review and publish}}
+    \note{\textbf{Review a separate release collection (3 minutes).}
+        Keep the Harbourview working collection private. The screenshot uses a separate pending collection to teach approval. Select Ongoing or Completed under Still ongoing.
+        Publication requires edit and publish permission. A private organisation-only collection has no publish step. Wider changes wait for republishing. Unpublish stops delivery of the current version and peers retain versions already received.}
+\end{frame}
+
+\begin{frame}{Verify collection delivery on both instances}
+    \begin{itemize}
+        \item Configure the \textbf{Collections} direction and verify peer support and account access.
+        \item Enable \textbf{Events Push} as well as \textbf{Collections Push} for publication-triggered delivery.
+        \item Enable the corresponding \textbf{Analyst data} direction and check \texttt{analyst\_graph} for saved graphs.
+        \item Compare the receiving collection, member types, source visibility and graph.
+    \end{itemize}
+    \sourcefootnote{\collectionlink{synchronising-collections-between-instances}{Collection synchronization}
+        \enspace\textbullet\enspace \booklink{sharing/\#synchronising-analyst-data-and-collections}{Peer configuration}}
+    \note{\textbf{Verify each synchronized record (2 minutes).}
+        A received collection is locked. References travel by UUID. Referenced events and their data still need to arrive and be visible on their own terms.
+        Older collection-capable peers receive event and cluster members. Other types and graphs depend on version and capability. Organisation-only collections may be pulled when the remote account has access.}
+\end{frame}
+
+\begin{frame}{Adapt the workflow to the team}
+    \small\renewcommand{\arraystretch}{1.35}
+    \begin{tabular}{@{}L{3.75cm}L{9.35cm}@{}}
+        \textbf{Team} & \textbf{Use the collection for} \\ \hline
+        SOC shift handover & Keep case events and selected occurrences. Record next checks and hand over a saved view. \\
+        CSIRT coordination & Publish a separate collection containing the approved subset. Verify which records a partner can access. \\
+        Intelligence research & Compare advisories, clusters and candidate values. Record uncertainty and promote reviewed findings when ready.
+    \end{tabular}
+    \sourcefootnote{\collectionlink{adapt-the-workflow-to-your-team}{Collection use cases}}
+    \note{\textbf{Apply the model to another team (2 minutes).}
+        Ask learners to choose a use case and name one item they would keep in the private investigation and one they would approve for a handover. Ask what would belong in Analyst Data or an event report.}
+\end{frame}
+
+\begin{frame}{Practice the investigation and handover}
+    \begin{enumerate}
+        \item Create a private Research workspace. Add two events, one selected URL occurrence, and the raw ticket lead.
+        \item Record reasons. Compare the graph and list, then save the handover layout.
+        \item Convert the checked lead to an unpublished event. Review an optional local parser result on the graph and retain it deliberately.
+        \item Check another user's expected access. Explain which items you would include in a partner handover.
+    \end{enumerate}
+    \sourcefootnote{\collectionlink{workspace-investigation}{Workshop steps and expected results}}
+    \note{\textbf{Debrief the exercise (5 minutes).}
+        Allow an additional 15 to 20 minutes for a live run. If the class cannot run modules, use the review screenshot and ask learners where the answer persists.
+        Expected outcomes are two original event references, a selected attribute reference, a saved graph scoped to the organisation, and a follow-up event with For IDS off. Have learners show the audience of each record they intend to share.}
+\end{frame}
+
+\begin{frame}{References for the trainer and learners}
+    \begin{itemize}
+        \item \booklink{collections/}{Collections} for the current interface, investigation walkthrough, publication, and API.
+        \item \booklink{pivoting/}{Pivot Explorer and pivoting} for investigating graph relationships.
+        \item \booklink{analyst-data/\#saved-graphs}{Saved graphs} for layout and distribution.
+        \item \booklink{value-intelligence/}{Value Intelligence} and \booklink{modules/}{Modules} for lookups and enrichment.
+        \item \booklink{sharing/\#synchronising-analyst-data-and-collections}{Synchronization and Sharing} for peer configuration.
+    \end{itemize}
+    \note{\textbf{Close (1 minute).}
+        Ask each learner to name the workspace action they would use tomorrow and the access check they would perform before handing over the result.}
+\end{frame}
+
+\end{document}
