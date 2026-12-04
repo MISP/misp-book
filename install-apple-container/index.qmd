@@ -9,8 +9,8 @@ This walkthrough uses the [MISP `3.0_wip` Ubuntu installer](../install-ubuntu/in
 ::: {.callout-note}
 You need an Apple silicon Mac with macOS 26 or later and Apple `container` 1.7.1 or later.
 Install Apple's signed package and check which version is installed.
-The commands follow Apple's 1.7.1 reference, and the Ubuntu image recipe was checked on Linux x86_64.
-Verify machine boot, the installer, DNS, and browser access on your Mac. [Apple container requirements](https://github.com/apple/container/blob/1.7.1/README.md#get-started) · [Apple releases](https://github.com/apple/container/releases)
+The commands follow Apple's 1.7.1 reference and were run on macOS 27.2 with `container` 1.7.1, up to the `curl` check from the Mac.
+Verify browser access on your Mac. [Apple container requirements](https://github.com/apple/container/blob/1.7.1/README.md#get-started) · [Apple releases](https://github.com/apple/container/releases)
 :::
 
 ## Set up the Mac {#apple-container-host}
@@ -36,7 +36,7 @@ sudo container system dns create machine
 
 ## Build and boot an Ubuntu container machine {#apple-container-machine}
 
-On the Mac, create a dedicated build directory and save the following as `Dockerfile`.
+On the Mac, create a dedicated build directory and save the following as `Containerfile`.
 The official Ubuntu image supplies the Linux filesystem.
 Adding `systemd-sysv` gives the machine the `/sbin/init` entry point required to run Linux services.
 The setup follows Apple's [Ubuntu container machine example](https://github.com/apple/container/blob/1.7.1/docs/container-machine.md#bring-your-own-image).
@@ -70,16 +70,19 @@ container machine list
 container machine run -n misp-ubuntu
 ```
 
+If the first build after installing or upgrading `container` stops with `XPC timeout for request to com.apple.container.apiserver/containerCreate`, run the same `container build` command again.
+
 In the **Ubuntu shell**, check the release, architecture, and init process.
 Continue once Ubuntu reports 24.04, the architecture is `aarch64`, and PID 1 is `systemd`.
 Check that the guest has `sudo` and no forwarded SSH agent.
+A container machine always sets `SSH_AUTH_SOCK`, so the last command checks for the socket behind it and should print `no SSH agent`.
 
 ```bash
 cat /etc/os-release
 uname -m
 ps -p 1 -o comm=
 sudo -n true
-test -z "${SSH_AUTH_SOCK:-}"
+if test -S "${SSH_AUTH_SOCK:-/nonexistent}"; then echo "SSH agent forwarded"; else echo "no SSH agent"; fi
 ```
 
 If boot or guest setup fails, check `container machine logs --boot misp-ubuntu` from the Mac. [Apple container machine commands](https://github.com/apple/container/blob/1.7.1/docs/command-reference.md#container-machine-management)
@@ -126,9 +129,9 @@ sudo -u www-data /var/www/MISP/app/Console/cake Admin schemaDiagnostics
 sudo -u www-data git -C /var/www/MISP rev-parse HEAD
 ```
 
-Check for zero pending and failed migrations and confirm the six workers are running.
-Read the initial account credentials from the root-only `/root/misp_settings.txt` inside Ubuntu.
-The installation log can also contain credentials. [Ubuntu installation checks](../install-ubuntu/index.qmd#ubuntu-install-check)
+Check for zero pending and failed migrations and confirm that every `misp-workers` process is `RUNNING`.
+Read the credentials of the initial `admin@admin.test` account from the root-only `/root/misp_settings.txt` inside Ubuntu.
+The installation log at `/var/log/misp_install.log` can also contain credentials. [Ubuntu installation checks](../install-ubuntu/index.qmd#ubuntu-install-check)
 
 ## Open MISP from the Mac {#apple-container-access}
 
@@ -151,6 +154,7 @@ Open **https://misp-ubuntu.machine**, sign in, change the bootstrap password, an
 Exit the Ubuntu shell when you are done with that session.
 From the Mac, stop the machine when you want to free its resources.
 Opening the machine again starts Ubuntu and its enabled services.
+The SSH agent is forwarded whenever the machine boots from a shell that has `SSH_AUTH_SOCK` set, so run `unset SSH_AUTH_SOCK` first when you resume from a new tab.
 
 ```bash
 container machine stop misp-ubuntu
@@ -158,6 +162,8 @@ container machine run -n misp-ubuntu
 ```
 
 The machine preserves its Linux filesystem, including the MISP database and configuration, across stop and start.
+It receives a new IP address each time it boots, so keep using the name `misp-ubuntu.machine`.
+For a few seconds after a boot, macOS can still answer with the previous address; if the first request times out, try again.
 Store [MISP backups](../administration/index.qmd#admin-backup-recovery) outside the machine before deleting it.
 `container machine delete misp-ubuntu` removes its persistent filesystem.
 Remove the lab certificate from your Mac's keychain when you retire the instance.
