@@ -148,78 +148,102 @@
     {
       "file": "galaxy/figures/misp3-galaxies.png",
       "url": "/galaxies/index",
-      "description": "Installed galaxies loaded from the pinned local definitions, with enabled and local-only state",
+      "description": "Galaxies index card view with status and scope",
       "role": "Site administrator",
       "selector": null,
-      "clip": null,
+      "clip": {
+        "x": 16,
+        "y": 72,
+        "width": 1428,
+        "height": 830
+      },
       "viewport": {
-        "width": 1440,
-        "height": 1100
+        "width": 1460,
+        "height": 1200
       },
       "scale": 1,
-      "captured_at": "2026-11-06T16:23:36.358062+00:00",
+      "captured_at": "2026-12-04T15:52:55.754600+00:00",
       "image_size": {
-        "width": 1440,
-        "height": 1100
+        "width": 1428,
+        "height": 830
       },
-      "sha256": "8e0ef6d59b11b1c5d7c80df2eb97cdc38e433c57aece73b5a7e3af0563ab2285"
+      "sha256": "905fc72bb3f03c25ea79dc9ffe002f1a24594bd54f4135d30902071e4e695044",
+      "commit": "1d0c483024d9372a00ea7cc2692b157003270313"
     },
     {
       "file": "galaxy/figures/misp3-galaxy-detail.png",
       "url": "/galaxies/view/18",
-      "description": "Country galaxy with cluster catalogue and usage context",
+      "description": "Country galaxy summary with composition and usage",
       "role": "Site administrator",
       "selector": null,
-      "clip": null,
+      "clip": {
+        "x": 16,
+        "y": 72,
+        "width": 1428,
+        "height": 890
+      },
       "viewport": {
-        "width": 1440,
-        "height": 1100
+        "width": 1460,
+        "height": 1200
       },
       "scale": 1,
-      "captured_at": "2026-11-06T16:23:37.965002+00:00",
+      "captured_at": "2026-12-04T15:52:56.796763+00:00",
       "image_size": {
-        "width": 1440,
-        "height": 1100
+        "width": 1428,
+        "height": 890
       },
-      "sha256": "0d5193d7042e4964fe4915511b7f45483482fe0a101ee8bee646dd13600ee1ca"
+      "sha256": "efdddeff7ab40493af71c7a843ac7159087a1636d851b85e85b1e1b7fc8455a1",
+      "commit": "1d0c483024d9372a00ea7cc2692b157003270313"
     },
     {
       "file": "galaxy/figures/misp3-cluster-detail.png",
       "url": "/galaxy_clusters/view/2585",
-      "description": "Neutral Luxembourg country entry, elements, relations and private exercise usage",
+      "description": "Luxembourg cluster with usage, relations and the searchable Elements section",
       "role": "Site administrator",
       "selector": null,
-      "clip": null,
+      "clip": {
+        "x": 12,
+        "y": 72,
+        "width": 1436,
+        "height": 1357
+      },
       "viewport": {
-        "width": 1440,
-        "height": 1100
+        "width": 1460,
+        "height": 1490
       },
       "scale": 1,
-      "captured_at": "2026-11-06T16:23:39.635412+00:00",
+      "captured_at": "2026-12-04T15:58:25.932943+00:00",
       "image_size": {
-        "width": 1440,
-        "height": 1100
+        "width": 1436,
+        "height": 1357
       },
-      "sha256": "fbb3f5381c5c82590260eb6054d0d10794e3d7755545a3d3b8aed73cc4da5272"
+      "sha256": "0b2ac519507314dfb15dd520a2aaa19ff0e15801fe2f59539fa920aa37701a69",
+      "commit": "1d0c483024d9372a00ea7cc2692b157003270313"
     },
     {
       "file": "galaxy/figures/misp3-custom-cluster.png",
       "url": "/galaxy_clusters/view/58434",
-      "description": "Private custom cluster and relationship context; unpublished and never synchronized",
+      "description": "Private unpublished documentation cluster",
       "role": "Site administrator",
       "selector": null,
-      "clip": null,
+      "clip": {
+        "x": 16,
+        "y": 72,
+        "width": 1428,
+        "height": 905
+      },
       "viewport": {
-        "width": 1440,
-        "height": 1100
+        "width": 1460,
+        "height": 1200
       },
       "scale": 1,
-      "captured_at": "2026-11-06T16:23:41.287721+00:00",
+      "captured_at": "2026-12-04T15:53:00.030142+00:00",
       "image_size": {
-        "width": 1440,
-        "height": 1100
+        "width": 1428,
+        "height": 905
       },
-      "sha256": "3416cc89ab1d6b67669254d2e216b85bef680a0921432e7a4aa167f2a7cfdd93"
+      "sha256": "73e31029ae4fce6ac1147bbb74802122862925de0f8ded4ce5b58c1949df1192",
+      "commit": "1d0c483024d9372a00ea7cc2692b157003270313"
     },
     {
       "file": "misp-objects/figures/misp3-object-template.png",
@@ -319,21 +343,22 @@
     {
       "file": "galaxy/figures/misp3-cluster-picker.png",
       "url": "/events/view/12",
-      "description": "Actual galaxy attachment picker with target and local/global controls; no changes saved",
+      "description": "Galaxy cluster picker for the private documentation event",
       "role": "Site administrator",
-      "selector": ".modal.show .modal-content",
+      "selector": "'.modal.show .modal-content >> nth=-1'",
       "clip": null,
       "viewport": {
         "width": 1440,
-        "height": 1100
+        "height": 1050
       },
       "scale": 1,
-      "captured_at": "2026-11-06T16:23:54.834941+00:00",
+      "captured_at": "2026-12-04T15:55:42.624596+00:00",
       "image_size": {
         "width": 1140,
         "height": 846
       },
-      "sha256": "cf9e9de6899aef31a0558a8b8b5c9af84fbc313381471d737617493d9e542e23"
+      "sha256": "22f8022767bb24dc8773a95657582100b4bb54dcd450e76421f0701fb1079ed5",
+      "commit": "1d0c483024d9372a00ea7cc2692b157003270313"
     },
     {
       "file": "misp-objects/figures/misp3-object-picker.png",
@@ -471,21 +496,52 @@
     {
       "file": "galaxy/figures/misp3-galaxy-matrix.png",
       "url": "/galaxies/view/50#tab-matrix",
-      "description": "Actual Matrix tab within the styled galaxy page, using pinned ATT&CK definitions; no techniques selected or attached",
+      "description": "The MITRE ATT&CK matrix in the upgraded galaxy view",
       "role": "Site administrator",
       "selector": null,
-      "clip": null,
+      "clip": {
+        "x": 16,
+        "y": 72,
+        "width": 1428,
+        "height": 930
+      },
       "viewport": {
-        "width": 1600,
-        "height": 1000
+        "width": 1460,
+        "height": 1200
       },
       "scale": 1,
-      "captured_at": "2026-11-06T16:29:40.426946+00:00",
+      "captured_at": "2026-12-04T15:53:01.275341+00:00",
       "image_size": {
-        "width": 1600,
-        "height": 1000
+        "width": 1428,
+        "height": 930
       },
-      "sha256": "73de3cb82eea6afc579d2756108f8b4ecb4cdb4cd0f6a83687ab8d06fe602d7f"
+      "sha256": "637bb4260c1dc847938d81c4074f5a5a2ff6175ed64dd848a419208e006a6518",
+      "commit": "1d0c483024d9372a00ea7cc2692b157003270313"
+    },
+    {
+      "file": "galaxy/figures/misp3-cluster-catalogue.png",
+      "url": "/galaxies/view/18#tab-clusters",
+      "description": "The Clusters tab with the cluster search, filters and display controls",
+      "role": "Site administrator",
+      "selector": null,
+      "clip": {
+        "x": 16,
+        "y": 72,
+        "width": 1428,
+        "height": 850
+      },
+      "viewport": {
+        "width": 1460,
+        "height": 1200
+      },
+      "scale": 1,
+      "captured_at": "2026-12-04T15:52:57.799680+00:00",
+      "image_size": {
+        "width": 1428,
+        "height": 850
+      },
+      "sha256": "3ea5e8185b85201cd1829d85a248607c3249dfc68eaa4343b58b8c2a075da672",
+      "commit": "1d0c483024d9372a00ea7cc2692b157003270313"
     }
   ],
   "diagrams": [
