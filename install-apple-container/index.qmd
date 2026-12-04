@@ -26,22 +26,12 @@ container --version
 container system start
 ```
 
-Use Apple's embedded DNS to give the instance the stable name `misp-ubuntu.test`.
-In `~/.config/container/config.toml` on the Mac, add or update the `[dns]` section.
-If you already configured a local domain and its macOS resolver, skip this setup and substitute that domain throughout the guide.
-
-```toml
-[dns]
-domain = "test"
-```
-
-Restart Apple's container service when you can interrupt any other running containers.
-Register the matching resolver on macOS. [Apple container DNS setup](https://github.com/apple/container/blob/1.7.1/docs/networking.md#set-up-dns-based-container-names)
+Apple's embedded DNS registers every container machine under the `machine` domain, which gives the instance the stable name `misp-ubuntu.machine`.
+This domain is fixed for container machines and does not depend on a `[dns]` domain you may have configured for other containers.
+Register it with the macOS resolver once. [Apple container DNS setup](https://github.com/apple/container/blob/1.7.1/docs/networking.md#set-up-dns-based-container-names)
 
 ```bash
-container system stop
-container system start
-sudo container system dns create test
+sudo container system dns create machine
 ```
 
 ## Build and boot an Ubuntu container machine {#apple-container-machine}
@@ -101,8 +91,8 @@ Use a certificate from your organization's CA instead if clients already trust t
 
 ```bash
 sudo openssl req -x509 -newkey rsa:2048 -noenc -days 90 \
-  -subj '/CN=misp-ubuntu.test' \
-  -addext 'subjectAltName=DNS:misp-ubuntu.test' \
+  -subj '/CN=misp-ubuntu.machine' \
+  -addext 'subjectAltName=DNS:misp-ubuntu.machine' \
   -keyout /etc/ssl/private/misp-ubuntu.key \
   -out /etc/ssl/certs/misp-ubuntu.crt
 sudo chmod 0600 /etc/ssl/private/misp-ubuntu.key
@@ -118,11 +108,11 @@ curl --fail --location --output INSTALL.ubuntu2404.sh \
   https://raw.githubusercontent.com/MISP/MISP/3.0_wip/INSTALL/INSTALL.ubuntu2404.sh
 less INSTALL.ubuntu2404.sh
 sudo env \
-  MISP_DOMAIN=misp-ubuntu.test \
-  MISP_BASEURL=https://misp-ubuntu.test \
+  MISP_DOMAIN=misp-ubuntu.machine \
+  MISP_BASEURL=https://misp-ubuntu.machine \
   PATH_TO_SSL_CERT=/etc/ssl/certs/misp-ubuntu.crt \
   PATH_TO_SSL_KEY=/etc/ssl/private/misp-ubuntu.key \
-  GPG_EMAIL_ADDRESS=misp@misp-ubuntu.test \
+  GPG_EMAIL_ADDRESS=misp@misp-ubuntu.machine \
   bash ./INSTALL.ubuntu2404.sh
 ```
 
@@ -143,18 +133,18 @@ The installation log can also contain credentials. [Ubuntu installation checks](
 ## Open MISP from the Mac {#apple-container-access}
 
 In the **Mac Terminal**, copy the public certificate out of Ubuntu and use it to verify the first HTTPS request.
-The machine has its own IP address on Apple's default network. Use `misp-ubuntu.test` in the browser and API clients.
+The machine has its own IP address on Apple's default network. Use `misp-ubuntu.machine` in the browser and API clients.
 
 ```bash
 container machine run -n misp-ubuntu -- cat /etc/ssl/certs/misp-ubuntu.crt > misp-ubuntu.crt
-dscacheutil -q host -a name misp-ubuntu.test
+dscacheutil -q host -a name misp-ubuntu.machine
 curl --cacert ./misp-ubuntu.crt --fail --silent --show-error \
-  --output /dev/null https://misp-ubuntu.test/users/login
+  --output /dev/null https://misp-ubuntu.machine/users/login
 ```
 
-If name resolution fails, compare the IP shown by `container machine list` with the macOS lookup and check both parts of the [Apple DNS setup](https://github.com/apple/container/blob/1.7.1/docs/networking.md#set-up-dns-based-container-names).
+If name resolution fails, check that `/etc/resolver/containerization.machine` exists and compare the IP shown by `container machine list` with the macOS lookup. [Apple container DNS setup](https://github.com/apple/container/blob/1.7.1/docs/networking.md#set-up-dns-based-container-names)
 For browser access with the lab certificate, import its public certificate into your login keychain and set SSL trust for that certificate.
-Open **https://misp-ubuntu.test**, sign in, change the bootstrap password, and create an unpublished, organization-only test event. [Certificate trust in Keychain Access](https://support.apple.com/guide/keychain-access/change-the-trust-settings-of-a-certificate-kyca11871/mac) · [First steps after login](../quick-start/index.qmd#first-steps-after-login)
+Open **https://misp-ubuntu.machine**, sign in, change the bootstrap password, and create an unpublished, organization-only test event. [Certificate trust in Keychain Access](https://support.apple.com/guide/keychain-access/change-the-trust-settings-of-a-certificate-kyca11871/mac) · [First steps after login](../quick-start/index.qmd#first-steps-after-login)
 
 ## Stop, resume, and back up the machine {#apple-container-lifecycle}
 
