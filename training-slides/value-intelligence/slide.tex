@@ -33,7 +33,7 @@
     \titlepage
     \sourcefootnote{\hypersetup{urlcolor=mispCyan}\href{https://www.circl.lu/doc/misp/value-intelligence/}{Value Intelligence in the MISP Book}}
     \note{\textbf{Opening (1 minute).}
-        Allow 55--60 minutes for analysts who know events and attributes. Teach from the screenshots or use the book's fictional events on a training instance.
+        Allow 65--70 minutes for analysts who know events and attributes. Teach from the screenshots or use the book's fictional events on a training instance.
         Use an organization-only, unpublished fixture and leave For IDS off. All examples use reserved names and addresses.
         The screenshots show MISP 3.0.0 on the development branch. The class uses a local parser and makes no external provider lookup.}
 \end{frame}
@@ -82,6 +82,18 @@
         Look up a list when you know its delimiters. Use Extract from text for prose, then check its candidates and any normalization.}
 \end{frame}
 
+\begin{frame}{Hand off the batch you want to keep}
+    \centering
+    \viview{misp3-vi-training-batch-handoff}
+    \par\medskip\raggedright
+    In \textbf{Take from this batch}, choose all values, the ones you opened, or the ones you kept after dismissing rows.
+    Then choose the active workspace or another collection.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/value-intelligence/\#value-intelligence-new-value}{Lookup worklist and batch handoff}}
+    \note{\textbf{Check selection scope (2 minutes).}
+        Both URLs are eligible before any row is opened. Dismiss one and choose the not dismissed scope to carry only the remaining row.
+        Check the count, destination, and audience. Undo the dismissal before continuing with both URLs.}
+\end{frame}
+
 \begin{frame}{Continue after a lookup finds no visible match}
     \centering
     \viview[height=.46\textheight]{misp3-vi-training-unseen-lookup}
@@ -108,22 +120,21 @@
 
 \begin{frame}{Parse the unseen URL and pivot through its domain}
     \centering
-    \viview[trim={325bp 0 0 0},clip,height=.62\textheight]{misp3-vi-training-unseen-result}
+    \viview[height=.65\textheight]{misp3-vi-training-unseen-result}
     \par\medskip\raggedright
-    In \textbf{Enrichment}, select \texttt{extract\_url\_components} and confirm type \texttt{url}.
-    Choose \textbf{Run} and expand the returned object to find the domain marked \textbf{in MISP}.
+    Run \texttt{extract\_url\_components} as \texttt{url} in \textbf{Sources}. In \textbf{Findings}, the parsed domain is the \textbf{Key value}. Open \textbf{3 events} to see where MISP already holds it.
     \sourcefootnote{\href{https://www.circl.lu/doc/misp/value-intelligence/\#value-intelligence-new-value}{Unseen value parser} \enspace\textbullet\enspace
         \href{https://www.circl.lu/doc/misp/value-intelligence/\#value-intelligence-enrichment}{Enrichment workflow}}
     \note{\textbf{Pivot from the unseen value (2 minutes).}
         The module reads the string locally. The answer includes the scheme, domain, path, and the new query string.
-        Point to the in MISP badge on the domain row. Parsing the string does not contact the URL or measure its reputation.}
+        Open the 3 events list to see the accessible events for the returned domain. This count belongs to that domain. Parsing the string does not contact the URL or measure its reputation.}
 \end{frame}
 
 \begin{frame}{Look up the domain as a separate value}
     \centering
     \viview[height=.62\textheight]{misp3-vi-training-domain-pivot}
     \par\medskip\raggedright
-    Copy \texttt{portal-invoice.example} into \textbf{Look up}. The domain has three accessible occurrences.
+    Use the link next to \texttt{portal-invoice.example} in \textbf{Findings}. The domain has three accessible occurrences.
     Open their source events and check what each one records.
     \sourcefootnote{\href{https://www.circl.lu/doc/misp/value-intelligence/\#value-intelligence-new-value}{Domain pivot}}
     \note{\textbf{Verify the pivot (2 minutes).}
@@ -277,32 +288,41 @@
     \centering
     \viview[height=.62\textheight]{misp3-enrichment-question}
     \par\medskip\raggedright
-    Select the module to inspect its question, input type, and timeout.
-    Choose \textbf{Run} to ask it. Use \texttt{url} for the local parser even when one occurrence is a comment.
+    In \textbf{Sources}, select the module to review the request, input type, and timeout. Choose \textbf{Run} to ask it. Use \texttt{url} for the local parser.
     \sourcefootnote{\href{https://www.circl.lu/doc/misp/value-intelligence/\#value-intelligence-enrichment}{Module request} \enspace\textbullet\enspace
         \href{https://www.circl.lu/doc/misp/modules/\#modules-misp-value}{Value enrichment settings}}
     \note{\textbf{Choose the question (2 minutes).}
-        A selected or checked module does not run by that action alone. The Run button next to the selection count runs the checked modules.
+        Use Modules in the Enrichment header to choose several compatible modules. Review the selection and press Run to send those requests. Selecting a source for inspection leaves it unasked.
         Explain the local parsing exercise and ask what a provider-backed module would receive.
         If a module is missing, check the service, instance enablement, accepted types, organization restriction, and effective analyst profile.}
 \end{frame}
 
-\begin{frame}{Read the returned object and follow useful pivots}
+\begin{frame}{Move between Summary, Findings, and Sources}
     \centering
-    \viview[trim={325bp 0 0 0},clip,height=.61\textheight]{misp3-enrichment-result}
+    \viview[height=.62\textheight]{misp3-enrichment-summary}
     \par\medskip\raggedright
-    Expand the returned URL object to find the scheme, path, query, and domain.
-    An \textbf{in MISP} badge marks a stored value visible to this reader.
+    \textbf{Summary} explains what the answers say. Use \textbf{Findings} to inspect and filter the rows, and \textbf{Sources} to review one module's request and answer.
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/value-intelligence/\#value-intelligence-enrichment-views}{Enrichment views}}
+    \note{\textbf{Follow the evidence (2 minutes).}
+        Use View in Findings to follow the Summary statement about the domain. In other examples compare coverage, agreement, and the dates carried by the returned evidence.
+        The simple local parser result has no dated evidence or Summary widget. The Dates in the answers panel reads structured dates returned by modules. The main value Timeline shows recorded activity such as sightings and edits.}
+\end{frame}
+
+\begin{frame}{Check the full answer from one module}
+    \centering
+    \viview[trim={315bp 3bp 0 280bp},clip,height=.64\textheight]{misp3-enrichment-result}
+    \par\medskip\raggedright
+    In \textbf{Sources}, use \textbf{Show its attributes} on the returned URL object. Check the scheme, path, query, and domain against the supplied URL.
     \sourcefootnote{\href{https://www.circl.lu/doc/misp/value-intelligence/\#value-intelligence-enrichment}{Parser response}}
     \note{\textbf{Answer review (2 minutes).}
         The real response has one object with eight attributes. Compare the output schema with the input question.
-        A parsed domain and a separately observed domain are different kinds of evidence. Follow the stored value and review the underlying occurrences before treating the badge as corroboration.
+        Use the event count in Findings to review accessible occurrences of the parsed domain before treating it as corroboration.
         Parsing establishes structure. Investigating DNS, reputation, or source independence would require different evidence.}
 \end{frame}
 
 \begin{frame}{Reuse an organization's answer or request a fresh one}
     \begin{block}{Review the held answer}
-        Open \textbf{Enrichment} and select the module. Check the answer\'s age, input type, and source. MISP keeps the latest answer for that organization, value, module, and type.
+        Open \textbf{Enrichment \(\rightarrow\) Sources} and select the module. Check the answer\'s age, input type, and source. MISP keeps the latest answer for that organization, value, module, and type.
     \end{block}
     \begin{block}{Refresh deliberately}
         Use \textbf{Run again} or \textbf{Ask again} for a fresh result.
@@ -317,11 +337,24 @@
         Profile-selected checkboxes alone do not trigger auto-run. Explain why the organization might want review before asking an external provider.}
 \end{frame}
 
+\begin{frame}{Pick findings after checking the selection}
+    \begin{itemize}
+        \item \textbf{Pick} an individual finding after inspecting its source and content.
+        \item \textbf{Pick all} takes matching rows, including matches beyond the visible page. Check the filters and dates before picking in bulk.
+        \item \textbf{Pick suggested} takes findings the answers state directly, across the current filters. Inspect that selection too.
+        \item Use the \textbf{Picked findings} bar to continue in a workspace or to review a proposed event.
+    \end{itemize}
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/value-intelligence/\#reuse-answers-and-decide-what-to-save}{Review and retain findings}}
+    \note{\textbf{Select for a purpose (2 minutes).}
+        Pick only the URL object for the exercise. In a larger result set compare the relevant topic, module, search text, and time window before choosing Pick all.
+        The suggested set has its own scope. Check which values are already held and whether the review should continue in a private collection or needs an event record.}
+\end{frame}
+
 \begin{frame}{Review what would be saved before creating an event}
     \centering
-    \viview[trim={16bp 68bp 16bp 575bp},clip,height=.62\textheight]{misp3-new-event}
+    \viview[trim={155bp 143bp 155bp 618bp},clip,height=.62\textheight]{misp3-new-event}
     \par\medskip\raggedright
-    \textbf{Pick} the result, then open \textbf{New event}. Review the proposed records, source, distribution, and For IDS. An object is picked as a whole.
+    Choose \textbf{New event\ldots} from \textbf{Picked findings}, then check the proposed records, source, distribution, and For IDS. A picked object brings its attributes.
     \sourcefootnote{\href{https://www.circl.lu/doc/misp/value-intelligence/\#reuse-answers-and-decide-what-to-save}{New event review}}
     \note{\textbf{Decide what to save (2 minutes).}
         The capture stops at review. Check the standalone value and all component attributes that the object brings along.

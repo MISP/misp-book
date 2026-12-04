@@ -2,8 +2,8 @@
   "misp_version": "3.0.0",
   "repository": "https://github.com/MISP/MISP",
   "branch": "3.0_wip",
-  "commit": "76dc5858bc2a0bb9fb9729de1b9ef6b16e14257d",
-  "generated_at": "2026-12-03T09:23:30.477649+00:00",
+  "commit": "dcfb4493ef66509bd3bfd271b0adf8e7cdfb8f0a",
+  "generated_at": "2026-12-04T15:01:29.471735+00:00",
   "scope_chapters": [
     "value-intelligence"
   ],
@@ -13,7 +13,7 @@
   "source_files": [
     {
       "file": "app/Controller/ValuesController.php",
-      "sha256": "70add21514fbb6b43ee9616b1c495f4854bdc0298dfd459dc544271882af389a"
+      "sha256": "9f83b8618e781ae4e7d49e444d5cd904c2ada2e0fb401e90d1fe3779fc84e5c3"
     },
     {
       "file": "app/Model/Value.php",
@@ -21,11 +21,11 @@
     },
     {
       "file": "app/Model/ValueIntelligence.php",
-      "sha256": "2a15103c836f0b47aaa02edb2f41fe68c49c427808dd729ef4b29e1ff1f18db4"
+      "sha256": "35d24f1d373518a2f49fcc4a6d2d55e76ff262e4b262c5ef61c794924d66b885"
     },
     {
       "file": "app/Model/ValueEnrichmentRun.php",
-      "sha256": "ec7e6c192aa856266966c708a90f6ee7aba71534c9b28e532b215c86cbc6acfb"
+      "sha256": "cbe0e9ee5dcb2c9a86ad0783f34f5a5ec2c78a5d4c73e1546fd71fd927798b9c"
     },
     {
       "file": "app/Model/AnalystProfile.php",
@@ -33,7 +33,7 @@
     },
     {
       "file": "app/Lib/Tools/ValueIntelligence/ValueEnrichmentTool.php",
-      "sha256": "ed2375c31ee6c918521d2a5ed17dbfe7e299d23845ff00f08848bc0c21e4fc8b"
+      "sha256": "1121bc562a0548c85bd930a76a6d11888e8793298b2e06db31c30002e304c787"
     },
     {
       "file": "app/Controller/SightingsController.php",
@@ -41,7 +41,7 @@
     },
     {
       "file": "app/View/Themed/Overmind/Values/view.ctp",
-      "sha256": "96f93557fa90a9e4c854f685ef3b5382915ed3511ff777764837ef35d09c22fd"
+      "sha256": "82f2bdcc2d2db0d8bad6b3c942b791e65334668d7c0d106849bfb05dbdb626f5"
     },
     {
       "file": "app/View/Themed/Overmind/Elements/Values/View/value_occurrence_table.ctp",
@@ -53,46 +53,66 @@
     },
     {
       "file": "app/webroot/js/value-intelligence.js",
-      "sha256": "a145293679fd762fb21c39c8f9a4e0d6938f5b4887e5a571dcef97ea7303c33f"
+      "sha256": "31898b7a04c3dff351daa08dccbf10c148add5fa8a7cc83773c6625bf272b571"
     },
     {
       "file": "app/webroot/js/value-new-event.js",
-      "sha256": "b0da1da042eeafca5ba6747a5027202bd3e5e629e49e23a3afca76accea96de2"
+      "sha256": "9453b55afb4190bcff09bda4dceb02779928e43694e35e869d5c6d37e50bb45f"
+    },
+    {
+      "file": "app/View/Themed/Overmind/Elements/Values/Index/worklist.ctp",
+      "sha256": "2cc9631afedbab58f48f2cfe2f158bea3d77be28e0d7acb33aea369233946017"
+    },
+    {
+      "file": "app/View/Themed/Overmind/Elements/Values/View/value_enrichment.ctp",
+      "sha256": "2fd44dd5ba64e02f9070cfdb9d83ed7a822702ac83b2a3af71d9547210740bc4"
+    },
+    {
+      "file": "app/webroot/js/value-findings.js",
+      "sha256": "084a3225efff78b39747826ba2868e8f24dbc6d59001e80986915513df1b0c0c"
+    },
+    {
+      "file": "app/webroot/js/value-enrichment-timeline.js",
+      "sha256": "5634d98a3160f43a25989db42f1a446b41811dcb6ddc3c3b4ec19645cdd8f0c7"
+    },
+    {
+      "file": "app/webroot/js/value-index.js",
+      "sha256": "e558c54eb212806a4b0e51890f0733e75c05a262ab5b7fa53ec7fa2cc66988d8"
     }
   ],
   "fixture": {
-    "source_commit": "76dc5858bc2a0bb9fb9729de1b9ef6b16e14257d",
+    "source_commit": "dcfb4493ef66509bd3bfd271b0adf8e7cdfb8f0a",
     "value": "https://portal-invoice.example/signin?case=DOC-VALUE-001",
     "domain": "portal-invoice.example",
     "value_sha256": "addb469eb4a81657d6dc37feff96855adb025f48378603225154e1dc0fa52398",
     "value_path": "/values/view/aHR0cHM6Ly9wb3J0YWwtaW52b2ljZS5leGFtcGxlL3NpZ25pbj9jYXNlPURPQy1WQUxVRS0wMDE",
     "events": {
       "A": {
-        "id": 28,
-        "uuid": "9bc72c81-44d8-4484-9843-d609cd1e961e",
+        "id": 29,
+        "uuid": "9fea70bf-2313-4186-9483-bc86d03fe811",
         "date": "2026-11-01",
         "info": "Value Intelligence A: reported sign-in link",
         "title": "reported sign-in link",
         "attributes": [
           {
-            "id": 133,
-            "uuid": "1b58ac30-2f87-421e-9aae-6bfa72ff4e4a",
+            "id": 136,
+            "uuid": "8c4cbdd2-bdc1-413a-8395-becef9e28d22",
             "type": "url",
             "value": "https://portal-invoice.example/signin?case=DOC-VALUE-001",
             "first_seen": "2026-11-01T09:00:00.000000+00:00",
             "last_seen": "2026-11-01T09:10:00.000000+00:00"
           },
           {
-            "id": 134,
-            "uuid": "f606686c-154c-43e8-900d-bf7cd5aef08e",
+            "id": 137,
+            "uuid": "5be0ca3c-02d6-46fa-ab18-cb66007eb69d",
             "type": "domain",
             "value": "portal-invoice.example",
             "first_seen": null,
             "last_seen": null
           },
           {
-            "id": 135,
-            "uuid": "5f366de0-c188-4303-8f0e-42435c657b1a",
+            "id": 138,
+            "uuid": "d0bbf8c8-0df9-4d3c-82dc-3e452dc05a15",
             "type": "ip-dst",
             "value": "192.0.2.180",
             "first_seen": null,
@@ -101,31 +121,31 @@
         ]
       },
       "B": {
-        "id": 29,
-        "uuid": "477f300b-bc1b-4df1-80a5-ffc73e7f64d0",
+        "id": 30,
+        "uuid": "142e7462-98a4-4706-bdea-70906503d932",
         "date": "2026-11-03",
         "info": "Value Intelligence B: gateway follow-up",
         "title": "gateway follow-up",
         "attributes": [
           {
-            "id": 136,
-            "uuid": "b348418f-d49a-4f94-bdbc-8e2a7767eb83",
+            "id": 139,
+            "uuid": "26e18e74-98b0-4d2f-9c86-dbb8ca481088",
             "type": "url",
             "value": "https://portal-invoice.example/signin?case=DOC-VALUE-001",
             "first_seen": "2026-11-03T14:00:00.000000+00:00",
             "last_seen": "2026-11-03T14:30:00.000000+00:00"
           },
           {
-            "id": 137,
-            "uuid": "c3697883-a5c6-46c4-a416-8408d6a1769f",
+            "id": 140,
+            "uuid": "b4c9b03a-a074-4e51-a235-48e08472341b",
             "type": "domain",
             "value": "portal-invoice.example",
             "first_seen": null,
             "last_seen": null
           },
           {
-            "id": 138,
-            "uuid": "b4d618f9-dde4-47e4-b1e1-d567329fcef4",
+            "id": 141,
+            "uuid": "5bdc7ee2-b341-45ee-b069-d7b8cba6f1cd",
             "type": "ip-dst",
             "value": "198.51.100.90",
             "first_seen": null,
@@ -134,23 +154,23 @@
         ]
       },
       "C": {
-        "id": 30,
-        "uuid": "7e82b690-b05b-4961-b2d6-4a095e429ddf",
+        "id": 31,
+        "uuid": "b92fd45d-845c-4f87-8b93-0844b3b69bb7",
         "date": "2026-11-06",
         "info": "Value Intelligence C: quoted benign control",
         "title": "quoted benign control",
         "attributes": [
           {
-            "id": 139,
-            "uuid": "ffe43b86-ba3d-4bf3-82e6-784406a16199",
+            "id": 142,
+            "uuid": "aba243bf-f2bc-489a-afc6-39807eee334f",
             "type": "comment",
             "value": "https://portal-invoice.example/signin?case=DOC-VALUE-001",
             "first_seen": null,
             "last_seen": null
           },
           {
-            "id": 140,
-            "uuid": "d4451aa4-d1e3-4306-84f8-8cedeb55680c",
+            "id": 143,
+            "uuid": "61b066dd-810b-43ba-bfc3-1f242d6ac42f",
             "type": "domain",
             "value": "portal-invoice.example",
             "first_seen": null,
@@ -161,33 +181,34 @@
     },
     "sightings": [
       {
-        "attribute_id": 133,
+        "attribute_id": 136,
         "date": "2026-11-01T09:05:00+00:00",
         "type": 0,
         "source": "Documentation email simulation",
         "id": 9,
-        "uuid": "fefaa4b8-9672-4d57-8106-dab5b7b06ea2"
+        "uuid": "a81c7451-24e8-493d-a7f7-ef17dfe5901c"
       },
       {
-        "attribute_id": 136,
+        "attribute_id": 139,
         "date": "2026-11-03T14:15:00+00:00",
         "type": 0,
         "source": "Documentation gateway simulation",
         "id": 10,
-        "uuid": "58928094-4e5e-42cc-a356-dc57e1c2087e"
+        "uuid": "e237001b-da97-4e19-8390-62b43cf722ba"
       },
       {
-        "attribute_id": 136,
+        "attribute_id": 139,
         "date": "2026-11-07T12:00:00+00:00",
         "type": 1,
         "source": "Documentation benign-control assessment",
         "id": 11,
-        "uuid": "40445861-dfb7-4910-a345-d777a12527df"
+        "uuid": "c3368ae9-363f-488d-8911-9f54fe517fb2"
       }
     ],
-    "note_uuid": "b10abec9-1d08-4325-b62d-1e53681d9594",
+    "note_uuid": "0a4db0a9-a983-4509-add4-4cc2c7410c95",
     "report_id": 7,
-    "look_up_value_with_no_matches": "https://portal-invoice.example/signin?case=DOC-VALUE-NEW"
+    "look_up_value_with_no_matches": "https://portal-invoice.example/signin?case=DOC-VALUE-NEW",
+    "request_preview_url": "https://portal-invoice.example/signin?case=DOC-VALUE-PREVIEW"
   },
   "verification": {
     "url_occurrences": 3,
@@ -215,17 +236,22 @@
     "false_positive_reports": 1,
     "manual_module": "extract_url_components",
     "misp_modules_version": "3.1.3",
-    "manual_module_requests_per_value_during_final_capture": 1,
     "external_provider_queries": 0,
     "returned_url_objects": 1,
     "returned_object_attributes": 8,
     "reopening_stored_answer_did_not_execute_module_again": true,
-    "new_event_dialog": "Opened with the selected URL object and dismissed with Discard. No additional event was created.",
+    "new_event_dialog": "Reviewed a picked URL object and the original value. Verified organization-only distribution, turned off For IDS in the draft and discarded the preview without creating an event.",
     "new_audit_log": "Disabled in this fixture. History explains the limitation.",
     "timeline": {
-      "chart_span": "2026-11-01 to 2026-12-03",
+      "chart_span": "2026-11-01 to 2026-12-04",
       "drag_selected_window": "2026-11-01 to 2026-11-04",
-      "reset_restored_default_window": "2026-11-04 to 2026-12-03"
+      "reset_restored_default_window": "2026-11-05 to 2026-12-04"
+    },
+    "value_enrichment_views": {
+      "summary": "Confirmed one module answered and the parser yielded no usable dates.",
+      "findings": "Confirmed the known-value event badge lists the three exercise events.",
+      "sources": "Inspected the URL request and the eight attributes of the retained answer.",
+      "manual_and_stored": "Selecting a module did not execute it. Run executed the selected parser. Reopening the retained answer did not run the module again."
     }
   },
   "limitations": [
@@ -251,12 +277,12 @@
         "height": 1050
       },
       "scale": 1,
-      "captured_at": "2026-12-03T09:19:29.286967+00:00",
+      "captured_at": "2026-12-04T14:54:01.714764+00:00",
       "image_size": {
         "width": 1408,
         "height": 315
       },
-      "sha256": "737a4406757284faaf0bd46c253f446aeac3dbe3f34ca2e1fe8194bce3f824d9"
+      "sha256": "7e134d251c641c988de149b094046b6584c1f676edff0155fc51f37e36a0d2da"
     },
     {
       "file": "value-intelligence/figures/misp3-overview.png",
@@ -275,12 +301,12 @@
         "height": 1050
       },
       "scale": 1,
-      "captured_at": "2026-12-03T09:17:42.997381+00:00",
+      "captured_at": "2026-12-04T14:54:03.117284+00:00",
       "image_size": {
         "width": 1408,
         "height": 535
       },
-      "sha256": "030ca943481f03ed49bd224c6f44e83bafdb573f5aa3e99f83bf55709d3388e5"
+      "sha256": "f95b59aba3f2f7633bbd09fd49052c41f63d8dbb7d49c6e0e2b236901a5eee79"
     },
     {
       "file": "value-intelligence/figures/misp3-occurrences.png",
@@ -299,12 +325,12 @@
         "height": 1050
       },
       "scale": 1,
-      "captured_at": "2026-12-03T09:22:13.004924+00:00",
+      "captured_at": "2026-12-04T14:54:04.870255+00:00",
       "image_size": {
         "width": 1424,
         "height": 495
       },
-      "sha256": "8da29272e9cd9b9ba195b263d87e425bf88462185e4541274ebf2f0b46b6a041"
+      "sha256": "da38350d040786f562adacb857a8792b00c2da90a1022a6214f1153b200bf6ba"
     },
     {
       "file": "value-intelligence/figures/misp3-occurrences-filters.png",
@@ -318,7 +344,7 @@
         "height": 1050
       },
       "scale": 1,
-      "captured_at": "2026-12-03T09:22:13.593928+00:00",
+      "captured_at": "2026-12-04T14:54:05.518155+00:00",
       "image_size": {
         "width": 1390,
         "height": 389
@@ -342,16 +368,16 @@
         "height": 1050
       },
       "scale": 1,
-      "captured_at": "2026-12-03T09:22:14.256176+00:00",
+      "captured_at": "2026-12-04T14:54:06.069098+00:00",
       "image_size": {
         "width": 1424,
         "height": 455
       },
-      "sha256": "967a7a4b909f9561ac8b49512feefa1d9d8927af855053fabb9ed28e214cd815"
+      "sha256": "6025dc2132098f999e715493602779ddeabff8ea604a5ca96f38859653e3fae5"
     },
     {
       "file": "value-intelligence/figures/misp3-event-correlation.png",
-      "url": "/events/view/28#tab-correlation",
+      "url": "/events/view/29#tab-correlation",
       "description": "Expanded Correlated events table showing the URL and domain evidence for B and the domain for C",
       "role": "User",
       "selector": "'internal:role=tabpanel >> visible=true >> internal:role=table >> nth=0'",
@@ -361,12 +387,12 @@
         "height": 1050
       },
       "scale": 1,
-      "captured_at": "2026-12-03T09:22:23.153512+00:00",
+      "captured_at": "2026-12-04T14:54:10.532848+00:00",
       "image_size": {
         "width": 1414,
         "height": 342
       },
-      "sha256": "8165ca46f53eb9dc8e546210d07101fb62f4a3a54b5327252c071995c4cfde14"
+      "sha256": "14b4fd97c06cc5e7a561f8a73370d2d90e120ef0697f10f0f8cc6fe8dc4b272d"
     },
     {
       "file": "value-intelligence/figures/misp3-relationships.png",
@@ -380,74 +406,88 @@
         "height": 1050
       },
       "scale": 1,
-      "captured_at": "2026-12-03T09:22:19.943695+00:00",
+      "captured_at": "2026-12-04T14:54:08.911530+00:00",
       "image_size": {
         "width": 1056,
         "height": 388
       },
-      "sha256": "e2190e639dfe132de3b1ee7e9b486e11e335b86886af4ac944b46ac63c92735d"
+      "sha256": "802760c69a4f07d06990d02b2301fd534e0282d519a2e0342194bd6165ca4cde"
     },
     {
       "file": "value-intelligence/figures/misp3-enrichment-question.png",
-      "url": "/values/view/aHR0cHM6Ly9wb3J0YWwtaW52b2ljZS5leGFtcGxlL3NpZ25pbj9jYXNlPURPQy1WQUxVRS0wMDE#tab-enrichment",
-      "description": "Local parser request context and its manual Run action",
+      "url": "/values/view/aHR0cHM6Ly9wb3J0YWwtaW52b2ljZS5leGFtcGxlL3NpZ25pbj9jYXNlPURPQy1WQUxVRS1QUkVWSUVX#tab-enrichment",
+      "description": "Sources request for the local URL parser, with input type, timeout and run control",
       "role": "User",
-      "selector": "'internal:role=tabpanel >> visible=true'",
+      "selector": "'#tab-enrichment'",
       "clip": null,
       "viewport": {
         "width": 1440,
         "height": 1050
       },
       "scale": 1,
-      "captured_at": "2026-12-03T09:23:01.115841+00:00",
+      "captured_at": "2026-12-04T14:59:56.161993+00:00",
       "image_size": {
         "width": 1416,
-        "height": 340
+        "height": 394
       },
-      "sha256": "f6f4c4f0c6520146c37a9404b29de5a55fa47c32435fe4723beb370b6af4c442"
+      "sha256": "9c2627f8f7406ab377f833e8cbd2a8079eb29eb86bf8fea38b9883179a544891"
     },
     {
       "file": "value-intelligence/figures/misp3-enrichment-result.png",
       "url": "/values/view/aHR0cHM6Ly9wb3J0YWwtaW52b2ljZS5leGFtcGxlL3NpZ25pbj9jYXNlPURPQy1WQUxVRS0wMDE#tab-enrichment",
-      "description": "Expanded native parser result with the accessible domain marked in MISP",
+      "description": "Sources displays the expanded URL object returned by the local parser",
       "role": "User",
-      "selector": "'internal:role=tabpanel >> visible=true'",
+      "selector": "'#tab-enrichment'",
       "clip": null,
       "viewport": {
         "width": 1440,
         "height": 1050
       },
       "scale": 1,
-      "captured_at": "2026-12-03T09:23:02.030594+00:00",
+      "captured_at": "2026-12-04T15:00:01.854949+00:00",
       "image_size": {
         "width": 1416,
-        "height": 677
+        "height": 728
       },
-      "sha256": "29142ac560abcba21b8f062a98e73990e75db0b97a044a6bc88ae6e789e25a69"
+      "sha256": "5ec1fcf653caf52f41ce70be128f3aba34fae04ea58f537e19e670ea254be5c9"
     },
     {
-      "file": "value-intelligence/figures/misp3-new-event.png",
+      "file": "value-intelligence/figures/misp3-enrichment-summary.png",
       "url": "/values/view/aHR0cHM6Ly9wb3J0YWwtaW52b2ljZS5leGFtcGxlL3NpZ25pbj9jYXNlPURPQy1WQUxVRS0wMDE#tab-enrichment",
-      "description": "Review-only New event dialog with the selected parser object",
+      "description": "Summary readout and answer-date panel for the local parser",
       "role": "User",
-      "selector": null,
-      "clip": {
-        "x": 135,
-        "y": 45,
-        "width": 1170,
-        "height": 950
-      },
+      "selector": "'#tab-enrichment'",
+      "clip": null,
       "viewport": {
         "width": 1440,
         "height": 1050
       },
       "scale": 1,
-      "captured_at": "2026-12-03T09:23:03.211863+00:00",
+      "captured_at": "2026-12-04T15:00:00.981838+00:00",
       "image_size": {
-        "width": 1170,
-        "height": 950
+        "width": 1416,
+        "height": 339
       },
-      "sha256": "e77c6a464585f36f4e3a14a0a1eb9f0dd8bf53c44fc32366fde9007838e4c5bd"
+      "sha256": "62f54e521f058f3ad5326050394a867e56e00770a94914d32b561ef1d86ee6b3"
+    },
+    {
+      "file": "value-intelligence/figures/misp3-new-event.png",
+      "url": "/values/view/aHR0cHM6Ly9wb3J0YWwtaW52b2ljZS5leGFtcGxlL3NpZ25pbj9jYXNlPURPQy1WQUxVRS0wMDE#tab-enrichment",
+      "description": "New event preview, with the original URL and picked enrichment object, before creation",
+      "role": "User",
+      "selector": "'internal:role=dialog >> visible=true'",
+      "clip": null,
+      "viewport": {
+        "width": 1440,
+        "height": 1050
+      },
+      "scale": 1,
+      "captured_at": "2026-12-04T15:00:03.417319+00:00",
+      "image_size": {
+        "width": 1440,
+        "height": 1050
+      },
+      "sha256": "a55f6955176a127906fd55604f3dfc9efe47ebd27edaf6212b0432796f61bcfc"
     },
     {
       "file": "value-intelligence/figures/misp3-timeline-chart.png",
@@ -461,12 +501,12 @@
         "height": 1050
       },
       "scale": 1,
-      "captured_at": "2026-12-03T09:22:30.180212+00:00",
+      "captured_at": "2026-12-04T14:54:16.562028+00:00",
       "image_size": {
         "width": 1382,
         "height": 278
       },
-      "sha256": "bc8344b2a0edd0f576f2b414f7a9db031ad08f22d499a574a51dac0e67a5643b"
+      "sha256": "d1c5e4fd992a6b03727470503a904a76ec8f37bfe59cec2632ecd5d48f7dc57e"
     },
     {
       "file": "value-intelligence/figures/misp3-timeline-lanes.png",
@@ -480,12 +520,12 @@
         "height": 1050
       },
       "scale": 1,
-      "captured_at": "2026-12-03T09:22:30.666764+00:00",
+      "captured_at": "2026-12-04T14:54:16.922655+00:00",
       "image_size": {
         "width": 1382,
         "height": 725
       },
-      "sha256": "0aeb59eba12e9b0b9570613321d7d915bacaeebb93012fb613ebad179355a2d1"
+      "sha256": "e0699b6e9197f7c0c6ccc4cf97ab9b5ee7c2fe8f391d8e14a73561695f435820"
     },
     {
       "file": "value-intelligence/figures/misp3-timeline-chronology.png",
@@ -499,12 +539,12 @@
         "height": 1050
       },
       "scale": 1,
-      "captured_at": "2026-12-03T09:22:31.146195+00:00",
+      "captured_at": "2026-12-04T14:54:17.293610+00:00",
       "image_size": {
         "width": 1382,
-        "height": 688
+        "height": 577
       },
-      "sha256": "e3b73a9a3844f71eb13d9a8e6be4991f0d7d63a52e5ed656d26af34832765537"
+      "sha256": "16f6efc1a83b2c9d3dcf2be34026d8442721ec0dc4d514444c2f33a51372edaf"
     },
     {
       "file": "value-intelligence/figures/misp3-history.png",
@@ -518,12 +558,12 @@
         "height": 1050
       },
       "scale": 1,
-      "captured_at": "2026-12-03T09:18:16.753204+00:00",
+      "captured_at": "2026-12-04T14:54:18.592595+00:00",
       "image_size": {
         "width": 1416,
         "height": 501
       },
-      "sha256": "ebb24fc14fba22ed342c842ea5fe86d73bb00114c18af0e3a6d9bdde0b293a49"
+      "sha256": "9630fa4d424703a4c1edf13c125eab1e0d0232f60c329b50ffd8271f8582039c"
     },
     {
       "file": "value-intelligence/figures/misp3-assessment.png",
@@ -542,12 +582,12 @@
         "height": 1050
       },
       "scale": 1,
-      "captured_at": "2026-12-03T09:18:19.479553+00:00",
+      "captured_at": "2026-12-04T14:54:19.822775+00:00",
       "image_size": {
         "width": 1408,
         "height": 520
       },
-      "sha256": "f87376088a9ae8a8b313cda55f524cfefcea2d359d289c94e31ce2d206b1dae9"
+      "sha256": "80148f0bdf86de88046acc1df61530090b42690c69dd4516fa8cf3d64eff4d33"
     },
     {
       "file": "value-intelligence/figures/misp3-analyst.png",
@@ -561,12 +601,12 @@
         "height": 1050
       },
       "scale": 1,
-      "captured_at": "2026-12-03T09:18:22.148828+00:00",
+      "captured_at": "2026-12-04T14:54:21.109185+00:00",
       "image_size": {
         "width": 1416,
-        "height": 509
+        "height": 490
       },
-      "sha256": "cf9cd322c48a6553ea58cb34813cbbff6bd4fa549be2afaf7c4ebca7a61335bf"
+      "sha256": "029e4073d6836400dc83496f176ed4f311c44eebd7273070acd6c8498270ac49"
     }
   ]
 }
