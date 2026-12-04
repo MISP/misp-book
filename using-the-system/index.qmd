@@ -587,6 +587,10 @@ Group extenders can help maintain membership according to the group's permission
 
 ![The sharing-group editor in MISP 3.0, showing the group's purpose and access configuration.](figures/misp3-sharing-group.png)
 
+After saving, open the group and review **Member organisations** and **Instances**. The member table shows local and remote organisations and identifies the group's creator and extenders. **Instances** shows where the group can reach, including example peers that are excluded. Check both before using the group as a distribution.
+
+![The Training Exchange group reaches two local organisations on this instance. Its example peer is not listed in the group.](figures/misp3-sharing-group-detail.png)
+
 Review the following before selecting a sharing group as an event's distribution:
 
 - **Metadata and active state:** use a clear name and purpose. A human-readable releasability description does not itself enforce access.

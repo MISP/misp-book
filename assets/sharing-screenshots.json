@@ -111,7 +111,7 @@
   },
   "configuration_notes": [
     "Both local instances run the same updated source, with separate databases, Redis and sessions. Peer URLs use Docker-local HTTP; documentation examples use HTTPS.",
-    "Only local Docker peer names are exempted from the capture processes\u2019 HTTP proxy. Outbound session proxy and certificate trust are preserved.",
+    "Only local Docker peer names are exempted from the capture processes’ HTTP proxy. Outbound session proxy and certificate trust are preserved.",
     "Collection Push/Pull and remote-cache switches were saved through the actual MISP 3.0 edit form, read back through the API and restored. Server card labels and successful connection tests were checked.",
     "The per-feed Cache feed action was hidden with caching disabled, then exercised with caching enabled and ingestion disabled. It refreshed the synthetic feed cache in Redis and created no event. Feed flags were restored.",
     "The earlier two-row CSV import remains unpublished, distribution 0, with both IDS flags off. No new import or external feed fetch was performed in this update.",
@@ -350,6 +350,31 @@
       },
       "sha256": "18502f48167eb94e23352410d947de982b6edc965cfbeda42690fd2bc651e76b",
       "commit": "4dcd953d1b987c4ce7089c6b9d55237fa81835a8"
+    },
+    {
+      "file": "sharing/figures/misp3-sharing-group-blueprint.png",
+      "url": "/sharing_group_blueprints/view/1",
+      "description": "Blueprint rules, resolved organisations, and the proposed change before generation",
+      "role": "Site administrator",
+      "selector": null,
+      "clip": {
+        "x": 12,
+        "y": 70,
+        "width": 1436,
+        "height": 1100
+      },
+      "viewport": {
+        "width": 1460,
+        "height": 1490
+      },
+      "scale": 1,
+      "captured_at": "2026-12-04T15:58:26.887434+00:00",
+      "image_size": {
+        "width": 1436,
+        "height": 1100
+      },
+      "sha256": "03c0728647989bde624a5fc1dae81645f2f00b6169971abb98b899092e7c48ba",
+      "commit": "1d0c483024d9372a00ea7cc2692b157003270313"
     }
   ],
   "diagram_manifest": "assets/diagrams/manifest.json",

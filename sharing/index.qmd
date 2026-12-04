@@ -535,14 +535,17 @@ conflicts and membership changes before applying an update.
 ## Sharing group blueprints
 
 A **Sharing Group Blueprint** describes membership rules, such as organisations in a sector or
-country. Open `/sharingGroupBlueprints/index`; creating or editing requires sharing-group
+country. Open **Sync → Sharing Groups → List Sharing Group Blueprints**. Creating or editing requires sharing-group
 permission, and non-administrators are limited to their organisation's blueprints.
 
 In 3.0, the form offers a JSON rule editor with operator and filter helpers for organisation
-properties and sharing groups, using **OR**, **AND** and **NOT** conditions.
-Preview the resolved organisations, then **Execute** to
-create or update the managed sharing group. Execution can overwrite manual membership changes;
+properties and sharing groups, using **OR**, **AND** and **NOT** conditions. Open a saved
+blueprint and review **Rules**, **Selected organisations**, and the **Sharing group** card.
+Compare who would join or leave before choosing **Create it now** for a new group or
+**Regenerate** for an existing one. Execution can overwrite manual membership changes;
 **Detach** it first if you want to maintain it by hand.
+
+![The blueprint resolves its rule to two organisations and shows who would join before the group is created.](figures/misp3-sharing-group-blueprint.png)
 
 A blueprint does not continuously update membership merely because it exists. Execute it again,
 schedule it or use a configured workflow when directory data changes. Site administrators can

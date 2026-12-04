@@ -2,8 +2,8 @@
   "misp_version": "3.0.0",
   "repository": "https://github.com/MISP/MISP",
   "branch": "3.0_wip",
-  "commit": "99ebee729702c560528f9788953719bda68aa1c1",
-  "generated_at": "2026-11-08T05:26:36.860721+00:00",
+  "commit": "1d0c483024d9372a00ea7cc2692b157003270313",
+  "generated_at": "2026-12-04T15:58:44.522675+00:00",
   "scope_chapters": [
     "event-templates"
   ],
@@ -17,7 +17,7 @@
     },
     "object_template_library": {
       "repository": "https://github.com/MISP/misp-objects",
-      "commit": "5b17a1e03ada9dee01a64bd91c34a5f1ea42e326"
+      "commit": "478075d8a79fa9e0b01f79a1835a64f2461fa866"
     },
     "used_object_templates": [
       {
@@ -37,7 +37,7 @@
   "downloadable_example": {
     "file": "event-templates/examples/email-intake.json",
     "sha256": "31c170f134969f6b8b9f01f9c0ad83bf4f1bebd488c2ed4b770573a0266a60c5",
-    "origin": "Native visual-builder export with separately configured event_defaults; imported through the native file form in overwrite mode, reviewed, activated, then revised in the builder to the verified filename-only file field. The downloadable export sets active=false for recipient review.",
+    "origin": "The chapter’s existing downloadable definition was imported with its active flag enabled for the isolated author and reporter walkthrough. The downloadable file stays inactive by default.",
     "contains_events": false,
     "includes_object_template_definitions": false,
     "active": false,
@@ -46,15 +46,15 @@
     "library_managed": false
   },
   "fixture": {
-    "event_id": "33",
-    "event_uuid": "a1e13d95-cfac-4e79-8ae8-bd458af800e8",
+    "event_id": 32,
+    "event_uuid": "10c99296-a821-4666-b774-2f0ce67e100f",
     "template_uuid": "e3e5ad28-6df7-43a6-8b30-e35f56c383f1",
-    "template_version": 4,
-    "publication": "Unpublished and organization-only throughout. All exercise attributes have IDS off after review; object fields initially inherit their object-template IDS defaults.",
+    "template_version": 1,
+    "publication": "Unpublished and organization-only. All exercise attributes have IDS off after review.",
     "objects": [
       {
         "name": "email",
-        "uuid": "d5c0e73e-ec7e-4d9b-bb76-95b7afc58a29",
+        "uuid": "136a0460-05d2-46c6-85fa-dab85fe74aac",
         "template_uuid": "a0c666e0-fc65-4be8-b48f-3423d788b552",
         "template_version": 19,
         "attributes": [
@@ -74,7 +74,7 @@
       },
       {
         "name": "file",
-        "uuid": "bf9bb178-7f62-479e-9168-aaf2b3f4f5bc",
+        "uuid": "4b906c6b-a8ce-4034-a4e9-a3b9599a4807",
         "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
         "template_version": 25,
         "attributes": [
@@ -89,95 +89,55 @@
     ],
     "reports": [
       {
-        "id": "4",
+        "id": 8,
         "name": "Initial triage note"
       },
       {
-        "id": "5",
-        "name": "Instantiation report \u2014 Documentation \u2014 suspicious email intake v4"
+        "id": 9,
+        "name": "Instantiation report — Documentation — suspicious email intake v1"
       }
     ]
   },
   "runtime_checks": {
+    "review_accepts_existing_definition": true,
+    "saved_preview_disables_creation": true,
+    "ordinary_user_instantiated_from_events_picker": true,
     "native_reporter_event": {
-      "id": "33",
-      "uuid": "a1e13d95-cfac-4e79-8ae8-bd458af800e8",
+      "id": 32,
+      "uuid": "10c99296-a821-4666-b774-2f0ce67e100f",
       "objects": 2,
       "total_attributes": 4,
       "reports": 2,
       "relationship": "email has-attachment file",
-      "template_version": 4,
-      "generated_title": "Email intake \u2014 2026-11-07 \u2014 DOC-2026-001",
+      "template_version": 1,
+      "generated_title": "Email intake — 2026-12-04 — DOC-2026-001",
       "private_unpublished_ids_off": true
-    },
-    "missing_object_dependency_rejected": true,
-    "regular_user_author_and_preview_permissions_denied": true,
-    "missing_mandatory_rejected_without_event": true,
-    "invalid_top_level_type_rolls_back_event": true,
-    "repeated_objects_reference_first_instance_only": true,
-    "omitted_optional_object_skips_its_reference": true,
-    "downloadable_inactive_private_example_validated": true,
-    "import_default_collision_rejected": true,
-    "duplicate_import_new_uuid": true,
-    "library_duplicate_is_local_org_only_not_exposed": true,
-    "native_visual_builder_create_save_and_validate": true,
-    "native_json_file_import_overwrite_then_activation": true,
-    "missing_label_validation_and_recovery_without_save": true,
-    "saved_preview_disables_creation": true,
-    "reporter_modal_mandatory_guard_and_repeat_add_remove": true
-  },
-  "cleanup_checks": {
-    "initial_template_catalogue_count": 0,
-    "removed_only_task_created_template_ids": [
-      "1",
-      "2",
-      "3",
-      "4",
-      "5",
-      "6",
-      "7",
-      "8",
-      "9",
-      "10",
-      "11",
-      "12",
-      "13",
-      "14"
-    ],
-    "original_empty_catalogue_restored": true,
-    "inactive_library_rows_verified_unchanged_before_removal": 10,
-    "all_exercise_events_private_unpublished_ids_off": true,
-    "application_source_modified": false,
-    "task_started_fixture_containers_stopped": [
-      "misp3-capture",
-      "misp3-redis",
-      "misp3-db"
-    ]
+    }
   },
   "source_checks": [
     {
       "file": "app/Controller/EventTemplatesController.php",
-      "sha256": "8996a323a72a36049a2b5e59ab23203e787d7747a0dec1c61b9f85b0187d274e"
+      "sha256": "3a29f04bd7b0fe0a705a85ca0dbcd9da3803c2eb853585b8e534e991210a69b9"
     },
     {
       "file": "app/Controller/Component/ACLComponent.php",
-      "sha256": "f03006744715af299db0d6ad169da340f6a45e3ee56f8168ed1632cd4362ec00"
+      "sha256": "a36693b3721a71da39e4df893e2a557e2c3d2321e83302c236e6f66c78b01ed7"
     },
     {
       "file": "app/Model/EventTemplate.php",
-      "sha256": "94bee34f7302d5362bdb0d35b3052f0b30b4ec62f22b5baef33672ea7d17f84d"
+      "sha256": "213c4a3349ce5cf0f7e8522c68a30e0e75e73611bff5c184710a4e6dfd8948ba"
     },
     {
       "file": "app/Lib/Tools/EventTemplateValidator.php",
-      "sha256": "1a69984301dbc5df51a6207ef0970057c1e7d2aa0664a85e501b9830ea5d6501"
+      "sha256": "92ec33c9971af0aa019ca664979d1f207c980ff813ac34b34ca1678d35f43d50"
     },
     {
       "file": "app/Lib/Tools/EventTemplateInstantiator.php",
-      "sha256": "578be9ce6f7d2755c964d77a5b1b7f7233f3d15e3456462215a9c20f2818f8c2"
+      "sha256": "16f030d893c19a48c0152f68feb516aafd7e6eb313d8aef6c0cc40b3b11b4753"
     },
     {
       "file": "app/Lib/Tools/EventTemplateImporter.php",
-      "sha256": "86423af074daebc5c55f26323c129f67bfdab29a2d55d1eee4dc3b68d6ae0ec7"
+      "sha256": "a81b609599a1f719040291ec414c94c288d79d2e54dd1064a158b170b4a2615c"
     },
     {
       "file": "app/Lib/Tools/EventTemplateExporter.php",
@@ -193,262 +153,257 @@
     },
     {
       "file": "app/files/schemas/event-template-v1.schema.json",
-      "sha256": "d7fece5ff6641be607c8934305256fa0113ed4e794c26b0de34e0171a17b4f01"
+      "sha256": "28c7554e9a42e423c6c0ac41d2cd0eb33b00fc1c0001d2632477a3b37ea2c26d"
+    },
+    {
+      "file": "app/View/Themed/Overmind/Elements/eventTemplates/builder/shell.ctp",
+      "sha256": "709ced5af41b08830fff4371b062efa12b4f8e0256afeeb033b9e9aab30cdf45"
+    },
+    {
+      "file": "app/View/Themed/Overmind/Elements/eventTemplates/builder/item.ctp",
+      "sha256": "7e3ba6b3b84d9aecb788957a089ddc4be6aa2db8b7784324961a2518f2678f3b"
+    },
+    {
+      "file": "app/View/Themed/Overmind/Elements/eventTemplates/userForm/shell.ctp",
+      "sha256": "36e47cdc1860baa8f2c4280248d1606a7d794d969e1dce2ce902a1d968d37309"
+    },
+    {
+      "file": "app/View/Themed/Overmind/Elements/eventTemplates/builder/shell.ctp",
+      "sha256": "709ced5af41b08830fff4371b062efa12b4f8e0256afeeb033b9e9aab30cdf45"
+    },
+    {
+      "file": "app/View/Themed/Overmind/Elements/eventTemplates/builder/item.ctp",
+      "sha256": "7e3ba6b3b84d9aecb788957a089ddc4be6aa2db8b7784324961a2518f2678f3b"
+    },
+    {
+      "file": "app/View/Themed/Overmind/Elements/eventTemplates/userForm/shell.ctp",
+      "sha256": "36e47cdc1860baa8f2c4280248d1606a7d794d969e1dce2ce902a1d968d37309"
     }
   ],
   "shots": [
     {
-      "file": "event-templates/figures/misp3-import.png",
-      "url": "/event_templates/import",
-      "description": "Native JSON import with explicit overwrite mode for the operator-owned example; the uploaded example starts inactive.",
-      "role": "Site administrator",
-      "selector": null,
-      "clip": null,
-      "viewport": {
-        "width": 1440,
-        "height": 1000
-      },
-      "scale": 1,
-      "captured_at": "2026-11-07T21:40:01.289518+00:00",
-      "image_size": {
-        "width": 1440,
-        "height": 1000
-      },
-      "sha256": "54aa21311a46fe84e8c8eb289c541642c479f23ed04b17f2d3d52dfbb22721c3"
-    },
-    {
       "file": "event-templates/figures/misp3-picker.png",
+      "description": "The enabled organization template in the Events-page picker",
       "url": "/events/index",
-      "description": "Regular user selects the active training template from the native Events-page picker.",
       "role": "User",
-      "selector": ".modal.show .modal-content",
-      "clip": null,
       "viewport": {
-        "width": 1440,
-        "height": 1600
+        "width": 1460,
+        "height": 1100
       },
-      "scale": 1,
-      "captured_at": "2026-11-07T21:48:38.566028+00:00",
+      "selector": "'.modal.show .modal-content >> nth=-1'",
       "image_size": {
         "width": 1140,
         "height": 386
       },
-      "sha256": "d0dc736c9f0d2c40f8d80658541282efa1984baa35a1ba96124ae3e81f17e7bd"
+      "captured_at": "2026-12-04T15:56:34.964278+00:00",
+      "sha256": "5288f8d48ab3cdf71d015d8237ba79b908223e11cdfe4d2fd8d1fc854cdf8f23",
+      "clip": null,
+      "scale": 1
     },
     {
       "file": "event-templates/figures/misp3-form-evidence.png",
+      "description": "Reporter form showing the specified filename and repeat control",
       "url": "/events/index",
-      "description": "Guided form, evidence step: email and attachment object fields selected by the creator; repeatable attachment controls are available.",
       "role": "User",
-      "selector": "[data-et-element-id=\"obj_6\"]",
-      "clip": null,
       "viewport": {
-        "width": 1440,
-        "height": 1600
+        "width": 1460,
+        "height": 1100
       },
-      "scale": 1,
-      "captured_at": "2026-11-07T21:48:41.464807+00:00",
+      "selector": "'.modal.show .modal-content >> nth=-1 >> [data-et-element-id=\"obj_6\"]'",
       "image_size": {
-        "width": 1050,
-        "height": 360
+        "width": 1042,
+        "height": 313
       },
-      "sha256": "4830d66fb651f3e590f58f72cbd4836e74210fe47bf1fd17fe0207f003ff44a7"
+      "captured_at": "2026-12-04T15:56:36.231150+00:00",
+      "sha256": "926ab774fe8b513e6eab9b83ec567f3a1b0d2ff0c651d27eda2eb9d64efcb435",
+      "clip": null,
+      "scale": 1
     },
     {
       "file": "event-templates/figures/misp3-form-report.png",
+      "description": "Reporter’s editable triage narrative for an Event Report",
       "url": "/events/index",
-      "description": "Reporter edits the initial triage report before creating the event.",
       "role": "User",
-      "selector": "[data-et-step=\"3\"]",
+      "viewport": {
+        "width": 1460,
+        "height": 1100
+      },
+      "selector": "'.modal.show .modal-content >> nth=-1 >> [data-et-element-id=\"report_9\"]'",
+      "image_size": {
+        "width": 1042,
+        "height": 350
+      },
+      "captured_at": "2026-12-04T15:56:36.647108+00:00",
+      "sha256": "a205b4624c195bb3f80c1bb0bdc0ee2e2a70afdba35cc0851f0822efabc9bae3",
       "clip": null,
-      "viewport": {
-        "width": 1440,
-        "height": 1600
-      },
-      "scale": 1,
-      "captured_at": "2026-11-07T21:48:42.364016+00:00",
-      "image_size": {
-        "width": 1092,
-        "height": 555
-      },
-      "sha256": "5adb14508264398fc01bcd54bdca32894d7cbb898c4b9ba50c41d9313c7839f7"
-    },
-    {
-      "file": "event-templates/figures/misp3-builder.png",
-      "url": "/event_templates/edit/11",
-      "description": "Saved visual builder with nine ordered elements, Event report properties and successful server validation.",
-      "role": "Site administrator",
-      "selector": null,
-      "clip": null,
-      "viewport": {
-        "width": 1600,
-        "height": 1260
-      },
-      "scale": 1,
-      "captured_at": "2026-11-07T21:49:52.572727+00:00",
-      "image_size": {
-        "width": 1600,
-        "height": 1260
-      },
-      "sha256": "a0e5399de779d8b50ff8cf1c1d0a6c01dded6aa739352abbbc00ce3d9b91c97b"
-    },
-    {
-      "file": "event-templates/figures/misp3-builder-attribute.png",
-      "url": "/event_templates/edit/11",
-      "description": "Case-reference attribute properties show its Internal reference/text mapping, required state and IDS default off.",
-      "role": "Site administrator",
-      "selector": null,
-      "clip": {
-        "x": 250,
-        "y": 490,
-        "width": 1350,
-        "height": 735
-      },
-      "viewport": {
-        "width": 1600,
-        "height": 1260
-      },
-      "scale": 1,
-      "captured_at": "2026-11-07T21:49:53.361756+00:00",
-      "image_size": {
-        "width": 1350,
-        "height": 735
-      },
-      "sha256": "e37cce348f5ce83f7e56cc8c717b3d90258c23e3e1dd1af65448bffc4751d993"
-    },
-    {
-      "file": "event-templates/figures/misp3-builder-object.png",
-      "url": "/event_templates/edit/11",
-      "description": "Object properties choose the file object template at minimum version 25, selected relations and repeatability.",
-      "role": "Site administrator",
-      "selector": null,
-      "clip": {
-        "x": 250,
-        "y": 490,
-        "width": 1350,
-        "height": 735
-      },
-      "viewport": {
-        "width": 1600,
-        "height": 1260
-      },
-      "scale": 1,
-      "captured_at": "2026-11-07T21:49:54.545618+00:00",
-      "image_size": {
-        "width": 1350,
-        "height": 735
-      },
-      "sha256": "6ff0707e2abda6629a1eb5c5de22f10d206cb90539ea18b206f0f26462beda85"
-    },
-    {
-      "file": "event-templates/figures/misp3-preview.png",
-      "url": "/event_templates/preview/11",
-      "description": "Saved template preview identifies preview mode and disables event creation.",
-      "role": "Site administrator",
-      "selector": null,
-      "clip": null,
-      "viewport": {
-        "width": 1440,
-        "height": 1000
-      },
-      "scale": 1,
-      "captured_at": "2026-11-07T21:49:56.316839+00:00",
-      "image_size": {
-        "width": 1440,
-        "height": 1000
-      },
-      "sha256": "32fa63f5ecff8df516c196088b76b5dac89865284a1d78266321567d6c10b64c"
+      "scale": 1
     },
     {
       "file": "event-templates/figures/misp3-created-objects.png",
-      "url": "/events/view/33#tab-objects",
-      "description": "Saved event Objects tab: separate email and file objects with the template-created reference; all exercise attribute IDS flags were reviewed and disabled.",
+      "description": "The saved email and file objects expanded to show the values and IDS flags",
+      "url": "/events/view/32#tab-objects",
       "role": "User",
-      "selector": null,
-      "clip": null,
       "viewport": {
-        "width": 1440,
-        "height": 1000
+        "width": 1460,
+        "height": 1130
       },
-      "scale": 1,
-      "captured_at": "2026-11-08T05:24:42.296194+00:00",
+      "selector": null,
       "image_size": {
         "width": 1440,
-        "height": 1000
+        "height": 765
       },
-      "sha256": "61d77c7f95cb578a874f4592b4c12af2fabcf17c30d8f51ca7864f5f08326a15"
+      "captured_at": "2026-12-04T15:58:32.749635+00:00",
+      "sha256": "7c683da7df843111b7cc21afc008c2b2e3ffdd6016b3b9552b4b3c34eccd99ca",
+      "clip": {
+        "x": 10,
+        "y": 70,
+        "width": 1440,
+        "height": 765
+      },
+      "scale": 1
     },
     {
       "file": "event-templates/figures/misp3-instantiation-report.png",
-      "url": "/eventReports/view/5",
-      "description": "Generated Event Report records template UUID/version and submitted field values, with links to created attributes.",
+      "description": "Generated report with template identity and filled answers",
+      "url": "/eventReports/view/9",
       "role": "User",
-      "selector": null,
-      "clip": null,
       "viewport": {
-        "width": 1440,
-        "height": 1000
+        "width": 1460,
+        "height": 1100
       },
-      "scale": 1,
-      "captured_at": "2026-11-08T05:24:44.792427+00:00",
+      "selector": "'main >> nth=0'",
       "image_size": {
-        "width": 1440,
-        "height": 1000
+        "width": 1460,
+        "height": 915
       },
-      "sha256": "67790e6e48728d6a2e41cfc596c9baf2a5d1d63a42d314b3a21f54074774483f"
+      "captured_at": "2026-12-04T15:56:42.233455+00:00",
+      "sha256": "cc6c72a8bbfd11c492a3077fbc1fc57974cf6b71a01210fabdf75b6ce2a9ade3",
+      "clip": null,
+      "scale": 1
+    },
+    {
+      "file": "event-templates/figures/misp3-builder.png",
+      "description": "The Form step shows open and collapsed sections, per-section controls, and checks",
+      "url": "/event_templates/edit/11",
+      "role": "Site administrator",
+      "viewport": {
+        "width": 1460,
+        "height": 1150
+      },
+      "selector": "'main >> nth=0'",
+      "image_size": {
+        "width": 1460,
+        "height": 743
+      },
+      "captured_at": "2026-12-04T15:56:28.950283+00:00",
+      "sha256": "584d9d1db3f069b1035eb3eb92d8cc4531a759e1e1a66e4c5947db0af3ce619a",
+      "clip": null,
+      "scale": 1
+    },
+    {
+      "file": "event-templates/figures/misp3-builder-attribute.png",
+      "description": "Inline attribute-field editor for the case reference",
+      "url": "/event_templates/edit/11",
+      "role": "Site administrator",
+      "viewport": {
+        "width": 1460,
+        "height": 1150
+      },
+      "selector": "'.etb-item[data-id=attr_3]'",
+      "image_size": {
+        "width": 1165,
+        "height": 473
+      },
+      "captured_at": "2026-12-04T15:56:29.318078+00:00",
+      "sha256": "b86885b0615c14235fe5ae4eb3e17c6a79ac4259a876456c9e33b7c2d48a2bb1",
+      "clip": null,
+      "scale": 1
+    },
+    {
+      "file": "event-templates/figures/misp3-builder-object.png",
+      "description": "Inline file-object editor with the installed template and selected filename relation",
+      "url": "/event_templates/edit/11",
+      "role": "Site administrator",
+      "viewport": {
+        "width": 1460,
+        "height": 1150
+      },
+      "selector": "'.etb-item[data-id=obj_6]'",
+      "image_size": {
+        "width": 1165,
+        "height": 584
+      },
+      "captured_at": "2026-12-04T15:56:29.797682+00:00",
+      "sha256": "4f63a178a6a013b6c8df7fa6b91a142d58d2f99233bd65d9079c4f76d726297d",
+      "clip": null,
+      "scale": 1
+    },
+    {
+      "file": "event-templates/figures/misp3-builder-defaults.png",
+      "description": "Event defaults step with title substitutions, event distribution and default labels",
+      "url": "/event_templates/edit/11",
+      "role": "Site administrator",
+      "viewport": {
+        "width": 1460,
+        "height": 1150
+      },
+      "selector": null,
+      "image_size": {
+        "width": 1428,
+        "height": 825
+      },
+      "captured_at": "2026-12-04T15:56:30.232511+00:00",
+      "sha256": "a8fca31762d458d441f62a1daf4eab1dc9425e270e9751da6f4794a77b5b0749",
+      "clip": {
+        "x": 16,
+        "y": 72,
+        "width": 1428,
+        "height": 825
+      },
+      "scale": 1
+    },
+    {
+      "file": "event-templates/figures/misp3-preview.png",
+      "description": "The saved guided form in preview mode with creation disabled",
+      "url": "/event_templates/preview/11",
+      "role": "Site administrator",
+      "viewport": {
+        "width": 1460,
+        "height": 1150
+      },
+      "selector": "'main >> nth=0'",
+      "image_size": {
+        "width": 1460,
+        "height": 816
+      },
+      "captured_at": "2026-12-04T15:56:31.239570+00:00",
+      "sha256": "55723b95c708a0aa8c6e3497d44abe813f0164711692e1794534e31d5c3b7722",
+      "clip": null,
+      "scale": 1
+    },
+    {
+      "file": "event-templates/figures/misp3-import.png",
+      "description": "Import form with explicit collision handling",
+      "url": "/event_templates/import",
+      "role": "Site administrator",
+      "viewport": {
+        "width": 1460,
+        "height": 1150
+      },
+      "selector": "'main >> nth=0'",
+      "image_size": {
+        "width": 1460,
+        "height": 785
+      },
+      "captured_at": "2026-12-04T15:56:27.954125+00:00",
+      "sha256": "3e624b7fc1181b0b2276e36b33e342caeec2a390fddc2650b33765c094876620",
+      "clip": null,
+      "scale": 1
     }
   ],
   "limits": [
-    "The current visual builder exposes the definition structure and template envelope, but not a dedicated editor for advanced event_defaults. These were configured through validated JSON import, and the distinction is stated in the chapter.",
-    "An earlier private probe entered file.sha256 alongside filename. The event succeeded but retained only filename: the matched object-template hash relation lacked categories and the instantiator fell back to Other. The final downloadable example and screenshots use verified filename-only file metadata; no application patch or synthetic UI hid the behavior. The chapter tells readers to compare submitted and saved object values.",
-    "Runtime checks cover selected builder, reporter, permission, validation, import and repetition paths. Tag/galaxy pickers, malware-sample packaging, every sharing-group/role combination and external Draugnet reporting were source-reviewed rather than exercised end to end.",
-    "Event reports and audit entries are written after the event transaction; report failures do not roll back an already-created event. The example confirms both expected reports, but no induced post-commit report failure was tested.",
-    "The library was initialized at the application-pinned revision. Its ten newly installed inactive rows were verified unchanged and removed with the local example/probe templates to restore the original empty catalogue. No external templates or events were published."
-  ],
-  "book_validation": {
-    "rendered_formats": [
-      "HTML",
-      "PDF (Typst)",
-      "ePub"
-    ],
-    "artifacts": {
-      "html_images": 10,
-      "diagram_hashes_checked": 29,
-      "all_10_screenshot_hashes_and_sizes_valid": true,
-      "html_epub_assets_match_sources": true,
-      "all_10_original_screenshot_pixel_sets_embedded_in_pdf": true,
-      "pdf_pages": 329,
-      "chapter_pages": [
-        52,
-        53,
-        54,
-        55,
-        56,
-        57,
-        58,
-        59,
-        60,
-        61,
-        62
-      ],
-      "pdf_text_within_page_bounds": true
-    },
-    "browser": {
-      "images_and_lightboxes_checked": 10,
-      "widths": [
-        1440,
-        390
-      ],
-      "modes": [
-        "light",
-        "dark"
-      ],
-      "using_misp_navigation_order": true,
-      "horizontal_page_overflow": false,
-      "javascript_errors": []
-    },
-    "offline_links_and_fragments": "5558 checked, zero errors",
-    "portable_download_links": "Local JSON copy in HTML, HTTPS source link in PDF and ePub",
-    "pdf_cross_reference_smoke_build": "passed"
-  }
+    "The captures use the existing fictional email-intake exercise. The file object carries only filename metadata.",
+    "Preview was verified without submitting. The ordinary user then created the private exercise event through the Events picker.",
+    "The screenshots show the effects of the filled definition in the isolated app. No event or template was published."
+  ]
 }

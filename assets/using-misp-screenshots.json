@@ -777,6 +777,31 @@
         "height": 778
       },
       "sha256": "9c7328596655713c20734197efd76d9e99f63733777aa2d94df13dc69b906522"
+    },
+    {
+      "file": "using-the-system/figures/misp3-sharing-group-detail.png",
+      "url": "/sharing_groups/view/1",
+      "description": "Sharing group detail with two named members, local reach and the excluded example peer",
+      "role": "Site administrator",
+      "selector": null,
+      "clip": {
+        "x": 16,
+        "y": 70,
+        "width": 1428,
+        "height": 895
+      },
+      "viewport": {
+        "width": 1460,
+        "height": 1150
+      },
+      "scale": 1,
+      "captured_at": "2026-12-04T15:52:35.897248+00:00",
+      "image_size": {
+        "width": 1428,
+        "height": 895
+      },
+      "sha256": "668f09dabfe63ae25f2f02913884c8931673e08e807bf3fb7548dfa7c5050381",
+      "commit": "1d0c483024d9372a00ea7cc2692b157003270313"
     }
   ],
   "reused_screenshot_manifests": [
