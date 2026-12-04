@@ -60,8 +60,7 @@ Familiarity with events and attributes helps.
 
 ## Value Intelligence {#training-value-intelligence}
 
-**55–60 minutes.** Investigate a URL with zero visible occurrences, pivot from a parsed component, then compare the evidence behind a known value.
-Practice reading timelines and assessments, reviewing enrichment, and writing a conclusion with the right scope.
+**65–70 minutes.** Investigate a URL with zero visible occurrences and pivot from its parsed domain in **Findings**. Review module answers in **Summary** and **Sources**, pick material for a workspace or event, and compare the evidence, timeline, and assessment behind a known value.
 
 [Value Intelligence slides (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/value-intelligence/misp-value-intelligence.pdf) · [Value Intelligence trainer edition (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/value-intelligence/misp-value-intelligence-trainer.pdf) · [Value Intelligence chapter](../value-intelligence/index.qmd)
 
