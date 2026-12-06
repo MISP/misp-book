@@ -916,5 +916,94 @@
     "socialscan": "Availability/occupied account hints do not prove a common identity or collect a campaign history.",
     "content_fingerprint": "Native equality correlation and explicit pairwise approximate comparison are distinct."
   },
-  "license": "New chapter and captures follow the MISP User Guide dual AGPLv3 / CC BY-SA 4.0 terms; upstream sources retain their own licenses."
+  "license": "New chapter and captures follow the MISP User Guide dual AGPLv3 / CC BY-SA 4.0 terms; upstream sources retain their own licenses.",
+  "source_evaluation": {
+    "reference": "Obsidian Arc Training Ltd, Is this source any good? (OSINT Foundations F04, 2026).",
+    "verified_at": "2026-12-06",
+    "misp_version": "3.0.0",
+    "branch": "3.0_wip",
+    "commit": "e579ba57ec1c109cb99156263a482e7cf773aa15",
+    "misp_taxonomies_commit": "bd9d844796c13a12397e645156aeb55e2f1e6192",
+    "misp_objects_commit": "ec00ab7a977fb5f60e9358149a185e77dbaddf7d",
+    "role": "Site administrator",
+    "fixture": {
+      "event_uuid": "a478044f-4483-4e92-908b-71a317258408",
+      "published": false,
+      "distribution": 0,
+      "claim_uuid": "87300ed7-ffc7-4d66-af99-5d41f688ccb5",
+      "report_uuid": "68a0f02f-a2ba-4f2e-8418-ea86f11cb5ee",
+      "note_uuid": "bac80e56-0341-401f-9c56-4033b7b9a97e",
+      "initial_grades": [
+        "f",
+        "6"
+      ],
+      "reviewed_grades": [
+        "f",
+        "5"
+      ],
+      "report_likelihood": "unlikely",
+      "report_confidence": "moderate",
+      "evidence_reference_count": 5,
+      "to_ids": false
+    },
+    "capture_method": "Chromium via Playwright against the running application. Captures contain only synthetic records and use native element screenshots or a viewport clip.",
+    "screenshots": [
+      {
+        "file": "disinformation/figures/misp3-disinfo-source-grades.png",
+        "url": "/events/view/20#tab-objects",
+        "selector": "#tab-objects #objTableView tr.oi-detail",
+        "clip": {
+          "x": 13,
+          "y": 441,
+          "width": 770,
+          "height": 332
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 1100
+        },
+        "image_size": {
+          "width": 770,
+          "height": 332
+        },
+        "sha256": "e5bf3f17a45f3836b81342b38e09cd61ef614fbb189f6d54947be9ae070b6d97",
+        "captured_at": "2026-12-06T20:56:36.135170+00:00",
+        "description": "The narrative summary carries source reliability f and information credibility 5. The URL row identifies the original publication."
+      },
+      {
+        "file": "disinformation/figures/misp3-disinfo-source-report.png",
+        "url": "/eventReports/view/2",
+        "selector": "#er-preview-card-2",
+        "clip": null,
+        "viewport": {
+          "width": 1440,
+          "height": 1100
+        },
+        "image_size": {
+          "width": 1056,
+          "height": 536
+        },
+        "sha256": "98c120349dfbb45a6e7e92e130310794a411a59559f826e4db0857c63433996c",
+        "captured_at": "2026-12-06T20:56:36.850572+00:00",
+        "description": "The rendered Event Report separates the reporting origin, independent checks, and dated likelihood and confidence assessment."
+      },
+      {
+        "file": "disinformation/figures/misp3-disinfo-source-note.png",
+        "url": "/eventReports/view/2",
+        "selector": ".adr-card[aria-label=\"Analyst data\"]",
+        "clip": null,
+        "viewport": {
+          "width": 1440,
+          "height": 1100
+        },
+        "image_size": {
+          "width": 336,
+          "height": 262
+        },
+        "sha256": "7af12e261e15fb1f5f948e2c1de10e78f09a616c65c196e9b3c5830464550820",
+        "captured_at": "2026-12-06T20:56:37.035395+00:00",
+        "description": "The expanded Analyst Data Note on the Event Report records the previous and current grades, rationale, and recheck trigger."
+      }
+    ]
+  }
 }

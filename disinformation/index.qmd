@@ -14,7 +14,8 @@ It combines existing object templates, DISARM galaxy clusters, Event Reports, An
 MISP provides the evidence and collaboration layer; collection access, claim verification, and campaign attribution still require an analyst or an external analytical process.
 
 ::: {.callout-note}
-Screenshots use **MISP 3.0.0**, `3.0_wip` commit [`99ebee729`](https://github.com/MISP/MISP/tree/99ebee729702c560528f9788953719bda68aa1c1), in light mode, with a site administrator in an isolated documentation instance.
+Screenshots use **MISP 3.0.0** in light mode with a site administrator in an isolated documentation instance.
+The source-evaluation figures use `3.0_wip` commit [`e579ba57`](https://github.com/MISP/MISP/tree/e579ba57ec1c109cb99156263a482e7cf773aa15). The other figures use commit [`99ebee729`](https://github.com/MISP/MISP/tree/99ebee729702c560528f9788953719bda68aa1c1).
 All campaign names, domains, accounts, documents, and observation times are synthetic; events remain organization-only and unpublished.
 Module contracts were reviewed on **November 16, 2026**, against [misp-modules `34821068`](https://github.com/MISP/misp-modules/tree/34821068f6dc2e3259b92ede81568bf766dc9091), a source snapshot whose modules may be newer than an installed release.
 The offline text-fingerprint example was executed separately; provider integrations were source-reviewed without making provider queries.
@@ -31,7 +32,7 @@ On November 11, a second channel redistributes the same PDF and a mirror article
 A separate discussion concerns water service but shares no document, distribution domain, or account identifier with the notice.
 
 The investigator needs to preserve the notice, record the impersonation and distribution sequence, and determine whether the later report belongs with the first activity.
-The exercise defines the notice as a forgery; a real investigation would need evidence from the purported issuer and other independent sources before reaching that conclusion.
+The [source evaluation](#disinfo-source-evaluation) shows how the analyst checks the notice with the purported issuer and an independently maintained record.
 An incorrect claim, a repeated topic, or an unpopular opinion alone does not establish deliberate deception.
 
 Use **one event per bounded activity or reporting episode**, rather than putting every mention of a topic into one growing event.
@@ -94,6 +95,58 @@ Document edits, deletions, translations, OCR, and other transformations without 
 A screenshot preserves a rendered view; the source file, page capture, and acquisition notes provide additional context that the image alone cannot establish.
 Where a template lacks a suitable field, use an attachment and a linked report or note rather than inventing an undocumented relation.
 
+## Evaluate the source and verify the claim {#disinfo-source-evaluation}
+
+Keep the event unpublished during intake. Start with the claim you need to check, the time it refers to, and the decision someone might make from it.
+Here the claim is that the Lydora Water Authority has scheduled a seven-day shutdown. The notice's branding suggests an issuer, while the initial evidence identifies the website that distributed it.
+
+### Trace the earliest accessible version
+
+Open the original page or record when you have authorized access. Follow links, quotations, timestamps, and archives back to the earliest version you can verify.
+Record publication time and your own collection time separately in MISP. If the true origin remains unknown, describe the earliest version as the first one you found.
+Check who runs the publisher and what first-hand access it had by consulting sources outside its own website.
+Branding, domain age, engagement, and a possible incentive can guide follow-up. Record any inferred motive as a hypothesis with its basis.
+If an AI summary points to a source, inspect and cite that source directly.
+
+In this exercise, the mirror article links to the notice and the later channel shares the same PDF. Keep both as distribution evidence and count them as one reporting origin for the shutdown claim.
+The water authority's clarification explicitly disavows the notice and states it has no seven-day shutdown scheduled.
+The municipal operations log provides a separate check from the city's own records for the same district and period. Before counting a record as independent, check whether it relied on the original notice or the issuer's clarification.
+Record what each check establishes, its coverage, and when you ran it. If a search returns no record, log where and when you searched and what the source covers.
+
+### Grade the source and the information separately
+
+Use the [Admiralty Scale taxonomy](https://github.com/MISP/misp-taxonomies/tree/main/admiralty-scale) for two separate ratings. **Source reliability** concerns the publisher's track record and access to first-hand information. **Information credibility** concerns the particular claim and how it stands up to the available evidence.
+An administrator can enable the taxonomy and its entries under **Data models → Tags & Taxonomies → List Taxonomies**. See [Taxonomy management](../taxonomy/index.qmd#taxonomy-management).
+On the event's **Objects** tab, expand the `narrative` object and use **+** in the **Tags** column on its `narrative-summary` attribute. The object's `url` preserves which publication this row represents.
+Identify the external publisher there and in the report. The event creator identifies the organization that recorded the event in MISP.
+Use separate, clearly attributed records when different sources make the same claim. Apply the grade to the row it describes so reviewers can identify the source and claim.
+
+- At intake, add `admiralty-scale:source-reliability="f"`{.text-wrap .text-break} (**Reliability cannot be judged**) and `admiralty-scale:information-credibility="6"`{.text-wrap .text-break} (**Truth cannot be judged**). The publisher's track record and the claim are both unverified at this point.
+- After the independent checks, replace the `6` tag with `admiralty-scale:information-credibility="5"`{.text-wrap .text-break} (**Improbable**). The checks contradict the shutdown claim. Keep the `f` tag because the publisher's reliability remains unknown.
+
+![The narrative summary row carries separate Admiralty grades for the publisher's unknown reliability and the shutdown claim's assessed credibility.](figures/misp3-disinfo-source-grades.png)
+
+Read `f` and `5` under the predicate names. The smaller `50` and `0` on the chips are numeric values defined by the taxonomy.
+
+### Share the reasoning and preserve changes
+
+Save the issuer clarification, city log, and republished copies as contextual `link` attributes with **For IDS** off.
+In **Reports**, create an Event Report with the claim, trace, independent checks, assessment cutoff, and next review. Insert links to the stored attributes with the editor's evidence-reference controls.
+Name the grading scale you used. If your organization uses a different scheme, record its labels and rationale explicitly so readers can interpret them.
+
+The worked assessment reads **unlikely**, with **moderate confidence**, as of November 11, 2026, at 14:00 UTC. The issuer and city records contradict the scheduled shutdown within their coverage. The notice's first uploader and intent remain unknown.
+Likelihood describes the assessment of the shutdown claim. Confidence describes the quality and coverage of the evidence behind that assessment. Record both in the report.
+Teams that apply [Estimative Language tags](../ic-analytic-standards/index.qmd#ic-standards-taxonomies) can attach the likelihood and confidence entries using `POST /eventReports/addTag/<report-id>/<tag-id>`{.text-wrap .text-break} with the IDs from their instance.
+
+![The Event Report links the original notice, its copies, and two independent checks to a dated judgment and recheck plan.](figures/misp3-disinfo-source-report.png)
+
+In the report's **Analyst Data** panel, add a **Note** that records the past grade, what changed, and what would trigger another review. The example changes F/6 to F/5 and schedules a recheck on November 12 or when new first-hand evidence appears.
+Check the Note's own distribution, keep the assessment within the review audience, and avoid copying personal details that the review does not need. See [Analyst Data](../analyst-data/index.qmd) and [Sharing and Synchronisation](../sharing/index.qmd).
+
+![A dated Analyst Data Note on the report explains the change from F/6 to F/5 and records when to recheck.](figures/misp3-disinfo-source-note.png)
+
+The evaluation sequence draws on Obsidian Arc Training's *Is this source any good?* (OSINT Foundations F04, 2026) and [Mike Caulfield's SIFT method](https://hapgood.us/2019/06/19/sift-the-four-moves/).
+
 ## Classify observed behavior {#disinfo-classification}
 
 Attach techniques from the [DISARM Techniques galaxy](https://misp-galaxy.org/disarm-techniques/) that the evidence supports.
@@ -105,7 +158,7 @@ The [DFRLab Dichotomies of Disinformation taxonomy](https://github.com/MISP/misp
 Use the vocabulary your community has agreed to apply and record the rationale for each material classification.
 Treat older AMITT classifications as a versioned vocabulary when importing historical records, rather than silently equating their identifiers with current DISARM entries.
 
-Record confidence and source reliability separately from behavior labels.
+Keep the [source and claim grades](#disinfo-source-evaluation) separate from behavior labels.
 Event threat level and analysis stage are not a truth rating for a claim.
 Handling tags such as TLP communicate sharing expectations; configure distribution and sharing groups to control visibility.
 See [Taxonomies](../taxonomy/index.qmd) and [Galaxies](../galaxy/index.qmd).
@@ -121,8 +174,7 @@ Keep competing explanations and the evidence that would change the assessment vi
 
 For this exercise, the assessment says that exact PDF reuse and a repeated distribution domain support a linked distribution episode.
 It leaves the operator's identity and the extent of coordination unresolved.
-In a real case, add the purported issuer's response, verification sources, and the reasoning supporting any inference of intentional deception.
-Several reposts of the same original item are not several independent confirmations.
+In a real case, link the [source evaluation](#disinfo-source-evaluation) and explain the evidence supporting any inference of intentional deception.
 
 ![The synthetic Event Report links the assessment to object and attribute evidence and preserves claim verification and open questions.](figures/misp3-disinfo-report.png)
 
