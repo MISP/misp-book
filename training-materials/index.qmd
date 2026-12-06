@@ -110,7 +110,7 @@ Familiarity with MISP events and objects helps.
 
 ## Synchronization and Sharing {#training-synchronization-sharing}
 
-**80–85 minutes.** Start by pulling one event between two MISP instances, then add a second peer. Compare direct exchange, hub and spoke, selective peering, federated hubs, and a partner exchange with private analysis. Practice checking distribution across hops and choosing sync rules, schedules and recovery steps.
+**90–95 minutes.** Start by pulling one event between two MISP instances, then add a second peer. Compare direct exchange, hub and spoke, selective peering, federated hubs, and a partner exchange with private analysis. Practice checking distribution across hops and choosing sync rules, schedules and recovery steps. Close with basic and advanced deployment architectures that separate internal operations from external sharing.
 The first 20 minutes can stand alone as an introduction. Present from the screenshots or use isolated training instances with site administrator access.
 
 [Synchronization and Sharing slides (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/synchronization-sharing/misp-synchronization-sharing.pdf) · [Synchronization and Sharing trainer edition (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/synchronization-sharing/misp-synchronization-sharing-trainer.pdf) · [Synchronization and Sharing chapter](../sharing/index.qmd) · [Synchronization topologies](../sharing/index.qmd#sync-topologies) · [First synchronization with a large instance](../first-synchronization/index.qmd)

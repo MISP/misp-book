@@ -2,7 +2,8 @@
 \documentclass{misp-book-slides}
 \usetheme[numbering=progressbar]{misp}
 \usepackage{array}
-\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage{fontawesome5}
+\usetikzlibrary{arrows.meta,calc,fit,positioning}
 
 \setbeamerfont{footnote}{size=\scriptsize}
 \setbeamertemplate{footnote}{\noindent\raggedright\insertfootnotetext\par}
@@ -14,6 +15,14 @@
 }
 \newcommand{\synctopology}[2][]{%
     \includegraphics[width=\linewidth,height=.54\textheight,keepaspectratio,#1]{figures/sync-topology-#2.pdf}%
+}
+\newcommand{\deploymentdiagram}[2][.70\textheight]{%
+    \adjustbox{max width=\linewidth,max totalheight=#1}{\input{figures/deployment-#2.tex}}%
+}
+% Legend badge matching the deployment diagram colours: {border}{fill}{label}.
+\newcommand{\entitytag}[3]{%
+    \tikz[baseline=(X.base)]{\node[draw=#1,fill=#2,rounded corners=2pt,
+        inner xsep=1.5pt,inner ysep=0pt] (X) {\strut #3};}%
 }
 \tikzset{
     sync instance/.style={draw=mispTeal,fill=mispBlue!8,rounded corners=3pt,
@@ -40,7 +49,8 @@
     \titlepage
     \sourcefootnote{\hypersetup{urlcolor=mispCyan}\href{https://www.circl.lu/doc/misp/sharing/}{Synchronization and Sharing in the MISP Book}}
     \note{\textbf{Opening (1 minute).}
-        Allow 80--85 minutes. The first 20 minutes cover one event, one direction, and adding a peer. Teach that part on its own if time is short.
+        Allow 90--95 minutes. The first 20 minutes cover one event, one direction, and adding a peer. Teach that part on its own if time is short.
+        The closing 10-minute section on deployment architectures can also be skipped.
         Use screenshots or two isolated instances. Managing a server connection calls for a site administrator. Use a dedicated remote Sync user for the connection.
         Tell learners which machine is A and which is B before they open any form.}
 \end{frame}
@@ -595,6 +605,101 @@
         For a direct pull from C, C issues B's credential and B adds a server entry for C. If C handles private analysis, consider having C pull from a partner exchange with no push back.
         For the external lab event, learners should name the move from level two to level one. Ask what that means for onward push.}
 \end{frame}
+
+\section{Deployment and Synchronization Topologies}
+
+\begin{frame}{Deploying MISP for different environments}
+    Explore deployment architectures that separate daily operations from external sharing.
+    \begin{itemize}
+        \item Deploy MISP across \textbf{segmented environments}
+        \begin{itemize}
+            \item Internet-facing instances
+            \item Trusted and untrusted networks
+            \item Air-gapped deployments
+        \end{itemize}
+        \item Choose an \textbf{architecture tier}
+        \begin{itemize}
+            \item \textbf{Basic} architecture
+            \item \textbf{Advanced} architecture
+        \end{itemize}
+    \end{itemize}
+    \sourcefootnote{\sharinglink{sync-topologies}{Synchronization topologies} \enspace\textbullet\enspace
+        \sharinglink{recommendation}{Intake and sharing workflow}}
+    \note{\textbf{Introduce deployment architectures (1 minute).}
+        Move from individual connections to where each instance sits in the network. Both tiers keep investigations off the instance that partners reach.
+        Ask learners which network zones they already operate and which partners they exchange with today.}
+\end{frame}
+
+\begin{frame}{Basic deployment architecture}
+    \centering
+    \deploymentdiagram{basic}
+    \sourcefootnote{\sharinglink{sync-topology-exchange}{Partner exchange and private analysis in the MISP Book}}
+    \note{\textbf{Read the basic architecture (2 minutes).}
+        Analysts work on the Internal MISP. The Internet-facing MISP in the DMZ is the only instance partners reach.
+        Ask which side should start each request on the internal link. If the Internal MISP initiates both the pull and the push, the DMZ holds no server entry or key for the internal instance.
+        Partner data arrives on one-way paths. Ask whether the DMZ pulls from each partner or the partner pushes to the DMZ, and where each key is issued.}
+\end{frame}
+
+\begin{frame}{Basic deployment: the role of each instance}
+    \centering
+    \deploymentdiagram[.44\textheight]{basic}
+    \par\smallskip\raggedright\small
+    \begin{itemize}
+        \item \entitytag{blue!60!black}{blue!15}{Internal MISP} used for operational investigations
+        \item \entitytag{orange!80!black}{orange!20}{DMZ MISP} handles external sharing
+        \item \entitytag{green!60!black}{green!15}{Trusted Partners} data consumption only
+        \item \entitytag{violet!60!black}{violet!15}{External Partners} data consumption only
+    \end{itemize}
+    \sourcefootnote{\sharinglink{internal-instance-flag-set}{Internal connections} \enspace\textbullet\enspace
+        \sharinglink{internal-instance-flag-not-set}{Ordinary external connections}}
+    \note{\textbf{Assign a role to each instance (2 minutes).}
+        Both MISP instances belong to the same organisation. Ask what an ordinary external push does to a Connected communities event on its way to the DMZ, and whether the DMZ can share it onward.
+        Review the Internal instance setting for this link and test its effect on distribution before relying on it.
+        In this tier, partners are sources only: the organisation consumes their data. Agree on what the DMZ may publish before adding outbound partner paths.}
+\end{frame}
+
+\begin{frame}{Advanced deployment architecture}
+    \centering
+    \deploymentdiagram{advanced}
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/what-misp-can-do/\#tip-misp-guard}{Enforce policy at a synchronization boundary with misp-guard}}
+    \note{\textbf{Walk through the advanced architecture (2 minutes).}
+        Start from the Internal MISP and follow each path outward: through MISP Guard to the DMZ, two-way sync with trusted partners, and one-way intake or cache lookups from external partners.
+        Then follow the manual transfers into the restricted environments, which have no network path to the rest.
+        Ask how findings from the evidence or detonation environment return to the Internal MISP and who reviews them.}
+\end{frame}
+
+\begin{frame}{Advanced deployment: the role of each zone}
+    \centering
+    \deploymentdiagram[.36\textheight]{advanced}
+    \par\smallskip\raggedright\footnotesize
+    \begin{columns}[t,onlytextwidth]
+        \begin{column}{.48\textwidth}
+            \begin{itemize}
+                \item \entitytag{blue!60!black}{blue!15}{Internal MISP} used for operational investigations
+                \item \entitytag{orange!80!black}{orange!20}{DMZ MISP} handles external sharing
+                \item \entitytag{green!60!black}{green!15}{Trusted Partners} synchronize through controlled channels
+                \item \entitytag{violet!60!black}{violet!15}{External Partners} data consumption only
+            \end{itemize}
+        \end{column}
+        \begin{column}{.48\textwidth}
+            \begin{itemize}
+                \item \entitytag{red!60!black}{red!15}{Restricted Environments} remain air-gapped
+                \item \entitytag{teal!70!black}{teal!10}{\faLock\ MISP Guard} enforces separation between external and internal environments
+                \item \entitytag{gray!50}{white}{\faUsb\ air-gapped} networks for evidence and malware analysis
+            \end{itemize}
+        \end{column}
+    \end{columns}
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/what-misp-can-do/\#tip-misp-guard}{misp-guard} \enspace\textbullet\enspace
+        \sharinglink{sync-strategies}{Synchronization strategies} \enspace\textbullet\enspace
+        \href{https://github.com/MISP/misp-airgap}{misp-airgap}}
+    \note{\textbf{Explain the control at each boundary (3 minutes).}
+        misp-guard is a separately deployed proxy on the sync path. Its rules can reject transfers by compartment, tags, distribution level, sharing group, and attribute or object type. Have learners name one rule for the DMZ boundary.
+        A two-way partner exchange is two flows. Configure, filter and test each direction separately.
+        For external sources, compare a one-way pull with caching remote values when only correlation lookups are needed. Moving data into an air-gapped environment needs an approved manual procedure with an audience review.}
+\end{frame}
+
+% Ends the deployment section in trainer note headers without adding a section page.
+\section*{References}
 
 \begin{frame}{References for the trainer and learners}
     \begin{itemize}

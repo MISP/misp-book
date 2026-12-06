@@ -1,0 +1,149 @@
+% Basic deployment architecture: internal MISP, DMZ MISP and partner zones.
+\begin{tikzpicture}[
+    font=\small,
+    node distance=1.8cm and 2.5cm,
+    misp/.style={
+        draw,
+        rounded corners,
+        minimum width=3.6cm,
+        minimum height=1.1cm,
+        align=center,
+        fill=blue!15
+    },
+    trusted/.style={
+        draw,
+        rounded corners,
+        minimum width=3cm,
+        minimum height=0.9cm,
+        align=center,
+        fill=green!15
+    },
+    external/.style={
+        draw,
+        rounded corners,
+        minimum width=3cm,
+        minimum height=0.9cm,
+        align=center,
+        fill=violet!15
+    },
+    airgap/.style={
+        draw,
+        dashed,
+        rounded corners,
+        minimum width=3.4cm,
+        minimum height=1.1cm,
+        align=center,
+        fill=red!15
+    },
+    zone/.style={
+        draw,
+        rounded corners,
+        inner sep=0.5cm
+    },
+    partnerzone/.style={
+        draw,
+        rounded corners,
+        dashed,
+        inner sep=0.4cm
+    },
+    flow/.style={
+        ->,
+        shorten >=2mm, shorten <=2mm,
+        thick
+    }
+]
+
+% --------------------------------------------------
+% Core MISPs
+% --------------------------------------------------
+
+\node[misp,draw=orange!80!black,fill=orange!20,] (internet) {%
+    \textbf{Internet-facing MISP}\\
+    External Sharing};
+
+\node[misp,left=4cm of internet] (internal) {%
+    \textbf{Internal MISP}\\
+    Daily Operations};
+
+\node[misp,below=2cm of internal,draw=blue!50,fill=blue!5,dashed,] (tools) {%
+    \textbf{Internal Tools}\\
+    \& OSS Integration};
+
+% --------------------------------------------------
+% External Trusted Partners
+% --------------------------------------------------
+
+\node[trusted,right=5cm of internet,yshift=1.3cm] (community)
+    {Community Hub MISP};
+
+\node[trusted,right=5cm of internet] (peers)
+    {Peer Organisations};
+
+\node[trusted,right=5cm of internet,yshift=-1.3cm] (csirt)
+    {National CSIRTs};
+
+% --------------------------------------------------
+% External Private Partners
+% --------------------------------------------------
+
+\node[external,below=2cm of csirt] (osint)
+    {OSINT};
+
+\node[external,below=2cm of csirt,yshift=-1.3cm] (isac)
+    {ISACs};
+
+\node[external,below=2cm of csirt,yshift=-2.6cm] (external-partner)
+    {Private Sector};
+
+\node[external,below=2cm of csirt,yshift=-3.9cm] (vendor)
+    {Security Vendors};
+
+% --------------------------------------------------
+% Zones
+% --------------------------------------------------
+
+\node[
+    zone,
+    fit=(internal)(tools),
+    label=above:{\textbf{Internal Network}}
+](zone-internal) {};
+
+\node[
+    zone,
+    fit=(internet),
+    label=above:{\textbf{DMZ}}
+](dmz) {};
+
+\node[
+    partnerzone,
+    fit=(community)(peers)(csirt),
+    label=above:{\textbf{Trusted Partners}}
+] (partners) {};
+
+\node[
+    partnerzone,
+    fit=(osint)(external-partner)(vendor)(isac),
+    label=above:{\textbf{External Partners}}
+] (zone-partners) {};
+
+
+% --------------------------------------------------
+% Flows
+% --------------------------------------------------
+
+\draw[flow,<->,very thick] (internet) -- (internal);
+\draw[flow,<->, thick, dashed] (tools) -- (internal);
+
+\draw[flow,<-, very thick] (internet) -- node[midway,
+    draw=gray!50,
+    fill=white,
+    rounded corners=2pt,
+    inner sep=3pt,]{\faArrowDown \; 1-way sync} (partners);
+
+\draw[flow,<-,very thick] (internet) |- node[midway,
+    draw=gray!50,
+    fill=white,
+    rounded corners=2pt,
+    inner sep=3pt,yshift=2cm]{\faArrowDown \; 1-way sync} (zone-partners);
+
+\end{tikzpicture}%
