@@ -136,37 +136,50 @@
     },
     {
       "file": "quick-start/figures/misp3-freetext-input.png",
-      "url": "/events/view/1",
-      "description": "Import modal with Freetext Import expanded and three reserved documentation indicators.",
-      "selector": ".modal.show .modal-content",
+      "url": "/events/view/17",
+      "description": "Expanded Freetext Import section with three reserved documentation values.",
+      "role": "User",
+      "selector": ".accordion-item:has(#pfFreetext)",
+      "clip": null,
       "viewport": {
-        "width": 1280,
-        "height": 900
+        "width": 1440,
+        "height": 1700
       },
       "scale": 1,
-      "captured_at": "2026-11-06T09:23:08.519098+00:00",
+      "captured_at": "2026-12-06T14:45:25.174196+00:00",
       "image_size": {
-        "width": 1140,
-        "height": 834
+        "width": 1092,
+        "height": 408
       },
-      "sha256": "2cce71687e7508fad378acf0840a99809a6156bfa848b1aec95c999b38bbc384"
+      "sha256": "14679a3ba3eb529ee187fec448b17b46b777bc158945b6093bb7bda16fc2277f",
+      "source_commit": "e579ba57ec1c109cb99156263a482e7cf773aa15",
+      "misp_objects_commit": "ec00ab7a977fb5f60e9358149a185e77dbaddf7d"
     },
     {
       "file": "quick-start/figures/misp3-freetext-review.png",
-      "url": "/events/view/1",
-      "description": "Detected domain, IPv4 address and email, with Send to IDS disabled for all example indicators.",
-      "selector": ".modal.show .modal-content",
+      "url": "/events/view/17",
+      "description": "Review table and footer with the domain, IPv4 address and email ready to save as standalone attributes. All IDS flags are off.",
+      "role": "User",
+      "selector": null,
+      "clip": {
+        "x": 150,
+        "y": 1256,
+        "width": 1140,
+        "height": 303
+      },
       "viewport": {
-        "width": 1280,
-        "height": 900
+        "width": 1440,
+        "height": 1700
       },
       "scale": 1,
-      "captured_at": "2026-11-06T09:23:10.299206+00:00",
+      "captured_at": "2026-12-06T14:45:26.331999+00:00",
       "image_size": {
         "width": 1140,
-        "height": 646
+        "height": 303
       },
-      "sha256": "114dcbdf66b54c849dba606256864de4aefc1367720762ab84c9c33fd03b527d"
+      "sha256": "78b5dc131c29942e9762123785bfd4a5a79e7a9b87607b242d47b79010ca0ecb",
+      "source_commit": "e579ba57ec1c109cb99156263a482e7cf773aa15",
+      "misp_objects_commit": "ec00ab7a977fb5f60e9358149a185e77dbaddf7d"
     },
     {
       "file": "quick-start/figures/misp3-export-formats.png",

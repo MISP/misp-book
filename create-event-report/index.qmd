@@ -6,7 +6,7 @@ format:
 ---
 <a id="create-an-event-based-on-a-report"></a>
 
-This exercise turns a short source report into a MISP event with source attribution, reviewed attributes, a file object, and a readable narrative.
+This exercise turns a short source report into a MISP event with source attribution, reviewed attributes, a network object, a file object, and a readable narrative.
 It uses fictional data so you can repeat it without distributing live indicators.
 You need permission to create events and their contents; publication requires a separate permission.
 
@@ -23,7 +23,7 @@ Select a screenshot to enlarge it.
 
 > **Training report: suspicious sign-in**
 >
-> On 6 November 2026, from 09:00 to 09:15 UTC, a training gateway recorded a browser connection to `https://signin.example.org/session` through `192.0.2.80`.
+> On 6 November 2026, from 09:00 to 09:15 UTC, a training gateway recorded a browser connection to `https://signin.example.org/session` at destination `192.0.2.80`.
 > The observed host was `signin.example.org`.
 > A harmless text file, `signin-notes.txt`, was retained with the exercise notes.
 >
@@ -80,7 +80,7 @@ https://signin.example.org/session
 
 ![The 3.0 importer accepts the three example values and sends them to a review step.](figures/misp3-freetext-input.png)
 
-Choose **Run Freetext Import**. Before creating attributes, check every row:
+Choose **Run Freetext Import**. In **Review detected attributes**, check every row.
 
 ::: {.table-responsive}
 
@@ -94,14 +94,22 @@ Choose **Run Freetext Import**. Before creating attributes, check every row:
 
 Keep **Inherit event** and turn **IDS** off for all three rows.
 Use a row's edit control to correct its category, type, or context, and remove unwanted rows before saving.
-Then choose **Create attributes**.
 
-![Review the detected values, types, audience, and IDS flags. All training indicators are context-only before creation.](figures/misp3-freetext-review.png)
+Under **Suggested objects**, choose the `domain-ip` template for the group that contains `signin.example.org` and `192.0.2.80`.
+Check that the hostname maps to `hostname` and the destination address maps to `ip`.
+The gateway observed them in the same connection, so select **Import as object** for that group.
 
-The parser's suggestion is not an assessment of maliciousness.
-If a value is misclassified, select a valid type or add it manually. Do not append a slash or otherwise change the observed value to force recognition.
+![The selected domain-ip suggestion maps signin.example.org to hostname and 192.0.2.80 to ip.](figures/misp3-freetext-object.png)
+
+Choose **Import selection**. The URL stays a standalone `url` attribute.
+
+![The review table marks the hostname and IP as members of the domain-ip object. The URL remains standalone and all IDS shields are off.](figures/misp3-freetext-review.png)
+
+Open the event's **Attributes** tab and verify that the `domain-ip` object contains both values, the URL is standalone, and the imported records inherit the event's distribution.
+Confirm **For IDS** is off for all three imported values.
+If a value is misclassified, select a valid type or add the original value manually.
 For input copied from defanged reports, see the [refanging rules](../using-the-system/index.qmd#indicator-extraction).
-Record the known observation window, `09:00–09:15 UTC`, in **First seen / Last seen** when reviewing the attributes.
+Record the known observation window, `09:00–09:15 UTC`, in **First seen / Last seen** when editing the saved attributes.
 
 ## Keep file properties together
 
@@ -136,7 +144,7 @@ training gateway log.txt
 ```
 
 Choose `filename`, use one value per line, and keep IDS off for this exercise.
-Freetext import detects mixed values; batch import uses the type you selected. Neither option removes the need to review the results.
+Freetext Import detects mixed values and can suggest objects. Batch import uses the type you selected for every line.
 
 ## Write and review the narrative
 

@@ -376,41 +376,71 @@
     },
     {
       "file": "create-event-report/figures/misp3-freetext-input.png",
-      "url": "/events/view/4",
-      "description": "Freetext import of three reserved example values from the synthetic training report.",
+      "url": "/events/view/18",
+      "description": "Expanded Freetext Import section with the hostname, URL and destination address from the fictional report.",
       "role": "User",
-      "selector": ".modal.show .modal-content",
+      "selector": ".accordion-item:has(#pfFreetext)",
       "clip": null,
       "viewport": {
         "width": 1440,
-        "height": 900
+        "height": 1700
       },
       "scale": 1,
-      "captured_at": "2026-11-06T11:13:49.038341+00:00",
+      "captured_at": "2026-12-06T14:45:28.461877+00:00",
       "image_size": {
-        "width": 1140,
-        "height": 834
+        "width": 1092,
+        "height": 408
       },
-      "sha256": "2f4934a78078c9fc4978bee28e835d5a63ae02d8ec814bca0dab0fc6e435230b"
+      "sha256": "f956097440b2f2003941e57d8393beabf44d0c8d21aaafbb3af9a3d0515baa6d",
+      "source_commit": "e579ba57ec1c109cb99156263a482e7cf773aa15",
+      "misp_objects_commit": "ec00ab7a977fb5f60e9358149a185e77dbaddf7d"
+    },
+    {
+      "file": "create-event-report/figures/misp3-freetext-object.png",
+      "url": "/events/view/18",
+      "description": "Selected domain-ip suggestion with the hostname and ip relations and their source values.",
+      "role": "User",
+      "selector": "#ftSuggestionGroups > div:has(.ft-import-object:checked)",
+      "clip": null,
+      "viewport": {
+        "width": 1440,
+        "height": 1700
+      },
+      "scale": 1,
+      "captured_at": "2026-12-06T14:45:29.746935+00:00",
+      "image_size": {
+        "width": 1058,
+        "height": 159
+      },
+      "sha256": "129e09ee3f6f1b88b97300c3860079b3e0e14e20972d6cee0d88972cfd64c700",
+      "source_commit": "e579ba57ec1c109cb99156263a482e7cf773aa15",
+      "misp_objects_commit": "ec00ab7a977fb5f60e9358149a185e77dbaddf7d"
     },
     {
       "file": "create-event-report/figures/misp3-freetext-review.png",
-      "url": "/events/view/4",
-      "description": "Review of detected values, categories, types, distribution and IDS flags before creating attributes; all training values have IDS disabled.",
+      "url": "/events/view/18",
+      "description": "Review table and footer. The hostname and destination IP belong to the selected domain-ip object, the URL is standalone, and all IDS flags are off.",
       "role": "User",
-      "selector": ".modal.show .modal-content",
-      "clip": null,
+      "selector": null,
+      "clip": {
+        "x": 150,
+        "y": 1232,
+        "width": 1140,
+        "height": 331
+      },
       "viewport": {
         "width": 1440,
-        "height": 900
+        "height": 1700
       },
       "scale": 1,
-      "captured_at": "2026-11-06T11:13:50.898537+00:00",
+      "captured_at": "2026-12-06T14:45:29.874835+00:00",
       "image_size": {
         "width": 1140,
-        "height": 604
+        "height": 331
       },
-      "sha256": "130274f17a267c1026d88573e056114739bff0ce7b56f9e6b97b8b11ccd1f136"
+      "sha256": "73b6fd35002811fc06879da0fa292317973a535ada5860747e2a9e18af48b71a",
+      "source_commit": "e579ba57ec1c109cb99156263a482e7cf773aa15",
+      "misp_objects_commit": "ec00ab7a977fb5f60e9358149a185e77dbaddf7d"
     },
     {
       "file": "user-management/figures/misp3-auth-key.png",

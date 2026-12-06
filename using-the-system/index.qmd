@@ -135,16 +135,25 @@ Automatic extraction does not establish that every derived value belongs in dete
 ### Populate from…
 
 Choose **Import** to open **Populate from…**.
-The pinned 3.0 form groups **MISP JSON**, **Freetext Import**, **Forensic analysis** (Mactime), and enabled import modules into separate sections.
+The MISP 3.0 form groups **MISP JSON**, **Freetext Import**, **Forensic analysis** (Mactime), and enabled import modules into separate sections.
 Other formats depend on the installed modules and the interface version; do not expect every legacy import shortcut to appear.
 
-For freetext import, paste the text or indicator list and choose **Run Freetext Import**.
-Review the detected values, categories, types, audience, IDS flags, and any matches before creating attributes.
-Use each row's edit control to correct an interpretation, and remove material that does not belong in the event.
+**Freetext Import** extracts candidate attributes from pasted text and can group compatible rows into [MISP objects](../misp-objects/index.qmd) in the same import.
+Paste the text or indicator list into **IOCs** and choose **Run Freetext Import**.
+In **Review detected attributes**, check the values, categories, types, distribution, IDS flags, and any matches.
+Use each row's edit control to correct an interpretation and remove material that does not belong in the event.
 
-![Freetext import review in MISP 3.0. Every value in this fictional exercise has its IDS flag disabled before creation.](../create-event-report/figures/misp3-freetext-review.png)
+If you can edit the event and at least two rows fit an active object template, the review can show **Suggested objects**.
+Check the template and its relation-to-value mappings against the source before selecting **Import as object**.
+If several templates fit the same group, choose the one that describes the observation.
+Each row can belong to one selected object in the import.
+Choose **Import selection** to create the selected objects and save the remaining rows as standalone attributes.
+If you select no objects, use **Create attributes** to save the reviewed rows as standalone attributes.
 
-Treat import output as suggestions. A valid-looking hash or address does not establish provenance, relevance, or permission to share it.
+![The selected domain-ip suggestion shows the hostname and IP relations that will be created in the same object.](../create-event-report/figures/misp3-freetext-object.png)
+
+MISP groups rows by attribute type and template rules. Use the source to establish whether the values belong together, what they mean, and who can receive them.
+The object workflow was verified on MISP 3.0 [`3.0_wip` at `e579ba57`](https://github.com/MISP/MISP/commit/e579ba57ec1c109cb99156263a482e7cf773aa15).
 For the complete exercise, see [Create an Event Based on a Report](../create-event-report/index.qmd#freetext-import-tool).
 
 ### Refanging and defanging indicators {#indicator-defanging}

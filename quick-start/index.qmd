@@ -212,16 +212,20 @@ example.net
 contact@example.net
 ```
 
-Select **Run Freetext Import** to review the detected attributes before saving them.
+Select **Run Freetext Import** to preview the detected values before saving them.
 
 ![Freetext Import expanded in the MISP 3.0 Import modal, with three example indicators.](figures/misp3-freetext-input.png)
 
 Check each value, category, type, and distribution in **Review detected attributes**.
 Use a row's edit control to correct an ambiguous detection or its remove control to exclude a value.
-For these examples, turn off the **IDS** shield on each row so the indicators remain context rather than detection rules.
-Select **Create attributes** when the preview is correct.
+For these examples, keep **Inherit event** and turn off the **IDS** shield on each row to keep the indicators out of detection exports that filter on **For IDS**.
+If **Suggested objects** appears, leave **Import as object** unchecked for this exercise.
+Select **Create attributes** to save the three standalone attributes.
 
 ![The import review correctly detects a domain, an IPv4 address, and an email address, with IDS flags disabled.](figures/misp3-freetext-review.png)
+
+When your source shows that values describe the same entity or observation, you can select a suggested object and save it alongside standalone attributes.
+Follow the [worked example that creates an object from free text](../create-event-report/index.qmd#freetext-import-tool).
 
 Return to **Attributes** to review the saved values and comments.
 The example below contains the initial domain and URL plus the three imported indicators.
