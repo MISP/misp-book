@@ -14,8 +14,9 @@ events. The feed and workflow demonstrations use a site administrator.
    source, inherit distribution, and turn **For IDS** off.
 3. Choose **Import → Freetext Import**. Paste [indicators.txt](indicators.txt)
    and run the importer. Review the proposed domain and IPv4 address. Confirm
-   their records belong in this event, inherit distribution, and turn **For IDS**
-   off before saving.
+   their records belong in this event, inherit distribution, and turn **IDS**
+   off. If **Suggested objects** appears, leave **Import as object** unchecked.
+   Choose **Create attributes** to save both as standalone attributes.
 4. Inspect the event. Expect three attributes with no detection flags. Record
    the source and uncertainty in an event report or in the relevant attribute
    comment. The names and addresses are reserved for use in examples.

@@ -287,18 +287,22 @@
         If extraction is enabled, inspect the generated properties and detection flags. Use your organization's handling process for suspicious samples.}
 \end{frame}
 
-\begin{frame}{Review each freetext import suggestion}
+\begin{frame}{Import an object and standalone attributes from text}
     \centering
-    \uiscreenshot[trim={0 0 0 294bp},clip]{create-event-report/figures/misp3-freetext-review.png}
+    \uiscreenshot[width=.90\linewidth,height=.22\textheight]{create-event-report/figures/misp3-freetext-object.png}
+    \par\smallskip
+    \uiscreenshot[width=.90\linewidth,height=.41\textheight]{create-event-report/figures/misp3-freetext-review.png}
     \par\medskip\raggedright
-    Run \textbf{Import \(\rightarrow\) Freetext Import}. Check each detected type and inherit the event's audience.
-    Turn \textbf{IDS} off for the exercise rows before choosing \textbf{Create attributes}.
+    Check the types and keep \textbf{IDS} off. Select \textbf{Import as object} to group the host and IP, then choose \textbf{Import selection}.
+    The URL stays a standalone attribute.
     \sourcefootnote{\href{https://www.circl.lu/doc/misp/using-the-system/\#freetext-import-tool}{Import choices} \enspace\textbullet\enspace
         \href{https://www.circl.lu/doc/misp/create-event-report/\#freetext-import-tool}{Review table and worked import}}
     \note{\textbf{Import review (3 minutes).}
-        Compare the hostname, URL, and IP rows. A parser can recognize an address. The gateway evidence tells us it was the destination.
-        Ask learners which type or comment they would correct and how they would remove a stray value.
-        The exercise expects hostname, url, and ip-dst. Enabled import modules vary by instance.}
+        Open \textbf{Import \(\rightarrow\) Freetext Import} from the event's General tab.
+        Review the event's inherited distribution and the \texttt{hostname} and \texttt{ip} relations in the \texttt{domain-ip} template.
+        Ask what shows the two values belong together. The gateway evidence establishes that the address was the destination for the observed host.
+        Ask which type or comment learners would correct and how they would remove a stray value.
+        Leaving all suggestions unchecked keeps the \textbf{Create attributes} action.}
 \end{frame}
 
 \begin{frame}{Recognize defanged spelling and check the stored value}

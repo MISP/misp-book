@@ -97,24 +97,25 @@
 
 \begin{frame}{Give a short indicator list to Freetext Import}
     \centering
-    \intakescreen{../../quick-start/figures/misp3-freetext-input.png}
+    \intakescreen{figures/freetext-input.png}
     \par\smallskip\raggedright
     From the event, choose \textbf{Import \(\rightarrow\) Freetext Import}. Paste the workshop's two-line list and choose \textbf{Run Freetext Import}.
     \sourcefootnote{\booklink{quick-start/\#free-text-import-tool}{Freetext import walkthrough} \enspace\textbullet\enspace \lablink}
     \note{\textbf{Extract candidates (2 minutes).}
-        Paste example.net and 192.0.2.80 from indicators.txt. The book screenshot shows a separate three-indicator fixture.
+        Paste example.net and 192.0.2.80 from indicators.txt.
         Ask what information the pasted text cannot establish on its own. A parser can interpret a spelling or type, while source provenance and operational relevance depend on the input context.}
 \end{frame}
 
-\begin{frame}{Review the suggestions before creating attributes}
+\begin{frame}{Review the suggestions and save standalone attributes}
     \centering
-    \intakescreen{../../quick-start/figures/misp3-freetext-review.png}
+    \intakescreen{figures/freetext-review.png}
     \par\smallskip\raggedright
-    Confirm the domain and IPv4 candidates. Correct a type or category if needed, inherit the event's distribution, and keep \textbf{For IDS} off.
+    Confirm the types, inherit distribution, and keep \textbf{IDS} off. Leave \textbf{Import as object} unchecked and choose \textbf{Create attributes}.
     \sourcefootnote{\booklink{create-event-report/\#freetext-import-tool}{Review freetext results}}
     \note{\textbf{Make the learner review visible (3 minutes).}
         Ask for one reason to reject a syntactically valid candidate. Examples include an unrelated email signature, a placeholder, or an observation with insufficient context.
-        Save the reviewed rows and verify that the manual event has three attributes. Use the original report to preserve facts the parser cannot represent.}
+        Save the reviewed rows and verify that the manual event has three attributes. Use the original report to preserve facts the parser cannot represent.
+        Show the suggested object if one appears. When the evidence groups the values, review the template and its relation mappings, select \textbf{Import as object}, and use \textbf{Import selection} to save objects alongside the remaining standalone attributes.}
 \end{frame}
 
 \begin{frame}{Choose a parser for structured files}

@@ -63,6 +63,8 @@ Use the [current upstream definitions](https://github.com/MISP/misp-objects/tree
 
 ### Populate and review the form {#objects-populate}
 
+When pasting values from a report, you can review [suggested objects in Freetext Import](../create-event-report/index.qmd#freetext-import-tool) and create an object alongside standalone attributes.
+
 From an event, choose **Add Object**. Search the template picker and use its meta-category and
 description to select the intended representation. A meta-category such as `network` groups
 object templates; it is not the same field as an attribute category such as Network activity.

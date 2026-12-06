@@ -44,6 +44,51 @@
       ],
       "sha256": "14f820092c291506ab1bc5cf730de65f7b067e4d8253a4c1f0f46e78cdba75b9",
       "captured_at": "2026-12-03T14:42:50.444583+00:00"
+    },
+    {
+      "file": "training-slides/consuming-existing-data/figures/freetext-input.png",
+      "description": "The expanded importer shows the two values from the workshop indicators fixture.",
+      "role": "User",
+      "url": "/events/view/19",
+      "selector": ".accordion-item:has(#pfFreetext)",
+      "clip": null,
+      "viewport": {
+        "width": 1440,
+        "height": 1700
+      },
+      "captured_at": "2026-12-06T14:47:53.260991+00:00",
+      "sha256": "de53ea94dbd4e0e9340752679292a7f53ac7dec524b9b3533b79f954f0f803b9",
+      "dimensions_px": [
+        1092,
+        408
+      ],
+      "source_commit": "e579ba57ec1c109cb99156263a482e7cf773aa15",
+      "misp_objects_commit": "ec00ab7a977fb5f60e9358149a185e77dbaddf7d"
+    },
+    {
+      "file": "training-slides/consuming-existing-data/figures/freetext-review.png",
+      "description": "The two workshop values are ready to save as standalone attributes with IDS off.",
+      "role": "User",
+      "url": "/events/view/19",
+      "selector": null,
+      "clip": {
+        "x": 150,
+        "y": 1013,
+        "width": 1140,
+        "height": 263
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 1700
+      },
+      "captured_at": "2026-12-06T14:47:54.362791+00:00",
+      "sha256": "df173c3d0ba9f90a82b68061aa9c7f9a95cde00bffb63f9b3ab33399bc265ec4",
+      "dimensions_px": [
+        1140,
+        263
+      ],
+      "source_commit": "e579ba57ec1c109cb99156263a482e7cf773aa15",
+      "misp_objects_commit": "ec00ab7a977fb5f60e9358149a185e77dbaddf7d"
     }
   ],
   "verification": {
