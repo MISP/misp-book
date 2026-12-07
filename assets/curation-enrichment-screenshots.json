@@ -139,5 +139,93 @@
       "captured_at": "2026-12-04T09:23:04.118973+00:00",
       "description": "The saved organisation-only note qualifies the source lineage, parser result and follow-up."
     }
-  ]
+  ],
+  "passive_dns_followup": {
+    "misp_version": "3.0.0 (development)",
+    "misp_branch": "3.0_wip",
+    "misp_commit": "e579ba57ec1c109cb99156263a482e7cf773aa15",
+    "misp_modules_commit": "92cea92a1676721f04df6420358479b6a4270eb9",
+    "misp_warninglists_commit": "922dbb3e33f078a1b646eff702e7f77e76734b29",
+    "role": "Site administrator",
+    "capture_method": "Chromium via Playwright against the running Overmind app. Native element captures and a viewport clip. The actual circl_passivedns handler used local simulated provider responses; hygiene ran against a local copy of RFC 6761 with slow_search=true.",
+    "fixture": {
+      "event_uuid": "c10b6ba8-6b21-4c9e-a182-1ac199fd0cf3",
+      "published": false,
+      "distribution": 0,
+      "note_uuid": "b7c9ccdb-744c-4804-82c6-3b37d673e3c5",
+      "detection_preview": {
+        "before_review": [],
+        "after_enabling_ids_only_on_url": [
+          {
+            "type": "url",
+            "value": "https://billing.northbridge.example/invoice"
+          }
+        ]
+      }
+    },
+    "verified": [
+      "Queried the billing hostname and each returned address with circl_passivedns. Checked rrname, rdata, time_first and time_last, read back the module object observation bounds, and confirmed the inventory hostname was present on the shared IP.",
+      "Ran hygiene on example.org and confirmed the RFC 6761 special-use hostname list match, version 20261022.",
+      "Used the Attributes tab IDS shield to enable the exact URL. Verified that the event-scoped to_ids search changed from zero results to one URL, with five contextual values retained and the event unpublished.",
+      "Saved and read back the organization-only Analyst Note with evidence references and a review trigger."
+    ],
+    "screenshots": [
+      {
+        "file": "curation-enrichment/figures/misp3-curation-pdns-shared.png",
+        "url_path": "/values/view/MTkyLjAuMi40NA%3D%3D?as=ip-dst#tab-enrichment",
+        "selector": "[data-vp-e-result=\"circl_passivedns\"] [data-vp-obj-fold]",
+        "clip": null,
+        "viewport": {
+          "width": 1440,
+          "height": 1400
+        },
+        "dimensions_px": [
+          1094,
+          328
+        ],
+        "sha256": "661c1daefbedb75245826a68842aae1cae346d2c9efc7acaed80276c94bb5263",
+        "captured_at": "2026-12-07T20:54:07.183386+00:00",
+        "description": "The CIRCL Passive DNS IP lookup shows catalogue.example.net on 192.0.2.44 and the observed interval in UTC."
+      },
+      {
+        "file": "curation-enrichment/figures/misp3-curation-hygiene.png",
+        "url_path": "/values/view/ZXhhbXBsZS5vcmc%3D?as=domain#tab-enrichment",
+        "selector": "[data-vp-e-result=\"hygiene\"] [data-vp-obj-fold]",
+        "clip": null,
+        "viewport": {
+          "width": 1440,
+          "height": 1400
+        },
+        "dimensions_px": [
+          1094,
+          279
+        ],
+        "sha256": "ac04fd536c7bca9cc4059fe08330230d00ea7a9045050a3c90880fdb8ede09ea",
+        "captured_at": "2026-12-07T20:38:26.948079+00:00",
+        "description": "Hygiene returns a warninglist-match object with the reserved value, matching list and version."
+      },
+      {
+        "file": "curation-enrichment/figures/misp3-curation-ids-selection.png",
+        "url_path": "/events/view/21#tab-attributes",
+        "selector": "#tab-attributes table",
+        "clip": {
+          "x": 25,
+          "y": 355,
+          "width": 830,
+          "height": 315
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 1400
+        },
+        "dimensions_px": [
+          830,
+          315
+        ],
+        "sha256": "9df6aa0fa6c61fe50416e6a33207e604ca7aa550e29eaf5fbf50e620775069a0",
+        "captured_at": "2026-12-07T20:38:28.502439+00:00",
+        "description": "The exact invoice URL has the only active IDS shield among six retained records in the private event."
+      }
+    ]
+  }
 }

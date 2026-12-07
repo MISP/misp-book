@@ -11,12 +11,14 @@ adds an answer to a defined question. Review that answer before using it as evid
 adding it to an event, or sharing it with another organisation.
 
 The [training slides and trainer edition](../training-materials/index.qmd#training-curation-enrichment)
-use the same fictional exercise and include a handover discussion.
+cover the fictional intake exercise and include a handover discussion. The [passive DNS follow-up](#curation-passive-dns)
+shows how to go from a reviewed observation to a narrowly scoped detection export.
 
 ::: {.callout-note}
 The walkthrough uses synthetic data and native Overmind screenshots from MISP 3.0
 on [3.0_wip commit ad9b05ea4](https://github.com/MISP/MISP/commit/ad9b05ea448b3b11b8fd7f4e334c8496d87814d9). The local URL parser works on
 the string supplied in the exercise without opening it.
+The passive DNS follow-up was captured on [3.0_wip commit e579ba57](https://github.com/MISP/MISP/commit/e579ba57ec1c109cb99156263a482e7cf773aa15). It runs the CIRCL Passive DNS module against simulated answers for the reserved names and addresses, and the Hygiene module against a local copy of the RFC 6761 warninglist.
 :::
 
 <!-- Screenshot sources, fixture and checks: ../assets/curation-enrichment-screenshots.json -->
@@ -129,6 +131,66 @@ the hostname and any children of a returned object.
 | Promote a value for detection | Check evidence and false positives, set **For IDS** on the approved attribute, and preview the consumer's selection. Handle blocking separately according to its policy. |
 
 ![A scoped Analyst Note explains the one-source lineage, the local parse and the follow-up check.](figures/misp3-curation-assessment.png)
+
+## Use passive DNS to narrow a detection {#curation-passive-dns}
+
+In a follow-up to NB-021, a separate web proxy record (PX-041) confirms the exact invoice URL was visited during the November 24 observation window, 09:10–09:16 UTC. The responder's preserved capture (RC-041) shows the fraudulent invoice page at that URL.
+The detection team can match full URLs in its proxy telemetry. It wants to know whether it should also match the hostname or the destination IPs.
+Use a private follow-up event for this decision and keep the original ticket and proxy evidence identifiable in an Event Report or an Analyst Note.
+
+### Check the hostname, then pivot on an address
+
+1. In **Value Intelligence → Enrichment → Sources**, use **Modules** to select **CIRCL Passive DNS** (`circl_passivedns`) for `billing.northbridge.example` as **hostname**. Run the module for the hostname alone.
+   An administrator enables the module and configures the username and password for an authorized CIRCL Passive DNS account. On a live instance, the module sends the hostname or IP address to CIRCL. Check that the source terms and your handling rules permit the query. [CIRCL Passive DNS module](https://github.com/MISP/misp-modules/blob/92cea92a1676721f04df6420358479b6a4270eb9/misp_modules/modules/expansion/circl_passivedns.py)
+2. Expand **Show its attributes** on the returned `passive-dns` objects. For `A` and `AAAA` records, compare **rrname** (DNS name), **rdata** (address), and the first and last observations with the incident window. In the exercise, the provider saw the hostname on two addresses whose observation windows overlap the incident. Treat this as a lead for multihoming, load balancing, or an address change. Establishing that both addresses were served simultaneously would require more precise observations.
+3. Open `192.0.2.44` in **Value Intelligence** and run the same module as **ip-dst**. Compare the returned names and times. The independent service inventory identifies `catalogue.example.net` as a legitimate service, and passive DNS places it on the same address during the incident window. Matching that IP alone could alert on either service.
+
+::: {.table-responsive}
+
+| Lookup | Name and address in the answer | First and last seen (UTC, Nov. 2026) |
+|---|---|---|
+| Hostname | `billing.northbridge.example`{.text-wrap .text-break} → `192.0.2.44` | 23, 13:00 to 24, 11:35 |
+| Hostname | `billing.northbridge.example`{.text-wrap .text-break} → `198.51.100.27` | 24, 08:40 to 25, 16:20 |
+| `192.0.2.44` | `catalogue.example.net`{.text-wrap .text-break} → `192.0.2.44` | 24, 08:20 to 24, 11:10 |
+
+:::
+
+![The passive DNS result for 192.0.2.44 shows a second hostname with its own observation times.](figures/misp3-curation-pdns-shared.png)
+
+First and last seen are bounds in the provider's data. Look at how fresh the data is and whether the result was limited. An empty lookup, one returned name, or a stale result leaves sharing and ownership unresolved.
+For example, the exercise lookup of `198.51.100.27` finds only the billing hostname. Keep that IP as context until you have affirmative evidence that using it would be suitably precise.
+The module also maps the provider's dates to the `passive-dns` object's **First seen** and **Last seen** metadata when the response supplies them.
+
+### Check noise with the local Hygiene module
+
+Run **Hygiene Warninglist Check** (`hygiene`) on the `example.org` domain from NB-021. Open the returned `warninglist-match` object and read its list name, version and description.
+Set the module's `slow_search` option to `true` for hostname- and CIDR-aware matching.
+The match identifies the special-use documentation domain. Together with the source ticket, which quoted it as a reference, it supports keeping that value as context with **For IDS** off.
+The module uses the local lists bundled with `pymispwarninglists` or a list repository configured with `warninglists_path`. Check the MISP instance's enabled lists separately when reviewing the export. Record why a match matters to the case. [Hygiene module](https://github.com/MISP/misp-modules/blob/92cea92a1676721f04df6420358479b6a4270eb9/misp_modules/modules/expansion/hygiene.py)
+
+![The Hygiene module returns the warninglist name and version for the documentation domain.](figures/misp3-curation-hygiene.png)
+
+### Preview what the detector will receive
+
+In the follow-up event, record the exact `url`, both names as `hostname`, both addresses as `ip-dst`, and the documentation reference as `domain`. Start with **For IDS** off for all six.
+On the **Attributes** tab, open the shield for `https://billing.northbridge.example/invoice` and confirm **Enable IDS**. This marks only the independently verified URL for the proxy detection.
+Check **For IDS** on each child if you save enrichment objects. Record who reviewed the decision, the evidence they used, and when to revisit it in an Analyst Note.
+
+> Proxy team review, November 24. Alert on the exact invoice URL in proxy telemetry based on PX-041 and RC-041. Keep both DNS addresses for investigation. One hosted an approved service during the incident and the tenancy of the other is unresolved. Recheck on November 25 or when the source withdraws the report.
+
+In **API → REST client**, send a POST to `/attributes/restSearch` with the event ID from your instance. Check that the response selects exactly one `url` attribute. The private follow-up stays unpublished during the test.
+
+```json
+{
+  "returnFormat": "json",
+  "eventid": "EVENT_ID",
+  "to_ids": true
+}
+```
+
+![Only the exact invoice URL has an active IDS shield in the private follow-up event. The other five values remain available for investigation.](figures/misp3-curation-ids-selection.png)
+
+This query checks the event's detection flags. Before release, repeat the check using the consumer's actual warninglist, publication and time filters, and verify how it matches the URL. If its telemetry only contains DNS names or IPs, record that limitation and make a separate decision for that consumer.
 
 ## Release, measure and revisit {#curation-feedback}
 
