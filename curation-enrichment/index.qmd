@@ -145,11 +145,15 @@ Use a private follow-up event for this decision and keep the original ticket and
 2. Expand **Show its attributes** on the returned `passive-dns` objects. For `A` and `AAAA` records, compare **rrname** (DNS name), **rdata** (address), and the first and last observations with the incident window. In the exercise, the provider saw the hostname on two addresses whose observation windows overlap the incident. Treat this as a lead for multihoming, load balancing, or an address change. Establishing that both addresses were served simultaneously would require more precise observations.
 3. Open `192.0.2.44` in **Value Intelligence** and run the same module as **ip-dst**. Compare the returned names and times. The independent service inventory identifies `catalogue.example.net` as a legitimate service, and passive DNS places it on the same address during the incident window. Matching that IP alone could alert on either service.
 
-| Lookup | Name and address in the answer | First and last seen (UTC, November 2026) |
+::: {.table-responsive}
+
+| Lookup | Name and address in the answer | First and last seen (UTC, Nov. 2026) |
 |---|---|---|
-| Hostname | `billing.northbridge.example` → `192.0.2.44` | 23, 13:00 to 24, 11:35 |
-| Hostname | `billing.northbridge.example` → `198.51.100.27` | 24, 08:40 to 25, 16:20 |
-| `192.0.2.44` | `catalogue.example.net` → `192.0.2.44` (also returns the billing name above) | 24, 08:20 to 24, 11:10 |
+| Hostname | `billing.northbridge.example`{.text-wrap .text-break} → `192.0.2.44` | 23, 13:00 to 24, 11:35 |
+| Hostname | `billing.northbridge.example`{.text-wrap .text-break} → `198.51.100.27` | 24, 08:40 to 25, 16:20 |
+| `192.0.2.44` | `catalogue.example.net`{.text-wrap .text-break} → `192.0.2.44` | 24, 08:20 to 24, 11:10 |
+
+:::
 
 ![The passive DNS result for 192.0.2.44 shows a second hostname with its own observation times.](figures/misp3-curation-pdns-shared.png)
 
