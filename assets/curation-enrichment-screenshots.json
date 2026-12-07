@@ -147,7 +147,7 @@
     "misp_modules_commit": "92cea92a1676721f04df6420358479b6a4270eb9",
     "misp_warninglists_commit": "922dbb3e33f078a1b646eff702e7f77e76734b29",
     "role": "Site administrator",
-    "capture_method": "Chromium via Playwright against the running Overmind app. Native element captures and a viewport clip. The actual mnemonic_pdns handler used local simulated provider responses; hygiene ran against a local copy of RFC 6761 with slow_search=true.",
+    "capture_method": "Chromium via Playwright against the running Overmind app. Native element captures and a viewport clip. The actual circl_passivedns handler used local simulated provider responses; hygiene ran against a local copy of RFC 6761 with slow_search=true.",
     "fixture": {
       "event_uuid": "c10b6ba8-6b21-4c9e-a182-1ac199fd0cf3",
       "published": false,
@@ -164,7 +164,7 @@
       }
     },
     "verified": [
-      "Queried the billing hostname and each returned address with mnemonic_pdns. Checked rrname, rdata, time_first and time_last and confirmed the inventory hostname was present on the shared IP.",
+      "Queried the billing hostname and each returned address with circl_passivedns. Checked rrname, rdata, time_first and time_last, read back the module object observation bounds, and confirmed the inventory hostname was present on the shared IP.",
       "Ran hygiene on example.org and confirmed the RFC 6761 special-use hostname list match, version 20261022.",
       "Used the Attributes tab IDS shield to enable the exact URL. Verified that the event-scoped to_ids search changed from zero results to one URL, with five contextual values retained and the event unpublished.",
       "Saved and read back the organization-only Analyst Note with evidence references and a review trigger."
@@ -173,7 +173,7 @@
       {
         "file": "curation-enrichment/figures/misp3-curation-pdns-shared.png",
         "url_path": "/values/view/MTkyLjAuMi40NA%3D%3D?as=ip-dst#tab-enrichment",
-        "selector": "[data-vp-e-result=\"mnemonic_pdns\"] [data-vp-obj-fold]",
+        "selector": "[data-vp-e-result=\"circl_passivedns\"] [data-vp-obj-fold]",
         "clip": null,
         "viewport": {
           "width": 1440,
@@ -181,11 +181,11 @@
         },
         "dimensions_px": [
           1094,
-          329
+          328
         ],
-        "sha256": "4fe07a5abb50582d77a59a45585b10c7c1c00b142ebd6a4f985f59323f2d8f2b",
-        "captured_at": "2026-12-07T20:38:24.959923+00:00",
-        "description": "The IP lookup shows catalogue.example.net on 192.0.2.44 and the observed interval in UTC."
+        "sha256": "661c1daefbedb75245826a68842aae1cae346d2c9efc7acaed80276c94bb5263",
+        "captured_at": "2026-12-07T20:54:07.183386+00:00",
+        "description": "The CIRCL Passive DNS IP lookup shows catalogue.example.net on 192.0.2.44 and the observed interval in UTC."
       },
       {
         "file": "curation-enrichment/figures/misp3-curation-hygiene.png",

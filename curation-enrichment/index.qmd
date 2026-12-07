@@ -18,7 +18,7 @@ shows how to go from a reviewed observation to a narrowly scoped detection expor
 The walkthrough uses synthetic data and native Overmind screenshots from MISP 3.0
 on [3.0_wip commit ad9b05ea4](https://github.com/MISP/MISP/commit/ad9b05ea448b3b11b8fd7f4e334c8496d87814d9). The local URL parser works on
 the string supplied in the exercise without opening it.
-The passive DNS follow-up was captured on [3.0_wip commit e579ba57](https://github.com/MISP/MISP/commit/e579ba57ec1c109cb99156263a482e7cf773aa15). It uses the real module handlers with simulated DNS answers for the reserved names and addresses, and a local copy of the RFC 6761 warninglist.
+The passive DNS follow-up was captured on [3.0_wip commit e579ba57](https://github.com/MISP/MISP/commit/e579ba57ec1c109cb99156263a482e7cf773aa15). It runs the CIRCL Passive DNS module against simulated answers for the reserved names and addresses, and the Hygiene module against a local copy of the RFC 6761 warninglist.
 :::
 
 <!-- Screenshot sources, fixture and checks: ../assets/curation-enrichment-screenshots.json -->
@@ -140,8 +140,8 @@ Use a private follow-up event for this decision and keep the original ticket and
 
 ### Check the hostname, then pivot on an address
 
-1. In **Value Intelligence → Enrichment → Sources**, use **Modules** to select **mnemonic PassiveDNS** (`mnemonic_pdns`) for `billing.northbridge.example` as **hostname**. Run the module for the hostname alone.
-   An administrator needs to enable the module. Leaving its Argus API key blank uses the provider's public dataset, which still involves sending the query to the provider. For the other supported inputs and provider options, see the [module source](https://github.com/MISP/misp-modules/blob/92cea92a1676721f04df6420358479b6a4270eb9/misp_modules/modules/expansion/mnemonic_pdns.py).
+1. In **Value Intelligence → Enrichment → Sources**, use **Modules** to select **CIRCL Passive DNS** (`circl_passivedns`) for `billing.northbridge.example` as **hostname**. Run the module for the hostname alone.
+   An administrator enables the module and configures the username and password for an authorized CIRCL Passive DNS account. On a live instance, the module sends the hostname or IP address to CIRCL. Check that the source terms and your handling rules permit the query. [CIRCL Passive DNS module](https://github.com/MISP/misp-modules/blob/92cea92a1676721f04df6420358479b6a4270eb9/misp_modules/modules/expansion/circl_passivedns.py)
 2. Expand **Show its attributes** on the returned `passive-dns` objects. For `A` and `AAAA` records, compare **rrname** (DNS name), **rdata** (address), and the first and last observations with the incident window. In the exercise, the provider saw the hostname on two addresses whose observation windows overlap the incident. Treat this as a lead for multihoming, load balancing, or an address change. Establishing that both addresses were served simultaneously would require more precise observations.
 3. Open `192.0.2.44` in **Value Intelligence** and run the same module as **ip-dst**. Compare the returned names and times. The independent service inventory identifies `catalogue.example.net` as a legitimate service, and passive DNS places it on the same address during the incident window. Matching that IP alone could alert on either service.
 
@@ -159,7 +159,7 @@ Use a private follow-up event for this decision and keep the original ticket and
 
 First and last seen are bounds in the provider's data. Look at how fresh the data is and whether the result was limited. An empty lookup, one returned name, or a stale result leaves sharing and ownership unresolved.
 For example, the exercise lookup of `198.51.100.27` finds only the billing hostname. Keep that IP as context until you have affirmative evidence that using it would be suitably precise.
-The updated `circl_passivedns` module also accepts hostnames and IPs and maps provider times to `passive-dns` object observation windows. Use the same review with an approved CIRCL account. [CIRCL Passive DNS module](https://github.com/MISP/misp-modules/blob/92cea92a1676721f04df6420358479b6a4270eb9/misp_modules/modules/expansion/circl_passivedns.py)
+The module also maps the provider's dates to the `passive-dns` object's **First seen** and **Last seen** metadata when the response supplies them.
 
 ### Check noise with the local Hygiene module
 
