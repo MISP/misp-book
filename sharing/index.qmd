@@ -325,7 +325,7 @@ Check the received records before treating a mixed-version handover as complete.
 
 Expand **Misc settings** when adding or editing a server.
 The settings apply to the connection saved on this instance.
-The behavior below was verified on two MISP 3.0.0 instances running [`3.0_wip` commit `cd8a4f41`](https://github.com/MISP/MISP/commit/cd8a4f416438174389d57307894039ce0c75f6c9) with dedicated **Sync user** accounts.
+The behavior below was verified on two early-access MISP 3.0 instances running [commit `cd8a4f41`](https://github.com/MISP/MISP/commit/cd8a4f416438174389d57307894039ce0c75f6c9) with dedicated **Sync user** accounts.
 
 | Setting | Effect in MISP 3.0 |
 |---|---|

@@ -32,7 +32,7 @@ All exercise times are UTC on 14 October 2026.
 [Get the MISP event (JSON)](https://github.com/MISP/misp-book/blob/main/ic-analytic-standards/examples/greyhaven-event.json) · [Read the cited draft (Markdown)](https://github.com/MISP/misp-book/blob/main/ic-analytic-standards/examples/greyhaven-briefing.md)
 :::
 
-The five interface screenshots come from an isolated MISP 3.0.0 instance running [`3.0_wip` at `6c6e4c5`](https://github.com/MISP/MISP/commit/6c6e4c5c7f93a47e8213277ad43b2c90550c8d28).
+The five interface screenshots come from an isolated early-access MISP 3.0 instance running [commit `6c6e4c5`](https://github.com/MISP/MISP/commit/6c6e4c5c7f93a47e8213277ad43b2c90550c8d28).
 The sixth shows the reviewed Markdown downloaded from that instance.
 
 <!-- Capture provenance: screenshots.json. -->

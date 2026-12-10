@@ -16,7 +16,7 @@ It also covers memory, endpoint, network, email, mobile and cloud investigations
 Use the [DFIR classroom slides and presenter notes](../training-materials/index.qmd#training-dfir) to teach the worked examples from the screenshots or in an isolated lab.
 
 ::: {.callout-note}
-The screenshots show the running MISP **3.0.0** interface from [`3.0_wip` commit `99ebee729`](https://github.com/MISP/MISP/commit/99ebee729702c560528f9788953719bda68aa1c1), with the light theme and a site-administrator account in an isolated documentation instance.
+The screenshots show early-access MISP 3.0 from [commit `99ebee729`](https://github.com/MISP/MISP/commit/99ebee729702c560528f9788953719bda68aa1c1), with the light theme and a site-administrator account in an isolated documentation instance.
 The Windows finding is synthetic: it does not demonstrate an intrusion or execution of Hayabusa against real EVTX evidence.
 The Windows, filesystem and PCAP exercises retain their recorded [misp-modules revision `d7ec3654`](https://github.com/MISP/misp-modules/tree/d7ec36544576f2523e320ce9200d0f18d12e11c7).
 The ADTimeline exercise and updated inventory follow [commit `f4899ad4`](https://github.com/MISP/misp-modules/tree/f4899ad42ac074de672ed32485223badb8680a45), which includes the new importer merged in [PR #1141](https://github.com/MISP/misp-modules/pull/1141).
@@ -317,7 +317,7 @@ This core import path is separate from misp-modules and does not acquire or exam
 The [compressed example image](examples/sleuthkit/filesystem.img.gz) contains a 4 MiB ext2 filesystem with one harmless 47-byte text file in `/case`.
 The image was authored with e2fsprogs **1.47.2**, and the file's timestamps were explicitly assigned for this exercise.
 The [provenance record](examples/sleuthkit/provenance.json) records the image hash, inode, tool versions and output hashes.
-All three screenshots below use the same pinned MISP `3.0_wip` revision as the Windows example; the filesystem event is organization-only and unpublished.
+All three screenshots below use the same pinned MISP 3.0 revision as the Windows example. The filesystem event is organization-only and unpublished.
 
 #### Produce and inspect the evidence timeline {#dfir-sleuthkit-output}
 
@@ -480,7 +480,7 @@ The handler processes the supplied capture offline; it does not fetch the HTTP U
 Use a bounded capture that fits its 50 MiB input limit and the configured processing timeout.
 
 Create an organization-only event for the packet question, then choose **Import → Pcap Import**, select `download-example.pcap` and choose **Run Pcap Import**.
-These screenshots use the same pinned MISP `3.0_wip` revision as the preceding exercises, with a separate PCAP event that remains unpublished.
+These screenshots use the same pinned MISP 3.0 revision as the preceding exercises, with a separate PCAP event that remains unpublished.
 
 ![The enabled PCAP import form receives the authored capture through MISP 3.0's native event import controls.](figures/misp3-pcap-import.png)
 

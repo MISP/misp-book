@@ -14,7 +14,7 @@ It combines existing object templates, DISARM galaxy clusters, Event Reports, An
 MISP provides the evidence and collaboration layer; collection access, claim verification, and campaign attribution still require an analyst or an external analytical process.
 
 ::: {.callout-note}
-Screenshots use **MISP 3.0.0**, `3.0_wip` commit [`99ebee729`](https://github.com/MISP/MISP/tree/99ebee729702c560528f9788953719bda68aa1c1), in light mode, with a site administrator in an isolated documentation instance.
+Screenshots use early-access MISP 3.0 commit [`99ebee729`](https://github.com/MISP/MISP/tree/99ebee729702c560528f9788953719bda68aa1c1), in light mode, with a site administrator in an isolated documentation instance.
 All campaign names, domains, accounts, documents, and observation times are synthetic; events remain organization-only and unpublished.
 Module contracts were reviewed on **November 16, 2026**, against [misp-modules `34821068`](https://github.com/MISP/misp-modules/tree/34821068f6dc2e3259b92ede81568bf766dc9091), a source snapshot whose modules may be newer than an installed release.
 The offline text-fingerprint example was executed separately; provider integrations were source-reviewed without making provider queries.

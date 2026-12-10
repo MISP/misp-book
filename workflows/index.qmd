@@ -11,7 +11,7 @@ record how to recover if an action fails. A workflow can modify intelligence, co
 or prevent a core operation; its execution context matters as much as its diagram.
 
 ::: {.callout-note}
-This chapter follows MISP **3.0.0**, `3.0_wip` commit `99ebee729`.
+The examples were checked on early-access MISP 3.0 [commit `99ebee729`](https://github.com/MISP/MISP/commit/99ebee729702c560528f9788953719bda68aa1c1).
 Workflow and blueprint administration is **site-admin only**. The editor still uses its own
 canvas interface in this branch. Screenshots show a local training graph with its automatic
 trigger disabled; select a figure to enlarge it.

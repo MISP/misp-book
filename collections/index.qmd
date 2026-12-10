@@ -10,7 +10,7 @@ The **workspace** is the collection you have selected for current work in Overmi
 A [**saved graph**](../analyst-data/index.qmd#saved-graphs) keeps a view of that work, including node positions and the nodes retained from pivots.
 
 ::: {.callout-note}
-This chapter follows MISP 3.0.0 in light Overmind, after [MISP #11321](https://github.com/MISP/MISP/pull/11321) merged into `3.0_wip`.
+The examples use the light Overmind theme. Workspace and saved graph names follow MISP 3.0. [MISP #11321](https://github.com/MISP/MISP/pull/11321)
 Screenshots use synthetic data at [`200ca2b3`](https://github.com/MISP/MISP/commit/200ca2b3114a7bdc7ae4a21abfdcb088319c800c).
 Select a screenshot to enlarge it.
 :::
@@ -105,7 +105,7 @@ The **Harbourview DNS triage** example starts with two fictional events. Both co
 the domain `dns-relay.harbourview.example`. A third lead, `followup.harbourview.example`,
 comes from a simulated ticket and has no attribute in MISP. The exercise keeps the
 collection and resulting event within the analyst's organisation. The intake and handover screenshots use
-[`3.0_wip` commit `40b5a0dca`](https://github.com/MISP/MISP/commit/40b5a0dca63d1e09ef114769849edb68c8187cb7).
+[commit `40b5a0dca`](https://github.com/MISP/MISP/commit/40b5a0dca63d1e09ef114769849edb68c8187cb7).
 
 ### Gather records without leaving the pages you are reading
 
@@ -216,7 +216,7 @@ service receives and whether the source allows that disclosure before running th
 
 ![The workspace records the retained URL object and the module that produced it.](figures/misp3-workspace-enrichment.png)
 
-The selection and enrichment screenshots use [`3.0_wip` commit `ad9b05ea4`](https://github.com/MISP/MISP/commit/ad9b05ea448b3b11b8fd7f4e334c8496d87814d9).
+The selection and enrichment screenshots use [commit `ad9b05ea4`](https://github.com/MISP/MISP/commit/ad9b05ea448b3b11b8fd7f4e334c8496d87814d9).
 When you later choose **Create an event with what is not in MISP yet…**, review the
 complete plan. A retained standalone object can be included alongside any remaining
 unrecorded leads. A parsed host can support a subsequent comparison. Record independent

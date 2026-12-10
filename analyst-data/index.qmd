@@ -217,7 +217,7 @@ A graph shared more widely than its source can reveal which records it contains.
 A graph's layout and computed connections support investigation.
 Use an explicit Relationship to record a supported assertion.
 
-The `3.0_wip` merge in [MISP #11321](https://github.com/MISP/MISP/pull/11321) restored the `Graph` type, `/analyst_graphs` controller, and `analyst_graph` synchronization capability.
+MISP 3.0 uses the `Graph` type, `/analyst_graphs` controller, and `analyst_graph` synchronization capability. [MISP #11321](https://github.com/MISP/MISP/pull/11321)
 Early-access integrations using the temporary Workspace API names need to use these names.
 See [the upstream workspace and saved-graph reference](https://github.com/MISP/MISP/blob/200ca2b3114a7bdc7ae4a21abfdcb088319c800c/docs/workspace-and-saved-graphs.md) for routes and permissions.
 

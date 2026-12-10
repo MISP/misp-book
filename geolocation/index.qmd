@@ -12,8 +12,8 @@ This use case imports a recorded walk, inspects its dataset and individual obser
 Trainers can use the [geolocation slides and presenter notes](../training-materials/index.qmd#training-geolocation) alongside this chapter.
 
 ::: {.callout-note}
-The worked import and map screenshots use MISP **3.0.0**, [`3.0_wip` commit `0aaeb964b`](https://github.com/MISP/MISP/commit/0aaeb964b4e2330d081d8b36050744df3ebe0819), with the Overmind light theme and a site administrator account.
-The settings captures use [`3.0_wip` commit `99ebee729`](https://github.com/MISP/MISP/commit/99ebee729702c560528f9788953719bda68aa1c1).
+The worked import and map screenshots use early-access MISP 3.0 [commit `0aaeb964b`](https://github.com/MISP/MISP/commit/0aaeb964b4e2330d081d8b36050744df3ebe0819), with the Overmind light theme and a site administrator account.
+The settings captures use [commit `99ebee729`](https://github.com/MISP/MISP/commit/99ebee729702c560528f9788953719bda68aa1c1).
 The GPX and GeoJSON handlers were checked at [misp-modules commit `47eb69eab`](https://github.com/MISP/misp-modules/commit/47eb69eab4ab1da6f6464992bd8e470e602ac800), using PyMISP 2.5.34.4.
 The exercise event is private and unpublished; all imported attributes have **For IDS** off.
 The example is a public test fixture, not an incident or an attribution claim.
@@ -313,7 +313,7 @@ Deleted records are excluded.
 ### A verified API export path
 
 ::: {.callout-warning}
-At the pinned `3.0_wip` commit, the event's `/events/exportModule/gpx_export/{eventId}` action did not fetch attachment bytes and returned an empty download in this exercise.
+In the early-access test at commit `0aaeb964b`, the event's `/events/exportModule/gpx_export/{eventId}` action returned an empty download because it did not fetch attachment bytes.
 The same attachment-data requirement applies to stored GeoJSON, NMEA and KML/KMZ datasets; use the attachment-aware API path for them as well.
 Fetch the selected dataset attachments and call the module API directly as below; verify the file before relying on the UI export action on another deployment.
 This is an observed snapshot limitation, not evidence of an empty source track.

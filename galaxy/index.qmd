@@ -14,7 +14,7 @@ The [Managing a Threat Actor Knowledge Base workshop](../training-materials/inde
 uses a fictional actor to practice forking a cluster, reviewing a parent update and maintaining the local extension.
 
 ::: {.callout-note}
-The refreshed catalogue, galaxy and cluster views were captured on MISP **3.0.0** at [`3.0_wip` commit `1d0c4830`](https://github.com/MISP/MISP/commit/1d0c483024d9372a00ea7cc2692b157003270313).
+The refreshed catalogue, galaxy and cluster views were captured on early-access MISP 3.0 at [commit `1d0c4830`](https://github.com/MISP/MISP/commit/1d0c483024d9372a00ea7cc2692b157003270313).
 The community library comes from [misp-galaxy](https://github.com/MISP/misp-galaxy).
 Examples use a neutral country attachment and private unpublished custom knowledge.
 :::

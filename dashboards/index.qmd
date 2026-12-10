@@ -12,7 +12,7 @@ Open **Data points → Dashboard** to work with MISP's integrated dashboard.
 Use the [Dashboards slides and presenter notes](../training-materials/index.qmd#training-dashboards) for a guided workshop.
 
 ::: {.callout-note}
-This chapter follows MISP **3.0.0**, [`3.0_wip` commit `99ebee729`](https://github.com/MISP/MISP/commit/99ebee729702c560528f9788953719bda68aa1c1).
+The examples were checked on early-access MISP 3.0 [commit `99ebee729`](https://github.com/MISP/MISP/commit/99ebee729702c560528f9788953719bda68aa1c1).
 Screenshots show the real interface on an isolated instance with constructed, organization-only, unpublished events.
 They contain no live threat intelligence; the exercise attributes have IDS disabled.
 Select a figure to enlarge it.

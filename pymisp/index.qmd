@@ -7,7 +7,7 @@ events and objects, submit sightings and build integrations without assembling e
 request yourself. API permissions and distribution still apply to the account behind its key.
 
 ::: {.callout-note}
-Examples were checked with MISP **3.0.0** (`3.0_wip`, commit `99ebee729`) and PyMISP **2.5.34.4**.
+Examples were checked with early-access MISP 3.0 [commit `99ebee729`](https://github.com/MISP/MISP/commit/99ebee729702c560528f9788953719bda68aa1c1) and PyMISP **2.5.34.4**.
 The server's `GET /servers/getVersion` reports `pymisp_recommended_version`; use that recommendation
 when selecting a client version. The client and server do not need matching major-version numbers.
 :::

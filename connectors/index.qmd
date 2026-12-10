@@ -10,7 +10,7 @@ observations back into MISP. Choose the data contract before the transport: whic
 which audience, how updates/removals are handled and how processing failures are recovered.
 
 ::: {.callout-note}
-This chapter follows MISP **3.0.0** (`3.0_wip`, commit `99ebee729`). Third-party connectors have
+The examples were checked on early-access MISP 3.0 [commit `99ebee729`](https://github.com/MISP/MISP/commit/99ebee729702c560528f9788953719bda68aa1c1). Third-party connectors have
 their own releases and compatibility requirements. Check the maintained
 [MISP tools catalogue](https://www.misp-project.org/tools/) and the connector's upstream project
 for current setup instructions.

@@ -14,7 +14,7 @@ Review of the exercise's gateway logs establishes that this connection was expec
 The aim is to stop the unwanted detection while preserving useful investigation context and telling the producer what was learned.
 
 ::: {.callout-note}
-The screenshots and checks use MISP **3.0.0**, [`3.0_wip` commit `99ebee729`](https://github.com/MISP/MISP/commit/99ebee729702c560528f9788953719bda68aa1c1).
+The screenshots and checks used early-access MISP 3.0 [commit `99ebee729`](https://github.com/MISP/MISP/commit/99ebee729702c560528f9788953719bda68aa1c1).
 All values are synthetic reserved names in a private, unpublished event.
 Form screenshots identify staged changes; the export and import behavior was also checked on the local exercise instance.
 Select an image to enlarge it.

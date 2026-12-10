@@ -197,7 +197,7 @@ Long values, many distinct values or proposals, index changes, slow storage, and
 ### Synthetic rehearsal on MariaDB {#upgrade-25-rehearsal}
 
 A separate rehearsal used the MISP 2.5.53 install schema at legacy database version 159, populated with synthetic events, attributes and proposals. [Source schema](https://github.com/MISP/MISP/blob/d66fb5ce29e7f8209db70380555d80ef93141801/INSTALL/MYSQL.sql)
-The target was a pre-release `3.0_wip` checkout tested on November 26, 2026. [Rehearsal revision](https://github.com/MISP/MISP/commit/200ca2b3114a7bdc7ae4a21abfdcb088319c800c)
+The target was an early-access MISP 3.0 checkout tested on November 26, 2026. [Rehearsal revision](https://github.com/MISP/MISP/commit/200ca2b3114a7bdc7ae4a21abfdcb088319c800c)
 MariaDB 10.11.19 ran in a container with a 2 GiB InnoDB buffer pool on a host allocated four vCPUs and 16 GiB of memory.
 The measurements time the `Admin runUpgrade` command before log table conversion became part of the 3.0 upgrade.
 The database was already loaded and background workers were disabled for the rehearsal.

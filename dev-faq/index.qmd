@@ -9,7 +9,7 @@ Use this page to find the implementation behind a 3.0 feature and choose a focus
 contribute. Check the branch and component before copying an older example or running a test.
 
 ::: {.callout-note}
-This reference follows `3.0_wip` commit
+The original source checks used early-access MISP 3.0 commit
 [`99ebee729`](https://github.com/MISP/MISP/commit/99ebee729702c560528f9788953719bda68aa1c1).
 Record the commit when reporting behavior. A generated specification or client package can describe a different revision.
 :::

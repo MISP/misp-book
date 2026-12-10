@@ -11,9 +11,8 @@ those features from the web and worker contexts. Updating every package to the n
 is not a substitute for an application upgrade.
 
 ::: {.callout-note}
-This chapter follows MISP **3.0.0**, `3.0_wip` commit `99ebee729`.
-The root `requirements.txt` mixes exact pins and minimum versions; it is not a fully locked
-set. At this commit it pins PyMISP **2.5.34.4** and requires `misp-stix>=2026.10.12`.
+Use the `requirements.txt` from the exact MISP revision you deploy. It mixes exact pins and minimum versions.
+For example, stable MISP 3.0 at commit `a88aae01` pins PyMISP **3.0.0** and requires `misp-stix>=2026.12.7`. [Requirements at that revision](https://github.com/MISP/MISP/blob/a88aae01efaf59efc10ceec4b1afbc1d11431cd1/requirements.txt)
 Record the resolved package set used by your deployment and rehearse an upgrade before rollout.
 :::
 
@@ -86,7 +85,7 @@ On [RHEL](../install-rhel/index.qmd#rhel-install-web), retain the read-only SELi
 In the MISP 3.0 Compose deployment, `PROXY_ENABLE=true`, `PROXY_HOST` and `PROXY_PORT` configure MISP's application proxy.
 For `docker compose pull`, configure the Docker daemon's registry access on the host.[^update-proxy-docker]
 
-[^update-proxy-paths]: MISP `3.0_wip` [online version check](https://github.com/MISP/MISP/blob/0937af592837d3fc21ba44f223c752667378f28b/app/Model/Server.php#L4491-L4514) and [Git commands used by the updater](https://github.com/MISP/MISP/blob/0937af592837d3fc21ba44f223c752667378f28b/app/Model/Server.php#L4752-L4786).
+[^update-proxy-paths]: MISP 3.0 [online version check](https://github.com/MISP/MISP/blob/a88aae01efaf59efc10ceec4b1afbc1d11431cd1/app/Model/Server.php#L4620-L4645) and [Git commands used by the updater](https://github.com/MISP/MISP/blob/a88aae01efaf59efc10ceec4b1afbc1d11431cd1/app/Model/Server.php#L4934-L4956).
 [^update-proxy-settings]: MISP [CLI-only proxy settings](https://github.com/MISP/MISP/blob/0937af592837d3fc21ba44f223c752667378f28b/app/Model/Server.php#L6852-L6898), [HTTP client proxy selection](https://github.com/MISP/MISP/blob/0937af592837d3fc21ba44f223c752667378f28b/app/Lib/Tools/SyncTool.php#L116-L120) and [proxy diagnostic](https://github.com/MISP/MISP/blob/0937af592837d3fc21ba44f223c752667378f28b/app/Model/Server.php#L3931-L3951).
 [^update-proxy-git]: The [Git HTTP configuration reference](https://github.com/git/git/blob/master/Documentation/config/http.adoc) describes `http.proxy` and URL matching.
 [^update-proxy-docker]: [MISP 3.0 Compose proxy settings](https://github.com/MISP/misp-docker/blob/da395fbadb6e034ff3ea16ddb0004d3c9c06da66/template.env#L281-L288) and [Docker daemon proxy configuration](https://docs.docker.com/engine/daemon/proxy/).

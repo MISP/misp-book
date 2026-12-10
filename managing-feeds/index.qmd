@@ -112,7 +112,8 @@ Open **Sync → Servers & Feeds → Feeds** and choose **Add Feed** to open the 
 
 ![The MISP 3.0 feed form staged with Default tag expireMeInAMonth, automatic publication off, and correlation enabled. This synthetic feed definition is an unsaved example, not an operational source.](figures/misp3-feed-export-tag.png)
 
-This capture uses [`3.0_wip` commit `0aaeb964b`](https://github.com/MISP/MISP/commit/0aaeb964b4e2330d081d8b36050744df3ebe0819); the [capture record](../assets/feed-export-screenshots.json) identifies its fixture and settings.
+This capture uses early-access MISP 3.0 [commit `0aaeb964b`](https://github.com/MISP/MISP/commit/0aaeb964b4e2330d081d8b36050744df3ebe0819).
+See the fixture and settings in the [capture record](../assets/feed-export-screenshots.json).
 
 The [two-query export recipe](../automation/index.qmd#api-feed-export-policy) combines eligible data outside this tag with tagged data published in the past 30 days.
 Its cutoff uses event publication time; a repeatedly republished fixed event can keep older attributes eligible.
@@ -134,8 +135,8 @@ the value, cache freshness and [lookup visibility](#feed-correlation).
 
 ![Feed Cache Search on MISP 3.0 shows the exact lookup for example.org, the matching CSV feed and its source preview link under Correlations.](figures/misp3-feed-cache.png)
 
-The **Feed Cache Search** screenshot was captured on
-[`3.0_wip` at `e68f07cb6`](https://github.com/MISP/MISP/commit/e68f07cb660088205f6c6b1cff2683211470ddfd). On that build,
+The **Feed Cache Search** screenshot was captured on early-access MISP 3.0
+[commit `e68f07cb6`](https://github.com/MISP/MISP/commit/e68f07cb660088205f6c6b1cff2683211470ddfd). On that build,
 use a desktop-width window to see the results table.
 
 ### Adding feeds

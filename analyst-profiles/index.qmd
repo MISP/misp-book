@@ -14,7 +14,7 @@ For a more focused workflow, try a shipped preset such as **SOC Triage** or **In
 Trainers can use the [Analyst Profiles slides and presenter notes](../training-materials/index.qmd#training-analyst-profiles) alongside this chapter.
 
 ::: {.callout-note}
-This chapter follows MISP **3.0.0**, [`3.0_wip` commit `99ebee729`](https://github.com/MISP/MISP/commit/99ebee729702c560528f9788953719bda68aa1c1).
+The examples were checked on early-access MISP 3.0 [commit `99ebee729`](https://github.com/MISP/MISP/commit/99ebee729702c560528f9788953719bda68aa1c1).
 Screenshots show the real interface with constructed, organization-only, unpublished intelligence and IDS disabled on the exercise attributes.
 The example changes only a personal profile; no external enrichment provider is queried.
 Controls depend on ownership, role and instance configuration. Select a figure to enlarge it.

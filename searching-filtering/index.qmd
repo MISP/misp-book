@@ -12,7 +12,7 @@ The same text can appear in several records and types; a result count is not a c
 Trainers can use the [Searching and Filtering slides and presenter notes](../training-materials/index.qmd#training-searching-filtering) alongside this chapter.
 
 ::: {.callout-note}
-This chapter follows MISP **3.0.0**, [`3.0_wip` commit `99ebee729`](https://github.com/MISP/MISP/commit/99ebee729702c560528f9788953719bda68aa1c1).
+The examples were checked on early-access MISP 3.0 [commit `99ebee729`](https://github.com/MISP/MISP/commit/99ebee729702c560528f9788953719bda68aa1c1).
 Screenshots show the real UI with constructed, organization-only, unpublished events and IDS disabled on every exercise attribute.
 No enrichment provider or example destination was contacted.
 Your role, visibility, enabled features and data determine the controls and results available. Select a figure to enlarge it.

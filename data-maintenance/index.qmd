@@ -10,7 +10,7 @@ Choose the operation by its effect on the data and its identity, then check the 
 A filtered list, an object, a copied record and a deleted record are different states.
 
 ::: {.callout-note}
-This chapter was checked against MISP **3.0.0**, [`3.0_wip` commit `99ebee729`](https://github.com/MISP/MISP/commit/99ebee729702c560528f9788953719bda68aa1c1).
+The examples were checked against early-access MISP 3.0 [commit `99ebee729`](https://github.com/MISP/MISP/commit/99ebee729702c560528f9788953719bda68aa1c1).
 The screenshots use constructed, organization-only, unpublished events with IDS disabled on every exercise attribute.
 Controls depend on your role and permission to modify the event. Select a figure to enlarge it.
 The grouping save limitation on this development commit is identified below.

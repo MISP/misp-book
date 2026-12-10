@@ -38,7 +38,8 @@ After edits, check for unpublished or pending changes and republish when those c
 This diagram tracks the stored `published` flag, rather than the **Analysis level** or an approval queue.
 A normal event edit or acceptance of an attribute proposal can return a published event to unpublished.
 Check the specific operation's result: a separately stored Note or sighting is not interchangeable with editing event content.
-The examples here follow MISP `3.0_wip` [commit `0aaeb964b`](https://github.com/MISP/MISP/commit/0aaeb964b4e2330d081d8b36050744df3ebe0819); [source checks and diagram provenance](../assets/event-lifecycle-diagrams.json) record the scope.
+The lifecycle diagrams follow early-access MISP 3.0 [commit `0aaeb964b`](https://github.com/MISP/MISP/commit/0aaeb964b4e2330d081d8b36050744df3ebe0819).
+The scope is recorded in the [source checks and diagram provenance](../assets/event-lifecycle-diagrams.json).
 
 ## Creating an event {#creating-an-event}
 
@@ -153,7 +154,7 @@ If you select no objects, use **Create attributes** to save the reviewed rows as
 ![The selected domain-ip suggestion shows the hostname and IP relations that will be created in the same object.](../create-event-report/figures/misp3-freetext-object.png)
 
 MISP groups rows by attribute type and template rules. Use the source to establish whether the values belong together, what they mean, and who can receive them.
-The object workflow was verified on MISP 3.0 [`3.0_wip` at `e579ba57`](https://github.com/MISP/MISP/commit/e579ba57ec1c109cb99156263a482e7cf773aa15).
+The object workflow was verified on early-access MISP 3.0 [commit `e579ba57`](https://github.com/MISP/MISP/commit/e579ba57ec1c109cb99156263a482e7cf773aa15).
 For the complete exercise, see [Create an Event Based on a Report](../create-event-report/index.qmd#freetext-import-tool).
 
 ### Refanging and defanging indicators {#indicator-defanging}
@@ -318,7 +319,7 @@ For a worked investigation using infrastructure, favicon, DOM and cookie-name se
 Open an event's **Pivot Explorer** tab to investigate its records on a graph. MISP uses
 Pivotick for the graph controls, selection, filters, and pivot review. You can start with one
 attribute, fetch related records or module results, and save the graph for another analyst.
-The screenshots below use MISP 3.0 from [`3.0_wip` at `dcfb4493`](https://github.com/MISP/MISP/commit/dcfb4493ef66509bd3bfd271b0adf8e7cdfb8f0a).
+The screenshots below use early-access MISP 3.0 [commit `dcfb4493`](https://github.com/MISP/MISP/commit/dcfb4493ef66509bd3bfd271b0adf8e7cdfb8f0a).
 
 Trainers can use the [Pivot Explorer slides and trainer edition](../training-materials/index.qmd#training-pivot-explorer) to teach this exercise.
 

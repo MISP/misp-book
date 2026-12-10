@@ -207,7 +207,7 @@ It filters the export without deleting source records or changing their IDS or c
 
 ![Two complete queries feed one managed detection set. Keep MISP history, use the same baseline filters, fix the publication cutoff once per run, and withdraw detections outside the union.](figures/feed-export-policy.svg)
 
-The screenshots in this recipe use MISP **3.0.0**, [`3.0_wip` commit `0aaeb964b`](https://github.com/MISP/MISP/commit/0aaeb964b4e2330d081d8b36050744df3ebe0819), in light mode.
+The screenshots in this recipe use early-access MISP 3.0 [commit `0aaeb964b`](https://github.com/MISP/MISP/commit/0aaeb964b4e2330d081d8b36050744df3ebe0819), in light mode.
 They show staged requests with an authorization placeholder, not submitted exports or detector results.
 See the [capture record](../assets/feed-export-screenshots.json) for revision and fixture details.
 
@@ -302,7 +302,7 @@ Finish both queries and all pages successfully before replacing the destination'
 Check the union and withdrawals with the destination's actual account and export format, as described in [incremental polling and recovery](#api-incremental-polling) and [consumer verification](../false-positives/index.qmd#fp-verify).
 Older source observations remain searchable in MISP and available for correlation under the instance's access and correlation settings.
 
-The tag attachment and publication-time filter semantics above were checked against the MISP `3.0_wip` [feed importer](https://github.com/MISP/MISP/blob/0aaeb964b4e2330d081d8b36050744df3ebe0819/app/Model/Feed.php) and [timestamp filter implementation](https://github.com/MISP/MISP/blob/0aaeb964b4e2330d081d8b36050744df3ebe0819/app/Model/Event.php) at commit `0aaeb964b`.
+The tag attachment and publication-time filter semantics above were checked against the MISP 3.0 [feed importer](https://github.com/MISP/MISP/blob/0aaeb964b4e2330d081d8b36050744df3ebe0819/app/Model/Feed.php) and [timestamp filter implementation](https://github.com/MISP/MISP/blob/0aaeb964b4e2330d081d8b36050744df3ebe0819/app/Model/Event.php) at commit `0aaeb964b`.
 Validate the complete policy on your instance before connecting it to operational detection.
 
 ### Poll incrementally and recover {#api-incremental-polling}

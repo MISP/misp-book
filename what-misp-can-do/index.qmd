@@ -9,7 +9,7 @@ MISP helps teams turn observations and reports into intelligence they can invest
 It combines a common data model, an analyst interface, controlled exchange and programmable interfaces.
 This annex is a positive capability guide: start with an outcome, see how MISP supports it, and follow the links for the implementation.
 
-The guide follows **MISP 3.0**, checked against [`3.0_wip` commit `99ebee729`](https://github.com/MISP/MISP/commit/99ebee729702c560528f9788953719bda68aa1c1).
+The guide follows **MISP 3.0**. The original source checks used early-access MISP 3.0 [commit `99ebee729`](https://github.com/MISP/MISP/commit/99ebee729702c560528f9788953719bda68aa1c1).
 The linked chapters provide detailed procedures, examples, source revisions and observed development-branch limitations.
 
 <!-- Integration, license, authorization and CTI-CMM source references: ../assets/tip-capabilities-reference.json -->
