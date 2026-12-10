@@ -7,7 +7,7 @@ Use them to discuss workflows, permissions and acceptance criteria. They are not
 claims about particular people, or a ranking of whose work matters most.
 
 ::: {.callout-note}
-Updated for MISP **3.0.0**, `3.0_wip` commit `99ebee729`. The profiles retain their established
+Updated for MISP **3.0**. The profiles retain their established
 names for continuity while focusing on tasks rather than demographic detail. A persona's goal
 does not automatically grant the permissions or integrations needed to achieve it.
 :::

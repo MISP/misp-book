@@ -10,7 +10,7 @@ varies by language and by feature; a selected locale does not mean every label i
 3.0 interface has already been translated.
 
 ::: {.callout-note}
-Checked against MISP **3.0.0**, `3.0_wip` commit `99ebee729`.
+Checked against early-access MISP 3.0 [commit `99ebee729`](https://github.com/MISP/MISP/commit/99ebee729702c560528f9788953719bda68aa1c1).
 The branch's [contribution guide](https://github.com/MISP/MISP/blob/3.0/CONTRIBUTING.md#translating-misp)
 uses **Crowdin** and states that only reviewed translations are included in MISP.
 :::

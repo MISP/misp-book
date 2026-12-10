@@ -15,7 +15,7 @@ For the project's origins, community, CIRCL stewardship and open standards, read
 The [glossary](../glossary.qmd#glossary-a-c) explains the terminology used throughout the guide.
 
 ::: {.callout-note}
-Checked against MISP **3.0.0**, `3.0_wip` commit
+Checked against early-access MISP 3.0 commit
 [`99ebee729`](https://github.com/MISP/MISP/commit/99ebee729702c560528f9788953719bda68aa1c1).
 The examples use reserved names and synthetic private data. Authentication mechanisms and
 third-party integrations need their own deployment tests; the presence of a plugin is not a

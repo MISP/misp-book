@@ -12,7 +12,7 @@ For an existing MISP 2.5 database, follow the [offline upgrade guide](../upgrade
 :::
 
 The package and application checks used Rocky Linux 9.9 and 10.3 x86_64 containers with services started directly.
-They used MISP [`3.0_wip` commit `cd8a4f41`](https://github.com/MISP/MISP/commit/cd8a4f416438174389d57307894039ce0c75f6c9).
+They used early-access MISP 3.0 [commit `cd8a4f41`](https://github.com/MISP/MISP/commit/cd8a4f416438174389d57307894039ce0c75f6c9).
 Verify systemd startup, firewall rules, and SELinux enforcement on the target host.
 
 ## Prepare the host and install packages {#rocky-install-packages}

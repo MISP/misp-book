@@ -20,7 +20,7 @@ Start with the [module catalogue](https://misp-project.org/modules/) to find an 
 A module may process data locally, query a provider or submit information to another system; its input contract and effects determine how to use it.
 
 ::: {.callout-note}
-The MISP interface examples follow **3.0.0**, `3.0_wip` commit `99ebee729`.
+The interface examples use early-access MISP 3.0 [commit `99ebee729`](https://github.com/MISP/MISP/commit/99ebee729702c560528f9788953719bda68aa1c1).
 Service guidance was checked against [misp-modules `8548067a`](https://github.com/MISP/misp-modules/tree/8548067afbb14c2a089c41105ec18b06ef71ab79), whose package metadata declares **3.1.3**.
 The WithAName walkthrough and screenshots use [MISP `3c0e326d`](https://github.com/MISP/MISP/commit/3c0e326d5ebfd2b181e317af52aef0a8e5746634) and [misp-modules `f103724c`](https://github.com/MISP/misp-modules/commit/f103724ca40f08b24b00d4d36d72d1d7fdf872ac).
 The gathering producers, repeat-import behavior and job lifecycle were checked on November 22, 2026 using [misp-modules `2340e235`](https://github.com/MISP/misp-modules/tree/2340e23573203542eaaa6bdb9eb8064a0932ee18) and its test fixtures.

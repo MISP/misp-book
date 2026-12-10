@@ -80,7 +80,7 @@ The sequence summarizes the separate decisions described above.
 
 After acceptance, check the saved ownership, content and distribution rather than treating the requested audience as already applied.
 Verify publication and any synchronization jobs separately when the recipient is ready to share.
-The sequence follows `3.0_wip` [commit `0aaeb964b`](https://github.com/MISP/MISP/commit/0aaeb964b4e2330d081d8b36050744df3ebe0819); see the [source checks](../assets/event-lifecycle-diagrams.json).
+The sequence was checked against early-access MISP 3.0 [commit `0aaeb964b`](https://github.com/MISP/MISP/commit/0aaeb964b4e2330d081d8b36050744df3ebe0819). [Source checks](../assets/event-lifecycle-diagrams.json)
 
 ## After the handover
 

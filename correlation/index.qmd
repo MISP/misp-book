@@ -12,7 +12,7 @@ A match is a lead: it does not by itself establish maliciousness, common ownersh
 Use the [Correlation slides and presenter notes](../training-materials/index.qmd#training-correlation) to teach the analyst workflow and the administrative controls.
 
 ::: {.callout-note}
-This chapter follows MISP **3.0.0**, [`3.0_wip` commit `99ebee729`](https://github.com/MISP/MISP/commit/99ebee729702c560528f9788953719bda68aa1c1).
+The examples were checked on early-access MISP 3.0 [commit `99ebee729`](https://github.com/MISP/MISP/commit/99ebee729702c560528f9788953719bda68aa1c1).
 Screenshots use an isolated instance with constructed, organization-only, unpublished events and IDS disabled on the exercise attributes.
 Temporary configuration, exclusion and rule changes were restored after the demonstrations.
 Select a figure to enlarge it.

@@ -10,7 +10,7 @@ planning and evaluation, not a promise that enabling one feature completes an in
 automatically authorizes sharing.
 
 ::: {.callout-note}
-Aligned with MISP **3.0.0**, `3.0_wip` commit `99ebee729`. Workspaces, shared-value research,
+These stories use MISP **3.0**. Workspaces, shared-value research,
 collections and the current MISP 3.0 views complement events and objects. Each resource keeps
 its own ownership, permissions and distribution. External tools/providers require a separate
 working integration.

@@ -13,7 +13,7 @@ reason to review the observation and intended use, not proof that it is benign o
 See [How to Deal with False Positives](../false-positives/index.qmd) for a practical workflow combining warninglists, feedback and detection selection.
 
 ::: {.callout-note}
-This chapter follows MISP **3.0.0**, `3.0_wip` commit `99ebee729`.
+The examples were checked on early-access MISP 3.0 [commit `99ebee729`](https://github.com/MISP/MISP/commit/99ebee729702c560528f9788953719bda68aa1c1).
 Lists come from [misp-warninglists](https://github.com/MISP/misp-warninglists) or local definitions.
 The examples use a synthetic `known` list for reserved documentation domains, with IDS off.
 :::
@@ -137,7 +137,7 @@ the format, enabled lists and source/detection scope explicitly and inspect the 
 selection. A read-only investigation may need the matched context even when a detection export
 should omit it. See [Automation & API](../automation/index.qmd#api-exports).
 
-In JSON tests on MISP 3.0 (`3.0_wip` commit `b415f2206`), `/attributes/restSearch` with
+In JSON tests on early-access MISP 3.0 [commit `b415f2206`](https://github.com/MISP/MISP/commit/b415f22060bd589e6a5dc6dca89b7781171335e0), `/attributes/restSearch` with
 `enforceWarninglist` also filtered matching attributes with **For IDS** off.
 `/events/restSearch` filtered those same attributes when `MISP.warning_for_all` was enabled.
 Check the endpoint and settings your consumer uses.

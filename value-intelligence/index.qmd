@@ -12,7 +12,7 @@ The event remains the source context; Value Intelligence brings those contexts t
 Trainers can use the [Value Intelligence slides and presenter notes](../training-materials/index.qmd#training-value-intelligence) alongside this chapter.
 
 ::: {.callout-note}
-This chapter follows MISP **3.0.0** at [`3.0_wip` commit `dcfb4493`](https://github.com/MISP/MISP/commit/dcfb4493ef66509bd3bfd271b0adf8e7cdfb8f0a).
+The examples were recorded on early-access MISP 3.0 at [commit `dcfb4493`](https://github.com/MISP/MISP/commit/dcfb4493ef66509bd3bfd271b0adf8e7cdfb8f0a).
 Screenshots show the real interface with fictional, organization-only, unpublished exercise events and IDS disabled on every exercise attribute.
 Only the local URL parser was run; no external intelligence provider was queried.
 Counts, available modules and assessments depend on your data, permissions, configuration and analyst profile.

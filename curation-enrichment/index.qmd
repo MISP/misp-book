@@ -15,7 +15,7 @@ use the same fictional exercise and include a handover discussion.
 
 ::: {.callout-note}
 The walkthrough uses synthetic data and native Overmind screenshots from MISP 3.0
-on [3.0_wip commit ad9b05ea4](https://github.com/MISP/MISP/commit/ad9b05ea448b3b11b8fd7f4e334c8496d87814d9). The local URL parser works on
+on early-access MISP 3.0 [commit `ad9b05ea4`](https://github.com/MISP/MISP/commit/ad9b05ea448b3b11b8fd7f4e334c8496d87814d9). The local URL parser works on
 the string supplied in the exercise without opening it.
 :::
 

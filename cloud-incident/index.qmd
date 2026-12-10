@@ -45,7 +45,7 @@ d6ab8e23d24d7dc8c9ec8a3df9b2c2aaaada55d3cad590503ed9cea843c90fd7  azure-activity
 
 ## Import into one investigation event
 
-The screenshots follow CLD-042 on an isolated MISP 3.0.0 instance in light mode, signed in as a site administrator. [MISP `3.0_wip` revision `99ebee7`](https://github.com/MISP/MISP/commit/99ebee729702c560528f9788953719bda68aa1c1)
+The screenshots follow CLD-042 on an isolated early-access MISP 3.0 instance in light mode, signed in as a site administrator. [Capture revision `99ebee7`](https://github.com/MISP/MISP/commit/99ebee729702c560528f9788953719bda68aa1c1)
 Both provider imports and the cited Markdown download were tested in this interface with PyMISP 2.5.34.4 and [misp-modules revision `0803618`](https://github.com/MISP/misp-modules/tree/0803618b9a948246631e2755723836e9e9d2d2e3).
 The importers read files already collected from the providers. The exercise requires no cloud credentials.
 

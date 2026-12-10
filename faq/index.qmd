@@ -10,7 +10,7 @@ procedure. Record the installed version, component and exact error before changi
 A failed request is not by itself evidence that the database needs repair.
 
 ::: {.callout-note}
-Checked against MISP **3.0.0**, `3.0_wip` commit `99ebee729`.
+Checked against early-access MISP 3.0 [commit `99ebee729`](https://github.com/MISP/MISP/commit/99ebee729702c560528f9788953719bda68aa1c1).
 Deployment paths, service names and optional integrations vary.
 Use the procedures checked for MISP 3.0; a historical error message is not a current repair instruction.
 :::

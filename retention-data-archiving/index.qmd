@@ -29,10 +29,10 @@ detection or review selection should change. If a policy requires erasure, inclu
 feed payloads, caches, backups and other copies in that policy.
 
 ::: {.callout-note}
-The examples use fictional, organisation-only events on MISP 3.0
-[`3.0_wip` at `79f3aced2`](https://github.com/MISP/MISP/commit/79f3aced2b7542000e807eb88dd56a8c7ac1d290).
+The examples use fictional, organisation-only events on early-access MISP 3.0 at
+[commit `79f3aced2`](https://github.com/MISP/MISP/commit/79f3aced2b7542000e807eb88dd56a8c7ac1d290).
 The **Feed Cache Search** screenshot uses the updated interface at
-[`3.0_wip` commit `e68f07cb6`](https://github.com/MISP/MISP/commit/e68f07cb660088205f6c6b1cff2683211470ddfd).
+[commit `e68f07cb6`](https://github.com/MISP/MISP/commit/e68f07cb660088205f6c6b1cff2683211470ddfd).
 Select a figure to enlarge it. The Python examples use [PyMISP](../pymisp/index.qmd).
 Install it in a Python virtual environment and provide `MISP_URL` and `MISP_KEY` through your environment or secret
 manager. Use a key scoped to the task and keep TLS verification enabled.
