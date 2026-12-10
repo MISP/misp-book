@@ -36,7 +36,7 @@
     \note{\textbf{Opening (1 minute).}
         Allow 55--60 minutes for analysts who know basic MISP terms. The walkthrough works from screenshots.
         Start by finding the main menus, page controls, and side panels. Then use them to follow the sign-in report exercise.
-        If demonstrating live, use an isolated training instance and an account that can create and edit events.
+        For a live demonstration, use an isolated instance on stable MISP 3.0 and an account that can create and edit events.
         Controls vary by role, ownership, and enabled features. Use an organization-only event, reserve the sample values for training, and keep For IDS off.}
 \end{frame}
 
@@ -98,7 +98,7 @@
                 \item \textbf{Sync} opens servers, feeds, and sharing groups.
                 \item \textbf{Administration} opens permitted user and instance tools.
                 \item \textbf{Logs} lists the log views available to your role.
-                \item \textbf{API} opens Open API, REST Client, and automation guidance.
+                \item \textbf{API} opens Open API, REST Client, MispQL Console, and automation guidance.
                 \item \textbf{Resources} opens the User Guide and Categories \& Types.
             \end{itemize}
         \end{column}
@@ -106,11 +106,16 @@
             \centering
             \textbf{Sync menu}
             \par\smallskip
-            \uiscreenshot{general-layout/figures/misp3-sync-menu.png}
+            \uiscreenshot[height=.24\textheight]{general-layout/figures/misp3-sync-menu.png}
+            \par\smallskip
+            \textbf{API menu}
+            \par\smallskip
+            \uiscreenshot[height=.30\textheight]{general-layout/figures/misp3-api-menu.png}
         \end{column}
     \end{columns}
     \sourcefootnote{\href{https://www.circl.lu/doc/misp/general-layout/\#main-navigation}{Main menu reference} \enspace\textbullet\enspace
-        \href{https://www.circl.lu/doc/misp/general-layout/\#sync}{Sync menu and original capture}}
+        \href{https://www.circl.lu/doc/misp/general-layout/\#sync}{Sync menu capture} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/general-layout/\#api}{API menu capture}}
     \note{\textbf{Sharing and reference menus (2 minutes).}
         Point to Sharing Groups in the screenshot. The event review later uses that menu to verify the audience.
         Organization admins manage their own organization. Site admins have instance-wide tools such as Server Settings and Maintenance.
@@ -119,7 +124,7 @@
 
 \begin{frame}{Use page controls to work with the Events list}
     \centering
-    \uiscreenshot[trim={0 99bp 0 41bp},clip,height=.63\textheight]{general-layout/figures/misp3-page-controls.png}
+    \uiscreenshot[trim={0 60bp 0 41bp},clip,height=.63\textheight]{general-layout/figures/misp3-page-controls.png}
     \par\medskip\raggedright
     Use search and \textbf{Filters} to narrow the list. Read the result count, then sort or page through the rows.
     Choose \textbf{Add Event} when you are ready to start the exercise.
@@ -169,7 +174,7 @@
         \end{column}
         \begin{column}{.47\textwidth}
             \centering
-            \uiscreenshot[height=.71\textheight]{general-layout/figures/misp3-bookmarks-panel.png}
+            \uiscreenshot[trim={0 415bp 0 0},clip,height=.67\textheight]{general-layout/figures/misp3-bookmarks-panel.png}
         \end{column}
     \end{columns}
     \sourcefootnote{\href{https://www.circl.lu/doc/misp/general-layout/\#bookmarks-and-your-homepage}{Bookmarks and homepage controls}}
@@ -226,11 +231,12 @@
 
 \begin{frame}{Create an organization-only event}
     \centering
-    \uiscreenshot[trim={0 68bp 0 280bp},clip]{using-the-system/figures/misp3-create-event.png}
+    \uiscreenshot[trim={0 80bp 0 428bp},clip]{quick-start/figures/misp3-event-add.png}
     \par\medskip\raggedright
     Open \textbf{Data points \(\rightarrow\) Events \(\rightarrow\) Add event}.
     Set a specific title and date, choose \textbf{Your organisation only}, and start at \textbf{Initial} with threat level \textbf{Undefined}.
-    \sourcefootnote{\href{https://www.circl.lu/doc/misp/using-the-system/\#creating-an-event}{Event form and field reference}}
+    \sourcefootnote{\href{https://www.circl.lu/doc/misp/using-the-system/\#creating-an-event}{Event form and field reference} \enspace\textbullet\enspace
+        \href{https://www.circl.lu/doc/misp/quick-start/\#create-an-event}{Stable 3.0 form capture}}
     \note{\textbf{Create (2 minutes).}
         Point out Distribution, Analysis level, Threat level, and Event date. In this example, the date is the report's date.
         Enter the title in Event Info above the controls shown here.
@@ -299,6 +305,7 @@
         \href{https://www.circl.lu/doc/misp/create-event-report/\#freetext-import-tool}{Review table and worked import}}
     \note{\textbf{Import review (3 minutes).}
         Open \textbf{Import \(\rightarrow\) Freetext Import} from the event's General tab.
+        If the review reports a missing list of top-level domains, ask a site administrator to run Update Warninglists and then retry.
         Review the event's inherited distribution and the \texttt{hostname} and \texttt{ip} relations in the \texttt{domain-ip} template.
         Ask what shows the two values belong together. The gateway evidence establishes that the address was the destination for the observed host.
         Ask which type or comment learners would correct and how they would remove a stray value.

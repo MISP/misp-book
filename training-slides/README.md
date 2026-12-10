@@ -1,6 +1,7 @@
 # MISP Book training slides
 
 These short modules accompany the MISP User Guide for the **MISP 3.0 series**.
+For live exercises, use an isolated instance running the [stable MISP `3.0` branch](https://github.com/MISP/MISP/tree/3.0).
 Slides use a **16:9** aspect ratio. Each topic has a classroom deck and a
 trainer edition with presenter notes to the right of each slide.
 
@@ -13,7 +14,7 @@ original chapters, where you can see full screenshots and capture details.
 ## Build slides and cheat sheets
 
 Install TeX Live with `latexmk`, pdfLaTeX, Beamer, TikZ, `adjustbox`, Fira Sans,
-and Fira Mono. On Debian, the relevant packages are `latexmk`,
+Fira Mono, and Font Awesome 5. On Debian, the relevant packages are `latexmk`,
 `texlive-latex-recommended`, `texlive-latex-extra`, `texlive-pictures`, and
 `texlive-fonts-extra`.
 
