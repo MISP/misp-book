@@ -4,7 +4,7 @@ title: "Run MISP 3.0 in Ubuntu on macOS with Apple container"
 
 Use Apple's `container` tool to run a persistent Ubuntu 24.04 LTS container machine on your Mac.
 Ubuntu runs the services that MISP needs, including Apache, MariaDB, Redis, and Supervisor.
-This walkthrough uses the [MISP `3.0_wip` Ubuntu installer](../install-ubuntu/index.qmd#ubuntu-install-run) for a local evaluation instance.
+This walkthrough uses the [MISP `3.0` Ubuntu installer](../install-ubuntu/index.qmd#ubuntu-install-run) for a local evaluation instance.
 
 ::: {.callout-note}
 You need an Apple silicon Mac with macOS 26 or later and Apple `container` 1.7.1 or later.
@@ -102,14 +102,20 @@ sudo chmod 0600 /etc/ssl/private/misp-ubuntu.key
 sudo chmod 0644 /etc/ssl/certs/misp-ubuntu.crt
 ```
 
-Download and review the `3.0_wip` installer inside Ubuntu.
+Download the installer inside Ubuntu and update its Git commands to select the stable `3.0` branch.
 Use the same hostname in the certificate, the Apache virtual host, and MISP's base URL. [Ubuntu installer options](../install-ubuntu/index.qmd#ubuntu-install-run)
 
 ```bash
 cd "$HOME"
 curl --fail --location --output INSTALL.ubuntu2404.sh \
-  https://raw.githubusercontent.com/MISP/MISP/3.0_wip/INSTALL/INSTALL.ubuntu2404.sh
-less INSTALL.ubuntu2404.sh
+  https://raw.githubusercontent.com/MISP/MISP/3.0/INSTALL/INSTALL.ubuntu2404.sh && \
+  sed -i 's/3\.0_wip/3.0/g' INSTALL.ubuntu2404.sh && \
+  bash -n INSTALL.ubuntu2404.sh && less INSTALL.ubuntu2404.sh
+```
+
+After reviewing the script, run it inside Ubuntu.
+
+```bash
 sudo env \
   MISP_DOMAIN=misp-ubuntu.machine \
   MISP_BASEURL=https://misp-ubuntu.machine \
@@ -126,10 +132,12 @@ sudo apache2ctl configtest
 sudo systemctl is-active apache2 mariadb redis-server supervisor
 sudo supervisorctl status 'misp-workers:*'
 sudo -u www-data /var/www/MISP/app/Console/cake Admin schemaDiagnostics
+sudo -u www-data git -C /var/www/MISP status --short --branch
 sudo -u www-data git -C /var/www/MISP rev-parse HEAD
 ```
 
 Check for zero pending and failed migrations and confirm that every `misp-workers` process is `RUNNING`.
+The Git status should show that the local `3.0` branch tracks `origin/3.0`.
 Read the credentials of the initial `admin@admin.test` account from the root-only `/root/misp_settings.txt` inside Ubuntu.
 The installation log at `/var/log/misp_install.log` can also contain credentials. [Ubuntu installation checks](../install-ubuntu/index.qmd#ubuntu-install-check)
 

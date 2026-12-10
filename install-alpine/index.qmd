@@ -2,13 +2,12 @@
 title: "Install MISP 3.0 on Alpine Linux 3.24"
 ---
 
-This guide installs the latest [MISP `3.0_wip` branch](https://github.com/MISP/MISP/tree/3.0_wip) on a clean Alpine Linux 3.24 server.
+This guide installs the latest [stable MISP `3.0` branch](https://github.com/MISP/MISP/tree/3.0) on a clean Alpine Linux 3.24 server.
 Use the current point release of the stable series and apply its security updates. [Alpine Linux releases](https://alpinelinux.org/releases/)
 The manual setup uses Apache with PHP 8.5, MariaDB 11.8, Redis, and Supervisor managed by OpenRC.
 The service commands were tested in an Alpine 3.24.4 x86_64 container.
 
 ::: {.callout-note}
-`3.0_wip` is the MISP 3.0 development branch.
 Evaluate it on an isolated host before deployment.
 Use these steps for a new database. For a MISP 2.5 instance, see [Plan a 2.5 upgrade](#alpine-install-upgrade).
 :::
@@ -52,7 +51,7 @@ Clone the branch with the submodules selected by the current checkout.
 ```bash
 install -d -o apache -g apache -m 0750 /var/www/MISP /var/lib/misp \
   /var/lib/misp/composer /var/lib/misp/attachments
-su -s /bin/sh apache -c 'git clone --branch 3.0_wip --recurse-submodules \
+su -s /bin/sh apache -c 'git clone --branch 3.0 --recurse-submodules \
   https://github.com/MISP/MISP.git /var/www/MISP'
 su -s /bin/sh apache -c 'git -C /var/www/MISP status --short --branch'
 ```

@@ -282,8 +282,8 @@ Use a URL-safe `REDIS_PASSWORD`, such as a hexadecimal password generated with
 to Valkey, and the current PHP entrypoint inserts it into the `auth` query parameter as-is.
 Characters such as `&`, `+`, `%` and spaces can cause PHP to read a different password and
 break browser logins.
-[Compose configuration](https://github.com/MISP/misp-docker/blob/misp-3.0_wip/docker-compose.yml) ·
-[PHP-FPM configuration](https://github.com/MISP/misp-docker/blob/misp-3.0_wip/core/files/entrypoint_fpm.sh)
+[Compose configuration](https://github.com/MISP/misp-docker/blob/feat/v3.0/docker-compose.yml) ·
+[PHP-FPM configuration](https://github.com/MISP/misp-docker/blob/feat/v3.0/core/files/entrypoint_fpm.sh)
 
 **Host installation.** The [Ubuntu installer](../install-ubuntu/index.qmd#ubuntu-install-run)
 already configures phpredis for Apache. On a manual install, enable the phpredis extension for
@@ -601,7 +601,7 @@ docker compose exec -T misp-core \
 ```
 
 Use `docker compose config --services` to confirm names if your Compose file differs. The
-[standard 3.0 Compose file](https://github.com/MISP/misp-docker/blob/misp-3.0_wip/docker-compose.yml)
+[3.0 Compose file](https://github.com/MISP/misp-docker/blob/feat/v3.0/docker-compose.yml)
 mounts the application log directory at `./logs/`, so you can read `./logs/error.log` from the
 host even when `misp-core` is stopped, if the file exists.
 

@@ -9,7 +9,7 @@ Use an existing MISP 3.0 account to create, find, and export a practice event.
 If you need a test instance, [start MISP with Docker](#start-misp-with-docker).
 
 ::: {.callout-note}
-The screenshots show MISP **3.0.0** from the development branch [`3.0_wip`](https://github.com/MISP/MISP/tree/3.0_wip), using fictional data.
+The screenshots show pre-release MISP **3.0.0** with fictional data. [Capture details](screenshots.json)
 :::
 
 <!-- Screenshot source commits and capture details: screenshots.json -->
@@ -36,8 +36,7 @@ To practice adding context, try [tagging the event](#tags-and-taglist) or follow
 
 ## Start MISP with Docker
 
-The [MISP 3.0 early-access instructions](https://misp.github.io/misp-website/2026/10/16/misp.3.0-early-access.html/) use the Docker branch **`misp-3.0_wip`**, which builds the application from **`3.0_wip`**.
-Build the images locally for this early-access deployment.
+For a fresh deployment, use the [MISP 3.0 Compose configuration](https://github.com/MISP/misp-docker/tree/feat/v3.0) and build the images locally from the stable MISP `3.0` branch.
 
 ### Prerequisites
 
@@ -55,10 +54,11 @@ docker compose version
 
 ### Prepare the configuration
 
-Clone the MISP 3.0 Docker branch and create its local configuration file:
+Clone the Docker repository's `feat/v3.0` branch and create its local configuration file.
+The Docker checkout supplies the build and service definitions. The settings below select which MISP source the build uses.
 
 ```bash
-git clone -b misp-3.0_wip https://github.com/MISP/misp-docker.git
+git clone --branch feat/v3.0 https://github.com/MISP/misp-docker.git
 cd misp-docker
 cp template.env .env
 ```
@@ -67,7 +67,9 @@ Before starting MISP, open `.env` in your editor and review these settings:
 
 | Setting | What to configure |
 |---|---|
-| `CORE_TAG` | Keep `3.0_wip`, as supplied by this branch's `template.env`, to build MISP 3.0. |
+| `CORE_TAG` | Set to `3.0` to build from the stable application branch. |
+| `CORE_COMMIT` | Leave unset for a branch build. A commit value overrides `CORE_TAG`. |
+| `CORE_RUNNING_TAG` | Set to `book-3.0` to give the locally built core and nginx images a tag separate from the registry's default `latest` tag. |
 | `BASE_URL` | Keep `http://localhost` for access from the Docker host. For another hostname or port, use the exact URL you will open in your browser. |
 | `ADMIN_EMAIL` | Set the initial administrator's email address. If left empty, it defaults to `admin@admin.test`. |
 | `ADMIN_PASSWORD` | Set a unique, strong administrator password. If left empty, it defaults to `admin`. |
@@ -83,7 +85,7 @@ For a different port, consult the `NGINX_HTTP_PORT` and `NGINX_HTTPS_PORT` setti
 
 ::: {.callout-note}
 This walkthrough is for getting started on a trusted test host.
-Before making the instance available to others, review the [misp-docker production guidance](https://github.com/MISP/misp-docker/tree/misp-3.0_wip#production) for credentials, HTTPS, mail, and persistent storage.
+Before making the instance available to others, review the [misp-docker production guidance](https://github.com/MISP/misp-docker/tree/feat/v3.0#production) for credentials, HTTPS, mail, and persistent storage.
 :::
 
 ### Start the containers
@@ -109,11 +111,11 @@ Once initialization finishes, open **http://localhost** on the Docker host, or t
 If the page is not available yet, check `docker compose ps` and the logs before trying again.
 See [host and container logs](../administration/index.qmd#admin-runtime-logs) for commands to
 inspect the web server, application, database and Redis.
-The [upstream troubleshooting guide](https://github.com/MISP/misp-docker/tree/misp-3.0_wip#troubleshooting) covers common startup problems.
+The [upstream troubleshooting guide](https://github.com/MISP/misp-docker/tree/feat/v3.0#troubleshooting) covers common startup problems.
 
-The application branch moves over time.
-For a later update, follow the [early-access upgrade instructions](https://misp.github.io/misp-website/2026/10/16/misp.3.0-early-access.html/) and rebuild with `docker compose build --no-cache` to fetch current source, or set `CORE_COMMIT` in `.env` to the specific application revision you intend to build.
-Keep the Docker checkout, configuration, and database upgrade steps aligned with that revision.
+To update an existing 3.0 deployment built this way, back up its database and persistent files, review the Docker configuration changes, and rebuild with `docker compose build --no-cache` before running `docker compose up -d`.
+To reproduce a specific build, set `CORE_COMMIT` to the tested commit on the stable application branch.
+For an existing 2.5 database, review the [upstream 2.5-to-3.0 database upgrade procedure](https://github.com/MISP/MISP/blob/3.0/docs/UPGRADE.md#steps) and rehearse it with your container configuration before starting 3.0 against that database.
 
 To stop the instance without deleting its data:
 

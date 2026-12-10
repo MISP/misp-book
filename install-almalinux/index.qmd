@@ -2,12 +2,11 @@
 title: "Install MISP 3.0 on AlmaLinux"
 ---
 
-This guide installs the [MISP `3.0_wip` branch](https://github.com/MISP/MISP/tree/3.0_wip) on a clean AlmaLinux 9 or 10 server.
+This guide installs the [stable MISP `3.0` branch](https://github.com/MISP/MISP/tree/3.0) on a clean AlmaLinux 9 or 10 server.
 It uses Apache with PHP-FPM, MariaDB, Redis or Valkey, and Supervisor.
 The checkout lives in `/var/www/MISP` and runs as the distribution's `apache` account.
 
 ::: {.callout-note}
-`3.0_wip` is the MISP 3.0 development branch.
 Evaluate it on an isolated server before deployment.
 For an existing MISP 2.5 database, follow the [offline upgrade guide](../upgrade-2-5-to-3-0/index.qmd).
 :::
@@ -99,7 +98,7 @@ Run Git, Composer, and the Python environment as `apache`. [Composer installatio
 sudo install -d -o apache -g apache -m 0755 /var/www/MISP
 sudo install -d -o apache -g apache -m 0750 /var/lib/misp \
   /var/lib/misp/composer /var/lib/misp/attachments
-sudo -u apache git clone --branch 3.0_wip --depth 1 \
+sudo -u apache git clone --branch 3.0 --depth 1 \
   --recurse-submodules --shallow-submodules \
   https://github.com/MISP/MISP.git /var/www/MISP
 sudo -u apache git -C /var/www/MISP rev-parse HEAD

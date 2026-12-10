@@ -2,14 +2,14 @@
 title: "Install MISP 3.0 on Red Hat Enterprise Linux"
 ---
 
-This guide installs the latest [MISP `3.0_wip` branch](https://github.com/MISP/MISP/tree/3.0_wip) on a clean Red Hat Enterprise Linux server.
+This guide installs the latest [stable MISP `3.0` branch](https://github.com/MISP/MISP/tree/3.0) on a clean Red Hat Enterprise Linux server.
 It uses Apache with PHP-FPM, MariaDB, a local Redis-compatible service, and Supervisor.
 The examples use `/var/www/MISP` and the distribution's `apache` account.
 For other distributions in this family, see the [AlmaLinux](../install-almalinux/index.qmd), [Rocky Linux](../install-rocky/index.qmd), and [Fedora Server](../install-fedora/index.qmd) installation guides.
 
 ::: {.callout-note}
-`3.0_wip` is the MISP 3.0 development branch. Evaluate it on a disposable host before deploying it.
-The experimental `xINSTALL.rhel94.sh` in that branch installs MISP 2.5. Use the manual 3.0 steps below. [RHEL script source](https://github.com/MISP/MISP/blob/3.0_wip/INSTALL/xINSTALL.rhel94.sh)
+Use the manual steps below for the stable branch on RHEL 9 or 10.
+The experimental `xINSTALL.rhel94.sh` targets RHEL 9 and still checks out `3.0_wip`. [RHEL script source](https://github.com/MISP/MISP/blob/3.0/INSTALL/xINSTALL.rhel94.sh)
 :::
 
 The package and application checks used Rocky Linux 9 and AlmaLinux 10 containers with the daemons started directly.
@@ -87,12 +87,12 @@ If your approved repositories do not provide a matching RPM, have your package a
 Install Composer with the verified installer procedure and make its executable available as `/usr/local/bin/composer`.
 Use the signed or checksum-verified download procedure from Composer. [Composer installation and verification](https://getcomposer.org/download/)
 
-Clone the latest `3.0_wip` branch and the submodules selected by that branch.
+Clone the latest `3.0` branch and the submodules selected by that branch.
 If HTTPS egress requires a proxy, [test Git access as `apache`](../updating-python/index.qmd#outbound-update-proxy) before cloning.
 
 ```bash
 sudo install -d -o apache -g apache -m 0755 /var/www/MISP
-sudo -u apache git clone --branch 3.0_wip --recurse-submodules \
+sudo -u apache git clone --branch 3.0 --recurse-submodules \
   https://github.com/MISP/MISP.git /var/www/MISP
 sudo -u apache git -C /var/www/MISP status --short --branch
 sudo -u apache git -C /var/www/MISP rev-parse HEAD

@@ -33,9 +33,8 @@ Record the resolved package set used by your deployment and rehearse an upgrade 
 
 :::
 
-The book uses a development checkout to describe 3.0 features. Do not switch a production
-instance to `3.0_wip` just to match a screenshot. Select and test the intended application/ref,
-read its upgrade requirements and retain a compatible rollback/restore set.
+For a stable MISP 3.0 source deployment, track the `3.0` branch.
+Test the target revision, read its upgrade requirements, and retain a compatible rollback and restore set.
 
 ### Deploy or update behind an outbound HTTP proxy {#outbound-update-proxy}
 
@@ -72,7 +71,7 @@ Use the branch your deployment tracks.
 
 ```bash
 sudo -H -u apache env GIT_TERMINAL_PROMPT=0 timeout 30s \
-  git -C /var/www/MISP ls-remote --exit-code origin refs/heads/3.0_wip
+  git -C /var/www/MISP ls-remote --exit-code origin refs/heads/3.0
 ```
 
 Success prints a commit ID and the branch ref without changing the checkout.
@@ -137,7 +136,7 @@ changes; copying its directory to a different host/interpreter is not a reliable
 5. Check representative import/export, attachment and background paths before restoring normal
    ingestion. Retain the new inventory and a tested recovery option.
 
-If you plan to move from MISP 2.5 to the latest `3.0_wip` branch, follow the
+If you plan to move from MISP 2.5 to the stable `3.0` branch, follow the
 [2.5-to-3.0 upgrade guide](../upgrade-2-5-to-3-0/index.qmd).
 
 For a source checkout's submodules, use its recorded revisions:
