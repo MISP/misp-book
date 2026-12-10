@@ -14,8 +14,7 @@ groups still control access**. A valid signature does not encrypt the event or e
 its content is correct or malicious.
 
 ::: {.callout-note}
-This chapter follows MISP **3.0.0** from the [`3.0_wip`](https://github.com/MISP/MISP/tree/3.0_wip)
-development branch in light mode.
+The examples show the MISP **3.0** interface in light mode.
 Peers must support protected events. Site-administrator and internal-sync trust paths have exceptions
 to ordinary signature checks, so this is not an end-to-end guarantee against every privileged
 recipient. Select a figure to enlarge it.

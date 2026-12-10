@@ -23,7 +23,8 @@ This guide introduces MISP, the MISP Intelligence Sharing Platform — an open s
 
 It is intended for ICT professionals such as security analysts, incident responders, and malware reverse engineers who share threat intelligence with MISP or integrate MISP into other security monitoring tools.
 The guide covers day-to-day use of the MISP graphical user interface together with its automated interfaces (API) so that teams can integrate MISP into their security environment and operate one or more MISP instances.
-This guide documents **MISP 3.0**; version-specific examples identify the branch or source revision they use.
+This guide documents the [stable MISP `3.0` branch](https://github.com/MISP/MISP/tree/3.0).
+Version-specific examples identify their source revision, including captures made during early access.
 For an overview of the outcomes these capabilities support, see [MISP as a Threat Intelligence Platform](what-misp-can-do/index.qmd).
 The [historical appendix](history/index.qmd) follows MISP from its 2011 origins to the 2026 early-access milestone.
 

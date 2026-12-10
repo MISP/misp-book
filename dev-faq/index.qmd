@@ -11,8 +11,7 @@ contribute. Check the branch and component before copying an older example or ru
 ::: {.callout-note}
 This reference follows `3.0_wip` commit
 [`99ebee729`](https://github.com/MISP/MISP/commit/99ebee729702c560528f9788953719bda68aa1c1).
-The branch is developing; a guide, generated specification or client package can describe a
-different revision. Record the commit when reporting behaviour.
+Record the commit when reporting behavior. A generated specification or client package can describe a different revision.
 :::
 
 <!-- Checked source paths, UI and validation: ../assets/reference-faq-screenshots.json -->
@@ -22,10 +21,10 @@ different revision. Record the commit when reporting behaviour.
 
 ## Where should I start? {#developer-start}
 
-Read the branch's [contribution guide](https://github.com/MISP/MISP/blob/3.0_wip/CONTRIBUTING.md),
-[coding guidelines](https://github.com/MISP/MISP/blob/3.0_wip/CODINGSTYLE.md),
-[governance](https://github.com/MISP/MISP/blob/3.0_wip/GOVERNANCE.md) and
-[code of conduct](https://github.com/MISP/MISP/blob/3.0_wip/code_of_conduct.md).
+Read the branch's [contribution guide](https://github.com/MISP/MISP/blob/3.0/CONTRIBUTING.md),
+[coding guidelines](https://github.com/MISP/MISP/blob/3.0/CODINGSTYLE.md),
+[governance](https://github.com/MISP/MISP/blob/3.0/GOVERNANCE.md) and
+[code of conduct](https://github.com/MISP/MISP/blob/3.0/code_of_conduct.md).
 Use the appropriate repository's issue/PR template. For confidential vulnerability reporting,
 follow the [security policy](https://github.com/MISP/MISP/security/policy).
 For a walkthrough from proposal to pull request, see [Contributing to MISP Development](../contributing-development/index.qmd).
@@ -33,7 +32,7 @@ For a walkthrough from proposal to pull request, see [Contributing to MISP Devel
 For a local development checkout:
 
 ```bash
-git clone --branch 3.0_wip --recurse-submodules https://github.com/MISP/MISP.git
+git clone --branch 3.0 --recurse-submodules https://github.com/MISP/MISP.git
 cd MISP
 git rev-parse HEAD
 git submodule status
@@ -53,8 +52,8 @@ bind mounts and version, and keep synthetic fixtures in a separate development d
 |---|---|
 | Requests and permissions | `app/Controller/`{.text-wrap .text-break}, `Component/ACLComponent.php`{.text-wrap .text-break} and model-level checks. A visible control and an API route still need correct authorization. |
 | Business logic and validation | `app/Model/`{.text-wrap .text-break}. The running `MispAttribute`{.text-wrap .text-break} model defines types/defaults; `GET /attributes/describeTypes`{.text-wrap .text-break} exposes current public metadata. |
-| Current interface | `app/View/Themed/`{.text-wrap .text-break}, shared elements, and their scripts/styles under `app/webroot/`{.text-wrap .text-break}. Classic views can coexist without being the page MISP 3.0 actually renders. |
-| Dependencies | The checked-out CakePHP 2 framework and `app/composer.json`{.text-wrap .text-break}. This commit declares PHP `>=8.1.0,<9.0.0`{.text-wrap .text-break}; use a runtime satisfying the complete locked dependency set. |
+| Current interface | `app/View/`{.text-wrap .text-break}, shared elements, and their scripts/styles under `app/webroot/`{.text-wrap .text-break}. Classic views can coexist without being the page MISP 3.0 actually renders. |
+| Dependencies | The checked-out CakePHP 2 framework and `app/composer.json`{.text-wrap .text-break}. Stable 3.0 declares PHP `>=8.3.0,<9.0.0`{.text-wrap .text-break}; use a runtime satisfying the complete locked dependency set. |
 | Database evolution | `app/Lib/Migration/`{.text-wrap .text-break} and its ordered migrations/ledger. Repository schema snapshots help orientation; they do not establish a running instance's migration state. |
 | Shared component values | `MispAttribute`{.text-wrap .text-break}, `Value`{.text-wrap .text-break} and value/attribute-value storage. Occurrence UUIDs and SHA-256 value addresses identify different things. |
 | Background execution | `SimpleBackgroundJobs`{.text-wrap .text-break}, Redis and Supervisor; inspect the current worker/job/task implementation. Legacy CakeResque instructions do not describe this branch. |

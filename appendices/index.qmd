@@ -43,7 +43,7 @@ a REST API key. Configuring one does not automatically configure or revoke all t
 | **LdapAuth** | The plugin searches a directory, validates credentials or a trusted header, and resolves/provisions the MISP account. See [LDAP](#appendix-f-ldap-authentication). |
 | **OidcAuth** | An OpenID Connect provider supplies the browser identity and claims. Check the plugin's issuer, callback, dependency, role/organisation mapping and mixed-login configuration. |
 | **ShibbAuth / CertAuth** | A correctly configured web server/SP validates SAML or client certificates and supplies verified server variables. The MISP plugin maps that result; it does not replace the front-end protocol validation. |
-| **Other shipped plugins** | AadAuth and LinOTPAuth have their own requirements and activation paths. Read the installed implementation and its README before selecting one. |
+| **Other shipped plugins** | AadAuth and LinOTPAuth have their own requirements and activation paths. Check the source and any plugin documentation before choosing one. |
 
 :::
 
@@ -55,11 +55,11 @@ do not assume every plugin is activated by one identical setting.
 ![Identity verification, local account mapping and access to a particular resource are separate stages.](figures/authentication-boundaries.svg)
 
 The branch's plugin references are
-[OidcAuth](https://github.com/MISP/MISP/blob/3.0_wip/app/Plugin/OidcAuth/README.md),
-[ShibbAuth](https://github.com/MISP/MISP/blob/3.0_wip/app/Plugin/ShibbAuth/README.md),
-[CertAuth](https://github.com/MISP/MISP/blob/3.0_wip/app/Plugin/CertAuth/README.md),
-[AadAuth](https://github.com/MISP/MISP/blob/3.0_wip/app/Plugin/AadAuth/README.md) and
-[LinOTPAuth](https://github.com/MISP/MISP/blob/3.0_wip/app/Plugin/LinOTPAuth/README.md).
+[OidcAuth](https://github.com/MISP/MISP/blob/3.0/app/Plugin/OidcAuth/README.md),
+[ShibbAuth](https://github.com/MISP/MISP/blob/3.0/app/Plugin/ShibbAuth/README.md),
+[CertAuth](https://github.com/MISP/MISP/blob/3.0/app/Plugin/CertAuth/README.md),
+[AadAuth](https://github.com/MISP/MISP/blob/3.0/app/Plugin/AadAuth/README.md) and
+[LinOTPAuth](https://github.com/MISP/MISP/blob/3.0/app/Plugin/LinOTPAuth/Controller/Component/Auth/LinOTPAuthenticate.php).
 Test the actual login, logout, MFA, recovery and API paths before enforcing a new mechanism.
 
 <a id="setting-up-the-external-authentication-mechanism"></a>
@@ -178,7 +178,7 @@ with the developing 3.0 branch.
 
 | Purpose | Starting points |
 |---|---|
-| Application and deployment | [MISP core](https://github.com/MISP/MISP), [misp-docker](https://github.com/MISP/misp-docker) and the [development guide](https://github.com/MISP/MISP/blob/3.0_wip/docs/dev/docker-dev-environment.md). |
+| Application and deployment | [MISP core](https://github.com/MISP/MISP), [misp-docker](https://github.com/MISP/misp-docker) and the [development guide](https://github.com/MISP/MISP/blob/3.0/docs/dev/docker-dev-environment.md). |
 | Clients and automation | [PyMISP](https://github.com/MISP/PyMISP), [misp-modules](https://github.com/MISP/misp-modules) and [misp-stix](https://github.com/MISP/misp-stix). |
 | Structured data and knowledge | [misp-objects](https://github.com/MISP/misp-objects), [misp-taxonomies](https://github.com/MISP/misp-taxonomies) and [misp-galaxy](https://github.com/MISP/misp-galaxy). |
 | Contextual lists | [misp-warninglists](https://github.com/MISP/misp-warninglists) and [misp-noticelist](https://github.com/MISP/misp-noticelist). |
@@ -243,10 +243,10 @@ licensing and the authority to redistribute information.
 
 ### Configure the directory and authenticator {#appendix-ldap-setup}
 
-The shipped [LdapAuth implementation](https://github.com/MISP/MISP/blob/3.0_wip/app/Plugin/LdapAuth/Controller/Component/Auth/LdapAuthenticate.php)
+The shipped [LdapAuth implementation](https://github.com/MISP/MISP/blob/3.0/app/Plugin/LdapAuth/Controller/Component/Auth/LdapAuthenticate.php)
 uses the PHP LDAP extension in the **application runtime**. Install it through the deployment's
 supported package/image process and verify both web and console runtimes. The plugin's
-[README](https://github.com/MISP/MISP/blob/3.0_wip/app/Plugin/LdapAuth/README.md) provides the broader
+[README](https://github.com/MISP/MISP/blob/3.0/app/Plugin/LdapAuth/README.md) provides the broader
 option reference; use the checked-out implementation to resolve any difference.
 
 Merge the following fragments into the deployment-managed configuration. Supply
@@ -393,7 +393,7 @@ wrong credentials, missing mappings and removed/disabled users as well as succes
 
 The shipped standalone `TestLdapAuth.php` diagnostic **prints configuration including the reader
 password**. Keep its output private; it is not a safe file to attach unchanged to an issue.
-The branch also includes [LDAP integration tests](https://github.com/MISP/MISP/tree/3.0_wip/tests/ldapauth)
+The branch also includes [LDAP integration tests](https://github.com/MISP/MISP/tree/3.0/tests/ldapauth)
 that require a real test directory and MISP instance, can alter configuration and provision
 accounts, and describe their fixture cleanup. Run those in an isolated environment, not against
 an operational directory as a connectivity probe.

@@ -10,7 +10,7 @@ An **extended event** adds your organization's findings to an existing event whi
 Your event records the original event's UUID in `extends_uuid`. A combined view can then show the contributions together.
 
 ::: {.callout-note}
-The workflow and screenshots use the [`3.0_wip`](https://github.com/MISP/MISP/tree/3.0_wip) development branch and fictional data.
+The screenshots were captured during MISP **3.0** early access with fictional data.
 Select a screenshot to enlarge it.
 :::
 

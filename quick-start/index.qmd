@@ -9,7 +9,7 @@ Use an existing MISP 3.0 account to create, find, and export a practice event.
 If you need a test instance, [start MISP with Docker](#start-misp-with-docker).
 
 ::: {.callout-note}
-The screenshots show pre-release MISP **3.0.0** with fictional data. [Capture details](screenshots.json)
+The screenshots show the stable MISP **3.0** branch with fictional data. [Capture details](screenshots.json)
 :::
 
 <!-- Screenshot source commits and capture details: screenshots.json -->
@@ -215,6 +215,8 @@ contact@example.net
 ```
 
 Select **Run Freetext Import** to preview the detected values before saving them.
+If the review reports that **TLDs as known by IANA** is missing, ask a site administrator to run **Update Warninglists**.
+Then run the import again so the detector can recognize `example.net` as a domain. [Warninglists](../warninglists/index.qmd)
 
 ![Freetext Import expanded in the MISP 3.0 Import modal, with three example indicators.](figures/misp3-freetext-input.png)
 
@@ -245,7 +247,7 @@ A shared value is a lead to assess; it does not by itself prove that two reports
 On the **General** tab, open **Tags → Edit Tags** in the **Context** panel.
 Browse an enabled taxonomy or use the search field to find a tag.
 Select the tag, check that it appears under **Global Tags**, and select **Save Tags**.
-The example uses `tlp:clear` because the event contains only public documentation values.
+For this exercise, open the `tlp` taxonomy and select **clear**. The resulting tag is `tlp:clear`.
 Choose the marking appropriate to your actual information when working on real events.
 
 ![The MISP 3.0 tag editor with tlp:clear selected as a global event tag.](figures/misp3-tag-picker.png)
@@ -257,7 +259,7 @@ Prefer existing taxonomy tags to creating a custom tag with the same meaning.
 
 #### Make your own Taglist
 
-To create a custom tag, open **Data models → List Tags** and select **Add Tag**.
+To create a custom tag, open **Data models → Tags & Taxonomies → List Tags** and select **Add Tag**.
 Enter a meaningful name, choose its color, and review its restrictions and options before saving.
 In this example, `review-needed` is a **Local only** tag used to track an internal review task.
 It will be available in the tag editor after you save it.
@@ -308,7 +310,7 @@ See [automation](../automation/index.qmd) for export filters, supported formats,
 
 ## Enable a Taxonomy
 
-As a site administrator, open **Data models → List Taxonomies**, find the taxonomy you need, and enable it.
+As a site administrator, open **Data models → Tags & Taxonomies → List Taxonomies**, find the taxonomy you need, and enable it.
 Enable the tags you want analysts to use as well.
 For this walkthrough, enable the `tlp` taxonomy so `tlp:clear` is available in the event tag editor.
 See [Taxonomies](../taxonomy/index.qmd) for the complete workflow.

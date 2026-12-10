@@ -53,7 +53,7 @@ Do not commit generated `_book/` or `_book-pdf-smoke/` output.
 
 The guide is dual-licensed under [AGPLv3](https://www.gnu.org/licenses/agpl-3.0.html) and [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 Contribute material you can share under the applicable terms, credit sources, and preserve material-specific notices and licenses.
-Follow the MISP project's [code of conduct](https://github.com/MISP/MISP/blob/3.0_wip/code_of_conduct.md).
+Follow the MISP project's [code of conduct](https://github.com/MISP/MISP/blob/3.0/code_of_conduct.md).
 Use clear [commit messages](https://github.com/MISP/MISP/wiki/CommitMessageBestPractices) and constructive review feedback.
 
 Language corrections are welcome.

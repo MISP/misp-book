@@ -119,17 +119,20 @@
         "height": 1100
       },
       "scale": 1,
-      "captured_at": "2026-11-06T16:23:33.106419+00:00",
+      "captured_at": "2026-12-10T08:15:25+00:00",
       "image_size": {
         "width": 1440,
         "height": 1100
       },
-      "sha256": "eebe3aa06402bb897f6d8a5480010302ca3f327004b2262c5b46d9dd33e4b83d"
+      "sha256": "a8816bd9f052958ec5c0e2cbd4d0b43444b5b9558226b3fb43ae76135eec061d",
+      "branch": "3.0",
+      "commit": "59b883402b677d93e84108c7080dcde291024332",
+      "runtime_image": "ghcr.io/misp/misp-docker/misp-core@sha256:03c0b1d0b9e2e3c8261b987e9e911e8efec139d0ece4337285e5175b68817a31"
     },
     {
       "file": "taxonomy/figures/misp3-taxonomy-detail.png",
-      "url": "/taxonomies/view/171",
-      "description": "TLP taxonomy detail, including metadata and individual tags; no policy switches changed for capture",
+      "url": "/taxonomies/view/173",
+      "description": "TLP taxonomy detail with the vocabulary, current freshness check, and enabled tags",
       "role": "Site administrator",
       "selector": null,
       "clip": null,
@@ -138,12 +141,15 @@
         "height": 1100
       },
       "scale": 1,
-      "captured_at": "2026-11-06T16:23:34.750050+00:00",
+      "captured_at": "2026-12-10T08:15:25+00:00",
       "image_size": {
         "width": 1440,
         "height": 1100
       },
-      "sha256": "dd139270e1195a717df506f949a9d1d46ed00160d821540acc6614ec4c50dd52"
+      "sha256": "0f52704bcfdd2bf42ea96dc0013cc58b9e14d608552a62d83573fc296296661e",
+      "branch": "3.0",
+      "commit": "59b883402b677d93e84108c7080dcde291024332",
+      "runtime_image": "ghcr.io/misp/misp-docker/misp-core@sha256:03c0b1d0b9e2e3c8261b987e9e911e8efec139d0ece4337285e5175b68817a31"
     },
     {
       "file": "galaxy/figures/misp3-galaxies.png",
@@ -323,7 +329,7 @@
     },
     {
       "file": "taxonomy/figures/misp3-taxonomy-picker.png",
-      "url": "/events/view/12",
+      "url": "/events/view/2",
       "description": "Actual classification picker for the private exercise event; no picker changes saved",
       "role": "Site administrator",
       "selector": ".modal.show .modal-content",
@@ -333,12 +339,15 @@
         "height": 1100
       },
       "scale": 1,
-      "captured_at": "2026-11-06T16:23:51.989470+00:00",
+      "captured_at": "2026-12-10T08:15:25+00:00",
       "image_size": {
         "width": 1140,
-        "height": 846
+        "height": 862
       },
-      "sha256": "facabfae9323c9568f1d920934cb7b70000b296c0dcc2925a3e43084d72392f7"
+      "sha256": "749e4a7016389e95a30b0994ac2c41145d1cf1e07b93ad6423790c87c6746346",
+      "branch": "3.0",
+      "commit": "59b883402b677d93e84108c7080dcde291024332",
+      "runtime_image": "ghcr.io/misp/misp-docker/misp-core@sha256:03c0b1d0b9e2e3c8261b987e9e911e8efec139d0ece4337285e5175b68817a31"
     },
     {
       "file": "galaxy/figures/misp3-cluster-picker.png",

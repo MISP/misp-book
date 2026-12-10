@@ -11,7 +11,7 @@ Use the [report exercise](../create-event-report/index.qmd) for a guided example
 Trainers can use the [Using the System slides and presenter notes](../training-materials/index.qmd#training-using-the-system) alongside this chapter.
 
 ::: {.callout-note}
-The instructions and screenshots use MISP **3.0.0** from the [`3.0_wip`](https://github.com/MISP/MISP/tree/3.0_wip) development branch, in light mode.
+The walkthrough uses the MISP **3.0** interface in light mode.
 The event page uses tabs and an action card.
 Controls depend on your role, event ownership, and enabled services. Select a screenshot to enlarge it.
 :::

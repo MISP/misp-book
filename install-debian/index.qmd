@@ -33,13 +33,10 @@ The last command should report `13`. [Debian MariaDB compatibility package](http
 ## Configure the installer {#debian-install-configure}
 
 Download the installer from the stable branch.
-The upstream script can still refer to `3.0_wip` in its Git commands.
-The `sed` command updates those references in your local copy before you open it in a text editor.
 
 ```bash
 curl --fail --location --output INSTALL.debian13.sh \
-  https://raw.githubusercontent.com/MISP/MISP/3.0/INSTALL/INSTALL.debian13.sh && \
-  sed -i 's/3\.0_wip/3.0/g' INSTALL.debian13.sh
+  https://raw.githubusercontent.com/MISP/MISP/3.0/INSTALL/INSTALL.debian13.sh
 ```
 
 Set the following variables in the downloaded script for your host.

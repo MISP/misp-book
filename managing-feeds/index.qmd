@@ -14,9 +14,7 @@ The Modules chapter covers [WithAName DDoSia snapshots](../modules/index.qmd#mod
 Gathering feeds support preview and import with caching disabled. On repeat fetches, MISP uses the [event UUID and source timestamp](../modules/index.qmd#modules-gathering-revisions) to decide whether to update an event.
 
 ::: {.callout-note}
-Instructions and screenshots use MISP **3.0.0**, the [`3.0_wip`](https://github.com/MISP/MISP/tree/3.0_wip)
-development branch, in light mode. Feed administration requires a **site
-administrator**. Select a screenshot or diagram to enlarge it.
+The walkthrough uses the MISP **3.0** interface in light mode. Feed administration requires a **site administrator**. Select a screenshot or diagram to enlarge it.
 The per-feed cache action shown here was checked at commit
 [`4dcd953d1`](https://github.com/MISP/MISP/commit/4dcd953d1b987c4ce7089c6b9d55237fa81835a8).
 :::
