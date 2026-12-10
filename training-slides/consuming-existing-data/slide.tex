@@ -37,7 +37,7 @@
     \titlepage
     \sourcefootnote{\hypersetup{urlcolor=mispCyan}\lablink}
     \note{\textbf{Opening (2 minutes).}
-        Allow 80--90 minutes. Learners should recognize events, attributes, and distribution. The practical session uses an isolated MISP 3.0 instance, Bash, cURL, and jq.
+        Allow 80--90 minutes. Learners should recognize events, attributes, and distribution. The practical session uses an isolated stable MISP 3.0 instance, Bash, cURL, and jq.
         Use an account with training event permissions for the manual and REST sections. A site administrator should prepare the feed and workflow demonstrations.
         Screenshots support offline delivery. The workshop uses only fictional, reserved values and keeps exercise events unpublished.}
 \end{frame}
@@ -75,7 +75,7 @@
 
 \begin{frame}{Create a private event for the first observations}
     \centering
-    \intakescreen[trim={0 305bp 0 170bp},clip]{../../quick-start/figures/misp3-event-add.png}
+    \intakescreen[trim={0 80bp 0 428bp},clip]{../../quick-start/figures/misp3-event-add.png}
     \par\smallskip\raggedright
     Create an event named \textbf{Intake workshop: manual observations}. Set \textbf{Your organisation only} and leave the event unpublished.
     \sourcefootnote{\booklink{quick-start/\#your-first-event}{Your first event} \enspace\textbullet\enspace \lablink}
@@ -103,6 +103,7 @@
     \sourcefootnote{\booklink{quick-start/\#free-text-import-tool}{Freetext import walkthrough} \enspace\textbullet\enspace \lablink}
     \note{\textbf{Extract candidates (2 minutes).}
         Paste example.net and 192.0.2.80 from indicators.txt.
+        If the review reports a missing list of top-level domains, ask a site administrator to run Update Warninglists and then retry.
         Ask what information the pasted text cannot establish on its own. A parser can interpret a spelling or type, while source provenance and operational relevance depend on the input context.}
 \end{frame}
 
@@ -110,7 +111,7 @@
     \centering
     \intakescreen{figures/freetext-review.png}
     \par\smallskip\raggedright
-    Confirm the types, inherit distribution, and keep \textbf{IDS} off. Leave \textbf{Import as object} unchecked and choose \textbf{Create attributes}.
+    Confirm the types, inherit distribution, and keep \textbf{IDS} off. If objects are suggested, leave \textbf{Import as object} unchecked. Choose \textbf{Create attributes}.
     \sourcefootnote{\booklink{create-event-report/\#freetext-import-tool}{Review freetext results}}
     \note{\textbf{Make the learner review visible (3 minutes).}
         Ask for one reason to reject a syntactically valid candidate. Examples include an unrelated email signature, a placeholder, or an observation with insufficient context.

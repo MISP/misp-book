@@ -49,46 +49,45 @@
       "file": "training-slides/consuming-existing-data/figures/freetext-input.png",
       "description": "The expanded importer shows the two values from the workshop indicators fixture.",
       "role": "User",
-      "url": "/events/view/19",
+      "url": "/events/view/1",
       "selector": ".accordion-item:has(#pfFreetext)",
       "clip": null,
       "viewport": {
         "width": 1440,
-        "height": 1700
+        "height": 1250
       },
-      "captured_at": "2026-12-06T14:47:53.260991+00:00",
-      "sha256": "de53ea94dbd4e0e9340752679292a7f53ac7dec524b9b3533b79f954f0f803b9",
+      "captured_at": "2026-12-10T09:36:18+00:00",
+      "sha256": "44f8f3295c03793b0479546f75f56c202ae37f0f53f72bd2265032cf1d0120b2",
       "dimensions_px": [
         1092,
         408
       ],
-      "source_commit": "e579ba57ec1c109cb99156263a482e7cf773aa15",
-      "misp_objects_commit": "ec00ab7a977fb5f60e9358149a185e77dbaddf7d"
+      "source_branch": "3.0",
+      "source_commit": "5f317a79b8274bf323ed13556426eae991e7ca3b",
+      "misp_objects_commit": "478075d8a79fa9e0b01f79a1835a64f2461fa866",
+      "misp_warninglists_commit": "dad10826584678b0dd2a0cef2717f07a8137be32"
     },
     {
       "file": "training-slides/consuming-existing-data/figures/freetext-review.png",
       "description": "The two workshop values are ready to save as standalone attributes with IDS off.",
       "role": "User",
-      "url": "/events/view/19",
-      "selector": null,
-      "clip": {
-        "x": 150,
-        "y": 1013,
-        "width": 1140,
-        "height": 263
-      },
+      "url": "/events/view/1",
+      "selector": ".modal.show .modal-content",
+      "clip": null,
       "viewport": {
         "width": 1440,
-        "height": 1700
+        "height": 1250
       },
-      "captured_at": "2026-12-06T14:47:54.362791+00:00",
-      "sha256": "df173c3d0ba9f90a82b68061aa9c7f9a95cde00bffb63f9b3ab33399bc265ec4",
+      "captured_at": "2026-12-10T09:36:19+00:00",
+      "sha256": "146e511b0c1413059ba44c67610ddecfd9d31b6f43e53a178f48d0e758f76420",
       "dimensions_px": [
         1140,
-        263
+        564
       ],
-      "source_commit": "e579ba57ec1c109cb99156263a482e7cf773aa15",
-      "misp_objects_commit": "ec00ab7a977fb5f60e9358149a185e77dbaddf7d"
+      "source_branch": "3.0",
+      "source_commit": "5f317a79b8274bf323ed13556426eae991e7ca3b",
+      "misp_objects_commit": "478075d8a79fa9e0b01f79a1835a64f2461fa866",
+      "misp_warninglists_commit": "dad10826584678b0dd2a0cef2717f07a8137be32"
     }
   ],
   "verification": {
