@@ -102,14 +102,13 @@ sudo chmod 0600 /etc/ssl/private/misp-ubuntu.key
 sudo chmod 0644 /etc/ssl/certs/misp-ubuntu.crt
 ```
 
-Download the installer inside Ubuntu and update its Git commands to select the stable `3.0` branch.
+Download the installer from the stable `3.0` branch inside Ubuntu.
 Use the same hostname in the certificate, the Apache virtual host, and MISP's base URL. [Ubuntu installer options](../install-ubuntu/index.qmd#ubuntu-install-run)
 
 ```bash
 cd "$HOME"
 curl --fail --location --output INSTALL.ubuntu2404.sh \
   https://raw.githubusercontent.com/MISP/MISP/3.0/INSTALL/INSTALL.ubuntu2404.sh && \
-  sed -i 's/3\.0_wip/3.0/g' INSTALL.ubuntu2404.sh && \
   bash -n INSTALL.ubuntu2404.sh && less INSTALL.ubuntu2404.sh
 ```
 

@@ -9,7 +9,7 @@ For other distributions in this family, see the [AlmaLinux](../install-almalinux
 
 ::: {.callout-note}
 Use the manual steps below for the stable branch on RHEL 9 or 10.
-The experimental `xINSTALL.rhel94.sh` targets RHEL 9 and still checks out `3.0_wip`. [RHEL script source](https://github.com/MISP/MISP/blob/3.0/INSTALL/xINSTALL.rhel94.sh)
+The experimental `xINSTALL.rhel94.sh` targets RHEL 9 and checks out `3.0`. [RHEL script source](https://github.com/MISP/MISP/blob/3.0/INSTALL/xINSTALL.rhel94.sh)
 :::
 
 The package and application checks used Rocky Linux 9 and AlmaLinux 10 containers with the daemons started directly.

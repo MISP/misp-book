@@ -10,10 +10,11 @@ Start with account and organisation boundaries, then establish a routine for ser
 background jobs, updates and backups. A successful page load is only one part of that routine.
 
 ::: {.callout-note}
-This chapter follows MISP **3.0.0**, `3.0_wip` commit
+The original examples and screenshots were checked on MISP 3.0 early-access commit
 [`99ebee729`](https://github.com/MISP/MISP/commit/99ebee729702c560528f9788953719bda68aa1c1),
-in light mode. This is a development branch; choose an approved release and
-tested deployment procedure for a production upgrade. Select a figure to enlarge it.
+in light mode.
+For a production upgrade, follow the [stable 3.0 upgrade procedure](../upgrade-2-5-to-3-0/index.qmd).
+Select a figure to enlarge it.
 :::
 
 <!-- Sources, fixture checks and capture hashes: ../assets/administration-screenshots.json -->
@@ -665,7 +666,7 @@ access it. Document recovery time and acceptable data loss, then keep a coherent
 
 ![Restore a consistent backup into an isolated environment, verify data and services, then deliberately reconnect integrations.](figures/recovery-checkpoints.svg)
 
-The repository includes historical [backup/restore helpers](https://github.com/MISP/MISP/tree/3.0_wip/tools/misp-backup).
+The repository includes historical [backup/restore helpers](https://github.com/MISP/MISP/tree/3.0/tools/misp-backup).
 Inspect their assumptions before use: they target a conventional MySQL/MariaDB installation
 and do not establish complete coverage for containers, PostgreSQL, external attachments or a
 3.0 migration rollback. Follow the backup mechanism supported by your actual deployment.

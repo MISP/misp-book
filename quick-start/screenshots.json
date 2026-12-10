@@ -1,18 +1,18 @@
 {
   "misp_version": "3.0.0",
   "repository": "https://github.com/MISP/MISP",
-  "branch": "3.0_wip",
-  "commit": "d039260aee3a3b97c95129479e73013afefccb1b",
+  "branch": "3.0",
+  "commit": "59b883402b677d93e84108c7080dcde291024332",
   "theme": "MISP 3.0 interface, light",
   "runtime_image": "ghcr.io/misp/misp-docker/misp-core@sha256:03c0b1d0b9e2e3c8261b987e9e911e8efec139d0ece4337285e5175b68817a31",
-  "runtime_note": "The official image supplies PHP and Composer dependencies; the application and framework run from the checked-out 3.0_wip source. Database initialized with that checkout's INSTALL/MARIADB.sql and Admin runUpgrade.",
+  "runtime_note": "The container supplies PHP and Composer dependencies. MISP and its submodules come from the stable 3.0 checkout. The isolated MariaDB instance was initialized with INSTALL/MARIADB.sql and Admin runUpgrade.",
   "submodules": {
-    "app/Lib/cakephp": "90abd8c3ed72624909d8d737b12d7bd621d43bf2",
-    "app/files/misp-iconify": "191c7481a4dea3aad043e579ec3e6af8dc41e1e6",
-    "app/files/taxonomies": "7b66073f68b1d7323542638b38c31442b38d366b",
-    "app/files/warninglists": "154896d7bf00be5c336e2aed5c60862e60c40a17"
+    "app/Lib/cakephp": "aa9da1e7068a3b57bf252ab77147377b8e6b90f9",
+    "app/files/misp-iconify": "63d0b5dd9cb0372427b63e9c1a427d9966754557",
+    "app/files/taxonomies": "bd9d844796c13a12397e645156aeb55e2f1e6192",
+    "app/files/warninglists": "dad10826584678b0dd2a0cef2717f07a8137be32"
   },
-  "capture_method": "Chromium via Playwright, screenshots of the actual running UI. No added arrows, callouts, or image retouching. Modal and panel images use DOM element screenshots.",
+  "capture_method": "Chromium via Playwright. Images show the running interface with synthetic data.",
   "fixture": {
     "organization": "MISP Documentation",
     "account": "analyst@example.org (synthetic)",
@@ -29,7 +29,8 @@
     "all_to_ids": false,
     "global_tag": "tlp:clear",
     "local_tag": "review-needed",
-    "related_event": "Example report: related domain observation"
+    "related_event": "Example report: related domain observation",
+    "warninglists": "Shipped warninglists loaded so free-text import could recognize top-level domains."
   },
   "shots": [
     {
@@ -42,12 +43,12 @@
         "height": 900
       },
       "scale": 1,
-      "captured_at": "2026-11-06T09:18:02.697721+00:00",
+      "captured_at": "2026-12-10T08:20:51+00:00",
       "image_size": {
         "width": 1280,
         "height": 900
       },
-      "sha256": "bf995084b46d76bf617fce9ee1396020e07a7784273f83bab4a9d1e907782bcb"
+      "sha256": "3465f7a8718b70e4422dcaf5bd6b98e174b54b204bb36e8ef1981d9d4ddadbae"
     },
     {
       "file": "quick-start/figures/misp3-event-overview.png",
@@ -59,12 +60,12 @@
         "height": 900
       },
       "scale": 1,
-      "captured_at": "2026-11-06T09:18:04.025064+00:00",
+      "captured_at": "2026-12-10T08:20:51+00:00",
       "image_size": {
         "width": 1280,
         "height": 900
       },
-      "sha256": "16ca1716fa68c9601ad595c2f699632d27ff02384581e7b5c19dd93b35af4ec5"
+      "sha256": "35536870f6f456d78e0881d69ee20c7b66e7e3c6c40999979e2a122ea1a2e6c5"
     },
     {
       "file": "quick-start/figures/misp3-tag-picker.png",
@@ -76,29 +77,29 @@
         "height": 900
       },
       "scale": 1,
-      "captured_at": "2026-11-06T09:19:46.048101+00:00",
+      "captured_at": "2026-12-10T08:20:51+00:00",
       "image_size": {
         "width": 1140,
-        "height": 845
+        "height": 888
       },
-      "sha256": "57178a97538cb1bca3661b414d23e07f0d0eb50b927a4c138b24d3da5ffa338a"
+      "sha256": "be95a7fa53313b145dfbd48e3094f7c980951c24738f99730d2f70a73bf300d8"
     },
     {
       "file": "quick-start/figures/misp3-custom-tag.png",
-      "url": "/tags/add",
+      "url": "/tags/index",
       "description": "Add Tag form defining a local-only review-needed tag.",
-      "selector": null,
+      "selector": ".modal.show .modal-content",
       "viewport": {
         "width": 1280,
         "height": 900
       },
       "scale": 1,
-      "captured_at": "2026-11-06T09:21:13.821975+00:00",
+      "captured_at": "2026-12-10T08:20:51+00:00",
       "image_size": {
-        "width": 1280,
-        "height": 900
+        "width": 1140,
+        "height": 618
       },
-      "sha256": "371d7a871c7e614204d223d71d68a5e82cfeb4c9a395b0545610b2ca9ceb0e05"
+      "sha256": "699ade64625940f8d4657aa675a19fc2b5f0a675daca0037e414ea3a541ca708"
     },
     {
       "file": "quick-start/figures/misp3-local-tags.png",
@@ -110,12 +111,12 @@
         "height": 900
       },
       "scale": 1,
-      "captured_at": "2026-11-06T09:21:17.656475+00:00",
+      "captured_at": "2026-12-10T08:20:51+00:00",
       "image_size": {
         "width": 1140,
-        "height": 850
+        "height": 893
       },
-      "sha256": "7d371893c95639e469e4594cbbaa18be7cbffe6dcdffa6c80fda9b19aab254c5"
+      "sha256": "259253375cd89a88475c2d59370f3e033cf74135cab29e9aed091a60640f2043"
     },
     {
       "file": "quick-start/figures/misp3-tagged-event.png",
@@ -127,40 +128,40 @@
         "height": 900
       },
       "scale": 1,
-      "captured_at": "2026-11-06T09:21:19.573988+00:00",
+      "captured_at": "2026-12-10T08:20:51+00:00",
       "image_size": {
         "width": 538,
         "height": 260
       },
-      "sha256": "d2e45b370f9a94ed712f39cfd6d5ee888ebefff007c11312a6e8d0425344c2c6"
+      "sha256": "3a2544c907401186af989379a72ebda6b9eff3895f5b310e0a553913fbed64ef"
     },
     {
       "file": "quick-start/figures/misp3-freetext-input.png",
-      "url": "/events/view/17",
+      "url": "/events/view/1",
       "description": "Expanded Freetext Import section with three reserved documentation values.",
       "role": "User",
       "selector": ".accordion-item:has(#pfFreetext)",
       "clip": null,
       "viewport": {
-        "width": 1440,
-        "height": 1700
+        "width": 1280,
+        "height": 900
       },
       "scale": 1,
-      "captured_at": "2026-12-06T14:45:25.174196+00:00",
+      "captured_at": "2026-12-10T08:20:51+00:00",
       "image_size": {
         "width": 1092,
         "height": 408
       },
-      "sha256": "14679a3ba3eb529ee187fec448b17b46b777bc158945b6093bb7bda16fc2277f",
+      "sha256": "8eed281cdb93fda1f4168159ec9aa3f242428faf61645c40025951a4b1039281",
       "source_commit": "e579ba57ec1c109cb99156263a482e7cf773aa15",
       "misp_objects_commit": "ec00ab7a977fb5f60e9358149a185e77dbaddf7d"
     },
     {
       "file": "quick-start/figures/misp3-freetext-review.png",
-      "url": "/events/view/17",
-      "description": "Review table and footer with the domain, IPv4 address and email ready to save as standalone attributes. All IDS flags are off.",
+      "url": "/events/view/1",
+      "description": "The stable 3.0 free-text review modal shows the three parsed values and their disabled IDS flags.",
       "role": "User",
-      "selector": null,
+      "selector": ".modal.show .modal-content",
       "clip": {
         "x": 150,
         "y": 1256,
@@ -168,18 +169,52 @@
         "height": 303
       },
       "viewport": {
-        "width": 1440,
-        "height": 1700
+        "width": 1280,
+        "height": 900
       },
       "scale": 1,
-      "captured_at": "2026-12-06T14:45:26.331999+00:00",
+      "captured_at": "2026-12-10T08:20:51+00:00",
       "image_size": {
         "width": 1140,
-        "height": 303
+        "height": 604
       },
-      "sha256": "78b5dc131c29942e9762123785bfd4a5a79e7a9b87607b242d47b79010ca0ecb",
+      "sha256": "0c56d808e545f6944c8b441aa962366d6acb76d0b3efec2653798bc5dbb595c5",
       "source_commit": "e579ba57ec1c109cb99156263a482e7cf773aa15",
       "misp_objects_commit": "ec00ab7a977fb5f60e9358149a185e77dbaddf7d"
+    },
+    {
+      "file": "quick-start/figures/misp3-event-attributes.png",
+      "url": "/events/view/1#tab-attributes",
+      "description": "Five saved documentation indicators in the Attributes tab, all with IDS flags disabled.",
+      "selector": null,
+      "viewport": {
+        "width": 1280,
+        "height": 820
+      },
+      "scale": 1,
+      "captured_at": "2026-12-10T08:20:51+00:00",
+      "image_size": {
+        "width": 1280,
+        "height": 820
+      },
+      "sha256": "1ad7a3747a8f290c41ff15e44e50c600fad6cde1998b952979cb9b5dbb3c5493"
+    },
+    {
+      "file": "quick-start/figures/misp3-event-list.png",
+      "url": "/events/index",
+      "description": "Event list containing the two private example events after the import and tagging steps.",
+      "selector": null,
+      "viewport": {
+        "width": 1440,
+        "height": 720
+      },
+      "scale": 1,
+      "captured_at": "2026-12-10T08:20:51+00:00",
+      "image_size": {
+        "width": 1440,
+        "height": 720
+      },
+      "sha256": "3b3adfbd7a5646223ae581306c0ca3dbbe27523dabe3b94f628fa3a1434c8017"
     },
     {
       "file": "quick-start/figures/misp3-export-formats.png",
@@ -191,46 +226,12 @@
         "height": 900
       },
       "scale": 1,
-      "captured_at": "2026-11-06T09:23:15.039229+00:00",
+      "captured_at": "2026-12-10T08:20:51+00:00",
       "image_size": {
         "width": 500,
         "height": 518
       },
-      "sha256": "684cb1df7128ae0f4dffee07c02f7dbd8a45a96ee5239003e0f0fbaa44c3adc3"
-    },
-    {
-      "file": "quick-start/figures/misp3-event-list.png",
-      "url": "/events/index",
-      "description": "Event list containing the two private example events after the import and tagging steps.",
-      "selector": null,
-      "viewport": {
-        "width": 1280,
-        "height": 650
-      },
-      "scale": 1,
-      "captured_at": "2026-11-06T09:25:39.662559+00:00",
-      "image_size": {
-        "width": 1280,
-        "height": 650
-      },
-      "sha256": "93e8eda22ed0792a18049f2eb4726b686252828f111603f12ce977dc02b4cc54"
-    },
-    {
-      "file": "quick-start/figures/misp3-event-attributes.png",
-      "url": "/events/view/1#tab-attributes",
-      "description": "Five saved documentation indicators in the Attributes tab, all with IDS flags disabled.",
-      "selector": null,
-      "viewport": {
-        "width": 1280,
-        "height": 650
-      },
-      "scale": 1,
-      "captured_at": "2026-11-06T09:25:41.545622+00:00",
-      "image_size": {
-        "width": 1280,
-        "height": 650
-      },
-      "sha256": "0c4f2532fda876331caffc07cb33d0c6f710e4398552ee16733d3873b28a5b68"
+      "sha256": "693055aab9d79cd5123151864fbde4f2fa7b43f3ffee0e50abec1a7561744e91"
     }
   ]
 }

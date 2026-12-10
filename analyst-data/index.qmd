@@ -13,7 +13,7 @@ its own identity, its own distribution, and its own author, so it can be shared 
 independently of the thing it describes.
 
 ::: {.callout-note}
-The examples describe MISP **3.0.0** from the [`3.0_wip`](https://github.com/MISP/MISP/tree/3.0_wip) development branch.
+The examples use the MISP **3.0** interface.
 The 3.0 interface surfaces event analysis in **Assessment** and value-level analysis in **Value Intelligence → Collaboration**.
 Select a screenshot to enlarge it.
 :::
@@ -102,7 +102,7 @@ Analyst data can be attached to any of the following target types: **Attribute, 
 Report, Galaxy Cluster, Galaxy, Object, Organisation, Sharing Group**, and — because analyst
 data can annotate analyst data — **Note, Opinion and Relationship** themselves. Attaching a note
 or opinion to another note produces a **thread**, so a discussion can build up around a single
-element. The MISP 3.0 development branch also accepts **Collection**, **Saved graph** (`Graph`), and
+element. MISP 3.0 also accepts **Collection**, **Saved graph** (`Graph`), and
 **Attribute Value** (`AttributeValue`) targets. An attribute value identifies the value across
 events rather than one attribute occurrence.
 
@@ -137,7 +137,7 @@ even if the link was created elsewhere.
 
 ### Value-level analyst data in MISP 3.0 {#value-level-analyst-data}
 
-In the [`3.0_wip`](https://github.com/MISP/MISP/tree/3.0_wip) development interface, open
+In MISP **3.0**, open
 **Data points → Value Intelligence**, look up the value, and select **Open intelligence**.
 The **Collaboration** tab offers **Add note** and **Add opinion** for the value itself.
 Use the attribute occurrence instead when your statement depends on a particular source, event,

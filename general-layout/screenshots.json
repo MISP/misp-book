@@ -1,49 +1,33 @@
 {
   "misp_version": "3.0.0",
   "repository": "https://github.com/MISP/MISP",
-  "branch": "3.0_wip",
-  "commit": "d039260aee3a3b97c95129479e73013afefccb1b",
+  "branch": "3.0",
+  "commit": "59b883402b677d93e84108c7080dcde291024332",
   "theme": "MISP 3.0 interface, light",
   "runtime_image": "ghcr.io/misp/misp-docker/misp-core@sha256:03c0b1d0b9e2e3c8261b987e9e911e8efec139d0ece4337285e5175b68817a31",
-  "runtime_note": "The official image supplies PHP and Composer dependencies; the application and framework run from the checked-out 3.0_wip source. Database initialized with that checkout's INSTALL/MARIADB.sql and Admin runUpgrade.",
+  "runtime_note": "The container supplies PHP and Composer dependencies. MISP and its submodules come from the stable 3.0 checkout. The isolated MariaDB instance was initialized with INSTALL/MARIADB.sql and Admin runUpgrade.",
   "submodules": {
-    "app/Lib/cakephp": "90abd8c3ed72624909d8d737b12d7bd621d43bf2",
-    "app/files/misp-iconify": "191c7481a4dea3aad043e579ec3e6af8dc41e1e6",
-    "app/files/taxonomies": "7b66073f68b1d7323542638b38c31442b38d366b",
-    "app/files/warninglists": "154896d7bf00be5c336e2aed5c60862e60c40a17"
+    "app/Lib/cakephp": "aa9da1e7068a3b57bf252ab77147377b8e6b90f9",
+    "app/files/misp-iconify": "63d0b5dd9cb0372427b63e9c1a427d9966754557",
+    "app/files/taxonomies": "bd9d844796c13a12397e645156aeb55e2f1e6192",
+    "app/files/warninglists": "dad10826584678b0dd2a0cef2717f07a8137be32"
   },
-  "capture_method": "Chromium via Playwright, capturing the running MISP 3.0 interface. No image retouching or added annotations. Menu and side-panel captures use DOM screenshots or documented viewport clips.",
+  "capture_method": "Chromium via Playwright. Images show the running interface with synthetic data.",
   "fixture": {
     "organization": "MISP Documentation",
-    "accounts": [
-      {
-        "email": "reader@example.org",
-        "role_id": 3,
-        "role": "User",
-        "organization_id": 1
-      },
-      {
-        "email": "analyst@example.org",
-        "role_id": 1,
-        "role": "Site administrator",
-        "organization_id": 1
-      }
+    "primary_event": "Quick-start exercise: suspicious email investigation",
+    "users": [
+      "Site administrator (admin@admin.test)",
+      "User (analyst@example.org)"
     ],
-    "events": "The two organization-only fictional events used in quick-start/screenshots.json, with reserved documentation indicators and IDS disabled.",
     "bookmark": {
       "name": "Events",
       "path": "/events/index",
       "exposed_to_org": false
     },
-    "personal_homepage": "/events/index for reader@example.org",
-    "workspace": {
-      "name": "Quick-start investigation",
-      "distribution": "Your organisation only",
-      "nodes": "The fictional quick-start event added through its Add to workspace action."
-    },
     "configuration_notes": [
-      "The regular user belongs to the host organization and has audit permission, so Sync and Logs appear.",
-      "Audit logging and background jobs are disabled in this capture instance; conditional menu entries are described as such."
+      "The regular user belongs to the host organization and has audit permission.",
+      "Background jobs and audit logging were disabled in the screenshot fixture."
     ]
   },
   "shots": [
@@ -58,12 +42,12 @@
         "height": 900
       },
       "scale": 1,
-      "captured_at": "2026-11-06T09:44:30.601428+00:00",
+      "captured_at": "2026-12-10T08:14:32+00:00",
       "image_size": {
         "width": 1440,
         "height": 56
       },
-      "sha256": "20620627f9c3ae2d55319ca16734ff019fbf94819ae619fc3adde82a89a43de0"
+      "sha256": "006852346014bcc828165b60b95095800fcde4fa34481aea0d62bbd12c031687"
     },
     {
       "file": "general-layout/figures/misp3-datapoints-menu.png",
@@ -76,7 +60,7 @@
         "height": 900
       },
       "scale": 1,
-      "captured_at": "2026-11-06T09:44:31.934534+00:00",
+      "captured_at": "2026-12-10T08:14:32+00:00",
       "image_size": {
         "width": 240,
         "height": 357
@@ -94,7 +78,7 @@
         "height": 900
       },
       "scale": 1,
-      "captured_at": "2026-11-06T09:44:34.600952+00:00",
+      "captured_at": "2026-12-10T08:14:32+00:00",
       "image_size": {
         "width": 241,
         "height": 115
@@ -104,7 +88,7 @@
     {
       "file": "general-layout/figures/misp3-api-menu.png",
       "url": "/events/index",
-      "description": "The api menu available to the regular documentation user.",
+      "description": "API menu with Open API, REST Client, MispQL Console, and Automation.",
       "role": "User",
       "selector": "#rc-p-api",
       "viewport": {
@@ -112,12 +96,12 @@
         "height": 900
       },
       "scale": 1,
-      "captured_at": "2026-11-06T09:44:35.933274+00:00",
+      "captured_at": "2026-12-10T08:14:32+00:00",
       "image_size": {
         "width": 241,
-        "height": 115
+        "height": 147
       },
-      "sha256": "4e78d768d43127ce66efd88edf8ef1d8f799652bb471879d3072b742d2586679"
+      "sha256": "c646bc90b5483d41489f43ade2f94c2147467500e98b8351fcbaf7a0b6427792"
     },
     {
       "file": "general-layout/figures/misp3-resources-menu.png",
@@ -130,17 +114,17 @@
         "height": 900
       },
       "scale": 1,
-      "captured_at": "2026-11-06T09:44:37.232739+00:00",
+      "captured_at": "2026-12-10T08:14:32+00:00",
       "image_size": {
         "width": 241,
-        "height": 115
+        "height": 106
       },
-      "sha256": "0e69e22294f9997739fc8bef2b9fb231ec9f17274734a03742230c4106b320f2"
+      "sha256": "f1c5875ba0a052de164bd8678ece705b854361ffbf448f805fa2994dfe8606a6"
     },
     {
       "file": "general-layout/figures/misp3-account-menu.png",
       "url": "/events/index",
-      "description": "Actual MISP 3.0 account appearance controls with the supported Cosmo Bootstrap preference selected temporarily. The submenu of theme names remains closed. The original preference was restored after capture.",
+      "description": "Account actions for the regular documentation User role in light mode.",
       "role": "User",
       "selector": "#rc-p-account",
       "viewport": {
@@ -148,12 +132,12 @@
         "height": 1000
       },
       "scale": 1,
-      "captured_at": "2026-11-07T08:03:27.615393+00:00",
+      "captured_at": "2026-12-10T08:14:32+00:00",
       "image_size": {
         "width": 240,
         "height": 229
       },
-      "sha256": "5ab687aa3a29a366a0a9b1b1b0bb498475450a7510b29021cc71bf1c1f0e76ed",
+      "sha256": "d5f384938e24f70bd93bb1f63c7bf30150056a82a97a7fab0f8e0b9f7e67919a",
       "source_commit": "99ebee729702c560528f9788953719bda68aa1c1",
       "bootstrap_preference": "cosmo",
       "original_preference_restored": true,
@@ -170,12 +154,12 @@
         "height": 900
       },
       "scale": 1,
-      "captured_at": "2026-11-06T09:44:41.718498+00:00",
+      "captured_at": "2026-12-10T08:14:32+00:00",
       "image_size": {
         "width": 1440,
         "height": 56
       },
-      "sha256": "1bf7abe6885b89b5497b028b230ef498e5f88089ebe7e1a8b2f7acde80c2a8fa"
+      "sha256": "e74b2fd891275f5d9da02e6c4d0da8fce54ae622859b94a4431fb64d4e4d29e9"
     },
     {
       "file": "general-layout/figures/misp3-administration-menu.png",
@@ -188,17 +172,17 @@
         "height": 900
       },
       "scale": 1,
-      "captured_at": "2026-11-06T09:44:43.149923+00:00",
+      "captured_at": "2026-12-10T08:14:32+00:00",
       "image_size": {
         "width": 263,
         "height": 229
       },
-      "sha256": "b8fd7eb2715390dade7972ec41d977efaadeda5063c29d8515835373c78b2abc"
+      "sha256": "a75818223567c173ad9c600219d020421439ed9468cd26b6ea2a6bc643ecad0f"
     },
     {
       "file": "general-layout/figures/misp3-logs-menu.png",
       "url": "/events/index",
-      "description": "The logs menu shown to a site administrator.",
+      "description": "The log views available to the site administrator in the documentation fixture.",
       "role": "Site administrator",
       "selector": "#rc-p-logs",
       "viewport": {
@@ -206,7 +190,7 @@
         "height": 900
       },
       "scale": 1,
-      "captured_at": "2026-11-06T09:44:44.532410+00:00",
+      "captured_at": "2026-12-10T08:14:32+00:00",
       "image_size": {
         "width": 241,
         "height": 83
@@ -224,12 +208,12 @@
         "height": 844
       },
       "scale": 1,
-      "captured_at": "2026-11-06T09:52:21.247566+00:00",
+      "captured_at": "2026-12-10T08:14:32+00:00",
       "image_size": {
         "width": 390,
         "height": 844
       },
-      "sha256": "74234e7be1215c31afcd6eb81396d98149a6a439631776d6bef32feea4967078"
+      "sha256": "2be01be0b99eeefa42dd8cbe0c4648210aaaa26bfe7b19845e3c0c52dea0896b"
     },
     {
       "file": "general-layout/figures/misp3-page-controls.png",
@@ -243,12 +227,12 @@
         "height": 650
       },
       "scale": 1,
-      "captured_at": "2026-11-06T09:55:34.435689+00:00",
+      "captured_at": "2026-12-10T08:14:32+00:00",
       "image_size": {
         "width": 1280,
         "height": 650
       },
-      "sha256": "a2e64724a807c234973d853ad993acfae956bde966ebfa51ed668e3317404dea"
+      "sha256": "766cef50a53eb0b13a61f7ba179da45b534c3f6c19edd41009c4e0f4ec378dbe"
     },
     {
       "file": "general-layout/figures/misp3-bookmarks-panel.png",
@@ -267,12 +251,12 @@
         "height": 800
       },
       "scale": 1,
-      "captured_at": "2026-11-06T10:00:48.996204+00:00",
+      "captured_at": "2026-12-10T08:14:32+00:00",
       "image_size": {
         "width": 360,
-        "height": 297
+        "height": 744
       },
-      "sha256": "70b162991c79f8489e4bf1a5b7a111c6129e17d4fc93fa308e0b6541a19c9bb1"
+      "sha256": "b86eac70c483e49c7f96a6e201d9ba0f02a2c1784f2dbb820d13f52833f09a00"
     },
     {
       "file": "general-layout/figures/misp3-datamodels-menu.png",
@@ -286,7 +270,7 @@
         "height": 900
       },
       "scale": 1,
-      "captured_at": "2026-11-06T10:02:02.760293+00:00",
+      "captured_at": "2026-12-10T08:14:32+00:00",
       "image_size": {
         "width": 241,
         "height": 229

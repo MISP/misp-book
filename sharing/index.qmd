@@ -12,8 +12,7 @@ that exchange. Receiving intelligence does not oblige you to publish your own in
 Use the [Synchronization and Sharing slides and presenter notes](../training-materials/index.qmd#training-synchronization-sharing) for a workshop that starts with one pull and builds up to multi-peer sharing.
 
 ::: {.callout-note}
-This chapter follows MISP **3.0.0** from the [`3.0_wip`](https://github.com/MISP/MISP/tree/3.0_wip)
-development branch, using light mode. Controls depend on your role and enabled
+The examples show the MISP **3.0** interface in light mode. Controls depend on your role and enabled
 services. Select a screenshot or diagram to enlarge it.
 The original server controls were checked at commit
 [`4dcd953d1`](https://github.com/MISP/MISP/commit/4dcd953d1b987c4ce7089c6b9d55237fa81835a8).

@@ -12,7 +12,7 @@ For a first hands-on exercise, follow the [Quick Start](../quick-start/index.qmd
 The [Using the System slides and presenter notes](../training-materials/index.qmd#training-using-the-system) open with this interface walkthrough.
 
 ::: {.callout-note}
-The screenshots show MISP **3.0.0** from the development branch [`3.0_wip`](https://github.com/MISP/MISP/tree/3.0_wip), in light mode with fictional data.
+The navigation screenshots show the stable MISP **3.0** branch in light mode with fictional data. [Capture details](screenshots.json)
 Your menus can differ with your role, enabled features, and theme.
 Select a screenshot to enlarge it in the website.
 :::
@@ -63,7 +63,7 @@ Start with the group that matches your task:
 | **Sync** | Reach feeds, remote servers, sharing groups, and permitted integrations. |
 | **Administration** | Manage users and the instance, subject to administrator permissions. |
 | **Logs** | Inspect the log views your account is allowed to access. |
-| **API** | Open API documentation, the REST client, and automation guidance. |
+| **API** | Open API documentation, the REST client, the MispQL Console, and automation guidance. |
 | **Resources** | Open the user guide, reference information, and available interface themes. |
 
 Some entries open another submenu before you reach a page.
@@ -142,17 +142,19 @@ See [Logs](../administration/index.qmd#admin-logs) for the available log types a
 ### API
 
 **Open API** opens the instance's API reference.
-**REST Client** lets you construct requests and inspect responses, and **Automation** provides guidance for programmatic access.
+**REST Client** lets you construct requests and inspect responses.
+**MispQL Console** lets you explore queries in the [MispQL language](../mispql/index.qmd), and **Automation** provides guidance for programmatic access.
 API operations use the permissions of the authenticated account; a write request can change data just as an action in the web interface can.
 
-![The API menu with Open API, REST Client, and Automation.](figures/misp3-api-menu.png)
+![The API menu with Open API, REST Client, MispQL Console, and Automation.](figures/misp3-api-menu.png)
 
 See [Automation](../automation/index.qmd) and [PyMISP](../pymisp/index.qmd) for authentication and examples.
 
 ### Resources
 
 Use **User Guide** to return to this book and **Categories & Types** to look up the attribute data model.
-The menu can also expose the instance's public encryption material and interface themes when configured.
+**Terms & Conditions** opens the instance's usage terms.
+The menu can also expose the server's PGP public key and S/MIME certificate when configured.
 
 ![The Resources menu in the example instance.](figures/misp3-resources-menu.png)
 

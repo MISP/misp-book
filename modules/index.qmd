@@ -480,7 +480,7 @@ For the same synthetic URL used above, select a single local module and use type
 
 ```sh
 misp_types_url=https://raw.githubusercontent.com/MISP/MISP
-misp_types_url="$misp_types_url/refs/heads/3.0_wip/describeTypes.json"
+misp_types_url="$misp_types_url/refs/heads/3.0/describeTypes.json"
 misp-modules-cli --url http://127.0.0.1:6666 \
   --describe-types-url "$misp_types_url" \
   --type url --value 'https://portal.example.org/a?item=1' \

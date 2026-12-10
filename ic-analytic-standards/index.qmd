@@ -39,7 +39,7 @@ The sixth shows the reviewed Markdown downloaded from that instance.
 
 ## Open the case
 
-1. Use a MISP `3.0_wip` instance with Event Reports and Analyst Data.
+1. Use a MISP 3.0 instance with Event Reports and Analyst Data.
    For authoring, load the latest `intelligence-report`, `intelligence-source-assessment` and `intelligence-judgment` definitions.
    [Update the MISP object catalogue](../misp-objects/index.qmd#objects-maintenance).
 2. Use a misp-modules service containing **Cited Intelligence Briefing Export**.

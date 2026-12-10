@@ -10,8 +10,7 @@ confidence, workflow state or another defined meaning. Use a taxonomy tag so ano
 or tool can interpret the label consistently, rather than guessing what a free-text tag means.
 
 ::: {.callout-note}
-This chapter follows MISP **3.0.0**, `3.0_wip` commit `99ebee729`. The vocabulary
-has its own release cycle in [misp-taxonomies](https://github.com/MISP/misp-taxonomies).
+The screenshots show the stable MISP **3.0** branch. The vocabulary has its own release cycle in [misp-taxonomies](https://github.com/MISP/misp-taxonomies).
 Screenshots use synthetic private data; select a figure to enlarge it.
 :::
 
@@ -47,9 +46,10 @@ workflow. The cluster has identity and metadata beyond its tag representation.
 
 ## Find and enable a vocabulary {#taxonomy-management}
 
-Open **Data models → Tags & Taxonomies → List Taxonomies** (`/taxonomies/index`). The 3.0 index shows version, enabled,
-required and highlighted state, plus active tag counts. Use search and supported row/bulk actions
-to find and configure the vocabulary your community uses.
+Open **Data models → Tags & Taxonomies → List Taxonomies** (`/taxonomies/index`).
+The table shows version, enabled, required, and highlighted state, plus active tag counts.
+Use **Filters** to narrow the list or switch to **Card view** to browse the catalogue.
+Use the available row or bulk actions to configure the vocabulary your community uses.
 
 ![The current taxonomy index separates vocabulary enablement, required/highlighted state and active tags.](figures/misp3-taxonomies.png)
 

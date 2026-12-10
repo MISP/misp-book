@@ -10,7 +10,7 @@ It is useful when a trusted coordinator or partner should maintain the shared re
 The recipient must review and accept the request; sending it does not publish the event.
 
 ::: {.callout-note}
-The screenshots use MISP **3.0.0**, [`3.0_wip`](https://github.com/MISP/MISP/tree/3.0_wip), and two fictional local organizations.
+The screenshots use an early-access MISP **3.0** build and two fictional local organizations.
 The instance must enable `MISP.delegation`; requesting a handover requires **Delegation access** (`perm_delegate`).
 The recipient's controls also depend on its role and event permissions. Select a screenshot to enlarge it.
 :::

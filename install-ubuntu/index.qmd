@@ -38,13 +38,6 @@ curl --fail --location --output "$misp_installer" \
   "https://raw.githubusercontent.com/MISP/MISP/3.0/INSTALL/$misp_installer"
 ```
 
-On Ubuntu 24.04, the script can still refer to `3.0_wip` in its Git commands.
-Update those references in your local copy.
-
-```bash
-sed -i 's/3\.0_wip/3.0/g' INSTALL.ubuntu2404.sh
-```
-
 Check and review the downloaded script before running it with elevated privileges.
 
 ```bash
@@ -54,11 +47,9 @@ bash -n "$misp_installer" && less "$misp_installer"
 Set the name, certificate paths and GnuPG identity for your installation.
 The installer uses `MISP_BASEURL` for its own links and redirects.
 Use the URL clients actually reach, including a port if required.
-The Ubuntu 26.04 script selects the branch using `MISP_BRANCH`.
 
 ```bash
 sudo env \
-  MISP_BRANCH=3.0 \
   MISP_DOMAIN=misp.example.org \
   MISP_BASEURL=https://misp.example.org \
   PATH_TO_SSL_CERT=/etc/ssl/certs/misp-fullchain.pem \

@@ -11,7 +11,7 @@ varies by language and by feature; a selected locale does not mean every label i
 
 ::: {.callout-note}
 Checked against MISP **3.0.0**, `3.0_wip` commit `99ebee729`.
-The branch's [contribution guide](https://github.com/MISP/MISP/blob/3.0_wip/CONTRIBUTING.md#translating-misp)
+The branch's [contribution guide](https://github.com/MISP/MISP/blob/3.0/CONTRIBUTING.md#translating-misp)
 uses **Crowdin** and states that only reviewed translations are included in MISP.
 :::
 

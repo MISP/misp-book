@@ -9,7 +9,7 @@ See [how the project makes decisions](../history/index.qmd#history-governance) f
 ## Choose the repository and base branch {#development-repository}
 
 Propose changes to attribute types, validation, the web interface, or the server API in [MISP/MISP](https://github.com/MISP/MISP).
-Target `develop` for ordinary 2.x fixes and features. The stable `2.5` branch takes urgent hotfixes outside the release cycle. Target `3.0_wip` for work specific to MISP 3.0. Confirm the target with maintainers if the change spans release lines. [Upstream contribution workflow](https://github.com/MISP/MISP/blob/3.0_wip/docs/dev/docker-dev-environment.md#9-contributing-the-change-back)
+Target `develop` for ordinary 2.x fixes and features. The stable `2.5` branch takes urgent hotfixes outside the release cycle. Use `3.0` as the base for changes to the stable 3.0 release. Confirm the target with maintainers if the change spans release lines. [Upstream contribution workflow](https://github.com/MISP/MISP/blob/3.0/docs/dev/docker-dev-environment.md#9-contributing-the-change-back)
 
 Propose Python client changes and reusable examples in [MISP/PyMISP](https://github.com/MISP/PyMISP).
 For an import, enrichment, export, or workflow module, follow the [MISP Modules contribution guide](../modules/index.qmd#modules-development).
@@ -23,8 +23,8 @@ For a core change targeting MISP 3.0, fork MISP on GitHub. Replace `YOUR-ACCOUNT
 git clone https://github.com/YOUR-ACCOUNT/MISP.git
 cd MISP
 git remote add upstream https://github.com/MISP/MISP.git
-git fetch upstream 3.0_wip
-git switch --no-track -c feature/describe-the-change upstream/3.0_wip
+git fetch upstream 3.0
+git switch --no-track -c feature/describe-the-change upstream/3.0
 git submodule update --init --recursive
 git rev-parse HEAD
 git submodule status
@@ -41,7 +41,7 @@ cp template.env .env
 
 Set `CORE_COMMIT` in `.env` to the upstream commit printed by `git rev-parse HEAD` above to build the same revision as your starting checkout.
 Use a distinct `CORE_RUNNING_TAG` for the development images and configure the local URL and credentials as described in [Quick Start](../quick-start/index.qmd#prepare-the-configuration).
-The `misp-core` image contains its own source tree. Use the upstream guide's Compose override to bind-mount the directories you are changing so that the running stack uses your edits. [Docker development guide](https://github.com/MISP/MISP/blob/3.0_wip/docs/dev/docker-dev-environment.md#3-map-your-working-copy-into-the-container)
+The `misp-core` image contains its own source tree. Use the upstream guide's Compose override to bind-mount the directories you are changing so that the running stack uses your edits. [Docker development guide](https://github.com/MISP/MISP/blob/3.0/docs/dev/docker-dev-environment.md#3-map-your-working-copy-into-the-container)
 
 Build the images locally and start the stack.
 
@@ -64,18 +64,18 @@ Reproduce the behavior through the UI or API before editing and repeat the same 
 docker compose exec -T misp-core tail -n 50 /var/www/MISP/app/tmp/logs/error.log
 ```
 
-For startup errors, use `docker compose logs --tail=50 misp-core`. The upstream guide also covers `DEBUG=1` and Xdebug for a local stack. Keep debug output and test credentials private. [Debugging a Docker checkout](https://github.com/MISP/MISP/blob/3.0_wip/docs/dev/docker-dev-environment.md#6-xdebug)
+For startup errors, use `docker compose logs --tail=50 misp-core`. The upstream guide also covers `DEBUG=1` and Xdebug for a local stack. Keep debug output and test credentials private. [Debugging a Docker checkout](https://github.com/MISP/MISP/blob/3.0/docs/dev/docker-dev-environment.md#6-xdebug)
 
 ## Propose a new core attribute type {#development-attribute-type}
 
 Check the [current category and type reference](../categories-and-types/index.qmd#types-selection) and the installed `GET /attributes/describeTypes` response. If the observation groups fields for one entity, check the [object template catalogue](../misp-objects/index.qmd#objects-selection) for an existing representation.
 For a new core type, describe the observation, why the existing types fall short, and how analysts expect to search, correlate, or export it. Include valid and invalid sample values, expected normalization, allowed categories, and the default category and IDS flag (`to_ids`).
 
-In MISP 3.0, start with `generateTypeDefinitions()` and `generateCategoryDefinitions()` in `app/Model/MispAttribute.php`. Follow value normalization and validation into `app/Lib/Tools/AttributeValidationTool.php` and add focused test cases for any new rules. [Core model](https://github.com/MISP/MISP/blob/3.0_wip/app/Model/MispAttribute.php) · [Validation tests](https://github.com/MISP/MISP/blob/3.0_wip/app/Test/AttributeValidationToolTest.php)
+In MISP 3.0, start with `generateTypeDefinitions()` and `generateCategoryDefinitions()` in `app/Model/MispAttribute.php`. Follow value normalization and validation into `app/Lib/Tools/AttributeValidationTool.php` and add focused test cases for any new rules. [Core model](https://github.com/MISP/MISP/blob/3.0/app/Model/MispAttribute.php) · [Validation tests](https://github.com/MISP/MISP/blob/3.0/app/Test/AttributeValidationToolTest.php)
 
 On the development instance, verify the Add Attribute form, expected defaults in `GET /attributes/describeTypes`, and the stored value returned after a REST save. Exercise a rejected value or category as well. Check compatibility with the PyMISP clients, sync peers, and exporters that are expected to consume the type, and describe any limits in the PR.
 
-Discuss companion updates with maintainers, including the core `describeTypes.json` snapshot, the client's bundled metadata, and the book. For a book reference update, follow the [data-model regeneration instructions](../categories-and-types/index.qmd#types-reference-source). [Core metadata generation](https://github.com/MISP/MISP/blob/3.0_wip/app/Console/Command/AdminShell.php) · [PyMISP bundled metadata](https://github.com/MISP/PyMISP/blob/main/pymisp/data/describeTypes.json)
+Discuss companion updates with maintainers, including the core `describeTypes.json` snapshot, the client's bundled metadata, and the book. For a book reference update, follow the [data-model regeneration instructions](../categories-and-types/index.qmd#types-reference-source). [Core metadata generation](https://github.com/MISP/MISP/blob/3.0/app/Console/Command/AdminShell.php) · [PyMISP bundled metadata](https://github.com/MISP/PyMISP/blob/main/pymisp/data/describeTypes.json)
 
 ## Propose a shared definition {#development-definitions}
 
