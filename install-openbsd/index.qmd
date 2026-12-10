@@ -2,12 +2,11 @@
 title: "Install MISP 3.0 on OpenBSD 8.0"
 ---
 
-This guide installs the latest [MISP `3.0_wip` branch](https://github.com/MISP/MISP/tree/3.0_wip) on a clean OpenBSD 8.0 amd64 host.
+This guide installs the latest [stable MISP `3.0` branch](https://github.com/MISP/MISP/tree/3.0) on a clean OpenBSD 8.0 amd64 host.
 It uses the packaged Apache, PHP 8.3, MariaDB, Redis, and Supervisor services. [OpenBSD 8.0 release](https://www.openbsd.org/80.html)
 The setup was exercised in a native OpenBSD 8.0 amd64 virtual machine.
 
 ::: {.callout-note}
-`3.0_wip` is the MISP 3.0 development branch.
 Evaluate it on an isolated host before deployment.
 Use these steps for a new database. For an existing MISP 2.5 instance, see [Plan a 2.5 upgrade](#openbsd-install-upgrade).
 :::
@@ -55,7 +54,7 @@ Clone the latest branch with the submodules it selects.
 install -d -o www -g www -m 0750 /var/www/MISP /var/db/misp \
   /var/db/misp/composer /var/db/misp/attachments
 cd /var/www
-su -m www -c 'env HOME=/var/db/misp git clone --branch 3.0_wip --depth 1 \
+su -m www -c 'env HOME=/var/db/misp git clone --branch 3.0 --depth 1 \
   --recurse-submodules --shallow-submodules \
   https://github.com/MISP/MISP.git /var/www/MISP'
 su -m www -c 'env HOME=/var/db/misp git -C /var/www/MISP status --short --branch'
@@ -70,7 +69,7 @@ su -m www -c 'env HOME=/var/db/misp COMPOSER_HOME=/var/db/misp/composer \
 Create a virtual environment that can use OpenBSD's packaged `pip`, XML, JSON Schema, magic, and ZeroMQ libraries.
 The OpenBSD package set and Python package index used for this guide had no ready-made OpenBSD build of LIEF.
 Use a copy of the checkout's Python requirements with the LIEF line removed.
-Binary metadata extraction that depends on LIEF is unavailable with this setup. [MISP file-object diagnostic](https://github.com/MISP/MISP/blob/3.0_wip/app/files/scripts/generate_file_objects.py)
+Binary metadata extraction that depends on LIEF is unavailable with this setup. [MISP file-object diagnostic](https://github.com/MISP/MISP/blob/3.0/app/files/scripts/generate_file_objects.py)
 
 ```bash
 su -m www -c 'env HOME=/var/db/misp python3.14 -m venv \
@@ -286,5 +285,5 @@ Save and search for an unpublished, organization-only test event and confirm tha
 ## Plan a 2.5 upgrade {#openbsd-install-upgrade}
 
 Use the shared [offline 2.5-to-3.0 upgrade](../upgrade-2-5-to-3-0/index.qmd) for backups, rehearsals, and database validation.
-Follow the tracked `3.0_wip` branch, run the Cake commands as `www` with `su -m www -c`, and restart the packaged PHP module with `rcctl restart apache2` after the migration.
+Follow the tracked `3.0` branch, run the Cake commands as `www` with `su -m www -c`, and restart the packaged PHP module with `rcctl restart apache2` after the migration.
 Time `Admin runUpgrade` on a restored copy before estimating your maintenance window.

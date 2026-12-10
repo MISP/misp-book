@@ -3,11 +3,10 @@ title: "Install MISP 3.0 on Debian 13"
 ---
 
 Use this guide to install MISP on a clean Debian 13 “Trixie” server, the current Debian stable series.
-It uses the [Debian 13 installer on `3.0_wip`](https://github.com/MISP/MISP/blob/3.0_wip/INSTALL/INSTALL.debian13.sh) to set up Apache with PHP 8.4, MariaDB 11.8, Redis, and Supervisor.
+It uses the [Debian 13 installer on `3.0`](https://github.com/MISP/MISP/blob/3.0/INSTALL/INSTALL.debian13.sh) to set up Apache with PHP 8.4, MariaDB 11.8, Redis, and Supervisor.
 Use the current Debian 13 point release with its security updates. [Debian stable release information](https://www.debian.org/releases/stable/)
 
 ::: {.callout-note}
-`3.0_wip` is the MISP 3.0 development branch.
 Evaluate the installer on a disposable host before deployment. It updates system packages and service configuration, initializes a new database, and creates credentials.
 For an existing MISP 2.5 database, use the [offline upgrade procedure](../upgrade-2-5-to-3-0/index.qmd).
 :::
@@ -33,11 +32,14 @@ The last command should report `13`. [Debian MariaDB compatibility package](http
 
 ## Configure the installer {#debian-install-configure}
 
-Download the installer from the current branch and review it in a text editor before running it.
+Download the installer from the stable branch.
+The upstream script can still refer to `3.0_wip` in its Git commands.
+The `sed` command updates those references in your local copy before you open it in a text editor.
 
 ```bash
 curl --fail --location --output INSTALL.debian13.sh \
-  https://raw.githubusercontent.com/MISP/MISP/3.0_wip/INSTALL/INSTALL.debian13.sh
+  https://raw.githubusercontent.com/MISP/MISP/3.0/INSTALL/INSTALL.debian13.sh && \
+  sed -i 's/3\.0_wip/3.0/g' INSTALL.debian13.sh
 ```
 
 Set the following variables in the downloaded script for your host.
@@ -72,7 +74,7 @@ sudo -u "$APACHE_USER" gpg --homedir "$MISP_PATH/.gnupg" \
 
 In the same script, check the two keys below in the generated Supervisor `[program:scheduler]` section.
 Set them to these values if the section uses `start_worker scheduler` or specifies more than one process.
-The dedicated `scheduler_worker` command dispatches scheduled work. [Scheduler implementation](https://github.com/MISP/MISP/blob/3.0_wip/app/Console/Command/SchedulerWorkerShell.php)
+The dedicated `scheduler_worker` command dispatches scheduled work. [Scheduler implementation](https://github.com/MISP/MISP/blob/3.0/app/Console/Command/SchedulerWorkerShell.php)
 
 ```ini
 command=$MISP_PATH/app/Console/cake scheduler_worker
@@ -88,7 +90,7 @@ bash -n INSTALL.debian13.sh
 sudo bash ./INSTALL.debian13.sh
 ```
 
-The installer checks out `3.0_wip` and initializes its matching submodules.
+The installer checks out `3.0` and initializes its matching submodules.
 It loads `INSTALL/MARIADB.sql`, applies the application updates, and sets up the `misp-workers` group.
 Check the exit status and the installer log if a step fails.
 
@@ -110,6 +112,7 @@ sudo ss -lntp
 ```
 
 Confirm that schema diagnostics show `Pending: 0` and `Failed: 0`.
+The Git status should show that the local `3.0` branch tracks `origin/3.0`.
 Check the worker queues and confirm that the scheduler has one running process.
 Verify that MariaDB, Redis, and the Supervisor API are reachable only where required. For the single-host setup, use local connections for these services.
 The installation was tested on Debian 13.8 in a container with services started directly. Use the `systemctl` check above on your Debian host.
@@ -119,5 +122,5 @@ Replace the bootstrap credentials, check the local organization and distribution
 Verify that a background job completes before enabling sync or scheduled feeds. [First steps after login](../quick-start/index.qmd#first-steps-after-login) · [Background worker checks](../administration/index.qmd#admin-background-jobs)
 
 For an upgrade from 2.5, rehearse on a restored copy using your Debian database and PHP versions.
-Use the latest `3.0_wip` checkout and the offline `Admin runUpgrade` flow in the [upgrade guide](../upgrade-2-5-to-3-0/index.qmd).
+Use the latest `3.0` checkout and the offline `Admin runUpgrade` flow in the [upgrade guide](../upgrade-2-5-to-3-0/index.qmd).
 The `www-data` account and `apache2` restart steps apply to this Debian layout.

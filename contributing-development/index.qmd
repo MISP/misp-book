@@ -34,15 +34,16 @@ Use a fresh development database and synthetic events. Clone the MISP 3.0 Docker
 
 ```bash
 cd ..
-git clone --branch misp-3.0_wip https://github.com/MISP/misp-docker.git
+git clone --branch feat/v3.0 https://github.com/MISP/misp-docker.git
 cd misp-docker
 cp template.env .env
 ```
 
-Keep `CORE_TAG=3.0_wip` in `.env`. Set `CORE_COMMIT` to the upstream commit printed by `git rev-parse HEAD` above to build the same revision as your starting checkout. Configure the local URL and credentials as described in [Quick Start](../quick-start/index.qmd#prepare-the-configuration).
+Set `CORE_COMMIT` in `.env` to the upstream commit printed by `git rev-parse HEAD` above to build the same revision as your starting checkout.
+Use a distinct `CORE_RUNNING_TAG` for the development images and configure the local URL and credentials as described in [Quick Start](../quick-start/index.qmd#prepare-the-configuration).
 The `misp-core` image contains its own source tree. Use the upstream guide's Compose override to bind-mount the directories you are changing so that the running stack uses your edits. [Docker development guide](https://github.com/MISP/MISP/blob/3.0_wip/docs/dev/docker-dev-environment.md#3-map-your-working-copy-into-the-container)
 
-Build the MISP 3.0 images locally and start the stack. The published default images are for 2.5. [MISP 3.0 Early Access](https://www.misp-project.org/2026/10/16/misp.3.0-early-access.html/#trying-the-early-access)
+Build the images locally and start the stack.
 
 ```bash
 docker compose build

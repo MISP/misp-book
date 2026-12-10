@@ -25,14 +25,14 @@ MISP is a PHP web application with a relational database and Redis.
 The main components for MISP **3.0** are:
 
 - **Operating system**: a current release covered by your chosen [MISP 3.0 installation guide](../get-your-instance/index.qmd).
-- **PHP 8.x** (`>=8.1, <9.0`). The Ubuntu installer uses **PHP 8.3**. The extensions `json`, `mbstring`, `xml`, `dom`, `simplexml`, `pcre` and `curl` are required, and `gd`, `openssl`, `redis`, `zip`, `intl`, `bcmath`, `ssdeep`, `zstd`, `brotli` and `apcu` are recommended.
+- **PHP 8.x** (`>=8.3, <9.0`). The Ubuntu installers use **PHP 8.3** on 24.04 and **PHP 8.5** on 26.04. The extensions `json`, `mbstring`, `xml`, `dom`, `simplexml`, `pcre` and `curl` are required, and `gd`, `openssl`, `redis`, `zip`, `intl`, `bcmath`, `ssdeep`, `zstd`, `brotli` and `apcu` are recommended.
 - **Database**: MariaDB 10.11 or later, MySQL 8.4 or later, or PostgreSQL 16 or later with `pg_trgm`. The Ubuntu installer uses MariaDB. See [Database](#database) for storage guidance.
 - **Redis** — required for caching (feeds, warninglists, exports) and for the background-job system.
 - **Supervisor** — MISP 3.0 runs its Redis-backed **SimpleBackgroundJobs** workers under Supervisor.
 - **Python 3** with a virtual environment for PyMISP and helper scripts, using the selected revision's `requirements.txt`.
   Install optional services such as **misp-modules** in their own environment for enrichment, import, and export.
 
-Use the selected revision's [`app/composer.json`](https://github.com/MISP/MISP/blob/3.0_wip/app/composer.json), [`requirements.txt`](https://github.com/MISP/MISP/blob/3.0_wip/requirements.txt), and [installation instructions](https://github.com/MISP/MISP/tree/3.0_wip/INSTALL) for the exact dependencies, web-server configuration, and OS-specific steps.
+Use the selected revision's [`app/composer.json`](https://github.com/MISP/MISP/blob/3.0/app/composer.json), [`requirements.txt`](https://github.com/MISP/MISP/blob/3.0/requirements.txt), and [installation instructions](https://github.com/MISP/MISP/tree/3.0/INSTALL) for the exact dependencies, web-server configuration, and OS-specific steps.
 See [Updating Python Dependencies](../updating-python/index.qmd) for dependency management.
 For host setup and upgrades, see [Install MISP 3.0 on Ubuntu](../install-ubuntu/index.qmd) and [Upgrade MISP 2.5 to 3.0](../upgrade-2-5-to-3-0/index.qmd).
 
