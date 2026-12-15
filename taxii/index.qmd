@@ -1,5 +1,8 @@
 ---
 title: "Sharing MISP Indicators with Taegis over TAXII 2.1"
+format:
+  html:
+    lightbox: true
 ---
 
 A security operations team wants Taegis XDR to check its telemetry against indicators that analysts have approved in MISP.
@@ -228,6 +231,9 @@ Stop if either account has unexpected access or the collection already contains 
 ## Publish one test event in MISP
 
 Use a test instance or isolate the exercise from other feeds and automated exports.
+The screenshots show synthetic data in the MISP 3.0 Overmind interface.
+
+<!-- Screenshot provenance: ../assets/taxii-screenshots.json -->
 
 1. Open **Data points → Events → Add Event**.
    Enter `TAXII acceptance test` as **Event Info**, choose **Your organisation only** and save.
@@ -251,6 +257,8 @@ printf %s taxii-check | sha256sum
    Publishing makes the event eligible for the filter.
    The push is a separate action.
 
+![With all eight test attributes, the event should have seven detection-ready values and one context-only value.](figures/inventory.png){fig-alt="The General tab shows the export:taegis tag in Context. Indicator inventory counts four of five network attributes and all three file hashes as detection-ready."}
+
 ### Configure the built-in TAXII connector
 
 1. As site administrator, open **Sync → Integrations → TAXII Servers** (`/taxiiServers/index`) and select **Add TaxiiServers**.
@@ -259,12 +267,15 @@ printf %s taxii-check | sha256sum
    Use **Skip proxy** only if MISP should connect directly.
 3. Select **Discover**, choose the **API root** ending in your root UUID and the **Approved indicators** collection.
    MISP lists writable collections only.
-4. Paste this JSON into **Filter Rules**, replacing `123` with the test event ID.
+
+![After discovery, check that the selected API root and collection match the ones you tested.](figures/discovery.png){fig-alt="Add TAXII Server shows Basic authentication for misp-push, the discovery URL ending in /taxii2/ and one writable collection, Approved indicators, under the selected root."}
+
+4. Paste this JSON into **Filter Rules**, replacing `1` with your test event ID.
    Keep the filter in place for the test.
 
 ```json
 {
-  "eventid": 123,
+  "eventid": 1,
   "published": 1,
   "event_tags": {"AND": ["export:taegis"]},
   "to_ids": 1,
@@ -272,9 +283,15 @@ printf %s taxii-check | sha256sum
 }
 ```
 
-5. Check **Enabled**, select **Add Server**, then use **Push all filtered data to TAXII server** on that row and confirm **Push**.
+5. Check **Enabled** and select **Add Server**.
+
+![Check the event ID and approval tag before saving the enabled connector.](figures/rules.png){fig-alt="Filter Rules selects published event 1 with the export:taegis tag, to_ids set to 1 and seven attribute types. Enabled is checked and Skip proxy is unchecked."}
+
+6. Open the **Actions** menu on the **Taegis test** row, select **Push all filtered data to TAXII server** and confirm **Push**.
    If MISP queues the push, follow the `push_taxii` job in **Administration → System jobs → Jobs**.
    A completed job alone does not confirm that the collection accepted every object.
+
+![Start the push from the three-dot menu on the intended server row.](figures/push.png){fig-alt="Linked TAXII Servers shows the enabled Taegis test server. Its Actions menu lists Push all filtered data to TAXII server below View, Edit and Delete."}
 
 ### Read the collection as the consumer
 
@@ -383,6 +400,9 @@ sudo -u www-data /var/www/MISP/app/Console/cake Server push_taxii USER_ID SERVER
 ::: {.callout-note}
 The [MISP 3.0 push script](https://github.com/MISP/MISP/commit/d9eb725624ce5e05c256d506f9f26888583ae6ee) was tested with `misp-stix` 2026.12.10, `taxii2-client` 2.3.0 and [MISP/OpenTAXII](https://github.com/MISP/OpenTAXII/commit/c1a8a0b0e206667c22186dd78b3eed299b740175) behind Nginx.
 The test used synthetic event JSON and separate publisher and reader accounts.
-The MISP interface and filters were checked against source, and the Taegis steps against the vendor guide.
+In a separate test, a site administrator used the MISP 3.0 interface to discover the collection, save the filter and push the published event.
+The reader retrieved all seven expected indicator patterns.
+The context-only domain was absent from all 32 STIX objects.
+The Taegis steps were checked against the vendor guide.
 Verify the complete workflow in your tenant.
 :::
