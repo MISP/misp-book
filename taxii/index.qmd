@@ -1,0 +1,408 @@
+---
+title: "Sharing MISP Indicators with Taegis over TAXII 2.1"
+format:
+  html:
+    lightbox: true
+---
+
+A security operations team wants Taegis XDR to check its telemetry against indicators that analysts have approved in MISP.
+MISP's built-in TAXII connector pushes STIX 2.1 objects to a private collection on [MISP/OpenTAXII](https://github.com/MISP/OpenTAXII).
+Taegis polls that collection with its own read-only account.
+It needs no access to MISP.
+
+Start with an empty test collection and synthetic data.
+First check that the reader can retrieve the expected indicator patterns and that the collection contains only approved data.
+Then check that Taegis polls successfully and accepts the patterns you need.
+For another TAXII 2.1 client, keep the same deployment and [adapt the consumer checks](#taxii-other-clients).
+
+## Decide what to share
+
+The [Taegis TAXII 2.1 integration guide](https://docs.taegis.secureworks.com/integration/connectCloud/taxii/) lists four kinds of data.
+Use standalone MISP attributes with **For IDS** enabled.
+Check the STIX `indicator` object's `pattern` for the corresponding property.
+
+- **IP address** — Use `ip-src` or `ip-dst` for a single address.
+  For IPv4, look for `network-traffic:src_ref.value` or `network-traffic:dst_ref.value` with the corresponding `ipv4-addr` type.
+- **Domain** — Use `domain` and check `domain-name:value`.
+- **URL** — Use `url` and check `url:value`.
+- **File hash** — Use `md5`, `sha1` or `sha256` and check `file:hashes.MD5`, `file:hashes.'SHA-1'` or `file:hashes.'SHA-256'`.
+
+Taegis lists data types without specifying every supported STIX pattern.
+Check directional IP patterns in particular before relying on them.
+Leave out composite types such as `domain|ip` and `filename|sha256` until you have tested how the client handles them.
+
+::: {.callout-important}
+## Review the whole event
+
+The [MISP 3.0 connector](https://github.com/MISP/MISP/blob/3.0/app/Model/TaxiiServer.php) selects events before it fetches their contents.
+A `type` filter can match a domain in an event that also contains an email address.
+It does **not** guarantee that the email address stays out of the export.
+The `to_ids` filter restricts attributes, but the [converter](https://github.com/MISP/MISP/blob/3.0/app/files/scripts/taxii/taxii_push.py) can also send reports, identities, observables and relationships.
+
+Use dedicated export events containing only the approved types.
+Review the event title, organization, comments, tags, markings and sharing terms for the recipient.
+A site administrator can see data that other users cannot.
+MISP distribution settings do not enforce access once the data reaches a TAXII collection.
+:::
+
+## Prepare MISP and the TAXII host
+
+1. On a new MISP host, follow [Install MISP 3.0 on Ubuntu LTS](../install-ubuntu/index.qmd) through the service, schema and first-login checks.
+   For an existing installation, sign in as a **site administrator** and verify that **Sync → Integrations → TAXII Servers** is available.
+   If background jobs are enabled, check that the default queue has a running worker.
+2. On the MISP host, check the interpreter selected by `MISP.python_bin`.
+   Adjust the paths and application user for your installation.
+
+```bash
+cd /var/www/MISP
+sudo -u www-data venv/bin/python -c 'import misp_stix_converter, taxii2client'
+sudo -u www-data venv/bin/python app/files/scripts/taxii/taxii_push.py --help
+```
+
+If either fails, [install the Python dependencies for your MISP release](../updating-python/index.qmd) in that environment and repeat the checks.
+The packages are `misp-stix` and `taxii2-client`.
+
+3. Prepare a separate Ubuntu 24.04 host with systemd, DNS and a trusted TLS certificate for the name both MISP and Taegis can reach.
+   Replace `taxii.example.org` and the certificate paths below.
+   Allow HTTPS on TCP 443 from the required clients.
+   The example keeps Gunicorn on loopback and terminates TLS in Nginx on the same host.
+
+## Install MISP/OpenTAXII
+
+On the TAXII host, open a root shell and review the [deployment helper](https://github.com/MISP/OpenTAXII/tree/master/deploy) before installation.
+The helper installs the server from the checkout, sets up a Python environment, creates SQLite databases under `/var/lib/opentaxii` and starts `opentaxii.service`.
+
+```bash
+sudo -i
+apt-get update
+apt-get install -y ca-certificates git nginx python3 curl
+git clone https://github.com/MISP/OpenTAXII.git /usr/local/src/OpenTAXII
+cd /usr/local/src/OpenTAXII/deploy
+git rev-parse HEAD
+install -m 600 opentaxii-ctl.conf.example opentaxii-ctl.conf
+python3 -c 'import uuid; print(uuid.uuid4(), uuid.uuid4(), sep="\n")'
+```
+
+Record the two UUIDs printed by the last command.
+Use the first for the API root and the second for the collection.
+Setting the root ID up front lets the installer check the local collection when anonymous discovery is disabled.
+
+Edit these settings in `opentaxii-ctl.conf` and substitute both UUIDs.
+Generate a unique administrator password in a password manager and replace the placeholder.
+Keep the file readable only by root.
+The `REMOTE_*` settings are unused because MISP initiates the push.
+
+```bash
+DOMAIN=taxii.example.org
+LISTEN_ADDRESS=127.0.0.1
+LISTEN_PORT=9000
+TLS=no
+TAXII_CLIENT=curl
+PUBLIC_DISCOVERY=no
+LOCAL_USER=admin
+LOCAL_PASSWORD='REPLACE_ME'
+LOCAL_ROOT_ID=YOUR_ROOT_ID
+LOCAL_ROOT_TITLE="MISP"
+LOCAL_ROOT_PUBLIC=no
+LOCAL_COLLECTION_ID=YOUR_COLLECTION_ID
+LOCAL_COLLECTION_TITLE="Approved indicators"
+LOCAL_COLLECTION_PUBLIC=no
+LOCAL_COLLECTION_PUBLIC_WRITE=no
+```
+
+Install the service and check that the local administrator can reach the private collection.
+
+```bash
+./opentaxii-ctl.py install
+./opentaxii-ctl.py check local
+systemctl is-active opentaxii
+```
+
+The API root URL ends in `/taxii2/<root-uuid>/`.
+The collection UUID follows `/collections/` in the objects URL.
+Compare both with the values you set.
+The helper prints local URLs.
+Use the external HTTPS hostname when configuring clients.
+
+### Create a publisher and a reader
+
+Keep the administrator account for local management.
+Run the following once in the same root shell, from an interactive terminal.
+Enter the UUIDs you recorded and use different generated passwords for the two accounts.
+Avoid colons in the MISP password because the current push script splits Basic credentials at every colon.
+
+```bash
+cd /var/lib/opentaxii
+runuser -u opentaxii -- env \
+  OPENTAXII_CONFIG=/etc/opentaxii/opentaxii.yml \
+  /opt/opentaxii/venv/bin/python -I -c '
+from getpass import getpass
+from uuid import UUID
+from opentaxii.cli import app
+
+root = UUID(input("API root UUID: "))
+cid = str(UUID(input("Collection UUID: ")))
+with app.app_context():
+    server = app.taxii_server
+    store = server.servers.taxii2.persistence
+    collection = store.get_collection(root, cid)
+    if (str(collection.id) != cid or collection.is_public
+            or collection.is_public_write):
+        raise SystemExit("Check the collection UUID and public flags")
+    auth = server.auth.api
+    for name, grant in [("misp-push", "write"), ("taegis-read", "read")]:
+        password = getpass(name + " password: ")
+        if not password or password != getpass("Confirm: "):
+            raise SystemExit("Empty or mismatched password")
+        account = auth.create_account(name, password)
+        account.permissions = {cid: [grant]}
+        auth.update_account(account)
+'
+```
+
+This uses the SQL authentication API in the service's own environment.
+The permission key is the collection UUID.
+If an account already exists, inspect its grants before making changes.
+Do not use the setup administrator as a client.
+
+### Serve the collection over HTTPS
+
+Save this server block in `/etc/nginx/sites-available/taxii`.
+The path on `proxy_pass` matters.
+Nginx forwards the normalized URI, so a MISP request containing `//collections/` reaches OpenTAXII as `/collections/`.
+
+```nginx
+server {
+    listen 443 ssl;
+    server_name taxii.example.org;
+    ssl_certificate /etc/ssl/certs/taxii-fullchain.pem;
+    ssl_certificate_key /etc/ssl/private/taxii.key;
+
+    location /taxii2/ {
+        client_max_body_size 200m;
+        proxy_read_timeout 300s;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_pass http://127.0.0.1:9000/taxii2/;
+    }
+    location / { return 404; }
+}
+```
+
+```bash
+ln -s /etc/nginx/sites-available/taxii /etc/nginx/sites-enabled/taxii
+nginx -t && systemctl reload nginx
+```
+
+Keep the proxy body limit and timeout aligned with `MAX_CONTENT_LENGTH` and `TIMEOUT` in the helper configuration.
+Only the path between the local proxy and Gunicorn uses plain HTTP.
+
+## Check access before pushing
+
+On the MISP host, install `curl` and `jq` if needed (`sudo apt-get install curl jq` on Ubuntu).
+In Bash, substitute the two UUIDs and keep this shell open for the read-back test.
+Each request prompts for the named account's password.
+
+```bash
+base=https://taxii.example.org
+root_id=YOUR_ROOT_ID
+cid=YOUR_COLLECTION_ID
+root="$base/taxii2/$root_id/"
+collection="${root}collections/$cid/"
+
+taxii_get() {
+    curl -fsS --user "$1" -H 'Accept: application/taxii+json;version=2.1' "$2"
+}
+
+taxii_get misp-push "$base/taxii2/" | jq '.api_roots'
+taxii_get misp-push "$root" | jq '.versions, .max_content_length'
+taxii_get misp-push "$collection" | jq '{id, can_read, can_write}'
+taxii_get taegis-read "$collection" | jq '{id, can_read, can_write}'
+taxii_get taegis-read "${collection}objects/" | jq '.objects // []'
+```
+
+Discovery should list `/taxii2/<root-uuid>/` and the root should advertise TAXII 2.1.
+Both accounts should see the same collection ID.
+For `misp-push`, expect `can_write: true` and `can_read: false`.
+For `taegis-read`, expect `can_read: true` and `can_write: false`.
+The final command should print `[]` on a new collection.
+Stop if either account has unexpected access or the collection already contains data.
+
+## Publish one test event in MISP
+
+Use a test instance or isolate the exercise from other feeds and automated exports.
+The screenshots show synthetic data in the MISP 3.0 Overmind interface.
+
+<!-- Screenshot provenance: ../assets/taxii-screenshots.json -->
+
+1. Open **Data points → Events → Add Event**.
+   Enter `TAXII acceptance test` as **Event Info**, choose **Your organisation only** and save.
+   Note the numeric event ID.
+2. On **Attributes → Add Attribute**, use **Network activity** to add `taxii-check.example` as a `domain` with **For IDS** enabled.
+   Add a second domain, `context-only.example`, with **For IDS** disabled as a negative control.
+3. To exercise the other types, add `192.0.2.1` as `ip-src`, `198.51.100.2` as `ip-dst` and `https://taxii-check.example/test` as `url`.
+   For **Payload delivery**, compute three hashes of the same harmless string and enter the first field of each line as `md5`, `sha1` and `sha256` respectively.
+   Enable **For IDS** for all six additional attributes.
+
+```bash
+printf %s taxii-check | md5sum
+printf %s taxii-check | sha1sum
+printf %s taxii-check | sha256sum
+```
+
+4. Create an approval tag named `export:taegis` under **Data models → Tags & Taxonomies → List Tags → Add Tag**.
+   On the event's **General** tab, use **Tags → Edit Tags**, select the tag and **Save Tags**.
+   Apply it at event level after reviewing the entire event.
+5. Select **Publish** and verify the published state.
+   Publishing makes the event eligible for the filter.
+   The push is a separate action.
+
+![With all eight test attributes, the event should have seven detection-ready values and one context-only value.](figures/inventory.png){fig-alt="The General tab shows the export:taegis tag in Context. Indicator inventory counts four of five network attributes and all three file hashes as detection-ready."}
+
+### Configure the built-in TAXII connector
+
+1. As site administrator, open **Sync → Integrations → TAXII Servers** (`/taxiiServers/index`) and select **Add TaxiiServers**.
+2. Name the server `Taegis test`, set **Discovery URL** to the output of `echo "$base/taxii2/"` and select **Basic**.
+   Enter `misp-push` and its password.
+   Use **Skip proxy** only if MISP should connect directly.
+3. Select **Discover**, choose the **API root** ending in your root UUID and the **Approved indicators** collection.
+   MISP lists writable collections only.
+
+![After discovery, check that the selected API root and collection match the ones you tested.](figures/discovery.png){fig-alt="Add TAXII Server shows Basic authentication for misp-push, the discovery URL ending in /taxii2/ and one writable collection, Approved indicators, under the selected root."}
+
+4. Paste this JSON into **Filter Rules**, replacing `1` with your test event ID.
+   Keep the filter in place for the test.
+
+```json
+{
+  "eventid": 1,
+  "published": 1,
+  "event_tags": {"AND": ["export:taegis"]},
+  "to_ids": 1,
+  "type": ["ip-src", "ip-dst", "domain", "url", "md5", "sha1", "sha256"]
+}
+```
+
+5. Check **Enabled** and select **Add Server**.
+
+![Check the event ID and approval tag before saving the enabled connector.](figures/rules.png){fig-alt="Filter Rules selects published event 1 with the export:taegis tag, to_ids set to 1 and seven attribute types. Enabled is checked and Skip proxy is unchecked."}
+
+6. Open the **Actions** menu on the **Taegis test** row, select **Push all filtered data to TAXII server** and confirm **Push**.
+   If MISP queues the push, follow the `push_taxii` job in **Administration → System jobs → Jobs**.
+   A completed job alone does not confirm that the collection accepted every object.
+
+![Start the push from the three-dot menu on the intended server row.](figures/push.png){fig-alt="Linked TAXII Servers shows the enabled Taegis test server. Its Actions menu lists Push all filtered data to TAXII server below View, Edit and Delete."}
+
+### Read the collection as the consumer
+
+Return to the Bash shell used for the access checks.
+
+```bash
+objects="${collection}objects/"
+taxii_get taegis-read "${objects}?match%5Btype%5D=indicator" |
+    jq '{more, next, patterns: [.objects[]?.pattern]}'
+taxii_get taegis-read "$objects" | jq .
+```
+
+The first request filters on `match[type]=indicator`.
+For the two-domain test, expect one pattern.
+
+```text
+[domain-name:value = 'taxii-check.example']
+```
+
+With every example type, expect seven patterns.
+Compare the addresses, URL and hashes to the event.
+Inspect the second response for unexpected context, including `context-only.example`, which should be absent.
+If `more` is true, follow the returned `next` token with the same filters until you reach the last page.
+For example, set `token` to the returned value and request the next indicator page.
+
+```bash
+curl -fsS --user taegis-read -H 'Accept: application/taxii+json;version=2.1' \
+    --get --data-urlencode 'match[type]=indicator' \
+    --data-urlencode "next=$token" "$objects" | jq .
+```
+
+If the result differs, disable the connector and resolve the discrepancy before connecting a consumer.
+Use a fresh collection for a clean retest.
+
+## Connect Taegis XDR
+
+Use a Taegis test tenant or an approved test integration.
+Taegis documents a limit of **15,000 active indicators per tenant** and deletes the oldest indicators to stay within the limit.
+Check capacity before adding a feed.
+
+1. In Taegis, open **Integrations → Cloud APIs → Add an Integration → Optimized → TAXII**.
+2. Set **Integration Name** and **Severity**.
+   The severity applies to detections generated from these indicators.
+3. For **TAXII 2.1 Root URL**, copy the output of `echo "$root"` from the access checks.
+   It includes the root UUID and ends with a slash.
+   Enter the collection UUID alone as **TAXII 2.1 Collection ID**.
+   Use `taegis-read` and its password for **Username** and **Password**.
+4. Select **Done**.
+   On **Cloud APIs**, check the integration status and health.
+   Confirm that the proxy logs show successful collection reads by `taegis-read` after a poll.
+5. Add another approved test domain, republish the event and push again.
+   Verify the new pattern in OpenTAXII and check the next Taegis poll.
+   Check for ingestion errors before relying on a given pattern.
+
+Taegis documents [no supported test method for the Bring Your Own Threat Intel detector](https://docs.taegis.secureworks.com/detectors/byoti/).
+It generates detections when a matching value appears in normalized telemetry.
+The [Taegis guide](https://docs.taegis.secureworks.com/integration/connectCloud/taxii/) gives this search for Bring Your Own Threat Intel detections in the last 24 hours.
+
+```text
+from detection metadata.creator.detector.detector_id='app:detect:byoti' and EARLIEST=-24h
+```
+
+If a detection appears, compare its value and time with the event and the source telemetry.
+An empty detection search can simply mean no matching telemetry arrived.
+Use integration health and collection reads to diagnose ingestion.
+
+## Operate the feed and adapt it to another client {#taxii-other-clients}
+
+- **Move to production.** Use a separate private collection and credentials.
+  Repeat the access checks and start with one approved production event.
+  Remove only `eventid` when every event carrying the approval tag has been reviewed.
+  Keep the publication, tag, IDS and type criteria.
+  Restrict who can apply the tag and check the matching events before each push.
+- **Schedule delivery.** After a successful manual push, run the following command as the application user from your scheduler.
+  Substitute the numeric MISP user ID and the numeric TAXII server row ID.
+  Use an account with access to the intended events and prevent overlapping runs.
+  Each run can resend matching events.
+
+```bash
+sudo -u www-data /var/www/MISP/app/Console/cake Server push_taxii USER_ID SERVER_ID
+```
+
+- **Handle withdrawals.** Removing the tag or disabling a push stops future exports of the affected data.
+  It does not recall objects already delivered.
+  Agree on expiry and removal with the consumer, verify removal on both sides and back up the databases before [cleaning up old versions](https://misp.github.io/OpenTAXII/usage/taxii2_apiroot_collections.html#clean-up-old-object-versions).
+  Retire the test integration and accounts after acceptance.
+- **Change consumers.** Give each audience a collection, approval tag and credentials of its own.
+  Check the client's TAXII version, authentication, required URL, supported STIX patterns, pagination, polling window, limits and deletion behavior.
+  Repeat the positive and negative tests with that client's supported types.
+  If a client requires a collection containing exclusively `indicator` objects, filter the converted STIX before delivery or use a different [connector](../connectors/index.qmd).
+
+## Troubleshoot a failed check
+
+- **Discovery fails.** Test the external HTTPS URL from the MISP worker host.
+  Check DNS, proxy settings and certificate trust in both PHP and Python.
+  Use the discovery path in MISP and the full API root in Taegis.
+- **No writable collection or HTTP 401/404.** Recheck the account, UUIDs and grants.
+  OpenTAXII can return 404 for an operation the account cannot perform.
+  If only the push fails, inspect the path reaching Gunicorn for a doubled slash.
+- **No new pattern.** Verify publication, event ID, event tag and **For IDS**.
+  Check the default worker, the MISP application logs, the Nginx access and error logs and `journalctl -u opentaxii`.
+  Look for HTTP 202 on the objects POST and verify the stored patterns as the reader.
+- **Collection reads succeed but a type is missing in Taegis.** Compare the exact STIX pattern with a known working one and check the tenant limit.
+  Test one type at a time before widening the filter.
+
+::: {.callout-note}
+The [MISP 3.0 push script](https://github.com/MISP/MISP/commit/d9eb725624ce5e05c256d506f9f26888583ae6ee) was tested with `misp-stix` 2026.12.10, `taxii2-client` 2.3.0 and [MISP/OpenTAXII](https://github.com/MISP/OpenTAXII/commit/c1a8a0b0e206667c22186dd78b3eed299b740175) behind Nginx.
+The test used synthetic event JSON and separate publisher and reader accounts.
+In a separate test, a site administrator used the MISP 3.0 interface to discover the collection, save the filter and push the published event.
+The reader retrieved all seven expected indicator patterns.
+The context-only domain was absent from all 32 STIX objects.
+The Taegis steps were checked against the vendor guide.
+Verify the complete workflow in your tenant.
+:::

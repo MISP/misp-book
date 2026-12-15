@@ -89,6 +89,7 @@ book:
         - disinformation/index.qmd
         - dfir/index.qmd
         - cloud-incident/index.qmd
+        - taxii/index.qmd
         - ransomware/index.qmd
         - false-positives/index.qmd
         - pivoting/index.qmd
