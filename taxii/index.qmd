@@ -97,11 +97,11 @@ TLS=no
 TAXII_CLIENT=curl
 PUBLIC_DISCOVERY=no
 LOCAL_USER=admin
-LOCAL_PASSWORD='REPLACE_WITH_A_UNIQUE_PASSWORD'
-LOCAL_ROOT_ID=REPLACE_WITH_ROOT_UUID
+LOCAL_PASSWORD='REPLACE_ME'
+LOCAL_ROOT_ID=YOUR_ROOT_ID
 LOCAL_ROOT_TITLE="MISP"
 LOCAL_ROOT_PUBLIC=no
-LOCAL_COLLECTION_ID=REPLACE_WITH_COLLECTION_UUID
+LOCAL_COLLECTION_ID=YOUR_COLLECTION_ID
 LOCAL_COLLECTION_TITLE="Approved indicators"
 LOCAL_COLLECTION_PUBLIC=no
 LOCAL_COLLECTION_PUBLIC_WRITE=no
@@ -130,7 +130,8 @@ Avoid colons in the MISP password because the current push script splits Basic c
 
 ```bash
 cd /var/lib/opentaxii
-runuser -u opentaxii -- env OPENTAXII_CONFIG=/etc/opentaxii/opentaxii.yml \
+runuser -u opentaxii -- env \
+  OPENTAXII_CONFIG=/etc/opentaxii/opentaxii.yml \
   /opt/opentaxii/venv/bin/python -I -c '
 from getpass import getpass
 from uuid import UUID
@@ -140,7 +141,8 @@ root = UUID(input("API root UUID: "))
 cid = str(UUID(input("Collection UUID: ")))
 with app.app_context():
     server = app.taxii_server
-    collection = server.servers.taxii2.persistence.get_collection(root, cid)
+    store = server.servers.taxii2.persistence
+    collection = store.get_collection(root, cid)
     if (str(collection.id) != cid or collection.is_public
             or collection.is_public_write):
         raise SystemExit("Check the collection UUID and public flags")
@@ -200,8 +202,8 @@ Each request prompts for the named account's password.
 
 ```bash
 base=https://taxii.example.org
-root_id=REPLACE_WITH_ROOT_UUID
-cid=REPLACE_WITH_COLLECTION_UUID
+root_id=YOUR_ROOT_ID
+cid=YOUR_COLLECTION_ID
 root="$base/taxii2/$root_id/"
 collection="${root}collections/$cid/"
 
@@ -252,7 +254,7 @@ printf %s taxii-check | sha256sum
 ### Configure the built-in TAXII connector
 
 1. As site administrator, open **Sync → Integrations → TAXII Servers** (`/taxiiServers/index`) and select **Add TaxiiServers**.
-2. Name the server `Taegis test`, set **Discovery URL** to `https://taxii.example.org/taxii2/` and select **Basic**.
+2. Name the server `Taegis test`, set **Discovery URL** to the output of `echo "$base/taxii2/"` and select **Basic**.
    Enter `misp-push` and its password.
    Use **Skip proxy** only if MISP should connect directly.
 3. Select **Discover**, choose the **API root** ending in your root UUID and the **Approved indicators** collection.
@@ -316,7 +318,8 @@ Check capacity before adding a feed.
 1. In Taegis, open **Integrations → Cloud APIs → Add an Integration → Optimized → TAXII**.
 2. Set **Integration Name** and **Severity**.
    The severity applies to detections generated from these indicators.
-3. For **TAXII 2.1 Root URL**, use the value of `$root`, for example `https://taxii.example.org/taxii2/<root-uuid>/`.
+3. For **TAXII 2.1 Root URL**, copy the output of `echo "$root"` from the access checks.
+   It includes the root UUID and ends with a slash.
    Enter the collection UUID alone as **TAXII 2.1 Collection ID**.
    Use `taegis-read` and its password for **Username** and **Password**.
 4. Select **Done**.
