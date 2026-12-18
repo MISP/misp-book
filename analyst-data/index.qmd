@@ -200,7 +200,9 @@ The saved graph retains its own set of nodes and layout until an editor updates 
 
 1. Open **Pivot Explorer**, arrange the nodes, and select **Save as graph**.
 2. Name the graph and review its distribution. The default follows the record it is saved on.
-3. Open **Data points → Analyst Data → Saved graphs** and open the graph's row. The **In investigations** card on events or galaxy clusters and the **Saved graphs** card on collections also show graphs connected to the record.
+3. For a graph saved on an event, open **Pivot Explorer** on that event and select the graph from **Structure**.
+   The [Portal triage exercise](../using-the-system/index.qmd#pivot-explorer-save) shows how to reopen it and export an image.
+4. Open **Data points → Analyst Data → Saved graphs** and open the graph's row. The **In investigations** card on events or galaxy clusters and the **Saved graphs** card on collections also show graphs connected to the record.
 
 ![The Saved graphs list includes the graph used to lay out the active collection, marked Workspace.](figures/misp3-saved-graphs.png){fig-alt="The Saved graphs list shows the DNS pivot graph, its collection, and a Workspace marker."}
 

@@ -153,17 +153,17 @@
         Which context comes first & \textbf{Enrichment} and \textbf{What you look at first}. \\
     \end{tabular}
     \par\medskip
-    Open \textbf{Edit}. Use field help and \textbf{Try it on a value} before saving.
+    Choose a section, try a value and use the pencil or \textbf{Edit} to change a setting.
     \sourcefootnote{\profilelink{profiles-editor}{Editor and parameter reference}}
     \note{\textbf{Editor tour (2 minutes).}
-        Show the Save, View, Compare, and JSON actions. Begin with the typed controls.
+        Show Search parameters, Try it and Raw JSON. Point out the save bar when a draft is open. The assessment display switch saves immediately.
         Signals and thresholds govern the assessment. Exclusions narrow evidence considered there. Context priorities order existing labels.
         Use raw JSON for reviewing parameters or controlled exchange, and check validation before applying it.}
 \end{frame}
 
 \begin{frame}{Set which signals count and how much they contribute}
     \centering
-    \profilescreen[trim={0 828bp 0 0},clip,height=.62\textheight]{training-signals}
+    \profilescreen[height=.62\textheight]{training-signals}
     \par\medskip\raggedright
     In \textbf{Signals}, review enabled rules, point values, caps, and conditions. Use \textbf{How it works} to trace a result to the evidence it read.
     \sourcefootnote{\profilelink{profiles-scoring-rules}{Signals and the reporting rules}}
@@ -175,7 +175,7 @@
 
 \begin{frame}{Set the bands and protect against thin evidence}
     \centering
-    \profilescreen[trim={0 315bp 0 309bp},clip,height=.60\textheight]{training-thresholds}
+    \profilescreen[height=.60\textheight]{training-thresholds}
     \par\medskip\raggedright
     \textbf{Thresholds} sets the points for medium and high and the agreeing share for a clear stance. Use \textbf{Fine-tuning} for the cap and other safeguards.
     \sourcefootnote{\profilelink{profiles-scoring-rules}{Signal-strength bands and safeguards}}
@@ -234,7 +234,7 @@
     \begin{itemize}
         \item Two URL observations and one quoted control, from a single organisation.
         \item Two positive sightings and a later false-positive report.
-        \item Captured default reading is \textbf{benign}, \textbf{24} signal strength, and a \textbf{60-day} URL lifetime.
+        \item Captured default reading is \textbf{benign}, \textbf{26} signal strength, and a \textbf{60-day} URL lifetime.
     \end{itemize}
     \sourcefootnote{\profilelink{profiles-example}{Profile exercise} \enspace\textbullet\enspace
         \href{https://www.circl.lu/doc/misp/value-intelligence/\#value-intelligence-exercise}{Events, sightings and fixture setup}}
@@ -242,7 +242,7 @@
         Use the chapter's setup if teaching live, including the exercise observations and the dated false-positive report. Otherwise read the screenshots.
         The shipped default already gives a useful reading here. The next edits demonstrate how to test a hypothetical local policy.
         Ask why three records from one organisation give one reporting organisation and what the quoted control represents.
-        The screenshots are dated November 8, 2026. A live check can differ with the clock, visibility, configuration, or data.}
+        The comparison uses records entered on December 18, 2026. A live check can differ with the clock, visibility, configuration, or data.}
 \end{frame}
 
 \begin{frame}{Read stance, strength, and relevance separately}
@@ -263,44 +263,40 @@
 \end{frame}
 
 \begin{frame}{Preview a shorter URL lifetime}
-    \begin{columns}[c,onlytextwidth]
-        \begin{column}{.54\textwidth}
-            \profilescreen[trim={19bp 156bp 964bp 986bp},clip]{lifetime-preview}
-        \end{column}
-        \begin{column}{.43\textwidth}
-            \profilescreen[trim={1098bp 146bp 18bp 980bp},clip]{lifetime-preview}
-        \end{column}
-    \end{columns}
-    \medskip
-    In the personal fork, try the URL. Open \textbf{Relevance \(\rightarrow\) Types with their own lifetime} and change \texttt{url} from \textbf{60} to \textbf{14} days.
+    \centering
+    \profilescreen{lifetime-preview}
+    \par\medskip\raggedright
+    In the personal fork, try the URL. Under \textbf{Relevance}, choose \textbf{Edit} beside \textbf{Types with their own lifetime}.
+    Change \texttt{url} from \textbf{60} to \textbf{14} days and leave the draft open.
     \sourcefootnote{\profilelink{profiles-example}{Relevance preview and original capture}}
     \note{\textbf{Draft relevance (2 minutes).}
         Select Try it after entering the full URL. Point to the proposed override and the assessment preview.
-        In this capture the preview has a 14-day lifetime and signal strength of 24. Look at the clock and the type rule when an observable has several types.
+        In this capture the preview has a 14-day lifetime and signal strength of 26. Look at the clock and the type rule when an observable has several types.
         The 14 days are a lab setting. Ask what the team's own review window ought to capture.}
 \end{frame}
 
-\begin{frame}{Compare a draft against the profile in force}
+\begin{frame}{Compare both changes with the saved profile}
     \centering
-    \profilescreen[trim={24bp 588bp 24bp 139bp},clip,height=.19\textheight]{comparison}
+    \profilescreen[trim={0 411bp 0 93bp},clip,height=.43\textheight]{comparison}
     \par\smallskip
-    \profilescreen[trim={24bp 0 24bp 468bp},clip,height=.48\textheight]{comparison}
-    \par\medskip\raggedright
-    Keep the lifetime draft. In \textbf{Signals}, set \textbf{Only you report it} to \textbf{\( -10 \)} points. Open \textbf{Compare} and find the changed ledger row.
+    \profilescreen[trim={0 0 0 719bp},clip,height=.18\textheight]{comparison}
+    \par\smallskip\raggedright
+    In \textbf{Signals}, set \textbf{Only you report it} to \( -10 \) points.
+    Choose \textbf{Compare your changes on every row} and find the six-point difference.
     \sourcefootnote{\profilelink{profiles-example}{Full comparison and original capture}}
     \note{\textbf{Compare signal weighting (3 minutes).}
         The signal ID is reporting.self\_reported\_only and the changed field is only\_you.
-        Ask learners to identify each column. The in-force side uses the saved copy. The candidate side evaluates the unsaved form.
-        A six-point change, from minus four to minus ten, takes signal strength from 24 to 18. Both are low. The exercise still reads benign on the false-positive evidence.
+        Ask learners to identify each column. The saved column uses the last saved copy. The edited column evaluates both unsaved changes.
+        A six-point change, from minus four to minus ten, takes signal strength from 26 to 20. Both are low. The exercise still reads benign on the false-positive evidence.
         Ask learners which of the three readings each edit affects before discussing Save.}
 \end{frame}
 
 \begin{frame}{Save the personal copy and verify it on the value}
     \centering
-    \profilescreen[trim={16bp 337bp 365bp 325bp},clip,height=.60\textheight]{applied-assessment}
+    \profilescreen[trim={10bp 153bp 380bp 329bp},clip,height=.60\textheight]{applied-assessment}
     \par\medskip\raggedright
     Choose \textbf{Save}, then reopen \textbf{Value Intelligence \(\rightarrow\) Assessment}.
-    Verify the effective profile, \textbf{18} signal strength, and the \textbf{14-day} lifetime in the capture.
+    Verify the effective profile, \textbf{20} signal strength, and the \textbf{14-day} lifetime in the capture.
     \sourcefootnote{\profilelink{profiles-example}{Saved assessment and original capture}}
     \note{\textbf{Verify what was saved (2 minutes).}
         Inspect default (copy) and the evidence summary. Ask learners to name the one organisation, held sightings, and the source of the false-positive evidence.
@@ -323,13 +319,13 @@
 
 \begin{frame}{Grade the source and verify what the grade does}
     \centering
-    \profilescreen[trim={12bp 65bp 357bp 355bp},clip,height=.60\textheight]{sources}
+    \profilescreen[height=.60\textheight]{sources}
     \par\medskip\raggedright
     In \textbf{Sources \& reputation}, review organisation and module grades, their multipliers, and warninglist category overrides.
     \sourcefootnote{\profilelink{profiles-source-grades}{Grading workflow and original capture} \enspace\textbullet\enspace
         \href{https://www.circl.lu/doc/misp/warninglists/}{Warninglists}}
     \note{\textbf{Grade evidence sources (2 minutes).}
-        This screenshot shows a draft grade for the fictional exercise organisation. The organisation override is keyed by UUID.
+        No organisation grade has been set here. Compare the module grades with the multipliers below. An organisation override uses its UUID.
         An F grade means reliability cannot be judged. Unrated means there is no recorded opinion. Read multipliers and test contribution changes.
         Review the raw answer before giving weight to a module verdict. A known infrastructure category and a false positive describe different evidence.
         Quick grading may prompt for a personal fork when another scope owns the profile.}
@@ -337,7 +333,7 @@
 
 \begin{frame}{Choose enrichment behavior for each input type}
     \centering
-    \profilescreen[trim={12bp 83bp 360bp 313bp},clip,height=.60\textheight]{enrichment}
+    \profilescreen[height=.60\textheight]{enrichment}
     \par\medskip\raggedright
     Review \textbf{Nothing}, \textbf{Pre-select}, \textbf{Block}, or \textbf{Auto} for each type. Check instance availability and the auto-run setting before trying a declaration.
     \sourcefootnote{\profilelink{profiles-enrichment}{Enrichment controls and original capture} \enspace\textbullet\enspace
@@ -352,7 +348,7 @@
 
 \begin{frame}{Decide which galaxy evidence counts as attribution}
     \centering
-    \profilescreen[trim={0 55bp 0 0},clip,height=.63\textheight]{training-attribution}
+    \profilescreen[height=.63\textheight]{training-attribution}
     \par\medskip\raggedright
     In \textbf{What counts as an attribution}, choose which galaxy types can contribute to the attribution signal. Open the source cluster and event to assess the claim.
     \sourcefootnote{\profilelink{profiles-context-and-attribution}{Galaxy eligibility and original capture}}
@@ -362,15 +358,9 @@
 \end{frame}
 
 \begin{frame}{Choose the labels, markings, and assessment readers see}
-    \begin{columns}[T,onlytextwidth]
-        \begin{column}{.50\textwidth}
-            \profilescreen[trim={0 328bp 340bp 0},clip,height=.55\textheight]{training-context}
-        \end{column}
-        \begin{column}{.47\textwidth}
-            \profilescreen[trim={0 0 340bp 514bp},clip,height=.55\textheight]{training-context}
-        \end{column}
-    \end{columns}
-    \medskip
+    \centering
+    \profilescreen[height=.62\textheight]{training-context}
+    \par\medskip\raggedright
     In \textbf{What you look at first}, set assessment visibility and rank taxonomy and galaxy context. Use \textbf{Markings} for the event header.
     \sourcefootnote{\profilelink{profiles-context-and-attribution}{Display settings and SOC Triage capture}}
     \note{\textbf{Presentation (2 minutes).}
@@ -413,13 +403,13 @@
 \begin{frame}{Compare a shipped profile before selecting it}
     \begin{enumerate}
         \item Open the preset's row menu and choose \textbf{Try it on a value}.
-        \item Enter a test value. Check the names above the \textbf{in force} and \textbf{candidate} columns.
+        \item Enter a test value. Check the names above both columns and select the profile you want to compare against.
         \item Inspect the dates, contributions, and context. Decide whether the reading would help the team act on that value.
     \end{enumerate}
     \sourcefootnote{\profilelink{profiles-team-workflows}{Compare a candidate on team examples}}
     \note{\textbf{Compare a preset (2 minutes).}
         Ask learners to keep default in force and inspect SOC Triage as the candidate before deciding whether to select it.
-        From the profile's View page, enter a value under Try it on a value and open Compare. This is a simulation against the reader's current profile.
+        On the profile page, try a value and choose Compare this value with another profile. Select the baseline on the left.
         A team might judge two similar readings differently once it considers the evidence it needs for escalation. Record the expected next action.}
 \end{frame}
 
@@ -546,7 +536,7 @@
 \begin{frame}{Practice the decision and explain its evidence}
     \begin{enumerate}
         \item Find the effective profile. Predict who will be affected by a personal fork.
-        \item Reproduce the \textbf{60 to 14 days} lifetime preview and the \textbf{24 to 18} signal-strength comparison.
+        \item Reproduce the \textbf{60 to 14 days} lifetime preview and the \textbf{26 to 20} signal-strength comparison.
         \item Choose a SOC, CSIRT, or another team workflow. Give one realistic test value and the follow-up action it should inform.
         \item Explain what you would verify before rollout and how you would restore the prior choice.
     \end{enumerate}

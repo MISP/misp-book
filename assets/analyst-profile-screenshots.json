@@ -258,102 +258,112 @@
     {
       "file": "analyst-profiles/figures/misp3-applied-assessment.png",
       "url": "/values/view/aHR0cHM6Ly9wb3J0YWwtaW52b2ljZS5leGFtcGxlL3NpZ25pbj9jYXNlPURPQy1WQUxVRS0wMDE#tab-assessment",
-      "description": "Value Intelligence uses the saved personal profile: 18 signal strength, 14-day lifetime and unchanged benign stance",
-      "role": "User",
+      "description": "Value Intelligence names the saved personal profile and explains its 20-point reading and 14-day shelf life. Source records and the false-positive evidence are unchanged.",
+      "role": "Site administrator",
       "selector": null,
       "clip": null,
       "viewport": {
-        "width": 1440,
+        "width": 1500,
         "height": 1000
       },
       "scale": 1,
-      "captured_at": "2026-11-08T08:08:38.155276+00:00",
+      "captured_at": "2026-12-18T06:52:51.595123+00:00",
       "image_size": {
-        "width": 1440,
+        "width": 1500,
         "height": 1000
       },
-      "sha256": "7be84ed156bc5123bab888bd2833ad72b7dba07225e730a85cfe43d0cae872c6"
+      "sha256": "18d705f05e89544c4747753dab76db891abdfb032106e59cf54c572a7ea75354",
+      "branch": "develop",
+      "commit": "c06a5a896260cd41c07d44725ee623cc0233a342"
     },
     {
       "file": "analyst-profiles/figures/misp3-lifetime-preview.png",
-      "url": "/analystProfiles/edit/7?value=https%3A%2F%2Fportal-invoice.example%2Fsignin%3Fcase%3DDOC-VALUE-001#tab-relevance",
-      "description": "Unsaved URL lifetime override of 14 days; recomputed relevance shown beside the typed settings",
-      "role": "User",
-      "selector": null,
+      "url": "/analystProfiles/view/7?value=https%3A%2F%2Fportal-invoice.example%2Fsignin%3Fcase%3DDOC-VALUE-001&section=relevance",
+      "description": "The URL override is set to 14 days. Discard removes this edit from the draft.",
+      "role": "Site administrator",
+      "selector": ".ap-blk:has(#ap-relevance-ttl_overrides-url)",
       "clip": null,
       "viewport": {
-        "width": 1440,
-        "height": 1300
+        "width": 1500,
+        "height": 1000
       },
       "scale": 1,
-      "captured_at": "2026-11-08T08:12:47.839382+00:00",
+      "captured_at": "2026-12-18T06:52:15.363040+00:00",
       "image_size": {
-        "width": 1440,
-        "height": 1300
+        "width": 1188,
+        "height": 303
       },
-      "sha256": "e2e7f3e7610b941059000989a5d60fd8ed1f44c3c01cb823f313f55d2ef11dbb"
+      "sha256": "242101fbfc4e57a5fb5ac0ada6c0d4f339b843a92ebf40ebd9c4cc8e4d7e9cc8",
+      "branch": "develop",
+      "commit": "c06a5a896260cd41c07d44725ee623cc0233a342"
     },
     {
       "file": "analyst-profiles/figures/misp3-comparison.png",
-      "url": "/analystProfiles/edit/7?value=https%3A%2F%2Fportal-invoice.example%2Fsignin%3Fcase%3DDOC-VALUE-001#tab-signals",
-      "description": "Native viewport clip of the comparison, including the changed single-source contribution",
-      "role": "User",
+      "url": "/analystProfiles/view/7?value=https%3A%2F%2Fportal-invoice.example%2Fsignin%3Fcase%3DDOC-VALUE-001&section=signals",
+      "description": "Full comparison highlights the change from 26 to 20 points. The single-organization penalty is the only contribution that changed.",
+      "role": "Site administrator",
       "selector": null,
       "clip": {
-        "x": 150,
-        "y": 0,
-        "width": 1140,
-        "height": 805
+        "x": 196,
+        "y": 142,
+        "width": 1108,
+        "height": 858
       },
       "viewport": {
-        "width": 1440,
+        "width": 1500,
         "height": 1000
       },
       "scale": 1,
-      "captured_at": "2026-11-08T08:12:50.868989+00:00",
+      "captured_at": "2026-12-18T06:52:33.319430+00:00",
       "image_size": {
-        "width": 1140,
-        "height": 805
+        "width": 1108,
+        "height": 858
       },
-      "sha256": "54d9035cd71aad2ee7442732e2e35aa5dd66efe41132657997ed9cc5cb4e5a45"
+      "sha256": "15f81bd5c0216c10b123c85f2cfe0fdc83076c0fe9cac35f464d485fc7733085",
+      "branch": "develop",
+      "commit": "c06a5a896260cd41c07d44725ee623cc0233a342"
     },
     {
       "file": "analyst-profiles/figures/misp3-sources.png",
-      "url": "/analystProfiles/edit/7?value=https%3A%2F%2Fportal-invoice.example%2Fsignin%3Fcase%3DDOC-VALUE-001#tab-reference",
-      "description": "Unsaved illustrative source grade B on the fictional documentation organization; no grade saved",
-      "role": "User",
+      "url": "/analystProfiles/view/1?section=reference",
+      "description": "Sources & reputation shows organization and module grades separately, with the multipliers for each grade.",
+      "role": "Site administrator",
       "selector": null,
       "clip": null,
       "viewport": {
-        "width": 1440,
+        "width": 1500,
         "height": 1000
       },
       "scale": 1,
-      "captured_at": "2026-11-08T08:14:08.890815+00:00",
+      "captured_at": "2026-12-18T06:53:34.073875+00:00",
       "image_size": {
-        "width": 1440,
-        "height": 1000
+        "width": 1188,
+        "height": 658
       },
-      "sha256": "017d1aff41ac523cab664b93c7206be6d7eaeeb9d190be2cbd37cda8cdc19cb5"
+      "sha256": "59975f14a6e521cf9327e2c18ae3b35fdc4e2564f11a6d702c612b9cebe6555b",
+      "branch": "develop",
+      "commit": "c06a5a896260cd41c07d44725ee623cc0233a342"
     },
     {
       "file": "analyst-profiles/figures/misp3-enrichment.png",
-      "url": "/analystProfiles/edit/7?value=https%3A%2F%2Fportal-invoice.example%2Fsignin%3Fcase%3DDOC-VALUE-001#tab-enrichment",
-      "description": "Native module filter focuses the disabled hashlookup declaration, its accepted input types and reuse setting",
-      "role": "User",
+      "url": "/analystProfiles/view/1?section=enrichment",
+      "description": "The enrichment editor identifies modules absent or disabled on this instance alongside their per-type declarations. A profile cannot make those capabilities available.",
+      "role": "Site administrator",
       "selector": null,
       "clip": null,
       "viewport": {
-        "width": 1440,
+        "width": 1500,
         "height": 1000
       },
       "scale": 1,
-      "captured_at": "2026-11-08T08:14:11.135193+00:00",
+      "captured_at": "2026-12-18T06:53:38.025230+00:00",
       "image_size": {
-        "width": 1440,
-        "height": 1000
+        "width": 1188,
+        "height": 539
       },
-      "sha256": "063a97431565a223ce6cf6a34837872876b6864aed1d1e65f2c85858078066e5"
+      "sha256": "22d033414ffd0d8677522a6f49aa0358c139a2c43ad528f451c0eed9afb0d8a2",
+      "branch": "develop",
+      "commit": "c06a5a896260cd41c07d44725ee623cc0233a342"
     },
     {
       "file": "analyst-profiles/figures/misp3-import.png",
@@ -374,5 +384,11 @@
       },
       "sha256": "952a981cf3f6340ee8d7774a01f660e00844d4c569690fdad2170eaaebc7a50b"
     }
-  ]
+  ],
+  "refresh_3_0_1": {
+    "scope": "Entries marked develop use this capture session. Original fixture and verification details apply to earlier captures.",
+    "runtime": "MISP develop mounted over ghcr.io/misp/misp-docker/misp-core:latest for PHP. VERSION.json still reported 3.0.0.",
+    "capture_method": "Native Chromium screenshots at scale 1 in light mode on an isolated instance with synthetic data.",
+    "verification": "Compared the same reserved URL on the personal copy. Signal strength changed from 26 to 20 with the single-organisation penalty changing from -4 to -10. Lifetime changed from 60 to 14 days. Checked the saved assessment in Value Intelligence."
+  }
 }

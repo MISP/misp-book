@@ -218,21 +218,23 @@
     {
       "file": "general-layout/figures/misp3-page-controls.png",
       "url": "/events/index",
-      "description": "Event index showing page heading, primary action, search and filter controls, sortable table, result count and pagination.",
-      "role": "User",
+      "description": "The Events index with its search field, filter controls, result table, count, and page actions.",
+      "role": "Site administrator",
       "selector": null,
       "clip": null,
       "viewport": {
-        "width": 1280,
-        "height": 650
+        "width": 1500,
+        "height": 710
       },
       "scale": 1,
-      "captured_at": "2026-12-10T08:14:32+00:00",
+      "captured_at": "2026-12-18T06:54:43.146595+00:00",
       "image_size": {
-        "width": 1280,
-        "height": 650
+        "width": 1500,
+        "height": 710
       },
-      "sha256": "766cef50a53eb0b13a61f7ba179da45b534c3f6c19edd41009c4e0f4ec378dbe"
+      "sha256": "92cefc468220a24b3fe17ffcc3194947c2ec5276088faa09dfa410c907766459",
+      "branch": "develop",
+      "commit": "c06a5a896260cd41c07d44725ee623cc0233a342"
     },
     {
       "file": "general-layout/figures/misp3-bookmarks-panel.png",
@@ -277,5 +279,11 @@
       },
       "sha256": "331d990b3a5d84c66234ee426a51e20eee803966df3304288e5dc170d0bf7ad1"
     }
-  ]
+  ],
+  "refresh_3_0_1": {
+    "scope": "Entries marked develop use this capture session. Original fixture and verification details apply to earlier captures.",
+    "runtime": "MISP develop mounted over ghcr.io/misp/misp-docker/misp-core:latest for PHP. VERSION.json still reported 3.0.0.",
+    "capture_method": "Native Chromium screenshots at scale 1 in light mode on an isolated instance with synthetic data.",
+    "verification": "Checked the Events index in table view."
+  }
 }

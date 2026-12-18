@@ -35,20 +35,23 @@
   "shots": [
     {
       "file": "quick-start/figures/misp3-event-add.png",
-      "url": "/events/add",
-      "description": "New event form filled with an example title and organisation-only distribution.",
-      "selector": null,
+      "url": "/events/index",
+      "description": "The MISP 3.0 Add Event form with an example title and organisation-only distribution.",
+      "selector": ".modal.show .modal-content",
       "viewport": {
-        "width": 1280,
-        "height": 900
+        "width": 1440,
+        "height": 1080
       },
       "scale": 1,
-      "captured_at": "2026-12-10T08:20:51+00:00",
+      "captured_at": "2026-12-18T06:54:39.494484+00:00",
       "image_size": {
-        "width": 1280,
-        "height": 900
+        "width": 1140,
+        "height": 664
       },
-      "sha256": "3465f7a8718b70e4422dcaf5bd6b98e174b54b204bb36e8ef1981d9d4ddadbae"
+      "sha256": "52e762bbdb12153732edfaaea87c2d3c507d2e672966abfd49b85958d0795534",
+      "branch": "develop",
+      "commit": "c06a5a896260cd41c07d44725ee623cc0233a342",
+      "role": "Site administrator"
     },
     {
       "file": "quick-start/figures/misp3-event-overview.png",
@@ -202,19 +205,22 @@
     {
       "file": "quick-start/figures/misp3-event-list.png",
       "url": "/events/index",
-      "description": "Event list containing the two private example events after the import and tagging steps.",
+      "description": "Searching for Quick-start narrows the event list to the unpublished exercise event.",
       "selector": null,
       "viewport": {
         "width": 1440,
-        "height": 720
+        "height": 520
       },
       "scale": 1,
-      "captured_at": "2026-12-10T08:20:51+00:00",
+      "captured_at": "2026-12-18T06:59:06.983869+00:00",
       "image_size": {
         "width": 1440,
-        "height": 720
+        "height": 520
       },
-      "sha256": "3b3adfbd7a5646223ae581306c0ca3dbbe27523dabe3b94f628fa3a1434c8017"
+      "sha256": "31d77704ba28c0a21dd524b42229f09fb37c4970398635e678be38e3854d13a5",
+      "branch": "develop",
+      "commit": "c06a5a896260cd41c07d44725ee623cc0233a342",
+      "role": "Site administrator"
     },
     {
       "file": "quick-start/figures/misp3-export-formats.png",
@@ -233,5 +239,11 @@
       },
       "sha256": "693055aab9d79cd5123151864fbde4f2fa7b43f3ffee0e50abec1a7561744e91"
     }
-  ]
+  ],
+  "refresh_3_0_1": {
+    "scope": "Entries marked develop use this capture session. Original fixture and verification details apply to earlier captures.",
+    "runtime": "MISP develop mounted over ghcr.io/misp/misp-docker/misp-core:latest for PHP. VERSION.json still reported 3.0.0.",
+    "capture_method": "Native Chromium screenshots at scale 1 in light mode on an isolated instance with synthetic data.",
+    "verification": "Opened Add Event and filtered the list for Quick-start to find the unpublished event."
+  }
 }

@@ -338,22 +338,45 @@
   "shots": [
     {
       "file": "using-the-system/figures/misp3-create-event.png",
-      "url": "/events/add",
-      "description": "Add Event form for the fictional report exercise, restricted to the creating organisation.",
-      "role": "User",
-      "selector": "#EventForm",
+      "url": "/events/index",
+      "description": "The MISP 3.0 Add Event form, filled for the organization-only training exercise.",
+      "role": "Site administrator",
+      "selector": ".modal.show .modal-content",
       "clip": null,
       "viewport": {
         "width": 1440,
-        "height": 900
+        "height": 1080
       },
       "scale": 1,
-      "captured_at": "2026-11-06T11:11:23.847891+00:00",
+      "captured_at": "2026-12-18T06:54:38.974758+00:00",
       "image_size": {
-        "width": 1440,
-        "height": 677
+        "width": 1140,
+        "height": 664
       },
-      "sha256": "5bcf9415d07912e9a99401f2ba5201ec149b7e14100321bc195a2867fbc118e3"
+      "sha256": "d4fd698fa39a937cf24d642288a94dedf25926f14135b7d10879cc23960b1dae",
+      "branch": "develop",
+      "commit": "c06a5a896260cd41c07d44725ee623cc0233a342"
+    },
+    {
+      "file": "event-reports/figures/misp3-report-add.png",
+      "url": "/events/view/1",
+      "description": "The Add Event Report form offers Add Report and Save & Edit for a draft that inherits the event's distribution.",
+      "role": "Site administrator",
+      "selector": ".modal.show .modal-content",
+      "clip": null,
+      "viewport": {
+        "width": 1440,
+        "height": 940
+      },
+      "scale": 1,
+      "captured_at": "2026-12-18T06:46:57.682381+00:00",
+      "image_size": {
+        "width": 1140,
+        "height": 732
+      },
+      "sha256": "587778de8a0674a705b6c5e02cedbe1baecddf842df70a5cb88e11a33e5fda09",
+      "branch": "develop",
+      "commit": "c06a5a896260cd41c07d44725ee623cc0233a342"
     },
     {
       "file": "user-management/figures/misp3-profile.png",
@@ -839,5 +862,11 @@
   ],
   "retired_legacy_image_count": 69,
   "preserved_old_section_anchors": true,
-  "source_reference_note": "Source paths retain their original repository identifiers at the recorded commit for reproducibility."
+  "source_reference_note": "Source paths retain their original repository identifiers at the recorded commit for reproducibility.",
+  "refresh_3_0_1": {
+    "scope": "Entries marked develop use this capture session. Original fixture and verification details apply to earlier captures.",
+    "runtime": "MISP develop mounted over ghcr.io/misp/misp-docker/misp-core:latest for PHP. VERSION.json still reported 3.0.0.",
+    "capture_method": "Native Chromium screenshots at scale 1 in light mode on an isolated instance with synthetic data.",
+    "verification": "Opened Add Event from Events. Save & Edit on the new event report opened the report editor."
+  }
 }
