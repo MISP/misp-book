@@ -23,7 +23,7 @@ Sign in with your usual MISP account. You need permission to create events and a
 If **Add Event** is missing, ask your administrator which account or training instance to use.
 An event groups the observations and context for one investigation. Keep this practice event unpublished.
 
-1. **[Create an event](#create-an-event).** Open **Data points → Events → Add Event**. In **Event Info**, enter `Quick-start exercise: suspicious email investigation`.
+1. **[Create an event](#create-an-event).** Open **Data points → Events → Add Event**. In **Event Info**, enter `Quick-start exercise: suspicious email investigation`{.text-wrap .text-break}.
    Set **Distribution** to **Your organisation only**, use today's date, set **Analysis level** to **Initial** and **Threat level** to **Undefined**, then select **Create Event Entry**.
 2. **[Add an attribute](#describe-event).** On the event's **Attributes** tab, select **Add Attribute**. Choose **Network activity** as the category and `domain` as the type.
    Enter `example.org`, select **Inherit event** for distribution, and turn off **For IDS**. Add a comment such as `Fictional example for training`, then save.
@@ -180,7 +180,7 @@ For a host installation, run the same Cake command directly as the web server us
 ## Create an Event
 
 In the MISP 3.0 navigation, open **Data points → Events** and select **Add Event**.
-Enter a descriptive title in **Event Info**, such as `Quick-start exercise: suspicious email investigation`.
+Enter a descriptive title in **Event Info**, such as `Quick-start exercise: suspicious email investigation`{.text-wrap .text-break}.
 Choose **Your organisation only** for this exercise, set the event date, and select the analysis and threat levels that match your information.
 Select **Create Event Entry** to save the event.
 
