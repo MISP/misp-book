@@ -25,14 +25,14 @@ Five A4 landscape pages cover MISP navigation and shortcuts, sharing and synchro
 
 ## Using the System {#training-using-the-system}
 
-**55–60 minutes.** Learn the MISP interface, then use the book's fictional sign-in report to create an event, record evidence, collaborate, publish, and inspect the available export formats.
+**55–60 minutes.** Learn the MISP interface, then use the book's fictional sign-in report to create an event, add attributes and objects, collaborate, publish, and inspect the available export formats.
 Present from the screenshots or demonstrate on a training instance.
 
 [Using the System slides (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/using-the-system/misp-using-the-system.pdf) · [Using the System trainer edition (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/using-the-system/misp-using-the-system-trainer.pdf) · [General Layout](../general-layout/index.qmd) · [Using the System chapter](../using-the-system/index.qmd) · [Worked report exercise](../create-event-report/index.qmd)
 
 ## Pivot Explorer {#training-pivot-explorer}
 
-**40–45 minutes plus a 15–20 minute lab.** Use Pivotick to find evidence, review pivot candidates, and filter the graph. Parse a fictional URL, keep the reviewed result in a private graph, then reopen and update its layout.
+**40–45 minutes plus a 15–20 minute lab.** Use Pivotick to find evidence, review pivot candidates, and filter the graph. Parse a fictional URL, keep the reviewed result in a private graph, then reopen it from the event, update its layout and export an image.
 Familiarity with MISP events, attributes, and distribution helps. Teach from the screenshots or use the Portal triage fixture on an isolated MISP 3.0 instance with the local URL parser enabled.
 
 [Pivot Explorer slides (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/pivot-explorer/misp-pivot-explorer.pdf) · [Pivot Explorer trainer edition (PDF)](https://raw.githubusercontent.com/MISP/misp-book/main/training-slides/pivot-explorer/misp-pivot-explorer-trainer.pdf) · [Pivot Explorer walkthrough](../using-the-system/index.qmd#pivot-explorer)

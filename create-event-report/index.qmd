@@ -150,7 +150,9 @@ Freetext Import detects mixed values and can suggest objects. Batch import uses 
 
 Choose **Report** on the event, name it `Training report: suspicious sign-in`, and leave its distribution on **Inherit event**.
 Write the source report above, then add headings for **Source and observations** and **Assessment and next steps**.
+Choose **Save & Edit** to open **Edit Content**.
 Use the editor's attribute and object controls to insert live references to the source link, observed hostname, and file object.
+Check the preview and choose **Save**.
 
 ![The completed training narrative uses live references to the source, hostname, and file object. Its parent event remains organization-only and unpublished.](../event-reports/figures/misp3-report-view.png)
 

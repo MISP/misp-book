@@ -102,10 +102,11 @@ Choose **Add attribute**, then review the form before saving:
 
 ### Add Object
 
-Use **Object** to choose a template and group related properties of one entity.
-For example, a `file` object can hold its name, size, hashes, and attachment.
-Populate only supported facts, and use object references to describe relationships between entities.
-See [MISP Objects](../misp-objects/index.qmd) for templates and references.
+Choose **Object** on **General** or **Add object** on **Objects**.
+In MISP 3.0.1, select a **Template** and check sharing, dates and comments before entering **Attributes**.
+For example, a `file` object can hold its name, size, hashes and attachment.
+Use **Relationships** for supported links to other records, or go straight to **Review**.
+Choose **Add Object** to save. See the [step-by-step example](../misp-objects/index.qmd#objects-populate).
 
 MISP 3.0 separates the **Objects** and standalone **Attributes** tabs.
 Expand an object to inspect its attributes; its children are not additional unrelated observations just because several hashes describe the same file.
@@ -154,7 +155,7 @@ If you select no objects, use **Create attributes** to save the reviewed rows as
 ![The selected domain-ip suggestion shows the hostname and IP relations that will be created in the same object.](../create-event-report/figures/misp3-freetext-object.png)
 
 MISP groups rows by attribute type and template rules. Use the source to establish whether the values belong together, what they mean, and who can receive them.
-The object workflow was verified on early-access MISP 3.0 [commit `e579ba57`](https://github.com/MISP/MISP/commit/e579ba57ec1c109cb99156263a482e7cf773aa15).
+The Freetext Import example was verified on early-access MISP 3.0 [commit `e579ba57`](https://github.com/MISP/MISP/commit/e579ba57ec1c109cb99156263a482e7cf773aa15).
 For the complete exercise, see [Create an Event Based on a Report](../create-event-report/index.qmd#freetext-import-tool).
 
 ### Refanging and defanging indicators {#indicator-defanging}
@@ -319,7 +320,7 @@ For a worked investigation using infrastructure, favicon, DOM and cookie-name se
 Open an event's **Pivot Explorer** tab to investigate its records on a graph. MISP uses
 Pivotick for the graph controls, selection, filters, and pivot review. You can start with one
 attribute, fetch related records or module results, and save the graph for another analyst.
-The screenshots below use early-access MISP 3.0 [commit `dcfb4493`](https://github.com/MISP/MISP/commit/dcfb4493ef66509bd3bfd271b0adf8e7cdfb8f0a).
+The Pivot Explorer examples use MISP 3.0.1 `develop` at [commit `c06a5a896`](https://github.com/MISP/MISP/commit/c06a5a896260cd41c07d44725ee623cc0233a342).
 
 Trainers can use the [Pivot Explorer slides and trainer edition](../training-materials/index.qmd#training-pivot-explorer) to teach this exercise.
 
@@ -340,7 +341,7 @@ leave **For IDS** off.
 An event with no links may open on an empty canvas. Choose **Browse event elements**. If the
 canvas already has nodes, open **Pivot → Event elements**. Use **Search** to find
 `portal.pivot-training.example`, or narrow the candidates by element or category. Choose
-**Fetch** to bring the matches into **Review**. Check the URL row and ingest it. To compare
+**Fetch** after the candidate count updates to bring the matches into **Review**. Check the URL row and ingest it. To compare
 items later, clear the search and fetch and ingest the remaining two training attributes.
 
 ![Event elements searches for the portal hostname and shows the matching URL in Review before it is added to the canvas.](figures/misp3-pivot-explorer-event-elements.png){fig-alt="The Event elements panel is narrowed to the portal URL. Review contains one matching attribute."}
@@ -417,20 +418,27 @@ flags. The module can propose its own flags even when the source attribute has *
    this saved graph. **Leave out** excludes those answers. On an editable event, **Add to
    this event first** writes reviewed findings to the event before saving the graph.
    Review the list of elements kept or left out, then select **Save**.
-4. Choose **Open graph** in the confirmation or return through the event's
-   **In investigations** card. You can also find the graph under **Data points → Analyst
-   Data → Saved graphs**. Confirm that the graph has the intended layout, origin, audience
-   and retained results.
+4. Choose **Open graph** in the confirmation. To reopen it later, go to the event's **Pivot Explorer** tab.
+   Open **Structure** above the canvas and choose the name under **Saved graphs on this event**.
+   Check the source event, graph name, revision and retained answer. Use **Open its page** to inspect the graph's own distribution.
 
 ![The graph save dialog shows the source event's audience and which module answers will be retained.](figures/misp3-pivot-explorer-save.png){fig-alt="Save as graph on this event shows the graph name, organisation-only distribution and Keep in the graph selected."}
 
-![The saved graph is open with the original event, graph distribution, and retained enrichment.](figures/misp3-pivot-explorer-saved.png){fig-alt="The saved Portal triage graph displays its source event, organisation-only scope, and the URL enrichment relationship."}
+![The event's Pivot Explorer tab displays the saved Portal triage graph with its revision and the enrichment link to the URL object.](figures/misp3-pivot-explorer-saved.png)
 
-Use **Update graph** on the event canvas after its first save, or **Save** while editing
-the opened graph. Saving a new version requires the relevant add and Analyst Data
-permissions. If another organisation owns a graph, use **Fork** where available to keep a
-copy you can edit. Before handing over the graph, verify what a colleague can see on both
-the graph and its referenced records.
+Choose **Save** after moving nodes in the reopened graph. Use **Update graph** if you are still on the original canvas just after the first save.
+Select **Structure** from the graph menu to return to the event's object relationships.
+You can also find the graph under **Data points → Analyst Data → Saved graphs**.
+Saving requires the relevant add and Analyst Data permissions. If another organization owns a graph, use **Fork** where available to keep an editable copy.
+
+#### Export an image {#pivot-explorer-export}
+
+Open the arrow beside **Export** and choose **PNG image**, **JPEG image**, **SVG vector file** or **Copy image**.
+For a PNG, choose **Whole graph** or **Visible area only**. A saved graph supplies the download's filename.
+Check the image for sensitive labels and values before sharing it. Anyone with the file can read those details outside MISP.
+Use a saved graph link when a colleague needs to inspect the underlying records.
+
+![The Export menu offers the whole graph or just the visible area for a PNG.](figures/misp3-pivot-explorer-export.png)
 
 For work that crosses events and keeps members as a shared investigation, use
 [Collections and workspaces](../collections/index.qmd#workspace-investigation). See

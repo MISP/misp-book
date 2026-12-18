@@ -292,7 +292,7 @@
     \sourcefootnote{\href{https://www.circl.lu/doc/misp/value-intelligence/\#value-intelligence-enrichment}{Module request} \enspace\textbullet\enspace
         \href{https://www.circl.lu/doc/misp/modules/\#modules-misp-value}{Value enrichment settings}}
     \note{\textbf{Choose the question (2 minutes).}
-        Use Modules in the Enrichment header to choose several compatible modules. Review the selection and press Run to send those requests. Selecting a source for inspection leaves it unasked.
+        Use Modules in the Enrichment header to choose several compatible modules. Use the subject filter on longer lists when available. Review every checked module before pressing Run. Selecting a source for inspection leaves it unasked.
         Explain the local parsing exercise and ask what a provider-backed module would receive.
         If a module is missing, check the service, instance enablement, accepted types, organization restriction, and effective analyst profile.}
 \end{frame}
@@ -310,7 +310,7 @@
 
 \begin{frame}{Check the full answer from one module}
     \centering
-    \viview[trim={315bp 3bp 0 280bp},clip,height=.64\textheight]{misp3-enrichment-result}
+    \viview[trim={318bp 0 0 275bp},clip,height=.64\textheight]{misp3-enrichment-result}
     \par\medskip\raggedright
     In \textbf{Sources}, use \textbf{Show its attributes} on the returned URL object. Check the scheme, path, query, and domain against the supplied URL.
     \sourcefootnote{\href{https://www.circl.lu/doc/misp/value-intelligence/\#value-intelligence-enrichment}{Parser response}}
@@ -416,13 +416,12 @@
 
 \begin{frame}{Explain the assessment from its contributing signals}
     \centering
-    \viview[height=.62\textheight]{misp3-assessment}
+    \viview[height=.62\textheight]{misp3-enrichment-breakdown}
     \par\medskip\raggedright
-    The example's \textbf{Asserted benign} reading includes B's false-positive report.
-    Review the occurrence, source organization, and contributing evidence before applying that reading more broadly.
+    Open \textbf{Enrichment} beside the assessment. The parser supplied URL components. Its answer contributed no points to the \textbf{Asserted benign} reading.
     \sourcefootnote{\href{https://www.circl.lu/doc/misp/value-intelligence/\#value-intelligence-assessment}{Assessment}}
     \note{\textbf{Assessment evidence (2 minutes).}
-        Ask learners to explain the label and signal strength using the visible signals. Start with the false-positive assessment and the scope of its evidence.
+        Ask why one answer can still mean none counted. Open the assessment and trace the benign reading to the false-positive report on B. Review its scope before generalizing.
         A warninglist hit calls for context. A miss refers to the lists checked.
         The label in this exercise is a profile interpretation. It does not update IDS flags or determine downstream filtering.}
 \end{frame}

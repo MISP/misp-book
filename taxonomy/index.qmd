@@ -10,7 +10,7 @@ confidence, workflow state or another defined meaning. Use a taxonomy tag so ano
 or tool can interpret the label consistently, rather than guessing what a free-text tag means.
 
 ::: {.callout-note}
-The screenshots show the stable MISP **3.0** branch. The vocabulary has its own release cycle in [misp-taxonomies](https://github.com/MISP/misp-taxonomies).
+The screenshots show MISP **3.0**, including the 3.0.1 taxonomy details. The vocabulary has its own release cycle in [misp-taxonomies](https://github.com/MISP/misp-taxonomies).
 Screenshots use synthetic private data; select a figure to enlarge it.
 :::
 
@@ -53,8 +53,8 @@ Use the available row or bulk actions to configure the vocabulary your community
 
 ![The current taxonomy index separates vocabulary enablement, required/highlighted state and active tags.](figures/misp3-taxonomies.png)
 
-Open a taxonomy to read its description, scope, exclusivity and version. **General** summarizes
-it; **Tags** lists its predicates/values and the tags available on this instance.
+Open a taxonomy by name. On **General**, check **Settings** for its enabled state and exclusivity, and **Freshness** for the installed and shipped versions.
+Review **Vocabulary** or open **Tags** to inspect individual entries.
 
 ![The TLP taxonomy in MISP 3.0, with its settings, vocabulary and installed/shipped versions.](figures/misp3-taxonomy-detail.png)
 

@@ -12,7 +12,7 @@ For a first hands-on exercise, follow the [Quick Start](../quick-start/index.qmd
 The [Using the System slides and presenter notes](../training-materials/index.qmd#training-using-the-system) open with this interface walkthrough.
 
 ::: {.callout-note}
-The navigation screenshots show the stable MISP **3.0** branch in light mode with fictional data. [Capture details](screenshots.json)
+The navigation screenshots show MISP **3.0** in light mode with fictional data, including the 3.0.1 Events index. [Capture details](screenshots.json)
 Your menus can differ with your role, enabled features, and theme.
 Select a screenshot to enlarge it in the website.
 :::
@@ -186,6 +186,8 @@ On an index page such as **Events**, look for the page heading, primary action, 
 
 Use the search field and **Filters** to narrow the results, then check the active filters and result count before acting on the list.
 See [Searching and Filtering Intelligence](../searching-filtering/index.qmd) for the matching modes, include/exclude choices and differences between pages.
+Use **Table view** for rows or **Card view** for summaries where available.
+Open a record using its linked title or ID. A single click on the blank part of a card leaves the list open.
 Where a table offers sorting or pagination, use those controls to change the order or move between pages.
 Creation, editing, and publication controls appear according to your permissions.
 

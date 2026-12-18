@@ -1,24 +1,23 @@
 {
   "misp_version": "3.0.0 (development)",
-  "misp_branch": "3.0_wip",
-  "misp_commit": "dcfb4493ef66509bd3bfd271b0adf8e7cdfb8f0a",
+  "misp_branch": "develop",
+  "misp_commit": "c06a5a896260cd41c07d44725ee623cc0233a342",
   "theme": "Overmind, light",
   "role": "Site administrator on an isolated training instance",
-  "runtime_image": "ghcr.io/misp/misp-docker/misp-core@sha256:03c0b1d0b9e2e3c8261b987e9e911e8efec139d0ece4337285e5175b68817a31",
-  "capture_method": "Playwright screenshots of native MISP controls in Chromium at scale 1. Captures use the relevant interface element or current browser viewport.",
+  "runtime_image": "ghcr.io/misp/misp-docker/misp-core:latest",
+  "capture_method": "Chromium at scale 1, using native elements, the viewport and a clip of the Export menu. The MISP develop checkout was mounted over the PHP runtime.",
   "fixture": "The published instructions describe the three fictional attributes in one unpublished organisation-only event. The local extract_url_components expansion module parsed the fictional URL.",
   "verification": [
-    "Event elements fetched one URL after narrowing by hostname. Cleared the narrowing and ingested the other two attributes.",
-    "The Attribute type filter left one node visible and reported two hidden. Reset restored all three.",
-    "Enrich returned one URL object from the enabled local parser. The answer was ingested with one labelled enrichment edge.",
-    "Saved the graph with Keep in the graph and verified the source event still had three attributes and no objects.",
-    "Reopened the graph and checked the module answer, enrichment edge, and organisation-only scope.",
-    "Moved the address node and saved a new graph revision. The source event content remained unchanged."
+    "Fetched the exercise attributes using Event elements and ingested them into the graph.",
+    "Filtered the graph to the URL and restored the other two attributes.",
+    "Ran extract_url_components locally and ingested its URL object with the enrichment edge.",
+    "Saved and reopened the named graph, checked the enrichment and verified that the event still contained three standalone attributes and no objects.",
+    "Exported the graph as a PNG."
   ],
   "screenshots": [
     {
       "file": "using-the-system/figures/misp3-pivot-explorer-event-elements.png",
-      "url_path": "/events/view/28#tab-pivot-explorer",
+      "url_path": "/events/view/3#tab-pivot-explorer",
       "viewport": {
         "width": 1500,
         "height": 1000
@@ -26,15 +25,15 @@
       "selector": "#pivot-explorer-graph",
       "dimensions_px": [
         1474,
-        741
+        700
       ],
-      "sha256": "531fe6b70989ee2fa703400f2a12e680dffe2255e8e7fc2b72de7550727d54fe",
-      "captured_at": "2026-12-04T13:59:10.913513+00:00",
-      "description": "Event elements narrows the source event to the URL and lists one fetched candidate in Review."
+      "sha256": "7c993cc582554cd8c7166527fd1daf53b6633e11343fd17ead3eaab373f3cef6",
+      "captured_at": "2026-12-18T06:48:13.907724+00:00",
+      "description": "Event elements searches for the portal hostname and shows the matching URL in Review before it is added to the canvas."
     },
     {
       "file": "using-the-system/figures/misp3-pivot-explorer-filter.png",
-      "url_path": "/events/view/28#tab-pivot-explorer",
+      "url_path": "/events/view/3#tab-pivot-explorer",
       "viewport": {
         "width": 1500,
         "height": 1000
@@ -42,15 +41,15 @@
       "selector": "#pivot-explorer-graph",
       "dimensions_px": [
         1474,
-        741
+        700
       ],
-      "sha256": "b2a33afd64ee84259fa6f7afd27cf996252eb2654e2dc171d3068b8ac54215e0",
-      "captured_at": "2026-12-04T14:02:21.854742+00:00",
-      "description": "The Attribute type filter keeps the URL visible. The top bar shows two hidden nodes."
+      "sha256": "9e4aeda916868581bea36c17557a62ba4545e844fdef67556582293e11ef594a",
+      "captured_at": "2026-12-18T06:48:41.942451+00:00",
+      "description": "The graph filter leaves the portal URL visible and hides the other two event attributes."
     },
     {
       "file": "using-the-system/figures/misp3-pivot-explorer-enrich-review.png",
-      "url_path": "/events/view/28#tab-pivot-explorer",
+      "url_path": "/events/view/3#tab-pivot-explorer",
       "viewport": {
         "width": 1500,
         "height": 1000
@@ -58,15 +57,15 @@
       "selector": "#pivot-explorer-graph",
       "dimensions_px": [
         1474,
-        741
+        700
       ],
-      "sha256": "70a20e5629c88cbdb59ccc90b43cf56ece3be68560a2e46f5577931c4a709d7f",
-      "captured_at": "2026-12-04T14:04:09.192811+00:00",
-      "description": "The local URL parser is selected for the URL origin and one object is staged in Review."
+      "sha256": "85dc8f14ee99684a37d31b3667cad07cb6eb26008b6b605e961b73d6a533c63c",
+      "captured_at": "2026-12-18T06:49:57.778364+00:00",
+      "description": "Pivot Explorer has fetched one URL object from the local parser and is waiting for review."
     },
     {
       "file": "using-the-system/figures/misp3-pivot-explorer-enriched-graph.png",
-      "url_path": "/events/view/28#tab-pivot-explorer",
+      "url_path": "/events/view/3#tab-pivot-explorer",
       "viewport": {
         "width": 1500,
         "height": 1000
@@ -74,15 +73,15 @@
       "selector": "#pivot-explorer-graph",
       "dimensions_px": [
         1474,
-        741
+        700
       ],
-      "sha256": "87e6fbe9a8e6aa56914bd809f634478a18064b5fd3981d51f46a25ef00e64713",
-      "captured_at": "2026-12-04T14:04:10.492908+00:00",
-      "description": "The ingested parser object has an enrichment edge and a sidebar with the module provenance and proposed fields."
+      "sha256": "a92289e9f785ec7e865bbd4a8bb9212e1d3058bbf4425e1a9587c1bc77980a65",
+      "captured_at": "2026-12-18T07:01:23.892433+00:00",
+      "description": "The graph shows the ingested enrichment linked to the source URL and the result's provenance."
     },
     {
       "file": "using-the-system/figures/misp3-pivot-explorer-save.png",
-      "url_path": "/events/view/28#tab-pivot-explorer",
+      "url_path": "/events/view/3#tab-pivot-explorer",
       "viewport": {
         "width": 1500,
         "height": 1000
@@ -92,13 +91,13 @@
         520,
         598
       ],
-      "sha256": "8d4fc36d2578e30d3c1fd5682b075ce7acdd5e14b7dd550d46bede2fcd399013",
-      "captured_at": "2026-12-04T14:03:28.710506+00:00",
-      "description": "The graph save dialog shows the source event scope and the choices for retaining module answers."
+      "sha256": "6acc4dc2516dc7ff7cf9a7ed6c0b11f61ac592c322986746a669e2082e187694",
+      "captured_at": "2026-12-18T06:50:40.216494+00:00",
+      "description": "The graph save dialog shows the source event's audience and which module answers will be retained."
     },
     {
       "file": "using-the-system/figures/misp3-pivot-explorer-saved.png",
-      "url_path": "/analyst_graphs/view/9eafa9fe-db12-4d62-bb3a-e7d54780b2f9",
+      "url_path": "/events/view/3?graph=38310339-5e54-4971-8ce7-d49e90682d53#tab-pivot-explorer",
       "viewport": {
         "width": 1500,
         "height": 1000
@@ -108,9 +107,31 @@
         1500,
         1000
       ],
-      "sha256": "3667a41a970a052ba99c8fa4af54cb982a12a85257b9f3986d73f8b9d15204c9",
-      "captured_at": "2026-12-04T14:03:30.772288+00:00",
-      "description": "The reopened graph shows its name, source event, private distribution, and retained URL enrichment."
+      "sha256": "c87bc1e1704054b9d1ef4b1fbb8c1648fdd329301bbf9ed35ec9128b49271abd",
+      "captured_at": "2026-12-18T07:00:07.570120+00:00",
+      "description": "The event's Pivot Explorer tab displays the saved Portal triage graph with its revision and the enrichment link to the URL object."
+    },
+    {
+      "file": "using-the-system/figures/misp3-pivot-explorer-export.png",
+      "url_path": "/events/view/3?graph=38310339-5e54-4971-8ce7-d49e90682d53#tab-pivot-explorer",
+      "viewport": {
+        "width": 1500,
+        "height": 1000
+      },
+      "selector": null,
+      "dimensions_px": [
+        900,
+        340
+      ],
+      "sha256": "5946f761d59070b8646445ee9bc00a8ad366eeb955bda8234e9856d6354e58ca",
+      "captured_at": "2026-12-18T06:51:17.948553+00:00",
+      "description": "The Export menu offers the whole graph or just the visible area for a PNG.",
+      "clip": {
+        "x": 590,
+        "y": 240,
+        "width": 900,
+        "height": 340
+      }
     }
   ]
 }

@@ -13,7 +13,7 @@ A filtered list, an object, a copied record and a deleted record are different s
 The examples were checked against early-access MISP 3.0 [commit `99ebee729`](https://github.com/MISP/MISP/commit/99ebee729702c560528f9788953719bda68aa1c1).
 The screenshots use constructed, organization-only, unpublished events with IDS disabled on every exercise attribute.
 Controls depend on your role and permission to modify the event. Select a figure to enlarge it.
-The grouping save limitation on this development commit is identified below.
+The grouping exercise was repeated on MISP 3.0.1 `develop` at [commit `c06a5a896`](https://github.com/MISP/MISP/commit/c06a5a896260cd41c07d44725ee623cc0233a342).
 :::
 
 <!-- Native screenshot provenance, source checks and verified mutations: ../assets/data-maintenance-screenshots.json -->
@@ -65,7 +65,7 @@ Create a second private, unpublished **Maintenance guide: Source** event contain
 - A `url` object with `url` **`https://followup.maintenance.example/status`{.text-wrap .text-break}** and `host` **`followup.maintenance.example`**, with IDS off on both properties.
 - An event report named **Maintenance guide follow-up**, describing the fictional follow-up context.
 
-The screenshots use target **#43** and source **#44**; your IDs will differ.
+The merge screenshots use target **#43** and source **#44**. Your IDs will differ.
 No example destination needs to be visited.
 The exercise performs the bulk comment update, previews grouping, copies the source object/report, and soft-deletes/restores the note.
 It leaves both working events unpublished.
@@ -115,10 +115,10 @@ See [MISP Objects](../misp-objects/index.qmd#objects-use) for template selection
 1. In the target's **Attributes** tab, select the URL and hostname. Do not select the review domain, IP address or note.
 2. Choose **Object** in the selection toolbar.
 3. Filter the template chooser for **url**, then select the compatible **url** template.
-4. Inspect the prefilled object form. Confirm the complete URL maps to relation **`url`** and the hostname to **`host`**.
+4. On **Template**, check distribution and dates. Open **Attributes** and confirm the complete URL maps to relation **`url`** and the hostname to **`host`**.
 5. Check category, IDS, correlation, distribution, comments and any required observation times; then choose **Review**.
 
-![The grouping chooser lists compatible templates for the selected attribute types. It can also identify missing, ignored or over-represented types.](figures/misp3-group-template.png)
+![The filtered chooser offers two templates for the selected URL and hostname. Choose url to follow this example.](figures/misp3-group-template.png)
 
 ![The native object review shows the URL and host as two properties of one URL object before saving.](figures/misp3-group-review.png)
 
@@ -129,8 +129,7 @@ Automatic type matching also needs semantic review: two fields with the same MIS
 
 ### Understand the move before saving
 
-The grouping form explains what happens to an unchanged source value after a successful save:
-its matching property is created in the object, tags and sightings are transferred, and the original standalone attribute is deleted.
+When you choose **Add Object**, MISP creates an object property for each unchanged source value, transfers its tags and sightings, and deletes the original standalone attribute.
 This creates **new attribute IDs/UUIDs**; it is not an in-place change of `object_id` with every association preserved.
 The prefill does not carry every kind of context: check first/last-seen times, analyst data, references and report links separately.
 Do not assume UUID-based references to a former standalone attribute now point to its new property.
@@ -140,14 +139,15 @@ For a previously published event, the path retains soft-deletion markers instead
 A selected source whose type/value is changed or removed from the composition form stays as a standalone attribute.
 Check the save message and both tabs to distinguish moved records from records left out.
 
-::: {.callout-note}
-**Checked development-branch limitation:** template selection, prefilling and Review worked, but the grouping save was rejected by form protection on the pinned commit, including a fresh attempt without opening Review.
-No object was created and the two originals remained intact.
-The screenshots therefore stop at the review; the remaining exercise keeps those attributes standalone.
-If your save fails, read back the event before retrying and keep the originals until a verified successful move. Do not delete them to make the list resemble the preview.
-:::
+To follow the later screenshots, choose **Discard** after review and keep the two standalone rows.
+To practice the move, choose **Add Object** in a separate copy of the exercise event.
+On the 3.0.1 development build, MISP reported **Object saved: 2 attributes moved into it.**
+The saved `url` object contained `url` and `host` with new UUIDs and IDS off. Only the domain, IP address and note remained standalone.
 
-When saving succeeds on your instance, confirm the new object under **Objects**, expand its properties, and compare the former standalone rows, tags, sightings and identities with your recorded state.
+![The Objects tab shows the saved URL with two properties. The Attributes tab now counts three standalone records.](figures/misp3-group-saved.png)
+
+Expand the new object under **Objects** and compare the values, identities, tags and sightings with your recorded state.
+If the save fails, reopen the event before retrying. Keep the originals until you verify the move.
 There is no general “ungroup with all original identities restored” button in this workflow.
 
 ## Merge selected content from another event {#maintenance-merge}

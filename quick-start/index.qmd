@@ -9,7 +9,7 @@ Use an existing MISP 3.0 account to create, find, and export a practice event.
 If you need a test instance, [start MISP with Docker](#start-misp-with-docker).
 
 ::: {.callout-note}
-The screenshots show the stable MISP **3.0** branch with fictional data. [Capture details](screenshots.json)
+The screenshots use fictional data on MISP **3.0**, including the 3.0.1 event form and list. [Capture details](screenshots.json)
 :::
 
 <!-- Screenshot source commits and capture details: screenshots.json -->
@@ -294,7 +294,7 @@ Open **Data points → Events** to see the events available to your account.
 Select **Filters** to narrow the list by criteria such as organization, tags, date, or publication state.
 Open an event by selecting its ID or title.
 
-![The MISP 3.0 event list containing two private documentation examples.](figures/misp3-event-list.png)
+![Searching for Quick-start narrows the event list to the unpublished exercise event.](figures/misp3-event-list.png)
 
 ## Export Events for Log Search
 

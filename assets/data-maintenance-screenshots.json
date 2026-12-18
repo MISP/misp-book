@@ -193,14 +193,14 @@
     },
     "grouping_source_checks": {
       "prefill": "Only live standalone attributes from the target are considered; compatible fields are seeded by type into available template relations. Attachments are skipped.",
-      "save_semantics": "For a matching unchanged type/value, the new property receives tags and sightings and the standalone source is deleted; never-published events use permanent deletion, previously published events use soft-deletion markers. This is source-verified semantics, not a claimed successful native grouping mutation.",
+      "save_semantics": "For a matching unchanged type/value, the new property receives tags and sightings and the standalone source is deleted; never-published events use permanent deletion, previously published events use soft-deletion markers.",
       "context_limits": "The seed does not copy every association or original UUID/observation-time field; references and analyst context require review."
     },
     "known_limitations": [
       {
-        "scope": "Native grouping form save on the pinned development commit",
+        "scope": "Grouping on the original 3.0 development commit",
         "observed": "Template selection, prefill and Review worked. POST /objects/add/43/423 returned HTTP 400 from form protection, both after Review and in a fresh form without Review. No object was created or original attribute removed.",
-        "documentation": "The grouping screenshots stop at a genuine review. The text explicitly describes the save failure and preserves the standalone originals for the subsequent exercise."
+        "documentation": "The 3.0.1 exercise uses a new fixture. See refresh_3_0_1 for the successful save."
       },
       {
         "scope": "Merge review label",
@@ -284,41 +284,66 @@
     },
     {
       "file": "data-maintenance/figures/misp3-group-template.png",
-      "url": "/events/view/43#tab-attributes",
-      "description": "Native compatible-template picker filtered to URL templates",
-      "role": "User",
+      "url": "/events/view/2#tab-attributes",
+      "description": "The filtered chooser offers two templates for the selected URL and hostname. Choose url to follow this example.",
+      "role": "Site administrator",
       "selector": ".modal.show .modal-content",
+      "clip": null,
+      "viewport": {
+        "width": 1500,
+        "height": 1000
+      },
+      "scale": 1,
+      "captured_at": "2026-12-18T06:46:22.907334+00:00",
+      "image_size": {
+        "width": 1140,
+        "height": 452
+      },
+      "sha256": "db8ce2d9f871ca54c645b3ca9a9a0aa881e00dbc380e68a16def90ff2721cd74",
+      "branch": "develop",
+      "commit": "c06a5a896260cd41c07d44725ee623cc0233a342"
+    },
+    {
+      "file": "data-maintenance/figures/misp3-group-review.png",
+      "url": "/events/view/2#tab-attributes",
+      "description": "The native object review shows the URL and host as two properties of one URL object before saving.",
+      "role": "Site administrator",
+      "selector": "#objWizard",
+      "clip": null,
+      "viewport": {
+        "width": 1400,
+        "height": 705
+      },
+      "scale": 1,
+      "captured_at": "2026-12-18T06:46:43.918273+00:00",
+      "image_size": {
+        "width": 1140,
+        "height": 649
+      },
+      "sha256": "524cff151cd11eb09728f7be78ef0a601f1af1368ba82872df4ba545d94a1805",
+      "branch": "develop",
+      "commit": "c06a5a896260cd41c07d44725ee623cc0233a342"
+    },
+    {
+      "file": "data-maintenance/figures/misp3-group-saved.png",
+      "url": "/events/view/2#tab-objects",
+      "description": "The Objects tab shows the saved URL with two properties. The Attributes tab now counts three standalone records.",
+      "role": "Site administrator",
+      "selector": null,
       "clip": null,
       "viewport": {
         "width": 1440,
         "height": 850
       },
       "scale": 1,
-      "captured_at": "2026-11-08T10:21:28.399322+00:00",
+      "captured_at": "2026-12-18T06:56:15.600219+00:00",
       "image_size": {
-        "width": 1140,
-        "height": 452
-      },
-      "sha256": "1ccfd78251a0dc718f26ae407c54fdb225cb94b81bd515d6a89d3620ebefd3af"
-    },
-    {
-      "file": "data-maintenance/figures/misp3-group-review.png",
-      "url": "/events/view/43#tab-attributes",
-      "description": "Native review of the composed URL object before saving",
-      "role": "User",
-      "selector": "#objReviewBody",
-      "clip": null,
-      "viewport": {
         "width": 1440,
-        "height": 950
+        "height": 850
       },
-      "scale": 1,
-      "captured_at": "2026-11-08T10:22:34.596736+00:00",
-      "image_size": {
-        "width": 1058,
-        "height": 193
-      },
-      "sha256": "be666db0d0b2eb26284016893e70f0a147928ee3dfb98a089cce8dd77b48cbb0"
+      "sha256": "db0a45f11bfcb015f2dfaca1feae4eb71772a88b05d1990e3599d33356eb0de1",
+      "branch": "develop",
+      "commit": "c06a5a896260cd41c07d44725ee623cc0233a342"
     },
     {
       "file": "data-maintenance/figures/misp3-merge-source.png",
@@ -510,5 +535,11 @@
       },
       "sha256": "866a430ab6567742916f6b700ad36bdc3db72f6ae0a4df25c6df01e0f42ed818"
     }
-  ]
+  ],
+  "refresh_3_0_1": {
+    "scope": "Entries marked develop use this capture session. Original fixture and verification details apply to earlier captures.",
+    "runtime": "MISP develop mounted over ghcr.io/misp/misp-docker/misp-core:latest for PHP. VERSION.json still reported 3.0.0.",
+    "capture_method": "Native Chromium screenshots at scale 1 in light mode on an isolated instance with synthetic data.",
+    "verification": "In a separate unpublished event with five standalone attributes, saved the URL and hostname as a url object. Both properties had new UUIDs and three standalone attributes remained."
+  }
 }
