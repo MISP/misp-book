@@ -132,6 +132,62 @@ Give notes, opinions, relationships, reports, and attachments appropriate distri
 
 ![The event's Assessment section records an analyst note and the authored relationship to the amplification episode.](figures/misp3-disinfo-assessment.png)
 
+### Check whether two publications add a second observation {#disinfo-handover}
+
+The Lydora exercise continues the fictional notice case.
+It follows the [evidence questions raised by Gouliev and Spillane](https://doi.org/10.3389/fcomm.2026.2006858).
+Use a private MISP 3.0 training instance with Event Reports and the current [object templates](https://github.com/MISP/misp-objects/tree/main/objects) for `page-capture`, `intelligence-report`, `intelligence-source-assessment` and `intelligence-judgment`.
+The event and intake form were checked against the definitions offline.
+Verify import and visibility on your instance before using them with other teams.
+
+::: {.content-visible when-format="html" unless-format="epub"}
+[Download the training event](examples/lydora-handover.json){download="lydora-handover.json"} · [Download the intake template](examples/fimi-evidence-review.json){download="fimi-evidence-review.json"}
+:::
+
+::: {.content-hidden when-format="html" unless-format="epub"}
+[Training event](https://github.com/MISP/misp-book/blob/main/disinformation/examples/lydora-handover.json) · [Intake template](https://github.com/MISP/misp-book/blob/main/disinformation/examples/fimi-evidence-review.json)
+:::
+
+1. Import the **training event** as MISP JSON.
+   Keep the event unpublished and restricted to your organization.
+   Read only the 09:35 UTC report first.
+   Two desks published similar wording.
+   What would show that each captured the page?
+2. Open the 10:15 report.
+   The joint desk's correction R3 identifies one capture C1 behind R1 and R2.
+   Keep both publications.
+   For the appearance of the notice, count one documented acquisition.
+   For the separate question of who published it, each publication supplies its own evidence.
+3. Follow J2 `supersedes` J1 to recover the earlier reasoning.
+   J2 is `supported-by` R3 and the extract C1 and `cites` R1 and R2 for context.
+   See [Applying IC Analytic Standards](../ic-analytic-standards/index.qmd) for evidence links and dissent.
+4. Distinguish a search that found no second capture ID in the two texts from an inaccessible archive and unexamined private channels.
+   A page counter showing 120 views cannot establish a change in beliefs.
+5. Check the recipient's view, including the text of the report itself.
+   A link to hidden evidence can still disclose a source in its surrounding prose.
+   If sharing is permitted, send a dated correction to earlier recipients and record acknowledgments privately.
+
+### Record a new claim
+
+Import the **intake template** through [Event Templates](../event-templates/index.qmd) with template management permission.
+Review and activate it in the training instance.
+Fill in one judgment, a source and the handover report.
+The form creates a `cites` link for context.
+After saving, review the relationship and use `supported-by` or `contradicted-by` if justified.
+Add further sources individually and check their visibility and IDS flags.
+Keep the original judgment when revising an assessment and record the reason on the new `supersedes` link.
+
+Where the optional `fimi-evidence` taxonomy is installed, tag the judgment attribute with the unit of analysis and the question assessed.
+For example, use `fimi-evidence:scope="incident"` and `fimi-evidence:claim-type="appearance"` when assessing whether the notice appeared.
+A question about foreign direction needs a separate judgment.
+
+With the optional `evidence-use` template, create one record per contribution.
+Link it to the judgment with `describes`, to the report with `references` and to known original material with `based-on`.
+If two articles share a photograph but one adds an interview, evaluate the interview separately for the claim it addresses.
+Keep independence unknown until there is a basis for deciding.
+Use a `collection-scope` record for each distinct search condition and link it to the judgment with `describes`.
+If these templates are unavailable, keep the same distinctions in the handover report.
+
 ## Track observations over time {#disinfo-tracking}
 
 Record separate publication and collection times where known, and update an observation's `first_seen` and `last_seen` as evidence changes.

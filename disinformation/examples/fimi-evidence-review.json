@@ -1,0 +1,103 @@
+{
+  "_meta": {
+    "event_template_schema_version": 1
+  },
+  "template": {
+    "uuid": "56da49de-2886-4fe2-89b5-b5b5d2bf0107",
+    "name": "FIMI evidence review",
+    "description": "Record a single judgment, a cited source and the limits of collection.",
+    "version": 1,
+    "distribution": 0,
+    "active": false,
+    "misp_default": false,
+    "definition": {
+      "schema_version": 1,
+      "uuid": "56da49de-2886-4fe2-89b5-b5b5d2bf0107",
+      "name": "FIMI evidence review",
+      "description": "Record a single judgment, a cited source and the limits of collection.",
+      "event_defaults": {
+        "info_template": "FIMI evidence review — {{date}}",
+        "distribution": 0,
+        "threat_level_id": 4,
+        "analysis": 0
+      },
+      "structure": [
+        {
+          "type": "object_field",
+          "id": "source",
+          "label": "Cited source",
+          "help": "Identify the source, passage and publication time. Separate the reported activity time from collection.",
+          "mandatory": true,
+          "repeatable": false,
+          "object_template": {
+            "uuid": "a88289fe-9afb-54b7-97a6-f51c6a004942",
+            "name": "intelligence-report",
+            "minimum_version": 1
+          },
+          "relations": [
+            {
+              "object_relation": "report-id"
+            },
+            {
+              "object_relation": "reporting-unit"
+            },
+            {
+              "object_relation": "date-time"
+            },
+            {
+              "object_relation": "activity-time"
+            },
+            {
+              "object_relation": "narrative"
+            }
+          ]
+        },
+        {
+          "type": "object_field",
+          "id": "claim",
+          "label": "Judgment",
+          "help": "State one testable claim, confidence and a plausible alternative.",
+          "mandatory": true,
+          "repeatable": false,
+          "object_template": {
+            "uuid": "79562e38-cc69-4580-a382-16f5c8d157c8",
+            "name": "intelligence-judgment",
+            "minimum_version": 1
+          },
+          "relations": [
+            {
+              "object_relation": "title"
+            },
+            {
+              "object_relation": "judgment"
+            },
+            {
+              "object_relation": "confidence"
+            },
+            {
+              "object_relation": "confidence-rationale"
+            },
+            {
+              "object_relation": "alternative"
+            }
+          ]
+        },
+        {
+          "type": "object_reference",
+          "id": "citation",
+          "from": "claim",
+          "to": "source",
+          "relationship_type": "cites"
+        },
+        {
+          "type": "event_report",
+          "id": "review",
+          "label": "Review and handover",
+          "mandatory": true,
+          "help": "Replace the prompts. Mark unknowns and add source references after saving.",
+          "default_content": "## Scope and cutoff\nIncident, operation or campaign? Which question, team and cutoff time?\n\n## Collection\nWhich platform, language, interval, sample and method? Distinguish no match, unavailable and unexamined material.\n\n## Source dependence\nWhich passages support or challenge this claim? Which share an origin? What remains unknown?\n\n## Attribution or effect, if assessed\nWhose statement and on what grounds? For effect, specify the population, baseline, measure, outcome and limitations.\n\n## Next review\nWhat would change the judgment? If revising it, identify the previous version, date, reason and follow-up for affected reports.\n"
+        }
+      ]
+    }
+  }
+}
