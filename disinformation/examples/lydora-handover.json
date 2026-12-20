@@ -1,0 +1,513 @@
+{
+  "Event": {
+    "uuid": "d46fbddc-88e5-55a7-bb0a-b9c2fbbb2091",
+    "info": "Exercise | Lydora notice | Checking source independence",
+    "date": "2026-11-11",
+    "threat_level_id": "4",
+    "analysis": "1",
+    "distribution": "0",
+    "published": false,
+    "Object": [
+      {
+        "name": "intelligence-report",
+        "uuid": "a9a3b4b1-c9f1-515b-b680-188baae30f68",
+        "meta-category": "misc",
+        "template_uuid": "a88289fe-9afb-54b7-97a6-f51c6a004942",
+        "template_version": "1",
+        "distribution": "5",
+        "comment": "R1",
+        "Attribute": [
+          {
+            "uuid": "ac888e32-1540-5e07-b007-30686126adec",
+            "type": "text",
+            "object_relation": "report-id",
+            "value": "R1",
+            "category": "Other",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "18ecb6a2-1061-583c-92ce-eb5c07e9aa81",
+            "type": "text",
+            "object_relation": "reporting-unit",
+            "value": "Lydora local desk",
+            "category": "Other",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "a4895df1-b70a-5691-bf94-ce3d5457f129",
+            "type": "datetime",
+            "object_relation": "date-time",
+            "value": "2026-11-11T09:00:00Z",
+            "category": "Other",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "a8f837e9-50ec-5cd5-a86c-51caaeec116b",
+            "type": "text",
+            "object_relation": "narrative",
+            "value": "Bulletin 1, paragraph 2. A page at water-alert.example announced a seven-day closure. Capture credit omitted.",
+            "category": "Other",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          }
+        ]
+      },
+      {
+        "name": "intelligence-report",
+        "uuid": "f1042cf2-3adc-5e82-aceb-2ecfe0cdc2b9",
+        "meta-category": "misc",
+        "template_uuid": "a88289fe-9afb-54b7-97a6-f51c6a004942",
+        "template_version": "1",
+        "distribution": "5",
+        "comment": "R2",
+        "Attribute": [
+          {
+            "uuid": "3b838c89-4bd5-5123-8d3b-6b2a7ec48e33",
+            "type": "text",
+            "object_relation": "report-id",
+            "value": "R2",
+            "category": "Other",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "7eef6e38-542f-57e5-ac71-c5e5a1af068c",
+            "type": "text",
+            "object_relation": "reporting-unit",
+            "value": "Harbour daily",
+            "category": "Other",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "15aff0aa-e66b-5573-b38d-df7aa2b2bfbe",
+            "type": "datetime",
+            "object_relation": "date-time",
+            "value": "2026-11-11T09:20:00Z",
+            "category": "Other",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "79ca3088-11b4-5f4d-85b6-b07c76b83ecc",
+            "type": "text",
+            "object_relation": "narrative",
+            "value": "Morning edition, paragraph 5. We saw a page announcing a seven-day closure. The page showed 120 views. Source credit pending.",
+            "category": "Other",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          }
+        ]
+      },
+      {
+        "name": "intelligence-judgment",
+        "uuid": "52fc0958-3603-53b6-ae03-904a4e66d8a4",
+        "meta-category": "misc",
+        "template_uuid": "79562e38-cc69-4580-a382-16f5c8d157c8",
+        "template_version": "1",
+        "distribution": "5",
+        "comment": "J1",
+        "Attribute": [
+          {
+            "uuid": "a7c015f3-232a-5656-b18c-8dacb2d8a929",
+            "type": "text",
+            "object_relation": "title",
+            "value": "09:35 UTC | Incident | Initial assessment",
+            "category": "Other",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "90e100ed-00bc-5fe1-aaa7-3790aba5709d",
+            "type": "text",
+            "object_relation": "judgment",
+            "value": "Two desks probably captured the water notice independently.",
+            "category": "Other",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5",
+            "Tag": [
+              {
+                "name": "estimative-language:confidence-in-analytic-judgment=\"low\"",
+                "exportable": true
+              }
+            ]
+          },
+          {
+            "uuid": "6dde988c-937e-5f79-b436-7544a001089c",
+            "type": "text",
+            "object_relation": "confidence",
+            "value": "low",
+            "category": "Other",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "5501611f-54d0-5030-9ddf-dae98bb6a920",
+            "type": "text",
+            "object_relation": "confidence-rationale",
+            "value": "Separate bylines and first-person wording suggest two observations. Neither desk supplied capture identifiers.",
+            "category": "Other",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "bc208d17-e7ac-5f06-91a0-0fc001d9513e",
+            "type": "text",
+            "object_relation": "alternative",
+            "value": "One desk may have reused the same capture. Request both credits.",
+            "category": "Other",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          }
+        ],
+        "ObjectReference": [
+          {
+            "uuid": "d809321a-9772-56e3-ba76-12440c6f28d7",
+            "object_uuid": "52fc0958-3603-53b6-ae03-904a4e66d8a4",
+            "referenced_uuid": "a9a3b4b1-c9f1-515b-b680-188baae30f68",
+            "relationship_type": "supported-by",
+            "comment": "Initial reading of byline and wording only. See the later correction."
+          },
+          {
+            "uuid": "1cd95b42-f915-5fbc-aaf8-b18594f9e90d",
+            "object_uuid": "52fc0958-3603-53b6-ae03-904a4e66d8a4",
+            "referenced_uuid": "f1042cf2-3adc-5e82-aceb-2ecfe0cdc2b9",
+            "relationship_type": "supported-by",
+            "comment": "Initial reading of byline and wording only. See the later correction."
+          }
+        ]
+      },
+      {
+        "name": "page-capture",
+        "uuid": "0413df55-8796-50e1-be9d-b8cb88a17908",
+        "meta-category": "network",
+        "template_uuid": "555f0d10-5df6-4e04-bf8a-145156d37ab6",
+        "template_version": "2",
+        "distribution": "5",
+        "comment": "C1",
+        "Attribute": [
+          {
+            "uuid": "171f9e56-2ea6-5712-8fe5-33bf022a9cc3",
+            "type": "url",
+            "object_relation": "url",
+            "value": "https://water-alert.example/notice",
+            "category": "Network activity",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "369732a9-85e7-52dc-b187-858410a874a8",
+            "type": "datetime",
+            "object_relation": "capture-date",
+            "value": "2026-11-11T08:40:00Z",
+            "category": "Other",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "b332e157-6a60-50cf-bb92-0009d88fe6e2",
+            "type": "text",
+            "object_relation": "archive-record-id",
+            "value": "LY-C1",
+            "category": "Other",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "15d8da34-8aa9-5520-9a4f-ed44a923437f",
+            "type": "text",
+            "object_relation": "text",
+            "value": "Water service will stop for seven days. Page counter displays 120 views.",
+            "category": "Other",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          }
+        ]
+      },
+      {
+        "name": "intelligence-report",
+        "uuid": "2d4e4c8e-397e-5e3d-8f73-31b2adc585c1",
+        "meta-category": "misc",
+        "template_uuid": "a88289fe-9afb-54b7-97a6-f51c6a004942",
+        "template_version": "1",
+        "distribution": "5",
+        "comment": "R3",
+        "Attribute": [
+          {
+            "uuid": "0fc24614-7e8b-593c-8044-01c89cfe98a8",
+            "type": "text",
+            "object_relation": "report-id",
+            "value": "R3",
+            "category": "Other",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "238f01f7-6716-5d41-aee8-ea863ea604ae",
+            "type": "text",
+            "object_relation": "reporting-unit",
+            "value": "Joint editorial desk",
+            "category": "Other",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "b6c6968c-d40a-5b23-b995-41dc67f4f253",
+            "type": "datetime",
+            "object_relation": "date-time",
+            "value": "2026-11-11T10:05:00Z",
+            "category": "Other",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "a331b5a8-eea7-5c96-bf37-db1d232efe60",
+            "type": "text",
+            "object_relation": "narrative",
+            "value": "Correction, paragraph 1. Both desks used only the joint capture LY-C1 for the notice. Neither made a separate capture. Both credits were omitted.",
+            "category": "Other",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          }
+        ],
+        "ObjectReference": [
+          {
+            "uuid": "9ceb5479-37db-561c-a259-84e9afe8687f",
+            "object_uuid": "2d4e4c8e-397e-5e3d-8f73-31b2adc585c1",
+            "referenced_uuid": "0413df55-8796-50e1-be9d-b8cb88a17908",
+            "relationship_type": "references",
+            "comment": "Editorial credit identifies the original capture."
+          },
+          {
+            "uuid": "ef275035-419f-51bc-8798-59f454cf1e63",
+            "object_uuid": "2d4e4c8e-397e-5e3d-8f73-31b2adc585c1",
+            "referenced_uuid": "a9a3b4b1-c9f1-515b-b680-188baae30f68",
+            "relationship_type": "references",
+            "comment": "Credit supplied after publication."
+          },
+          {
+            "uuid": "a87c1f99-5dac-5477-8185-e7cf26afaae9",
+            "object_uuid": "2d4e4c8e-397e-5e3d-8f73-31b2adc585c1",
+            "referenced_uuid": "f1042cf2-3adc-5e82-aceb-2ecfe0cdc2b9",
+            "relationship_type": "references",
+            "comment": "Credit supplied after publication."
+          }
+        ]
+      },
+      {
+        "name": "intelligence-source-assessment",
+        "uuid": "9bd10669-bfe1-571b-ae15-1b329926945d",
+        "meta-category": "misc",
+        "template_uuid": "2d3a5895-6c54-50b5-bd25-ce33e974c50a",
+        "template_version": "1",
+        "distribution": "5",
+        "comment": "S1",
+        "Attribute": [
+          {
+            "uuid": "116188bc-a14a-5675-aec3-1933eacc1e0a",
+            "type": "text",
+            "object_relation": "source-summary",
+            "value": "Joint desk exercise archive, capture LY-C1. Available to the review desk at 10:05 UTC.",
+            "category": "Other",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "909fdc47-5716-59ab-ad19-e0eb42f01a0c",
+            "type": "text",
+            "object_relation": "related-report",
+            "value": "R3",
+            "category": "Other",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "61f7f49c-5785-5dbd-a924-6272bde17401",
+            "type": "text",
+            "object_relation": "collection-method",
+            "value": "Manual review of the supplied extract and credit line. Original bytes unavailable.",
+            "category": "Other",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "4154f87a-02b7-5073-a0cf-cee61cf3faa7",
+            "type": "datetime",
+            "object_relation": "collection-time",
+            "value": "2026-11-11T10:10:00Z",
+            "category": "Other",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "fc8929fa-4e7a-581e-8645-3cd9d5274ba3",
+            "type": "text",
+            "object_relation": "evaluation",
+            "value": "The editorial correction links both publications to the same observation. No independent review of the depicted service disruption.",
+            "category": "Other",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          }
+        ],
+        "ObjectReference": [
+          {
+            "uuid": "fbfb86af-504d-585b-bed7-56a70b8263f0",
+            "object_uuid": "9bd10669-bfe1-571b-ae15-1b329926945d",
+            "referenced_uuid": "2d4e4c8e-397e-5e3d-8f73-31b2adc585c1",
+            "relationship_type": "references",
+            "comment": "Source of the credit correction."
+          }
+        ]
+      },
+      {
+        "name": "intelligence-judgment",
+        "uuid": "834ece8b-4be0-5275-8ea5-d6c54841cdb7",
+        "meta-category": "misc",
+        "template_uuid": "79562e38-cc69-4580-a382-16f5c8d157c8",
+        "template_version": "1",
+        "distribution": "5",
+        "comment": "J2",
+        "Attribute": [
+          {
+            "uuid": "d5433c4b-823f-5559-bd17-288ef6dc26ee",
+            "type": "text",
+            "object_relation": "title",
+            "value": "10:15 UTC | Incident | Revised assessment",
+            "category": "Other",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "7069c8b0-9046-52f8-8f8f-8d55fe316dd5",
+            "type": "text",
+            "object_relation": "judgment",
+            "value": "Both publications used one capture of the notice. Independent corroboration of its appearance remains unverified.",
+            "category": "Other",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5",
+            "Tag": [
+              {
+                "name": "estimative-language:confidence-in-analytic-judgment=\"moderate\"",
+                "exportable": true
+              }
+            ]
+          },
+          {
+            "uuid": "1545adaa-66f4-5aee-bbd6-3ce824f1a44d",
+            "type": "text",
+            "object_relation": "confidence",
+            "value": "moderate",
+            "category": "Other",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "29107816-0fbf-532f-8bd7-4cfa725bf9c9",
+            "type": "text",
+            "object_relation": "confidence-rationale",
+            "value": "The joint desk explicitly names one shared capture. Only an extract and the correction were available.",
+            "category": "Other",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "ce1b36df-2d7f-5903-bfbf-d77bfa04b4f0",
+            "type": "text",
+            "object_relation": "alternative",
+            "value": "A separate unpublished capture could exist. Obtain its original record and acquisition history before revising.",
+            "category": "Other",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          }
+        ],
+        "ObjectReference": [
+          {
+            "uuid": "dea0bf53-9068-5d3a-8a26-d4c43a01a610",
+            "object_uuid": "834ece8b-4be0-5275-8ea5-d6c54841cdb7",
+            "referenced_uuid": "52fc0958-3603-53b6-ae03-904a4e66d8a4",
+            "relationship_type": "supersedes",
+            "comment": "Source credit received at 10:05 UTC corrects the assumption of separate acquisition."
+          },
+          {
+            "uuid": "3d23d4bf-217e-5454-90da-69ded9e656ad",
+            "object_uuid": "834ece8b-4be0-5275-8ea5-d6c54841cdb7",
+            "referenced_uuid": "2d4e4c8e-397e-5e3d-8f73-31b2adc585c1",
+            "relationship_type": "supported-by",
+            "comment": "The credit identifies a common acquisition."
+          },
+          {
+            "uuid": "b7b9dc7e-99c7-51fa-94a0-e5235849ceb9",
+            "object_uuid": "834ece8b-4be0-5275-8ea5-d6c54841cdb7",
+            "referenced_uuid": "0413df55-8796-50e1-be9d-b8cb88a17908",
+            "relationship_type": "supported-by",
+            "comment": "One surviving extract records the displayed text."
+          },
+          {
+            "uuid": "90eb303e-bfa8-5841-bef6-f93f58bd7590",
+            "object_uuid": "834ece8b-4be0-5275-8ea5-d6c54841cdb7",
+            "referenced_uuid": "a9a3b4b1-c9f1-515b-b680-188baae30f68",
+            "relationship_type": "cites",
+            "comment": "Publication using C1 according to R3."
+          },
+          {
+            "uuid": "be4ccc34-c6e0-56ea-9acf-54bcb564a3fa",
+            "object_uuid": "834ece8b-4be0-5275-8ea5-d6c54841cdb7",
+            "referenced_uuid": "f1042cf2-3adc-5e82-aceb-2ecfe0cdc2b9",
+            "relationship_type": "cites",
+            "comment": "Reuses C1 for the notice and count according to R3."
+          }
+        ]
+      }
+    ],
+    "EventReport": [
+      {
+        "uuid": "54d76d89-d756-508a-9e5d-e2b919296777",
+        "name": "09:35 UTC | Initial assessment",
+        "content": "Exercise, 11 November 2026. Lydora review desk. At 09:35 UTC only @[object](a9a3b4b1-c9f1-515b-b680-188baae30f68) and @[object](f1042cf2-3adc-5e82-aceb-2ecfe0cdc2b9) were available. Provisional assessment @[object](52fc0958-3603-53b6-ae03-904a4e66d8a4). Ask both desks for their source credits before using this as corroboration.",
+        "timestamp": "1794389700",
+        "distribution": "5"
+      },
+      {
+        "uuid": "6ebcb44d-ee78-58b6-94ab-9e0aa9addcb0",
+        "name": "10:15 UTC | Corrected handover",
+        "content": "Exercise, 11 November 2026. Lydora review desk. Cutoff 10:15 UTC.\n\n## Correction\n@[object](834ece8b-4be0-5275-8ea5-d6c54841cdb7) supersedes @[object](52fc0958-3603-53b6-ae03-904a4e66d8a4). At 10:05 the joint desk @[object](2d4e4c8e-397e-5e3d-8f73-31b2adc585c1) supplied the missing credit for @[object](a9a3b4b1-c9f1-515b-b680-188baae30f68) and @[object](f1042cf2-3adc-5e82-aceb-2ecfe0cdc2b9). Both used @[object](0413df55-8796-50e1-be9d-b8cb88a17908). See @[object](9bd10669-bfe1-571b-ae15-1b329926945d). One observation underlies both articles. The correction concerns sourcing, not the truth of the closure.\n\n## Coverage\nThe desk reviewed two supplied English articles, their joint credit and one web extract between 09:00 and 10:15 UTC. Search of the two texts for a second capture ID found none. The full archive was unavailable. Other languages and private channels were not examined.\n\n## Limits and next step\n120 displayed views at 08:40 UTC. No audience denominator, unique viewer data, baseline or attitude measure. No assessment of persuasion, coordination or foreign direction. Ask for the issuer's confirmation and any independently acquired record. Before release, review the audience and send the correction to prior recipients through approved channels.",
+        "timestamp": "1794392100",
+        "distribution": "5"
+      }
+    ]
+  }
+}
