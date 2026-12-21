@@ -11,9 +11,9 @@ attribute a named **object relation**. A `file` can contain its filename and has
 own UUID, type, detection flag, visibility context and correlatable value.
 
 ::: {.callout-note}
-This chapter follows MISP **3.0.0**, `3.0_wip` commit `99ebee729`.
+The creation and editing steps use the MISP **3.0.1** interface on `develop` at [commit `c06a5a896`](https://github.com/MISP/MISP/commit/c06a5a896260cd41c07d44725ee623cc0233a342).
 Templates come from [misp-objects](https://github.com/MISP/misp-objects). Screenshots use reserved
-values in a private unpublished event; no example requires enabling IDS or publishing it.
+values in a private unpublished event. Leave IDS off and keep the event unpublished.
 :::
 
 <!-- Creation checks and screenshot provenance: ../assets/data-model-screenshots.json -->
@@ -65,17 +65,31 @@ Use the [current upstream definitions](https://github.com/MISP/misp-objects/tree
 
 When pasting values from a report, you can review [suggested objects in Freetext Import](../create-event-report/index.qmd#freetext-import-tool) and create an object alongside standalone attributes.
 
-From an event, choose **Add Object**. Search the template picker and use its meta-category and
-description to select the intended representation. A meta-category such as `network` groups
-object templates; it is not the same field as an attribute category such as Network activity.
+On the event's **General** tab, choose **Object**, or open **Objects → Add object**.
+The **Add Object** form keeps your entries as you move between four steps.
 
-![The MISP 3.0 object-template picker for the training event.](figures/misp3-object-picker.png)
+1. On **Template**, search by name, meta-category or description and select `ip-port` for the [destination observation](#objects-encoding-example).
+   The meta-category `network` groups templates. Each attribute has its own category, such as **Network activity**.
+   Check **Distribution**, enter the first and last observation times in UTC and add a source comment.
+   Choose the template before entering values. Changing it can discard attributes you have already filled in.
 
-The 3.0 form separates template selection, attributes, optional relationships and review.
-Choose the relations you need; optional relations appear as addable controls rather than a
-requirement to fill every possible field.
+   ![Searching for ip-port on the Template step shows its purpose and the object's distribution, dates and comment.](figures/misp3-object-picker.png)
 
-![An ip-port object draft with selected relations and IDS flags off, before saving.](figures/misp3-object-form.png)
+2. On **Attributes**, find **At least one of these** and select **Ip-dst** and **Dst-port**.
+   Enter `192.0.2.10` and `443` in the two rows. Check the relation as well as the type, since both `ip` and `ip-dst` use the type `ip-dst`.
+   Turn off **IDS** for this exercise and check each row's category, correlation and distribution.
+   Add **Protocol** under **Optional** and enter `tcp` for this log entry.
+
+   ![The Attributes step shows the destination address and port with IDS off and distribution inherited.](figures/misp3-object-form.png)
+
+3. On **Relationships**, add a reference if the evidence supports a link to another record in the event.
+   Otherwise go straight to **Review**.
+4. On **Review**, check the populated rows against the source, then choose **Add Object** to save.
+   Open **Objects** and expand the saved row to verify the result.
+
+   ![Review shows the port, address and protocol together. Add Object saves the draft.](figures/misp3-object-review.png)
+
+### Read the template constraints
 
 ::: {.table-responsive}
 
@@ -93,11 +107,8 @@ requirement to fill every possible field.
 The `ip-port` template accepts a single `ip-dst` because it satisfies the `requiredOneOf` rule.
 Record any additional context the source supports and follow the template's other constraints.
 
-Review values, comments, observation times, distribution and IDS/correlation flags before the
-final save. Object distribution can inherit from the event; child distribution must stay within
-its parent. A populated field or template default does not establish detection value.
-
-![The object review step summarizes the draft; the final save has not been submitted.](figures/misp3-object-review.png)
+Object distribution can inherit from the event. Child distribution must stay within its parent.
+A populated field or template default does not establish detection value.
 
 For a worked example combining `geolocation`, `gpx` and `geojson`, see [Representing Geolocation and Movement](../geolocation/index.qmd).
 The use case explains coordinate systems, observation times, dataset references and source-preserving export.
@@ -182,10 +193,13 @@ updates. Object and attribute first/last-seen times describe observations, not p
 
 ## Object references and relationships {#object-references-and-relationships}
 
-Use **Add reference** / the object's relationship controls to link a source object to a target
-object or attribute. Select the target UUID and a relationship type, and document what the link
-means. References are directional; a matching value does not automatically create every
-relationship you might infer from it.
+For a saved object, open **Object actions → Add relationship**.
+On the **Relationships** step of a draft, pick or type the relationship, then search **Target** for an object or attribute in this event.
+Enter at least three characters or paste the target UUID.
+Check the direction from **This object** to **Target**, add a comment explaining the evidence, and choose **Add relationship**.
+The new reference takes effect when you save the object.
+
+![The optional Relationships step starts with the current object as the source. Search for a target or paste its UUID.](figures/misp3-object-relationships.png)
 
 ![The event's Objects tab shows the saved domain-ip and ip-port objects and their declared relationship.](figures/misp3-event-objects.png)
 
@@ -202,16 +216,20 @@ Preserve the source, timestamps, comments and assessment in the underlying recor
 
 ## Edit observations and maintain templates {#objects-maintenance}
 
-[Data Maintenance](../data-maintenance/index.qmd#maintenance-group) covers grouping standalone attributes, identity changes and the checked development-branch save limitation.
+[Data Maintenance](../data-maintenance/index.qmd#maintenance-group) covers grouping standalone attributes, identity changes and how to verify the move.
 
-Edit an object's fields/attributes through the current object controls. Review the resulting
+On **Objects**, open the row’s **Object actions** menu to edit an observation.
+**Edit Object** keeps the original template. Use **Attributes** to correct a value, then **Review** and **Save Changes**.
+Check the resulting
 attributes, references and event state; changes can unpublish the event. Deleting a relation,
 attribute or object has a different scope, so check the confirmation and any dependent links.
 
 Open **Data models → Templates → List Object Templates** (`/objectTemplates/index`) to inspect installed
 versions, active state, elements and requirements.
+Open the template name. On **General**, check **Requirements** and **Composition** to distinguish required, alternative and optional relations.
+Use **Elements** for the individual field definitions.
 
-![The ip-port template detail page exposes its requirements and relation definitions.](figures/misp3-object-template.png)
+![The ip-port template lists seven alternatives under At least one of. Most used reflects this instance’s saved observations.](figures/misp3-object-template.png)
 
 Update the `app/files/misp-objects` checkout in your MISP installation with the [latest catalogue](https://github.com/MISP/misp-objects/tree/main/objects).
 In **List Object Templates**, choose **Update Object** to load the definitions into the database.

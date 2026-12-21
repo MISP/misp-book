@@ -3,9 +3,8 @@ title: "Glossary"
 toc-depth: 2
 ---
 
-Use these definitions to distinguish observations, assessment, access and delivery. They follow
-MISP **3.0.0**, `3.0_wip` commit `99ebee729`; an integration's terminology or an older API
-specification may use the same word differently. Links lead to the detailed procedures.
+Use these definitions to distinguish observations, assessment, access and delivery in MISP **3.0**.
+An integration or older API specification may use the same term differently. Links lead to the detailed procedures.
 
 <!-- Source and validation provenance: assets/appendices-screenshots.json -->
 

@@ -119,31 +119,36 @@
         "height": 1100
       },
       "scale": 1,
-      "captured_at": "2026-11-06T16:23:33.106419+00:00",
+      "captured_at": "2026-12-10T08:15:25+00:00",
       "image_size": {
         "width": 1440,
         "height": 1100
       },
-      "sha256": "eebe3aa06402bb897f6d8a5480010302ca3f327004b2262c5b46d9dd33e4b83d"
+      "sha256": "a8816bd9f052958ec5c0e2cbd4d0b43444b5b9558226b3fb43ae76135eec061d",
+      "branch": "3.0",
+      "commit": "59b883402b677d93e84108c7080dcde291024332",
+      "runtime_image": "ghcr.io/misp/misp-docker/misp-core@sha256:03c0b1d0b9e2e3c8261b987e9e911e8efec139d0ece4337285e5175b68817a31"
     },
     {
       "file": "taxonomy/figures/misp3-taxonomy-detail.png",
-      "url": "/taxonomies/view/171",
-      "description": "TLP taxonomy detail, including metadata and individual tags; no policy switches changed for capture",
+      "url": "/taxonomies/view/173",
+      "description": "The TLP taxonomy in MISP 3.0, with its settings, vocabulary and installed/shipped versions.",
       "role": "Site administrator",
       "selector": null,
       "clip": null,
       "viewport": {
         "width": 1440,
-        "height": 1100
+        "height": 940
       },
       "scale": 1,
-      "captured_at": "2026-11-06T16:23:34.750050+00:00",
+      "captured_at": "2026-12-18T06:47:07.029163+00:00",
       "image_size": {
         "width": 1440,
-        "height": 1100
+        "height": 940
       },
-      "sha256": "dd139270e1195a717df506f949a9d1d46ed00160d821540acc6614ec4c50dd52"
+      "sha256": "e61fd419823e002ddf95b3b028e92d6e637364f2cb403f19ef14f3055018afe2",
+      "branch": "develop",
+      "commit": "c06a5a896260cd41c07d44725ee623cc0233a342"
     },
     {
       "file": "galaxy/figures/misp3-galaxies.png",
@@ -247,41 +252,45 @@
     },
     {
       "file": "misp-objects/figures/misp3-object-template.png",
-      "url": "/objectTemplates/view/221",
-      "description": "Pinned ip-port template, version, required-one-of relations and usage",
+      "url": "/objectTemplates/view/255",
+      "description": "The ip-port template lists seven alternatives under At least one of. Most used reflects this instance’s saved observations.",
       "role": "Site administrator",
       "selector": null,
       "clip": null,
       "viewport": {
         "width": 1440,
-        "height": 1100
+        "height": 940
       },
       "scale": 1,
-      "captured_at": "2026-11-06T16:23:42.888439+00:00",
+      "captured_at": "2026-12-18T06:47:04.505730+00:00",
       "image_size": {
         "width": 1440,
-        "height": 1100
+        "height": 940
       },
-      "sha256": "5d445dff583c599e24ad009c94139aca1e61bfd2fa0c9d553ef371a3772390a2"
+      "sha256": "6f5bb1b1984e5bdd2615e7af70cc4252bd73196c657f750f685c8bd25884528b",
+      "branch": "develop",
+      "commit": "c06a5a896260cd41c07d44725ee623cc0233a342"
     },
     {
       "file": "warninglists/figures/misp3-warninglists.png",
       "url": "/warninglists/index",
-      "description": "Current warninglist catalogue and matching/category/origin flags",
+      "description": "The warninglist index shows each list’s category, matching method, checked types, version and enabled state.",
       "role": "Site administrator",
       "selector": null,
       "clip": null,
       "viewport": {
-        "width": 1440,
-        "height": 1100
+        "width": 1500,
+        "height": 1000
       },
       "scale": 1,
-      "captured_at": "2026-11-06T16:23:45.986218+00:00",
+      "captured_at": "2026-12-18T06:53:41.276766+00:00",
       "image_size": {
-        "width": 1440,
-        "height": 1100
+        "width": 1500,
+        "height": 1000
       },
-      "sha256": "0222803bebb72dae2900ca8a3a5999b487c8dcd3377dc730c5d24e9885115f62"
+      "sha256": "fc3fcfce2af53aabae66693b433d019e5cf0d5b53d144069afe95cff8b7d0c5b",
+      "branch": "develop",
+      "commit": "c06a5a896260cd41c07d44725ee623cc0233a342"
     },
     {
       "file": "warninglists/figures/misp3-warninglist-match.png",
@@ -305,25 +314,27 @@
     {
       "file": "noticelists/figures/misp3-noticelist-detail.png",
       "url": "/noticelists/view/1",
-      "description": "Pinned GDPR notice messages, source references and implemented trigger context",
+      "description": "The disabled GDPR list shows its coverage and suggested tags. Its notices will appear on the attribute form only when enabled.",
       "role": "Site administrator",
       "selector": null,
       "clip": null,
       "viewport": {
         "width": 1440,
-        "height": 1100
+        "height": 940
       },
       "scale": 1,
-      "captured_at": "2026-11-06T16:23:49.183620+00:00",
+      "captured_at": "2026-12-18T06:47:05.768370+00:00",
       "image_size": {
         "width": 1440,
-        "height": 1100
+        "height": 940
       },
-      "sha256": "9b35abd60392ab0c500b52f39e392ac0bdad0ab708b32b5c946e432099f62d66"
+      "sha256": "60645bb9b34a0e54b45238339395e65b3c45ce79560d8eaab1938016336e0322",
+      "branch": "develop",
+      "commit": "c06a5a896260cd41c07d44725ee623cc0233a342"
     },
     {
       "file": "taxonomy/figures/misp3-taxonomy-picker.png",
-      "url": "/events/view/12",
+      "url": "/events/view/2",
       "description": "Actual classification picker for the private exercise event; no picker changes saved",
       "role": "Site administrator",
       "selector": ".modal.show .modal-content",
@@ -333,12 +344,15 @@
         "height": 1100
       },
       "scale": 1,
-      "captured_at": "2026-11-06T16:23:51.989470+00:00",
+      "captured_at": "2026-12-10T08:15:25+00:00",
       "image_size": {
         "width": 1140,
-        "height": 846
+        "height": 862
       },
-      "sha256": "facabfae9323c9568f1d920934cb7b70000b296c0dcc2925a3e43084d72392f7"
+      "sha256": "749e4a7016389e95a30b0994ac2c41145d1cf1e07b93ad6423790c87c6746346",
+      "branch": "3.0",
+      "commit": "59b883402b677d93e84108c7080dcde291024332",
+      "runtime_image": "ghcr.io/misp/misp-docker/misp-core@sha256:03c0b1d0b9e2e3c8261b987e9e911e8efec139d0ece4337285e5175b68817a31"
     },
     {
       "file": "galaxy/figures/misp3-cluster-picker.png",
@@ -362,60 +376,87 @@
     },
     {
       "file": "misp-objects/figures/misp3-object-picker.png",
-      "url": "/events/view/12",
-      "description": "Current object template picker, with searchable template and meta-category controls",
+      "url": "/events/view/1",
+      "description": "Searching for ip-port on the Template step shows its purpose and the object's distribution, dates and comment.",
       "role": "Site administrator",
-      "selector": ".modal.show .modal-content",
+      "selector": "#objWizard",
       "clip": null,
       "viewport": {
-        "width": 1440,
-        "height": 1150
+        "width": 1500,
+        "height": 1000
       },
       "scale": 1,
-      "captured_at": "2026-11-06T16:24:00.338204+00:00",
+      "captured_at": "2026-12-18T06:45:31.661308+00:00",
       "image_size": {
         "width": 1140,
-        "height": 414
+        "height": 900
       },
-      "sha256": "b6ca54c7d5ff09440caabb1d11067b82140edf68a7505ce2a1a33966b464184e"
+      "sha256": "7ad84ac6d1d5eaf38b38b6056b6c13b9ffb47f439e645e072ed0c729d9453d6c",
+      "branch": "develop",
+      "commit": "c06a5a896260cd41c07d44725ee623cc0233a342"
     },
     {
       "file": "misp-objects/figures/misp3-object-form.png",
-      "url": "/events/view/12",
-      "description": "Two actual ip-port relation cards; values reserved, IDS off and parent distribution inherited, before saving",
+      "url": "/events/view/1",
+      "description": "The Attributes step shows the destination address and port with IDS off and distribution inherited.",
       "role": "Site administrator",
-      "selector": ".modal.show .ov-obj-cards[data-group=\"oneof\"]",
+      "selector": "#objWizard",
       "clip": null,
       "viewport": {
-        "width": 1440,
-        "height": 1150
+        "width": 1500,
+        "height": 1000
       },
       "scale": 1,
-      "captured_at": "2026-11-06T16:24:03.347264+00:00",
+      "captured_at": "2026-12-18T06:45:50.486382+00:00",
       "image_size": {
-        "width": 1050,
-        "height": 393
+        "width": 1140,
+        "height": 900
       },
-      "sha256": "7b547fe6f8a835e88bbd07c3e2ed3297786efb70c37664cc421296d30bc3fece"
+      "sha256": "7978bee37b47cd544573bcaab1a10610d849901f0cd2d5592cf3f2e8c6f56a31",
+      "branch": "develop",
+      "commit": "c06a5a896260cd41c07d44725ee623cc0233a342"
     },
     {
       "file": "misp-objects/figures/misp3-object-review.png",
-      "url": "/events/view/12",
-      "description": "Actual server-rendered object review with two reserved values and IDS off; no final save",
+      "url": "/events/view/1",
+      "description": "Review shows the port, address and protocol together. Add Object saves the draft.",
       "role": "Site administrator",
-      "selector": "#objReviewBody",
+      "selector": "#objWizard",
       "clip": null,
       "viewport": {
-        "width": 1440,
-        "height": 1150
+        "width": 1500,
+        "height": 1000
       },
       "scale": 1,
-      "captured_at": "2026-11-06T16:24:05.014218+00:00",
+      "captured_at": "2026-12-18T06:45:52.854069+00:00",
       "image_size": {
-        "width": 1058,
-        "height": 173
+        "width": 1140,
+        "height": 900
       },
-      "sha256": "842a8172e5b1d9d6603e5bc18b2a6545f562aa4dcdcae77103510486a9ecf540"
+      "sha256": "0ee02d2fd5fef523a6a90fabe5a99b91b4c2cce8f5a3180a5e62b9ed7831b13b",
+      "branch": "develop",
+      "commit": "c06a5a896260cd41c07d44725ee623cc0233a342"
+    },
+    {
+      "file": "misp-objects/figures/misp3-object-relationships.png",
+      "url": "/events/view/1",
+      "description": "The optional Relationships step starts with the current object as the source. Search for a target or paste its UUID.",
+      "role": "Site administrator",
+      "selector": "#objWizard",
+      "clip": null,
+      "viewport": {
+        "width": 1500,
+        "height": 1000
+      },
+      "scale": 1,
+      "captured_at": "2026-12-18T06:45:51.476721+00:00",
+      "image_size": {
+        "width": 1140,
+        "height": 900
+      },
+      "sha256": "32552bdc3d287c16c0369200f18cb415c1f4bd5399d4f54755e504ac44718f67",
+      "branch": "develop",
+      "commit": "c06a5a896260cd41c07d44725ee623cc0233a342"
     },
     {
       "file": "misp-objects/figures/misp3-event-objects.png",
@@ -674,5 +715,11 @@
     "capture_secret_scan": true,
     "temporary_runtime_settings_restored": true,
     "capture_containers_stopped": true
+  },
+  "refresh_3_0_1": {
+    "scope": "Entries marked develop use this capture session. Original fixture and verification details apply to earlier captures.",
+    "runtime": "MISP develop mounted over ghcr.io/misp/misp-docker/misp-core:latest for PHP. VERSION.json still reported 3.0.0.",
+    "capture_method": "Native Chromium screenshots at scale 1 in light mode on an isolated instance with synthetic data.",
+    "verification": "Saved one ip-port with 192.0.2.10, port 443 and protocol tcp. Checked the saved properties and IDS flags. The example uses misp-objects at 982ba3e1474f383b64f7aa88afc4760c6e74ce6e."
   }
 }

@@ -71,7 +71,8 @@
     "list_active_modules_passed": true,
     "query_module": "extract_url_components",
     "query_result": "Structured URL object returned with --unified-output. Only the local parser was selected.",
-    "type_metadata_url": "https://raw.githubusercontent.com/MISP/MISP/refs/heads/3.0_wip/describeTypes.json",
+    "type_metadata_url": "https://raw.githubusercontent.com/MISP/MISP/refs/heads/3.0/describeTypes.json",
+    "tested_type_metadata_branch": "3.0_wip",
     "external_provider_queries": false
   },
   "new_ui_provenance": "assets/modules-ui-screenshots.json",

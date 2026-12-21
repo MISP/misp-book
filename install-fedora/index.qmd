@@ -2,11 +2,10 @@
 title: "Install MISP 3.0 on Fedora Server 45"
 ---
 
-This guide installs the latest [MISP `3.0_wip` branch](https://github.com/MISP/MISP/tree/3.0_wip) on a clean Fedora Server 45 host.
+This guide installs the latest [stable MISP `3.0` branch](https://github.com/MISP/MISP/tree/3.0) on a clean Fedora Server 45 host.
 It uses Fedora's Apache, PHP 8.5 with PHP-FPM, MariaDB 11.8, Valkey, and Supervisor packages. [Fedora Server downloads](https://fedoraproject.org/server/download/)
 
 ::: {.callout-note}
-`3.0_wip` is the MISP 3.0 development branch.
 Evaluate it on an isolated host before deployment.
 Use this procedure for a new database. For an existing instance, see [Plan a 2.5 upgrade](#fedora-install-upgrade).
 :::
@@ -41,13 +40,13 @@ Check the setting with `php -r 'echo ini_get("memory_limit"), PHP_EOL;'`.
 
 ## Install MISP and its dependencies {#fedora-install-source}
 
-Keep the checkout on the `3.0_wip` branch and use its matching submodules.
+Keep the checkout on the `3.0` branch and use its matching submodules.
 Run Git, Composer, Python dependency installation, and Cake commands as `apache`.
 
 ```bash
 sudo install -d -o apache -g apache -m 0750 /var/www/MISP /var/lib/misp \
   /var/lib/misp/composer /var/lib/misp/attachments
-sudo -u apache git clone --branch 3.0_wip --recurse-submodules \
+sudo -u apache git clone --branch 3.0 --recurse-submodules \
   https://github.com/MISP/MISP.git /var/www/MISP
 sudo -u apache git -C /var/www/MISP status --short --branch
 
@@ -268,6 +267,6 @@ Before enabling protected synchronization, verify that the **GnuPG** check repor
 
 ## Plan a 2.5 upgrade {#fedora-install-upgrade}
 
-For an existing MISP 2.5 database, use the [offline upgrade procedure](../upgrade-2-5-to-3-0/index.qmd) to back up the instance, rehearse on a restored copy, and run `Admin runUpgrade` on the latest `3.0_wip` checkout.
+For an existing MISP 2.5 database, use the [offline upgrade procedure](../upgrade-2-5-to-3-0/index.qmd) to back up the instance, rehearse on a restored copy, and run `Admin runUpgrade` on the latest `3.0` checkout.
 Use the `apache` account for MISP commands and restart PHP-FPM with `sudo systemctl restart php-fpm` after the migration.
 Time the conversion on a representative copy to estimate your maintenance window.

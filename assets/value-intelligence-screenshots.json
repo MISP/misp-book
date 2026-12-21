@@ -287,26 +287,23 @@
     {
       "file": "value-intelligence/figures/misp3-overview.png",
       "url": "/values/view/aHR0cHM6Ly9wb3J0YWwtaW52b2ljZS5leGFtcGxlL3NpZ25pbj9jYXNlPURPQy1WQUxVRS0wMDE",
-      "description": "Value header, three-row Overview occurrence preview and assessment summary",
-      "role": "User",
+      "description": "The overview brings together the three source contexts and the single reporting organization, alongside enrichment and assessment summaries.",
+      "role": "Site administrator",
       "selector": null,
-      "clip": {
-        "x": 16,
-        "y": 67,
-        "width": 1408,
-        "height": 535
-      },
+      "clip": null,
       "viewport": {
-        "width": 1440,
-        "height": 1050
+        "width": 1500,
+        "height": 1000
       },
       "scale": 1,
-      "captured_at": "2026-12-04T14:54:03.117284+00:00",
+      "captured_at": "2026-12-18T06:58:19.776583+00:00",
       "image_size": {
-        "width": 1408,
-        "height": 535
+        "width": 1500,
+        "height": 1000
       },
-      "sha256": "f95b59aba3f2f7633bbd09fd49052c41f63d8dbb7d49c6e0e2b236901a5eee79"
+      "sha256": "4d5cde690a786e5901843e68c0c52a7c6d837651344b87b16766b15785208a34",
+      "branch": "develop",
+      "commit": "c06a5a896260cd41c07d44725ee623cc0233a342"
     },
     {
       "file": "value-intelligence/figures/misp3-occurrences.png",
@@ -415,60 +412,66 @@
     },
     {
       "file": "value-intelligence/figures/misp3-enrichment-question.png",
-      "url": "/values/view/aHR0cHM6Ly9wb3J0YWwtaW52b2ljZS5leGFtcGxlL3NpZ25pbj9jYXNlPURPQy1WQUxVRS1QUkVWSUVX#tab-enrichment",
-      "description": "Sources request for the local URL parser, with input type, timeout and run control",
-      "role": "User",
-      "selector": "'#tab-enrichment'",
+      "url": "/values/view/aHR0cHM6Ly9wb3J0YWwtaW52b2ljZS5leGFtcGxlL3NpZ25pbj9jYXNlPURPQy1WQUxVRS0wMDE#tab-enrichment",
+      "description": "In Sources, the request for the local URL parser shows the input type, timeout and the run action. The header offers the Modules selector.",
+      "role": "Site administrator",
+      "selector": "#tab-enrichment",
       "clip": null,
       "viewport": {
-        "width": 1440,
-        "height": 1050
+        "width": 1500,
+        "height": 1000
       },
       "scale": 1,
-      "captured_at": "2026-12-04T14:59:56.161993+00:00",
+      "captured_at": "2026-12-18T06:57:28.244416+00:00",
       "image_size": {
-        "width": 1416,
-        "height": 394
+        "width": 1476,
+        "height": 391
       },
-      "sha256": "9c2627f8f7406ab377f833e8cbd2a8079eb29eb86bf8fea38b9883179a544891"
+      "sha256": "eb930f1e5cbc5e2bb07c182b88efabb4c6b106942acc3841dd9debe603d80a3f",
+      "branch": "develop",
+      "commit": "c06a5a896260cd41c07d44725ee623cc0233a342"
     },
     {
       "file": "value-intelligence/figures/misp3-enrichment-result.png",
       "url": "/values/view/aHR0cHM6Ly9wb3J0YWwtaW52b2ljZS5leGFtcGxlL3NpZ25pbj9jYXNlPURPQy1WQUxVRS0wMDE#tab-enrichment",
-      "description": "Sources displays the expanded URL object returned by the local parser",
-      "role": "User",
-      "selector": "'#tab-enrichment'",
+      "description": "In Sources, the expanded parser answer shows the returned URL object and its component attributes.",
+      "role": "Site administrator",
+      "selector": "#tab-enrichment",
       "clip": null,
       "viewport": {
-        "width": 1440,
-        "height": 1050
+        "width": 1500,
+        "height": 1000
       },
       "scale": 1,
-      "captured_at": "2026-12-04T15:00:01.854949+00:00",
+      "captured_at": "2026-12-18T06:58:16.346407+00:00",
       "image_size": {
-        "width": 1416,
+        "width": 1476,
         "height": 728
       },
-      "sha256": "5ec1fcf653caf52f41ce70be128f3aba34fae04ea58f537e19e670ea254be5c9"
+      "sha256": "6573d016303a3cba6aeeedf0bf04fdab2703c8bcdaf94788baf57f7d391442fe",
+      "branch": "develop",
+      "commit": "c06a5a896260cd41c07d44725ee623cc0233a342"
     },
     {
       "file": "value-intelligence/figures/misp3-enrichment-summary.png",
       "url": "/values/view/aHR0cHM6Ly9wb3J0YWwtaW52b2ljZS5leGFtcGxlL3NpZ25pbj9jYXNlPURPQy1WQUxVRS0wMDE#tab-enrichment",
-      "description": "Summary readout and answer-date panel for the local parser",
-      "role": "User",
-      "selector": "'#tab-enrichment'",
+      "description": "Summary reports one answering module, links to Findings for the value already in MISP, and explains that the parser answer contains no usable dates.",
+      "role": "Site administrator",
+      "selector": "#tab-enrichment",
       "clip": null,
       "viewport": {
-        "width": 1440,
-        "height": 1050
+        "width": 1500,
+        "height": 1000
       },
       "scale": 1,
-      "captured_at": "2026-12-04T15:00:00.981838+00:00",
+      "captured_at": "2026-12-18T06:58:17.358971+00:00",
       "image_size": {
-        "width": 1416,
+        "width": 1476,
         "height": 339
       },
-      "sha256": "62f54e521f058f3ad5326050394a867e56e00770a94914d32b561ef1d86ee6b3"
+      "sha256": "b01f9073fa84c2bed062e19c96e6812fc94cfe7a2990eace2a99d45afbad851f",
+      "branch": "develop",
+      "commit": "c06a5a896260cd41c07d44725ee623cc0233a342"
     },
     {
       "file": "value-intelligence/figures/misp3-new-event.png",
@@ -568,26 +571,49 @@
     {
       "file": "value-intelligence/figures/misp3-assessment.png",
       "url": "/values/view/aHR0cHM6Ly9wb3J0YWwtaW52b2ljZS5leGFtcGxlL3NpZ25pbj9jYXNlPURPQy1WQUxVRS0wMDE#tab-assessment",
-      "description": "Default assessment stance, strength, shelf life and contributing organisations",
-      "role": "User",
+      "description": "Assessment explains the exercise value's Asserted benign label and signal strength under the default profile. The false-positive report is evidence to review, not a guarantee about all future uses of the URL.",
+      "role": "Site administrator",
       "selector": null,
-      "clip": {
-        "x": 16,
-        "y": 260,
-        "width": 1408,
-        "height": 520
-      },
+      "clip": null,
       "viewport": {
-        "width": 1440,
-        "height": 1050
+        "width": 1500,
+        "height": 1000
       },
       "scale": 1,
-      "captured_at": "2026-12-04T14:54:19.822775+00:00",
+      "captured_at": "2026-12-18T06:58:20.920687+00:00",
       "image_size": {
-        "width": 1408,
-        "height": 520
+        "width": 1500,
+        "height": 1000
       },
-      "sha256": "80148f0bdf86de88046acc1df61530090b42690c69dd4516fa8cf3d64eff4d33"
+      "sha256": "3a856699435d32c0a75184c8767ff142f3ff8ed1b0786b65626191e1248bc2ee",
+      "branch": "develop",
+      "commit": "c06a5a896260cd41c07d44725ee623cc0233a342"
+    },
+    {
+      "file": "value-intelligence/figures/misp3-enrichment-breakdown.png",
+      "url": "/values/view/aHR0cHM6Ly9wb3J0YWwtaW52b2ljZS5leGFtcGxlL3NpZ25pbj9jYXNlPURPQy1WQUxVRS0wMDE#tab-assessment",
+      "description": "The default profile shows one module asked. The URL parser returned context and contributed no points.",
+      "role": "Site administrator",
+      "selector": null,
+      "clip": {
+        "x": 10,
+        "y": 333,
+        "width": 1108,
+        "height": 340
+      },
+      "viewport": {
+        "width": 1500,
+        "height": 1000
+      },
+      "scale": 1,
+      "captured_at": "2026-12-18T07:01:26.497178+00:00",
+      "image_size": {
+        "width": 1108,
+        "height": 340
+      },
+      "sha256": "b0a45c3b5d9f934774977ae61d9a29d81f517cb4ab83f5cd08c6146cf7bcf74e",
+      "branch": "develop",
+      "commit": "c06a5a896260cd41c07d44725ee623cc0233a342"
     },
     {
       "file": "value-intelligence/figures/misp3-analyst.png",
@@ -608,5 +634,11 @@
       },
       "sha256": "029e4073d6836400dc83496f176ed4f311c44eebd7273070acd6c8498270ac49"
     }
-  ]
+  ],
+  "refresh_3_0_1": {
+    "scope": "Entries marked develop use this capture session. Original fixture and verification details apply to earlier captures.",
+    "runtime": "MISP develop mounted over ghcr.io/misp/misp-docker/misp-core:latest for PHP. VERSION.json still reported 3.0.0.",
+    "capture_method": "Native Chromium screenshots at scale 1 in light mode on an isolated instance with synthetic data.",
+    "verification": "Ran extract_url_components locally on the reserved URL. Checked the parser result and its zero contribution to the default assessment of 26 points."
+  }
 }

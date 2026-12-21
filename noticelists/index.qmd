@@ -10,7 +10,8 @@ can remind an analyst to consider personal data, handling obligations or another
 It informs a decision; it is not a proof of compliance, a value lookup or an automatic access rule.
 
 ::: {.callout-note}
-This chapter follows MISP **3.0.0**, `3.0_wip` commit `99ebee729`.
+The GDPR detail view shows MISP 3.0.1 on [develop](https://github.com/MISP/MISP/commit/c06a5a896260cd41c07d44725ee623cc0233a342).
+The other examples were checked on early-access MISP 3.0 [commit `99ebee729`](https://github.com/MISP/MISP/commit/99ebee729702c560528f9788953719bda68aa1c1).
 The bundled definitions come from [misp-noticelist](https://github.com/MISP/misp-noticelist).
 The training example previews the form without saving personal information.
 :::
@@ -50,10 +51,11 @@ A notice does not block saving, change the IDS flag or automatically apply every
 ## Browse, enable and update definitions {#noticelists-management}
 
 Open **Data models → Filters & Lists → Noticelists** (`/noticelists/index`) to inspect installed lists and enabled
-state. Open a list for its messages, references, geographical area and trigger summary.
+state. Open the list name and check **General** for its status, geographical area and trigger summary.
+**Coverage** shows which categories and types have notices. Open **Notices** for the individual messages.
 Only enabled definitions contribute notice data to the supported form checks.
 
-![The current notice-list detail view exposes its messages, source references and trigger summary.](figures/misp3-noticelist-detail.png)
+![The disabled GDPR list shows its coverage and suggested tags. Its notices will appear on the attribute form only when enabled.](figures/misp3-noticelist-detail.png)
 
 An administrator can enable/disable a list and import updates using **Update Noticelists** or
 `cake Admin updateNoticeLists`. Deploy the intended `app/files/noticelists` revision first;

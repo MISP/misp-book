@@ -10,10 +10,11 @@ Start with account and organisation boundaries, then establish a routine for ser
 background jobs, updates and backups. A successful page load is only one part of that routine.
 
 ::: {.callout-note}
-This chapter follows MISP **3.0.0**, `3.0_wip` commit
+The original examples and screenshots were checked on MISP 3.0 early-access commit
 [`99ebee729`](https://github.com/MISP/MISP/commit/99ebee729702c560528f9788953719bda68aa1c1),
-in light mode. This is a development branch; choose an approved release and
-tested deployment procedure for a production upgrade. Select a figure to enlarge it.
+in light mode.
+For a production upgrade, follow the [stable 3.0 upgrade procedure](../upgrade-2-5-to-3-0/index.qmd).
+Select a figure to enlarge it.
 :::
 
 <!-- Sources, fixture checks and capture hashes: ../assets/administration-screenshots.json -->
@@ -210,7 +211,7 @@ When enabled, the normal publication path rejects the request if the publishing 
 It compares user identities, rather than organizations or the most recent editor, so define who reviews each revision and how that review is recorded.
 The setting does not create an approval queue, send the manual handoff, or verify delivery to partners.
 
-These checks follow the `3.0_wip` [publication controller](https://github.com/MISP/MISP/blob/0aaeb964b4e2330d081d8b36050744df3ebe0819/app/Controller/EventsController.php) and [setting definition](https://github.com/MISP/MISP/blob/0aaeb964b4e2330d081d8b36050744df3ebe0819/app/Model/Server.php).
+These checks follow the early-access MISP 3.0 [publication controller](https://github.com/MISP/MISP/blob/0aaeb964b4e2330d081d8b36050744df3ebe0819/app/Controller/EventsController.php) and [setting definition](https://github.com/MISP/MISP/blob/0aaeb964b4e2330d081d8b36050744df3ebe0819/app/Model/Server.php).
 Test the creator and publisher accounts, and any API/import or automation paths you use, before relying on the policy.
 
 <a id="tools"></a>
@@ -282,8 +283,8 @@ Use a URL-safe `REDIS_PASSWORD`, such as a hexadecimal password generated with
 to Valkey, and the current PHP entrypoint inserts it into the `auth` query parameter as-is.
 Characters such as `&`, `+`, `%` and spaces can cause PHP to read a different password and
 break browser logins.
-[Compose configuration](https://github.com/MISP/misp-docker/blob/misp-3.0_wip/docker-compose.yml) ·
-[PHP-FPM configuration](https://github.com/MISP/misp-docker/blob/misp-3.0_wip/core/files/entrypoint_fpm.sh)
+[Compose configuration](https://github.com/MISP/misp-docker/blob/feat/v3.0/docker-compose.yml) ·
+[PHP-FPM configuration](https://github.com/MISP/misp-docker/blob/feat/v3.0/core/files/entrypoint_fpm.sh)
 
 **Host installation.** The [Ubuntu installer](../install-ubuntu/index.qmd#ubuntu-install-run)
 already configures phpredis for Apache. On a manual install, enable the phpredis extension for
@@ -601,7 +602,7 @@ docker compose exec -T misp-core \
 ```
 
 Use `docker compose config --services` to confirm names if your Compose file differs. The
-[standard 3.0 Compose file](https://github.com/MISP/misp-docker/blob/misp-3.0_wip/docker-compose.yml)
+[3.0 Compose file](https://github.com/MISP/misp-docker/blob/feat/v3.0/docker-compose.yml)
 mounts the application log directory at `./logs/`, so you can read `./logs/error.log` from the
 host even when `misp-core` is stopped, if the file exists.
 
@@ -665,7 +666,7 @@ access it. Document recovery time and acceptable data loss, then keep a coherent
 
 ![Restore a consistent backup into an isolated environment, verify data and services, then deliberately reconnect integrations.](figures/recovery-checkpoints.svg)
 
-The repository includes historical [backup/restore helpers](https://github.com/MISP/MISP/tree/3.0_wip/tools/misp-backup).
+The repository includes historical [backup/restore helpers](https://github.com/MISP/MISP/tree/3.0/tools/misp-backup).
 Inspect their assumptions before use: they target a conventional MySQL/MariaDB installation
 and do not establish complete coverage for containers, PostgreSQL, external attachments or a
 3.0 migration rollback. Follow the backup mechanism supported by your actual deployment.

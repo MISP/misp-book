@@ -10,7 +10,7 @@ It is useful when a trusted coordinator or partner should maintain the shared re
 The recipient must review and accept the request; sending it does not publish the event.
 
 ::: {.callout-note}
-The screenshots use MISP **3.0.0**, [`3.0_wip`](https://github.com/MISP/MISP/tree/3.0_wip), and two fictional local organizations.
+The screenshots use an early-access MISP **3.0** build and two fictional local organizations.
 The instance must enable `MISP.delegation`; requesting a handover requires **Delegation access** (`perm_delegate`).
 The recipient's controls also depend on its role and event permissions. Select a screenshot to enlarge it.
 :::
@@ -80,7 +80,7 @@ The sequence summarizes the separate decisions described above.
 
 After acceptance, check the saved ownership, content and distribution rather than treating the requested audience as already applied.
 Verify publication and any synchronization jobs separately when the recipient is ready to share.
-The sequence follows `3.0_wip` [commit `0aaeb964b`](https://github.com/MISP/MISP/commit/0aaeb964b4e2330d081d8b36050744df3ebe0819); see the [source checks](../assets/event-lifecycle-diagrams.json).
+The sequence was checked against early-access MISP 3.0 [commit `0aaeb964b`](https://github.com/MISP/MISP/commit/0aaeb964b4e2330d081d8b36050744df3ebe0819). [Source checks](../assets/event-lifecycle-diagrams.json)
 
 ## After the handover
 

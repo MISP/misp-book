@@ -1,7 +1,7 @@
 # Consuming existing data workshop
 
-Use these fictional inputs on an isolated MISP 3.0 training instance. You can teach
-from the slide screenshots if the classroom has no instance. A live API exercise
+Use these fictional inputs on an isolated instance running stable MISP 3.0.
+You can teach from the slide screenshots if the classroom has no instance. A live API exercise
 needs Bash, cURL, jq, and a user authorized to create and modify their organization's
 events. The feed and workflow demonstrations use a site administrator.
 
@@ -13,8 +13,11 @@ events. The feed and workflow demonstrations use a site administrator.
    and value **manual-intake.example**. Add a comment identifying the fictional
    source, inherit distribution, and turn **For IDS** off.
 3. Choose **Import → Freetext Import**. Paste [indicators.txt](indicators.txt)
-   and run the importer. Review the proposed domain and IPv4 address. Confirm
-   their records belong in this event, inherit distribution, and turn **IDS**
+   and run the importer. If it reports that **TLDs as known by IANA** is
+   missing, have a site administrator open **Data models → Filters & Lists →
+   Warninglists** and choose **Update Warninglists**, then retry the import.
+   Review the proposed domain and IPv4 address. Confirm their records belong in
+   this event, inherit distribution, and turn **IDS**
    off. If **Suggested objects** appears, leave **Import as object** unchecked.
    Choose **Create attributes** to save both as standalone attributes.
 4. Inspect the event. Expect three attributes with no detection flags. Record

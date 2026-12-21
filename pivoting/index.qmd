@@ -13,7 +13,7 @@ This use case applies Alexandre Dulaunoy's [*The Art of Pivoting*](https://githu
 It combines conventional infrastructure observations with uncommon selectors, then validates the results by context, time and provenance.
 
 ::: {.callout-note}
-The screenshots use MISP **3.0.0** on `3.0_wip`. The Pivot Explorer figures were refreshed at [`200ca2b3`](https://github.com/MISP/MISP/commit/200ca2b3114a7bdc7ae4a21abfdcb088319c800c).
+The screenshots use early-access MISP 3.0. The Pivot Explorer figures were refreshed at commit [`200ca2b3`](https://github.com/MISP/MISP/commit/200ca2b3114a7bdc7ae4a21abfdcb088319c800c).
 The three captures below are constructed local examples, not observations of live sites.
 The exercise uses reserved names and addresses, organization-only data, and attributes with IDS off.
 Select an image to enlarge it.

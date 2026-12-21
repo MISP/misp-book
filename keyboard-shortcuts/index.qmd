@@ -10,7 +10,7 @@ Shortcuts belong to the interface and control that implements them; they are not
 instance-wide command language.
 
 ::: {.callout-note}
-Checked against MISP **3.0.0**, `3.0_wip` commit
+Checked against early-access MISP 3.0 commit
 [`99ebee729`](https://github.com/MISP/MISP/commit/99ebee729702c560528f9788953719bda68aa1c1),
 using the MISP 3.0 interface. The classic interface's `l`, `e`, `t`, `a`, `o`, `s` and `?`
 shortcut manager is **not loaded by the MISP 3.0 interface**. Its old help triangle is not the guide for this UI.

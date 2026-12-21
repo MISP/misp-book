@@ -1,0 +1,53 @@
+{
+  "misp_version": "3.0.0",
+  "repository": "https://github.com/MISP/MISP",
+  "branch": "3.0",
+  "commit": "d9eb725624ce5e05c256d506f9f26888583ae6ee",
+  "theme": "Overmind, light",
+  "runtime_image": "ghcr.io/misp/misp-docker/misp-core@sha256:03c0b1d0b9e2e3c8261b987e9e911e8efec139d0ece4337285e5175b68817a31",
+  "runtime_note": "The pinned MISP checkout ran with PHP and Composer dependencies from the container image, MariaDB 11.4 and Redis 7. Background jobs were disabled.",
+  "capture_method": "Chromium via Playwright. Clipped screenshots of the running interface. The filter editor was resized using its drag handle. No retouching or annotations.",
+  "fixture": {
+    "event": "TAXII acceptance test",
+    "data": "Synthetic published event with eight attributes, seven marked For IDS and one context-only domain.",
+    "role": "Site administrator",
+    "opentaxii_commit": "1a55ad6e06bc635f796f4cff46e7c07c7ada874b",
+    "misp_stix": "2026.10.12",
+    "taxii2_client": "2.3.0",
+    "verification": "Discovered a private collection over HTTPS, saved the connector and pushed from MISP. A separate reader retrieved seven indicators among 32 STIX objects. The context-only domain was absent."
+  },
+  "screenshots": [
+    {
+      "file": "taxii/figures/inventory.png",
+      "subject": "Event approval tag and indicator inventory",
+      "captured_at": "2026-12-15T14:35:32.862282+00:00",
+      "width": 1078,
+      "height": 334,
+      "sha256": "8a8ea8e94098d187224cf4b191233d09a1eeadb620da664ef9202d7e43b434af"
+    },
+    {
+      "file": "taxii/figures/discovery.png",
+      "subject": "Basic authentication and writable collection after discovery",
+      "captured_at": "2026-12-15T14:34:53.005591+00:00",
+      "width": 1140,
+      "height": 637,
+      "sha256": "eb20b9b111a71e3592905f1bd169436db9b176b68aaa3c0e1367c37ffe4d1d60"
+    },
+    {
+      "file": "taxii/figures/rules.png",
+      "subject": "Event filter and enabled connector before saving",
+      "captured_at": "2026-12-15T14:34:53.064005+00:00",
+      "width": 1140,
+      "height": 695,
+      "sha256": "ef9663ccfd4aaffdd61264e676792725cedb5c459165a1138aab7a8cfdef8832"
+    },
+    {
+      "file": "taxii/figures/push.png",
+      "subject": "Push action for the saved server",
+      "captured_at": "2026-12-15T14:35:14.196680+00:00",
+      "width": 1210,
+      "height": 463,
+      "sha256": "43096788157ca43c331f3336a323aec72a93a06c0252ff1862bb70938ae4d23b"
+    }
+  ]
+}

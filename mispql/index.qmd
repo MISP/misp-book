@@ -122,7 +122,7 @@ For individual matching observations, query `attributes`; selecting an event by 
   A suffix pattern does not include the apex `example.org`; add a separate equality condition when needed.
 - Negated conditions can also match empty fields.
   On events and objects, conditions on child attributes accept positive operators only, and negated tags have special output-filtering rules.
-  Follow the server's [complex-query reference](https://github.com/MISP/MISP/blob/3.0_wip/docs/restsearch-complex-query.md) rather than assuming full SQL semantics.
+  Follow the server's [complex-query reference](https://github.com/MISP/MISP/blob/3.0/docs/restsearch-complex-query.md) rather than assuming full SQL semantics.
 
 A handling tag is a selection condition, not an access-control rule.
 Excluding `tlp:red`, for example, does not by itself make all remaining results suitable for a public destination.
@@ -348,4 +348,4 @@ These techniques can be combined: the choice of query language does not replace 
   A small result limit alone does not prevent an expensive database scan.
 - **Empty or incomplete output:** check visibility, date versus modification time, format flattening, and page boundaries before broadening access.
 
-See the [MispQL guide](https://github.com/MISP/MispQL/blob/main/site/guide.html) for table-specific examples and the [MISP complex-query reference](https://github.com/MISP/MISP/blob/3.0_wip/docs/restsearch-complex-query.md) for server semantics, permissions, and limits.
+See the [MispQL guide](https://github.com/MISP/MispQL/blob/main/site/guide.html) for table-specific examples and the [MISP complex-query reference](https://github.com/MISP/MISP/blob/3.0/docs/restsearch-complex-query.md) for server semantics, permissions, and limits.

@@ -2,11 +2,10 @@
 title: "Install MISP 3.0 on openSUSE Leap 16.1"
 ---
 
-This guide installs the latest [MISP `3.0_wip` branch](https://github.com/MISP/MISP/tree/3.0_wip) on a traditional, writable openSUSE Leap 16.1 system.
+This guide installs the latest [stable MISP `3.0` branch](https://github.com/MISP/MISP/tree/3.0) on a traditional, writable openSUSE Leap 16.1 system.
 It uses Apache with PHP 8.5 and PHP-FPM, MariaDB 12.3, Valkey, and an isolated Supervisor environment. [openSUSE Leap 16.1 downloads](https://get.opensuse.org/leap/16.1/) · [Leap 16.1 release announcement](https://news.opensuse.org/2026/11/03/leap-unites-traditional-and-immutable/)
 
 ::: {.callout-note}
-`3.0_wip` is the MISP 3.0 development branch.
 Evaluate it on an isolated host before deployment.
 Use these steps for a new database. For MISP 2.5, see [Plan a 2.5 upgrade](#opensuse-install-upgrade).
 :::
@@ -46,14 +45,14 @@ Check the initial definitions import limit with `php -r 'echo ini_get("memory_li
 
 ## Install MISP and its dependencies {#opensuse-install-source}
 
-Keep the checkout on the `3.0_wip` branch and use its matching submodules.
+Keep the checkout on the `3.0` branch and use its matching submodules.
 Install Composer at `/usr/local/bin/composer` using the verified installer procedure.
 Run Git, Composer, the application virtual environment, and Cake commands as `wwwrun`. [Composer installation and verification](https://getcomposer.org/download/)
 
 ```bash
 sudo install -d -o wwwrun -g www -m 0750 /srv/misp /var/lib/misp \
   /var/lib/misp/composer /var/lib/misp/attachments
-sudo -u wwwrun git clone --branch 3.0_wip --depth 1 --recurse-submodules --shallow-submodules \
+sudo -u wwwrun git clone --branch 3.0 --depth 1 --recurse-submodules --shallow-submodules \
   https://github.com/MISP/MISP.git /srv/misp
 sudo -u wwwrun git -C /srv/misp status --short --branch
 
@@ -350,7 +349,7 @@ Before enabling protected synchronization, verify that the **GnuPG** check repor
 
 ## Plan a 2.5 upgrade {#opensuse-install-upgrade}
 
-For an existing MISP 2.5 database, use the [offline upgrade procedure](../upgrade-2-5-to-3-0/index.qmd) to back up the instance, rehearse on a restored copy, and run `Admin runUpgrade` on the latest `3.0_wip` checkout.
+For an existing MISP 2.5 database, use the [offline upgrade procedure](../upgrade-2-5-to-3-0/index.qmd) to back up the instance, rehearse on a restored copy, and run `Admin runUpgrade` on the latest `3.0` checkout.
 Use the `wwwrun` account for MISP commands and restart PHP-FPM with `sudo systemctl restart php-fpm` after the migration.
 Use `/srv/misp` as the checkout path and run the worker checks with `sudo /opt/misp-supervisor/bin/supervisorctl -c /etc/misp-supervisord.conf`.
 Time the conversion on a representative copy to estimate your maintenance window.

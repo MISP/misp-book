@@ -10,7 +10,7 @@ Use it to inform detection selection and review, rather than treating every indi
 A model returns a score and a **decayed** flag; it does not automatically remove the attribute or clear its IDS flag.
 
 ::: {.callout-note}
-This chapter follows the [`3.0_wip`](https://github.com/MISP/MISP/tree/3.0_wip) development branch.
+This chapter describes decaying models in MISP **3.0**.
 The model detail page has a new 3.0 layout, while some advanced Decaying Tool and simulation pages still use the classic interface.
 Decaying-model scores are distinct from MISP 3.0's **Value Intelligence** assessments and **analyst profiles**.
 Select the screenshot to enlarge it.

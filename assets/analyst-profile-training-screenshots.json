@@ -1,83 +1,83 @@
 {
   "misp_version": "3.0.0",
   "repository": "https://github.com/MISP/MISP",
-  "branch": "3.0_wip",
-  "commit": "99ebee729702c560528f9788953719bda68aa1c1",
+  "branch": "develop",
+  "commit": "c06a5a896260cd41c07d44725ee623cc0233a342",
   "interface": "Overmind",
-  "role": "User",
-  "capture_method": "Chromium DOM-element captures of shipped profiles in View, at scale 1. Slide crops use the original captures.",
+  "role": "Site administrator",
+  "capture_method": "Chromium at scale 1. Captures show native settings groups and clips of the visible settings.",
   "viewport_px": [
-    1440,
-    1760
+    1500,
+    1000
   ],
-  "verification": "Opened the read-only sections for default and SOC Triage and expanded Thresholds fine-tuning. Observed the expected headings and settings, with no browser script errors or profile write requests.",
+  "verification": "Inspected the shipped default and SOC Triage profiles in View, including the point settings, thresholds, conflict rules and display priorities.",
   "original_exercise": "assets/analyst-profile-screenshots.json",
   "screenshots": [
     {
       "file": "analyst-profiles/figures/misp3-training-signals.png",
       "url": "/analystProfiles/view/1",
-      "description": "Default profile signal families, enabled rules, and point and tuning settings.",
-      "captured_at": "2026-12-02T10:48:19.428584+00:00",
+      "description": "The default profile's Signals section lists the enabled state, points and per-signal tuning for the reporting rules.",
+      "captured_at": "2026-12-18T06:53:36.819073+00:00",
       "dimensions_px": [
-        1020,
-        1273
+        1188,
+        508
       ],
-      "sha256": "0483ab3f96540cd2fb8046f44356df4292d203cc33e93f68987c0ad35c053a16"
+      "sha256": "416f4051c1a7d444060148ca21b3c7a2d2323e35b43b11104bc5b84f97588110"
     },
     {
       "file": "analyst-profiles/figures/misp3-training-thresholds.png",
-      "url": "/analystProfiles/view/1#tab-thresholds",
-      "description": "Default profile thresholds, stance share, and expanded fine-tuning controls.",
-      "captured_at": "2026-12-02T10:48:20.026420+00:00",
+      "url": "/analystProfiles/view/1?section=thresholds",
+      "description": "Thresholds shows the signal-strength bands and the share of reporting organizations needed for a clear stance.",
+      "captured_at": "2026-12-18T06:53:35.130163+00:00",
       "dimensions_px": [
-        1020,
-        1238
+        1188,
+        657
       ],
-      "sha256": "292eb4ad6c8db552f709c63c9d15c35c0c189b75873fff294e36c81d69243f5c"
+      "sha256": "532834cb37ddb5b2bd39439e42199baa54fd72147147e5b046cbdf9a81cc0916"
     },
     {
       "file": "analyst-profiles/figures/misp3-training-conflict-rules.png",
-      "url": "/analystProfiles/view/1#tab-thresholds",
-      "description": "Default profile conflict rules nested in Thresholds.",
-      "captured_at": "2026-12-02T10:48:20.174703+00:00",
+      "url": "/analystProfiles/view/1?section=thresholds",
+      "description": "The two shipped conflict rules show the list categories and the minimum organisation counts that can make a reading contested.",
+      "captured_at": "2026-12-18T06:53:10.259034+00:00",
       "dimensions_px": [
-        1020,
-        214
+        1188,
+        372
       ],
-      "sha256": "2813a4f5ac0d7c374e99889b16ef1ee01872350ec7d6784398bf545d9d38739e"
+      "sha256": "159d0d17fccfb29b0d25c9e4d9f672ef793e32ee38b4c9216fc4b6886906bc88"
     },
     {
       "file": "analyst-profiles/figures/misp3-training-exclusions.png",
-      "url": "/analystProfiles/view/1#tab-exclusions",
-      "description": "Default profile exclusions and their scope and settings.",
-      "captured_at": "2026-12-02T10:48:20.660237+00:00",
+      "url": "/analystProfiles/view/1?section=exclusions",
+      "description": "The Exclusions section lists the default choices for sightings, feeds, the reader's organisation and the evidence window.",
+      "captured_at": "2026-12-18T06:53:11.601043+00:00",
       "dimensions_px": [
-        1020,
-        346
+        1188,
+        558
       ],
-      "sha256": "b4104e2b90f314eec892c402d86e6c7f193bc666b634e978754522d54cb3edca"
+      "sha256": "4e535d133eaf799ecfddbc980772a8e655cafc64680ab681aca6ccbe3230aa23"
     },
     {
       "file": "analyst-profiles/figures/misp3-training-attribution.png",
-      "url": "/analystProfiles/view/1#tab-galaxies",
-      "description": "Default profile galaxy types that can contribute to attribution.",
-      "captured_at": "2026-12-02T10:48:21.171611+00:00",
+      "url": "/analystProfiles/view/1?section=galaxies",
+      "description": "The shipped default lists the galaxies eligible to contribute to the attribution signal.",
+      "captured_at": "2026-12-18T06:53:12.469178+00:00",
       "dimensions_px": [
-        1020,
-        389
+        1188,
+        511
       ],
-      "sha256": "82d23073c87593d4999632ec17e955e51048d83d0bfc34028b4a95702759d368"
+      "sha256": "303800d9689e52179b57d7998647d0f8011f245c02e45f1ca7f668b0f255b91a"
     },
     {
       "file": "analyst-profiles/figures/misp3-training-context.png",
-      "url": "/analystProfiles/view/6#tab-context",
-      "description": "SOC Triage assessment display, taxonomy and galaxy ranking, and event markings.",
-      "captured_at": "2026-12-02T10:48:22.392781+00:00",
+      "url": "/analystProfiles/view/6?section=context",
+      "description": "SOC Triage's display settings show the assessment switch, taxonomy and galaxy priorities, and the marking controls.",
+      "captured_at": "2026-12-18T06:53:31.717695+00:00",
       "dimensions_px": [
-        1020,
-        834
+        1188,
+        749
       ],
-      "sha256": "4cc7b6164185b0128fd2475004d47091923b066a573250cdbad551dc8e780349"
+      "sha256": "2b3942d93f19569c2b4598cbff3f9737151e3f250f041255a293323018b7ec9f"
     }
   ]
 }

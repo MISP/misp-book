@@ -130,7 +130,7 @@
 
 \begin{frame}{Templates define the shape of an observation}
     \centering
-    \uiscreenshot{misp-objects/figures/misp3-object-form.png}
+    \uiscreenshot[trim={18bp 250bp 18bp 295bp},clip]{misp-objects/figures/misp3-object-form.png}
     \par\medskip\raggedright
     An \textbf{object template} names related fields and their constraints. An \textbf{object instance} holds the observed values.
     An \textbf{event template} can reuse object templates to guide intake for a whole event.
@@ -138,7 +138,8 @@
         \href{https://www.circl.lu/doc/misp/event-templates/\#templates-scope}{Event versus object templates} \enspace\textbullet\enspace
         \href{https://www.circl.lu/doc/misp/general-concepts/\#templating}{Templating}}
     \note{\textbf{Objects (2 minutes).}
-        The draft ip-port example groups a destination address and port in one observation. Each field is a typed attribute.
+        In Add Object, choose ip-port under Template. Under Attributes, select Ip-dst and Dst-port. Check IDS on each typed attribute.
+        Add the protocol if known. Skip Relationships if no link is supported. Review the rows and choose Add Object to save.
         The template UUID and version identify the definition. The object and its component attributes each have their own UUIDs.
         An event template defines a reusable intake flow and creates new records when filled in. Template management requires the relevant permission.}
 \end{frame}
@@ -180,7 +181,7 @@
             \textbf{Taxonomy}\\
             Shared tags such as \texttt{tlp:amber} express a defined classification.
             \par\medskip
-            \uiscreenshot[trim={0 535bp 610bp 0},clip]{taxonomy/figures/misp3-taxonomy-picker.png}
+            \uiscreenshot[trim={236bp 438bp 290bp 103bp},clip]{taxonomy/figures/misp3-taxonomy-picker.png}
         \end{column}
         \begin{column}{.48\textwidth}
             \textbf{Galaxy cluster}\\

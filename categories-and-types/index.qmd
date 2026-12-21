@@ -10,7 +10,7 @@ how it may be used or shared. Choose those fields for what was observed; a famil
 value is not automatically a detection indicator or an attribution claim.
 
 ::: {.callout-note}
-This chapter follows MISP **3.0.0**, `3.0_wip` commit
+The reference snapshot uses early-access MISP 3.0 commit
 [`99ebee729`](https://github.com/MISP/MISP/commit/99ebee729702c560528f9788953719bda68aa1c1).
 The snapshot contains **194 types and 16 categories**. Its names, allowed combinations and
 model defaults were checked against the running instance's `GET /attributes/describeTypes`.

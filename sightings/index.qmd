@@ -10,7 +10,7 @@ It helps producers and consumers assess an indicator over time.
 Seeing a value is not, by itself, proof of malicious activity or a confirmed compromise.
 
 ::: {.callout-note}
-The screenshots use the [`3.0_wip`](https://github.com/MISP/MISP/tree/3.0_wip) development branch and synthetic observations.
+The screenshots were captured during MISP **3.0** early access with synthetic observations.
 MISP 3.0's details window uses **Journal**, **Timeline**, and **Add sighting**, replacing the older Graph/All/My org tab arrangement.
 Adding sightings requires sighting permission; visibility also depends on the instance's sighting policy. Select a screenshot to enlarge it.
 :::

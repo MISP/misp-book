@@ -11,7 +11,7 @@ A reporter supplies the observations without having to reconstruct that structur
 Use templates for repeatable intake, such as a suspicious email, exposed credentials or a vulnerability disclosure; leave room for uncertainty and subsequent analysis.
 
 ::: {.callout-note}
-This chapter follows MISP **3.0.0** at [`3.0_wip` commit `1d0c4830`](https://github.com/MISP/MISP/commit/1d0c483024d9372a00ea7cc2692b157003270313).
+The examples were checked on early-access MISP 3.0 at [commit `1d0c4830`](https://github.com/MISP/MISP/commit/1d0c483024d9372a00ea7cc2692b157003270313).
 Screenshots come from an isolated instance using constructed, organization-only, unpublished events and harmless training values.
 IDS flags were reviewed and disabled on the resulting exercise attributes.
 Select a figure to enlarge it.

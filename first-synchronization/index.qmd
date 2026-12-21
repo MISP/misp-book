@@ -9,7 +9,7 @@ A new connection to an established MISP instance can make years of intelligence 
 Start by inspecting what the remote sync account can see, then agree on a first batch and test the saved rules before transferring data.
 
 ::: {.callout-note}
-This chapter follows the light Overmind interface in MISP 3.0.0 from the [`3.0_wip` development branch](https://github.com/MISP/MISP/tree/3.0_wip).
+The walkthrough uses the light Overmind interface in MISP **3.0**.
 The receiver uses a **site administrator** account to manage the connection and a dedicated **Sync user** account issued on the source to authenticate to it.
 The server and rule screenshots use synthetic events on MISP commit [`357030cc`](https://github.com/MISP/MISP/commit/357030ccb6a70b388a3bab6798854eb50dc2588a).
 :::
@@ -68,7 +68,7 @@ Use **+** to add each entry, check that it appears as a chip, and then save and 
 
 | Rule | How MISP evaluates it |
 |---|---|
-| **Tags → Allowedlist** | When populated, any listed tag can qualify an event. For push, this matches event tags. On a `3.0_wip` pull source, a tag on a visible attribute can also satisfy this rule. |
+| **Tags → Allowedlist** | When populated, any listed tag can qualify an event. For push, this matches event tags. On a MISP 3.0 pull source, a tag on a visible attribute can also satisfy this rule. |
 | **Tags → Blockedlist** | A matching event-level tag excludes the event, even if it matches the allowedlist. For a pull, an attribute-only tag is insufficient to exclude the whole event. |
 | **Organisations → Allowedlist** | When populated, the event's creator organization (`Orgc`) must be one of the listed organizations. |
 | **Organisations → Blockedlist** | An event from any listed creator organization is excluded. |

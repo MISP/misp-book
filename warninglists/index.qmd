@@ -13,7 +13,8 @@ reason to review the observation and intended use, not proof that it is benign o
 See [How to Deal with False Positives](../false-positives/index.qmd) for a practical workflow combining warninglists, feedback and detection selection.
 
 ::: {.callout-note}
-This chapter follows MISP **3.0.0**, `3.0_wip` commit `99ebee729`.
+The warninglist index shows MISP 3.0.1 on [develop](https://github.com/MISP/MISP/commit/c06a5a896260cd41c07d44725ee623cc0233a342).
+The other examples were checked on early-access MISP 3.0 [commit `99ebee729`](https://github.com/MISP/MISP/commit/99ebee729702c560528f9788953719bda68aa1c1).
 Lists come from [misp-warninglists](https://github.com/MISP/misp-warninglists) or local definitions.
 The examples use a synthetic `known` list for reserved documentation domains, with IDS off.
 :::
@@ -80,7 +81,7 @@ Open **Data models → Filters & Lists → Warninglists** (`/warninglists/index`
 enabled state, default/local origin and entry count. Name search looks for list metadata;
 **Search a value** looks for entries that actually match a value. They answer different questions.
 
-![The MISP 3.0 warninglist index with category, matching type, origin and enablement.](figures/misp3-warninglists.png)
+![The warninglist index shows each list’s category, matching method, checked types, version and enabled state.](figures/misp3-warninglists.png)
 
 Use the index's value-match filter to test a reserved domain/address. The pinned branch also
 accepts a named `matchValue` filter, such as `/warninglists/index/matchValue:api.example.org`.
@@ -137,7 +138,7 @@ the format, enabled lists and source/detection scope explicitly and inspect the 
 selection. A read-only investigation may need the matched context even when a detection export
 should omit it. See [Automation & API](../automation/index.qmd#api-exports).
 
-In JSON tests on MISP 3.0 (`3.0_wip` commit `b415f2206`), `/attributes/restSearch` with
+In JSON tests on early-access MISP 3.0 [commit `b415f2206`](https://github.com/MISP/MISP/commit/b415f22060bd589e6a5dc6dca89b7781171335e0), `/attributes/restSearch` with
 `enforceWarninglist` also filtered matching attributes with **For IDS** off.
 `/events/restSearch` filtered those same attributes when `MISP.warning_for_all` was enabled.
 Check the endpoint and settings your consumer uses.

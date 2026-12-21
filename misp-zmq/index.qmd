@@ -10,7 +10,7 @@ with low latency. ZeroMQ emits a live stream; a consumer can react to event chan
 or other configured activity and fetch current state through the REST API when needed.
 
 ::: {.callout-note}
-This chapter follows MISP **3.0.0**, `3.0_wip` commit `99ebee729`.
+The examples were checked on early-access MISP 3.0 [commit `99ebee729`](https://github.com/MISP/MISP/commit/99ebee729702c560528f9788953719bda68aa1c1).
 The stream operates at **instance level**: normal per-user REST distribution filtering is not
 applied to each subscriber. Treat access to the stream as privileged access to the enabled
 notifications, including activity on unpublished or restricted data.

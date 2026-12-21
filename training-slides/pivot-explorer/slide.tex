@@ -176,7 +176,7 @@
     \centering
     \pivotscreen{enriched-graph}
     \par\smallskip\raggedright
-    Inspect the host \texttt{portal.pivot-training.example} and path \texttt{/status}. The enrichment edge and sidebar identify the module and its input.
+    Inspect the host \texttt{portal.pivot-training.example} and path \texttt{/status}. Follow the enrichment edge to the original URL.
     \sourcefootnote{\pivotref{pivot-explorer-enrich}{Inspect the graph and provenance}}
     \note{\textbf{Explain what the parser established (3 minutes).}
         Select the result and expand the detail sidebar. The parser separated the host and path from the observed URL. Ask what evidence would be needed to make a claim about the host.
@@ -224,11 +224,11 @@
     \centering
     \pivotscreen{saved}
     \par\smallskip\raggedright
-    Use \textbf{Open graph}, the event's \textbf{In investigations} card, or \textbf{Data points $\rightarrow$ Analyst Data $\rightarrow$ Saved graphs}. Verify the event link, scope and answer.
+    On the event's \textbf{Pivot Explorer} tab, open \textbf{Structure} and select the saved graph by name. Check its revision and the enrichment link.
     \sourcefootnote{\pivotref{pivot-explorer-save}{Find and reopen the saved graph}
         \enspace\textbullet\enspace \booklink{analyst-data/\#saved-graphs}{Saved graphs}}
     \note{\textbf{Read back the saved view (3 minutes).}
-        Open the named graph and find the enrichment edge and its result. Check the source event separately. It should still have its three original attributes and no objects with Keep in the graph.
+        Choose Open its page to check distribution. Find the enrichment edge and its result. Check the source event separately. It should still have its three original attributes and no objects with Keep in the graph.
         A graph and its referenced event each have access rules. Open the graph with the intended reader when preparing a handover.}
 \end{frame}
 
@@ -243,6 +243,18 @@
     \note{\textbf{Verify the revision and audience (2 minutes).}
         Move the address node, save, and reopen to verify the change. Check the graph and referenced records as the intended audience.
         If the investigation needs an evolving selection across events, use a collection workspace and a saved handover layout.}
+\end{frame}
+
+\begin{frame}{Export a graph image}
+    \centering
+    \pivotscreen[height=.55\textheight]{export}
+    \par\medskip\raggedright
+    Open the arrow beside \textbf{Export}. Choose \textbf{PNG image}, then \textbf{Whole graph} or \textbf{Visible area only}.
+    Check the image for sensitive labels before sharing it.
+    \sourcefootnote{\pivotref{pivot-explorer-export}{Image export and handling}}
+    \note{\textbf{Share a snapshot (1 minute).}
+        The menu also offers JPEG, SVG and Copy image. A download uses the graph name.
+        Anyone with the file can read the labels it contains. Give colleagues the saved graph link when they need to inspect the records in MISP.}
 \end{frame}
 
 \begin{frame}{Work through the Portal triage lab}

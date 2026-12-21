@@ -13,7 +13,7 @@ use the screenshots, JSON fixtures and failure scenarios.
 Open **API → OpenAPI** in your instance or download `/doc/openapi.yaml` from
 its base URL. Use `GET /servers/getVersion` to identify the running version.
 The public reference serves **2.5**. Its core event and attribute operations
-carry over to the 3.0 development branch. Check the installed reference and
+carry over to MISP 3.0. Check the installed reference and
 role for new endpoints, flags, and effective permissions.
 
 [Public OpenAPI reference](https://www.misp-project.org/openapi/) · [Reviewed 3.0 YAML at 8fb1d907](https://github.com/MISP/MISP/blob/8fb1d9072e937f85d9435931daa84103a6002e47/app/webroot/doc/openapi.yaml) · [Automation API in the MISP Book](https://www.circl.lu/doc/misp/automation/)

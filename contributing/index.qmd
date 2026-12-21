@@ -129,5 +129,5 @@ The repository's [contribution guidelines](https://github.com/MISP/misp-book/blo
 
 The guide is dual-licensed under [AGPLv3](https://www.gnu.org/licenses/agpl-3.0.html) and [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 Check that material you contribute can be shared under the applicable terms, credit external sources, and retain any material-specific notices and licenses.
-Treat other participants respectfully and follow the MISP project's [code of conduct](https://github.com/MISP/MISP/blob/3.0_wip/code_of_conduct.md).
+Treat other participants respectfully and follow the MISP project's [code of conduct](https://github.com/MISP/MISP/blob/3.0/code_of_conduct.md).
 The [Acknowledgements](../acknowledgements/index.qmd) recognize the community behind this guide.

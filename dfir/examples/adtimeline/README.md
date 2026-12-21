@@ -34,7 +34,7 @@ import, with identical object UUIDs because the input and context match. It
 includes the exact CSV bytes as base64. All returned attributes have IDS matching
 and correlation disabled, and both observations start as unreviewed.
 
-The isolated MISP 3.0_wip import produced a source file and two
+The import on an isolated early-access MISP 3.0 instance produced a source file and two
 `ad-replication-metadata` objects: 53 attributes and two `derived-from` references.
 The saved source attachment was downloaded and compared byte-for-byte with the
 CSV. Exact USNs, raw/normalized timestamps, record indices, review states and

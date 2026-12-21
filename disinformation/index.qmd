@@ -14,8 +14,9 @@ It combines existing object templates, DISARM galaxy clusters, Event Reports, An
 MISP provides the evidence and collaboration layer; collection access, claim verification, and campaign attribution still require an analyst or an external analytical process.
 
 ::: {.callout-note}
-Screenshots use **MISP 3.0.0** in light mode with a site administrator in an isolated documentation instance.
-The source-evaluation figures use `3.0_wip` commit [`e579ba57`](https://github.com/MISP/MISP/tree/e579ba57ec1c109cb99156263a482e7cf773aa15). The other figures use commit [`99ebee729`](https://github.com/MISP/MISP/tree/99ebee729702c560528f9788953719bda68aa1c1).
+A site administrator captured the screenshots in light mode on an isolated early-access **MISP 3.0** instance.
+The [source evaluation](#disinfo-source-evaluation) figures use `3.0_wip` commit [`e579ba57`](https://github.com/MISP/MISP/tree/e579ba57ec1c109cb99156263a482e7cf773aa15).
+The other figures use [`99ebee729`](https://github.com/MISP/MISP/tree/99ebee729702c560528f9788953719bda68aa1c1).
 All campaign names, domains, accounts, documents, and observation times are synthetic; events remain organization-only and unpublished.
 Module contracts were reviewed on **November 16, 2026**, against [misp-modules `34821068`](https://github.com/MISP/misp-modules/tree/34821068f6dc2e3259b92ede81568bf766dc9091), a source snapshot whose modules may be newer than an installed release.
 The offline text-fingerprint example was executed separately; provider integrations were source-reviewed without making provider queries.
@@ -183,6 +184,102 @@ An **Opinion** can record agreement with an assessment, with a justification; it
 Give notes, opinions, relationships, reports, and attachments appropriate distribution as well as reviewing the event's audience.
 
 ![The event's Assessment section records an analyst note and the authored relationship to the amplification episode.](figures/misp3-disinfo-assessment.png)
+
+### Check whether two publications add a second observation {#disinfo-handover}
+
+The Lydora exercise continues the fictional notice case.
+It follows the [evidence questions raised by Gouliev and Spillane](https://doi.org/10.3389/fcomm.2026.2006858).
+Use a private MISP 3.0 training instance with Event Reports and the current [object templates](https://github.com/MISP/misp-objects/tree/main/objects) for `page-capture`, `intelligence-report`, `intelligence-source-assessment` and `intelligence-judgment`.
+The event and intake form were checked against the definitions offline.
+Verify import and visibility on your instance before using them with other teams.
+
+::: {.content-visible when-format="html" unless-format="epub"}
+[Download the training event](examples/lydora-handover.json){download="lydora-handover.json"} · [Download the intake template](examples/fimi-evidence-review.json){download="fimi-evidence-review.json"}
+:::
+
+::: {.content-hidden when-format="html" unless-format="epub"}
+[Training event](https://github.com/MISP/misp-book/blob/main/disinformation/examples/lydora-handover.json) · [Intake template](https://github.com/MISP/misp-book/blob/main/disinformation/examples/fimi-evidence-review.json)
+:::
+
+1. Import the **training event** as MISP JSON.
+   Keep the event unpublished and restricted to your organization.
+   Read only the 09:35 UTC report first.
+   Two desks published similar wording.
+   What would show that each captured the page?
+2. Open the 10:15 report.
+   The joint desk's correction R3 identifies one capture C1 behind R1 and R2.
+   Keep both publications.
+   For the appearance of the notice, count one documented acquisition.
+   For the separate question of who published it, each publication supplies its own evidence.
+3. Follow J2 `supersedes` J1 to recover the earlier reasoning.
+   J2 is `supported-by` R3 and the extract C1 and `cites` R1 and R2 for context.
+   See [Applying IC Analytic Standards](../ic-analytic-standards/index.qmd) for evidence links and dissent.
+4. Distinguish a search that found no second capture ID in the two texts from an inaccessible archive and unexamined private channels.
+   A page counter showing 120 views cannot establish a change in beliefs.
+5. Check the recipient's view, including the text of the report itself.
+   A link to hidden evidence can still disclose a source in its surrounding prose.
+   If sharing is permitted, send a dated correction to earlier recipients and record acknowledgments privately.
+
+### Review the correction with Analyst Data {#disinfo-analyst-review}
+
+Try the same case in a separate, unpublished training event using only standard Attributes, Notes, Opinions and Relationships.
+Keep the event and every entry restricted to your organization.
+The example contains fictional data and uses distinct UUIDs from the structured exercise.
+
+::: {.content-visible when-format="html" unless-format="epub"}
+[Download the Analyst Data exercise](examples/lydora-analyst-data.json){download="lydora-analyst-data.json"}
+:::
+
+::: {.content-hidden when-format="html" unless-format="epub"}
+[Analyst Data exercise](https://github.com/MISP/misp-book/blob/main/disinformation/examples/lydora-analyst-data.json)
+:::
+
+Import the JSON on a private training instance or use the following steps to build it by hand.
+Compare the result with the file, since import and export paths may omit links or change their source.
+Use the normal Analyst Data controls. If **Review evidence** is enabled, select each Note there to inspect its thread.
+
+1. Add two text Attributes with IDS and correlation disabled. C1 is the archive extract showing the notice at 09:20 UTC. R3 is the joint desk's 10:05 UTC correction identifying C1 as the source for both publications.
+2. On the event, add the 09:35 Note that R1 and R2 may independently confirm the appearance of the notice.
+   On **that Note**, record an Opinion of 15 explaining that neither desk supplied a separate capture identifier.
+   The score expresses disagreement with this particular inference.
+3. Add a second Note on the event at 10:15 explaining that only one acquisition is documented.
+   From this Note, add `supported-by` to C1 and R3 and `supersedes` to the first Note.
+   Keep the first Note and the dissent. Two links still describe one acquisition.
+4. Ask a second analyst to start at the correction, recover the original claim and identify the statement the reviewer challenged.
+   The expected result is two Notes, one Opinion on the earlier Note and three Relationships from the later Note.
+   Follow explicit Relationships separately from automatic correlations.
+
+Use the [EEAS ABCDE framework](https://www.eeas.europa.eu/sites/default/files/documents/2023/EEAS-DataTeam-ThreatReport-2023..pdf#page=27) to write a short Event Report.
+**Actor** remains unknown. **Behaviour** is republication of a common extract. **Content** is the notice.
+For **Degree**, record two publications and the reported 120 views with their measurement limits.
+**Effect** remains unknown. Record any response and its observed outcome separately.
+The [Exposure Matrix](https://euvsdisinfo.eu/uploads/2026/01/EEAS-3rd-ThreatReport-March-2025-05-Digital-HD.pdf#page=15) concerns a specific channel. This case provides insufficient evidence even for systematic alignment. Leave the channel unclassified.
+
+**Check the handover.** Compare an export with Analyst Data enabled, independent Analyst Data synchronization and any STIX conversion separately.
+Use authorized training copies and accounts for each audience. Inspect the recipient's actual records for UUIDs, direction, authors, times, distribution and the Opinion's subject.
+Repeat with C1 withheld. Check for revealing names, identifiers, text, counts and attachments, including the reference to C1 in R3.
+If a link is lost or a restriction fails, stop the handover and document the limitation. An administrator's preview alone cannot verify delivery.
+
+### Record a new claim
+
+Import the **intake template** through [Event Templates](../event-templates/index.qmd) with template management permission.
+Review and activate it in the training instance.
+Fill in one judgment, a source and the handover report.
+The form creates a `cites` link for context.
+After saving, review the relationship and use `supported-by` or `contradicted-by` if justified.
+Add further sources individually and check their visibility and IDS flags.
+Keep the original judgment when revising an assessment and record the reason on the new `supersedes` link.
+
+Where the optional `fimi-evidence` taxonomy is installed, tag the judgment attribute with the unit of analysis and the question assessed.
+For example, use `fimi-evidence:scope="incident"` and `fimi-evidence:claim-type="appearance"` when assessing whether the notice appeared.
+A question about foreign direction needs a separate judgment.
+
+With the optional `evidence-use` template, create one record per contribution.
+Link it to the judgment with `describes`, to the report with `references` and to known original material with `based-on`.
+If two articles share a photograph but one adds an interview, evaluate the interview separately for the claim it addresses.
+Keep independence unknown until there is a basis for deciding.
+Use a `collection-scope` record for each distinct search condition and link it to the judgment with `describes`.
+If these templates are unavailable, keep the same distinctions in the handover report.
 
 ## Track observations over time {#disinfo-tracking}
 

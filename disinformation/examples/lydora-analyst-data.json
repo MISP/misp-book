@@ -1,0 +1,105 @@
+{
+  "Event": {
+    "uuid": "f9f89d29-c190-5ddb-98a2-3435286a79fc",
+    "info": "Exercise | Lydora notice | Reviewing a correction with Analyst Data",
+    "distribution": "0",
+    "analysis": "1",
+    "threat_level_id": "4",
+    "published": false,
+    "date": "2026-11-11",
+    "timestamp": "1794392100",
+    "Attribute": [
+      {
+        "uuid": "695d0217-718b-5fa7-944d-2fbd6adee6b0",
+        "category": "Other",
+        "type": "text",
+        "value": "C1 — Lydora archive extract, 09:20 UTC. The water notice appeared on the page.",
+        "distribution": "0",
+        "to_ids": false,
+        "disable_correlation": true
+      },
+      {
+        "uuid": "538d21d7-4a7b-55bb-a25c-8f9eeb260f71",
+        "category": "Other",
+        "type": "text",
+        "value": "R3 — At 10:05 UTC the joint desk confirmed that both publications used C1.",
+        "distribution": "0",
+        "to_ids": false,
+        "disable_correlation": true
+      }
+    ],
+    "Note": [
+      {
+        "uuid": "bc047977-71b8-52f2-896a-fc57ff2f0900",
+        "object_type": "Event",
+        "object_uuid": "f9f89d29-c190-5ddb-98a2-3435286a79fc",
+        "authors": "Lydora exercise desk",
+        "created": "2026-11-11 09:35:00",
+        "modified": "2026-11-11 09:35:00",
+        "distribution": "0",
+        "note": "R1 and R2 show matching text. They may independently confirm the appearance of the notice."
+      },
+      {
+        "uuid": "e2788297-77b1-5cbf-b0ce-8e74637950f2",
+        "object_type": "Event",
+        "object_uuid": "f9f89d29-c190-5ddb-98a2-3435286a79fc",
+        "authors": "Lydora exercise desk",
+        "created": "2026-11-11 10:15:00",
+        "modified": "2026-11-11 10:15:00",
+        "distribution": "0",
+        "note": "R3 identifies C1 as the shared source. There is one documented acquisition. No independent confirmation has been established."
+      }
+    ],
+    "Opinion": [
+      {
+        "uuid": "7e2c5a3e-fb63-52e3-a406-698c864c8a81",
+        "object_type": "Note",
+        "object_uuid": "bc047977-71b8-52f2-896a-fc57ff2f0900",
+        "authors": "Lydora exercise desk",
+        "created": "2026-11-11 09:45:00",
+        "modified": "2026-11-11 09:45:00",
+        "distribution": "0",
+        "opinion": 15,
+        "comment": "Neither desk supplied a separate capture identifier. Reuse remains plausible."
+      }
+    ],
+    "Relationship": [
+      {
+        "uuid": "b83cc343-e888-5969-b93c-349346b344d9",
+        "object_type": "Note",
+        "object_uuid": "e2788297-77b1-5cbf-b0ce-8e74637950f2",
+        "authors": "Lydora exercise desk",
+        "created": "2026-11-11 10:15:00",
+        "modified": "2026-11-11 10:15:00",
+        "distribution": "0",
+        "relationship_type": "supersedes",
+        "related_object_uuid": "bc047977-71b8-52f2-896a-fc57ff2f0900",
+        "related_object_type": "Note"
+      },
+      {
+        "uuid": "bbc9b42d-c73f-5576-bb6c-969798706667",
+        "object_type": "Note",
+        "object_uuid": "e2788297-77b1-5cbf-b0ce-8e74637950f2",
+        "authors": "Lydora exercise desk",
+        "created": "2026-11-11 10:15:00",
+        "modified": "2026-11-11 10:15:00",
+        "distribution": "0",
+        "relationship_type": "supported-by",
+        "related_object_uuid": "695d0217-718b-5fa7-944d-2fbd6adee6b0",
+        "related_object_type": "Attribute"
+      },
+      {
+        "uuid": "07e4146b-dddc-5af4-835b-ee7eee66572a",
+        "object_type": "Note",
+        "object_uuid": "e2788297-77b1-5cbf-b0ce-8e74637950f2",
+        "authors": "Lydora exercise desk",
+        "created": "2026-11-11 10:15:00",
+        "modified": "2026-11-11 10:15:00",
+        "distribution": "0",
+        "relationship_type": "supported-by",
+        "related_object_uuid": "538d21d7-4a7b-55bb-a25c-8f9eeb260f71",
+        "related_object_type": "Attribute"
+      }
+    ]
+  }
+}

@@ -18,7 +18,7 @@ not automatically placed in the Seen timeline. Object children with no seen
 dates are omitted from the Seen expansion; the top-level undated notice is not
 a count of every such child field.
 
-The event was created on 16 November 2026 in an isolated MISP 3.0_wip instance,
+The event was created on 16 November 2026 in an isolated early-access MISP 3.0 instance,
 with organization-only distribution and publication disabled. Its Seen response
 had three dated top-level rows, two dated children of the file and one undated
 standalone attribute. Modified and Created each had four top-level rows.
