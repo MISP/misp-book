@@ -100,7 +100,7 @@ Where a template lacks a suitable field, use an attachment and a linked report o
 
 ## Evaluate the source and verify the claim {#disinfo-source-evaluation}
 
-At 10:15 UTC on November 11, the Lydora review desk learns that two articles used the same capture of the notice.
+By 10:15 UTC on November 11, the Lydora review desk has established that two articles used the same capture of the notice.
 Can the desk tell residents that a shutdown is scheduled?
 
 The [handover exercise](#disinfo-handover) and its [Analyst Data version](#disinfo-analyst-review) stop at the correction.
@@ -122,15 +122,18 @@ The first uploader remains unknown.
 
 ::: {.table-responsive}
 
-| Question | Evidence available by 14:00 UTC | What the analyst can conclude |
+| Question | Evidence by 14:00 UTC | Finding |
 |---|---|---|
-| Did the notice appear? | The archived extract and the joint desk's correction identify one acquisition. | The extract documents the wording. Two bylines still give one observation of the page. |
-| Did the authority issue it? | A clarification obtained through the authority's verified channel disavows the notice. | The authority denies authorship. The branding alone cannot identify who made it. |
-| Was a seven-day shutdown scheduled? | The authority denies the plan. The city's separately maintained operations log covers the same district and period and shows no such shutdown. | Both checks weigh against the scheduled shutdown. A later disruption remains possible. |
+| Did it appear? | Page extract and joint correction | Two articles share one observation. |
+| Who issued it? | Authority disavows the notice on its verified channel | Actual author unknown. |
+| Was a shutdown planned? | Authority denies it. City log shows no such plan. | Seven-day shutdown unlikely. |
 
 :::
 
-Before counting the log as a separate check, establish who maintains it, which changes it records and whether it simply repeats the clarification.
+The city maintains its own operations log for the district and period in the notice.
+Before counting the log as a separate check, verify which changes it records and whether it simply repeats the authority's clarification.
+A later disruption remains possible.
+
 If using the optional `collection-scope` object, set `coverage` to `unavailable` when access fails or `not-examined` when no search was attempted.
 Reserve `no-match` for a completed search that found nothing within a specified window.
 If the desk saw only the extract, set `access` on the optional `evidence-use` object to `extract`, even if the original page was public.
@@ -146,7 +149,7 @@ An administrator can enable the taxonomy and its entries under [List Taxonomies]
    The MISP event's creator organization identifies who recorded the event.
 2. With tagging permission, use **+** in the **Tags** column on `narrative-summary`.
    At intake, use `admiralty-scale:source-reliability="f"`{.text-wrap .text-break} (**Reliability cannot be judged**) and `admiralty-scale:information-credibility="6"`{.text-wrap .text-break} (**Truth cannot be judged**).
-   The desk has no track record for the publisher and no independent check of the schedule.
+   The desk has no information about the publisher's track record and no independent check of the schedule.
 3. At 14:00 UTC, replace the `6` tag with `admiralty-scale:information-credibility="5"`{.text-wrap .text-break} (**Improbable**).
    The issuer and city records contradict the shutdown claim.
    Keep `f` because the publisher's track record remains unknown.
@@ -157,7 +160,7 @@ An administrator can enable the taxonomy and its entries under [List Taxonomies]
 Read the letter and number under their predicate names.
 The smaller `50` and `0` on the chips are taxonomy values.
 Neither is a probability or an analyst vote.
-If you also use an `intelligence-source-assessment` object, record the same grades in `source-reliability` and `information-credibility` and explain the change in `evaluation`.
+If you also use an `intelligence-source-assessment` object for this report, record the same grades in `source-reliability` and `information-credibility` and explain the change in `evaluation`.
 Keep the source and passage identifiable when one publisher reports several claims.
 
 ### Share the reasoning and preserve changes
@@ -174,6 +177,7 @@ A delayed entry would weaken that check and trigger a review.
 Likelihood concerns the shutdown.
 Confidence concerns the evidence and reasoning behind that judgment.
 The analyst chooses both separately from the Admiralty grades.
+
 If using [Estimative Language tags](../ic-analytic-standards/index.qmd#ic-standards-taxonomies), apply them to a report focused on this judgment.
 With tagging permission, use `POST /eventReports/addTag/<report-id>/<tag-id>`{.text-wrap .text-break} for each tag using IDs from your instance.
 
@@ -212,14 +216,15 @@ See [Taxonomies](../taxonomy/index.qmd) and [Galaxies](../galaxy/index.qmd).
 ### Decide whether the evidence supports a FIMI classification {#disinfo-fimi-channel}
 
 Does the linked distribution establish foreign information manipulation and interference (FIMI)?
-A DISARM technique describes behavior.
+The desk can document the behavior with a DISARM technique while leaving the operator unknown.
 An [Information Manipulation Set](https://github.com/MISP/misp-galaxy/blob/main/clusters/fimi-ims.json) groups recurring behaviors and resources whose operator may be unknown.
 The Lydora PDF and domain link two distribution episodes.
-They give the desk no basis for selecting a particular set, identifying a sponsor or concluding foreign interference.
+That evidence alone cannot identify a particular set, establish sponsorship or demonstrate foreign interference.
 
 Use the optional [FIMI Exposure Matrix taxonomy](https://github.com/MISP/misp-taxonomies/tree/main/fimi-exposure) on the attribute identifying a specific channel.
 Leave the Lydora channels **untagged in this taxonomy**.
 Repeated agreement with a state's messaging alone is insufficient.
+
 For the state-aligned category, the [EEAS criteria on page 18](https://euvsdisinfo.eu/uploads/2026/01/EEAS-3rd-ThreatReport-March-2025-05-Digital-HD.pdf#page=18) require technical and behavioral indicators that together show a strong, repeated pattern of interaction or alignment with infrastructure already attributed to FIMI activity.
 Even then, `fimi-exposure:channel="state-aligned-channel"`{.text-wrap .text-break} remains **unattributed**.
 Record the state under consideration, period, evidence, alternatives and limitations in a dated Note.
