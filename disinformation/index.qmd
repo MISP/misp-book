@@ -91,60 +91,103 @@ The narrative's summary and disproof are separate properties, allowing an analys
 
 ![Expanded narrative properties separate the claim, disproof, objective, and source URL; the attribute rows also expose correlation and IDS state.](figures/misp3-disinfo-narrative.png)
 
-For each collected item, retain the original URL or platform ID, publication time if known, collection time and timezone, collector/source, original bytes or an archive reference, and an integrity hash.
+For each collected item, record the original URL or platform ID, publication time if known, collection time and time zone, and collector or source.
+Keep only the material you are authorized to retain and set a review date.
+Identify which bytes an integrity hash covers, especially when only an extract is available.
 Document edits, deletions, translations, OCR, and other transformations without replacing the original evidence.
 A screenshot preserves a rendered view; the source file, page capture, and acquisition notes provide additional context that the image alone cannot establish.
 Where a template lacks a suitable field, use an attachment and a linked report or note rather than inventing an undocumented relation.
 
 ## Evaluate the source and verify the claim {#disinfo-source-evaluation}
 
-Keep the event unpublished during intake. Start with the claim you need to check, the time it refers to, and the decision someone might make from it.
-Here the claim is that the Lydora Water Authority has scheduled a seven-day shutdown. The notice's branding suggests an issuer, while the initial evidence identifies the website that distributed it.
+At 10:15 UTC on November 11, the Lydora review desk learns that two articles used the same capture of the notice.
+Can the desk tell residents that a shutdown is scheduled?
+
+The [handover exercise](#disinfo-handover) and its [Analyst Data version](#disinfo-analyst-review) stop at the correction.
+The screenshots below show a separate training event with two additional checks available by **14:00 UTC**.
+Keep the earlier assessment and its cutoff intact.
 
 ### Trace the earliest accessible version
 
-Open the original page or record when you have authorized access. Follow links, quotations, timestamps, and archives back to the earliest version you can verify.
-Record publication time and your own collection time separately in MISP. If the true origin remains unknown, describe the earliest version as the first one you found.
-Check who runs the publisher and what first-hand access it had by consulting sources outside its own website.
-Branding, domain age, engagement, and a possible incentive can guide follow-up. Record any inferred motive as a hypothesis with its basis.
-If an AI summary points to a source, inspect and cite that source directly.
+Follow citations, timestamps and archives back to the earliest version you can verify.
+Record the publication time separately from the time you collected the evidence.
+Identify the publisher through independent records and check what it could have known firsthand.
+If a summary points to a source, inspect the underlying material before citing it.
 
-In this exercise, the mirror article links to the notice and the later channel shares the same PDF. Keep both as distribution evidence and count them as one reporting origin for the shutdown claim.
-The water authority's clarification explicitly disavows the notice and states it has no seven-day shutdown scheduled.
-The municipal operations log provides a separate check from the city's own records for the same district and period. Before counting a record as independent, check whether it relied on the original notice or the issuer's clarification.
-Record what each check establishes, its coverage, and when you ran it. If a search returns no record, log where and when you searched and what the source covers.
+In Lydora, the mirror article links to the notice and the second channel shares the same PDF.
+Both help trace distribution.
+Neither independently confirms a shutdown.
+Record the earliest copy as the first one observed.
+The first uploader remains unknown.
+
+::: {.table-responsive}
+
+| Question | Evidence available by 14:00 UTC | What the analyst can conclude |
+|---|---|---|
+| Did the notice appear? | The archived extract and the joint desk's correction identify one acquisition. | The extract documents the wording. Two bylines still give one observation of the page. |
+| Did the authority issue it? | A clarification obtained through the authority's verified channel disavows the notice. | The authority denies authorship. The branding alone cannot identify who made it. |
+| Was a seven-day shutdown scheduled? | The authority denies the plan. The city's separately maintained operations log covers the same district and period and shows no such shutdown. | Both checks weigh against the scheduled shutdown. A later disruption remains possible. |
+
+:::
+
+Before counting the log as a separate check, establish who maintains it, which changes it records and whether it simply repeats the clarification.
+If using the optional `collection-scope` object, set `coverage` to `unavailable` when access fails or `not-examined` when no search was attempted.
+Reserve `no-match` for a completed search that found nothing within a specified window.
+If the desk saw only the extract, set `access` on the optional `evidence-use` object to `extract`, even if the original page was public.
+See [how to record each contribution](#record-a-new-claim).
 
 ### Grade the source and the information separately
 
-Use the [Admiralty Scale taxonomy](https://github.com/MISP/misp-taxonomies/tree/main/admiralty-scale) for two separate ratings. **Source reliability** concerns the publisher's track record and access to first-hand information. **Information credibility** concerns the particular claim and how it stands up to the available evidence.
-An administrator can enable the taxonomy and its entries under **Data models → Tags & Taxonomies → List Taxonomies**. See [Taxonomy management](../taxonomy/index.qmd#taxonomy-management).
-On the event's **Objects** tab, expand the `narrative` object and use **+** in the **Tags** column on its `narrative-summary` attribute. The object's `url` preserves which publication this row represents.
-Identify the external publisher there and in the report. The event creator identifies the organization that recorded the event in MISP.
-Use separate, clearly attributed records when different sources make the same claim. Apply the grade to the row it describes so reviewers can identify the source and claim.
+Use the [Admiralty Scale](https://github.com/MISP/misp-taxonomies/tree/main/admiralty-scale) to grade the publisher's **reliability** and the **credibility** of its specific shutdown claim.
+An administrator can enable the taxonomy and its entries under [List Taxonomies](../taxonomy/index.qmd#taxonomy-management).
 
-- At intake, add `admiralty-scale:source-reliability="f"`{.text-wrap .text-break} (**Reliability cannot be judged**) and `admiralty-scale:information-credibility="6"`{.text-wrap .text-break} (**Truth cannot be judged**). The publisher's track record and the claim are both unverified at this point.
-- After the independent checks, replace the `6` tag with `admiralty-scale:information-credibility="5"`{.text-wrap .text-break} (**Improbable**). The checks contradict the shutdown claim. Keep the `f` tag because the publisher's reliability remains unknown.
+1. On the event's **Objects** tab, expand the `narrative` object.
+   Check its `url` and identify the external publisher in the report.
+   The MISP event's creator organization identifies who recorded the event.
+2. With tagging permission, use **+** in the **Tags** column on `narrative-summary`.
+   At intake, use `admiralty-scale:source-reliability="f"`{.text-wrap .text-break} (**Reliability cannot be judged**) and `admiralty-scale:information-credibility="6"`{.text-wrap .text-break} (**Truth cannot be judged**).
+   The desk has no track record for the publisher and no independent check of the schedule.
+3. At 14:00 UTC, replace the `6` tag with `admiralty-scale:information-credibility="5"`{.text-wrap .text-break} (**Improbable**).
+   The issuer and city records contradict the shutdown claim.
+   Keep `f` because the publisher's track record remains unknown.
+   Evaluate the clarification and city log on their own records.
 
-![The narrative summary row carries separate Admiralty grades for the publisher's unknown reliability and the shutdown claim's assessed credibility.](figures/misp3-disinfo-source-grades.png)
+![The narrative summary carries source reliability f and information credibility 5. The URL identifies the publication being graded.](figures/misp3-disinfo-source-grades.png)
 
-Read `f` and `5` under the predicate names. The smaller `50` and `0` on the chips are numeric values defined by the taxonomy.
+Read the letter and number under their predicate names.
+The smaller `50` and `0` on the chips are taxonomy values.
+Neither is a probability or an analyst vote.
+If you also use an `intelligence-source-assessment` object, record the same grades in `source-reliability` and `information-credibility` and explain the change in `evaluation`.
+Keep the source and passage identifiable when one publisher reports several claims.
 
 ### Share the reasoning and preserve changes
 
-Save the issuer clarification, city log, and republished copies as contextual `link` attributes with **For IDS** off.
-In **Reports**, create an Event Report with the claim, trace, independent checks, assessment cutoff, and next review. Insert links to the stored attributes with the editor's evidence-reference controls.
-Name the grading scale you used. If your organization uses a different scheme, record its labels and rationale explicitly so readers can interpret them.
+Save the issuer clarification, city log and republished copies as contextual `link` attributes with **For IDS** off.
+Keep permitted extracts or archive references with collection times so a reviewer can check what was available at the cutoff.
+In **Reports**, create an [Event Report](../event-reports/index.qmd) and use the editor to reference the notice, both copies and both checks.
+Explain what each contributed.
 
-The worked assessment reads **unlikely**, with **moderate confidence**, as of November 11, 2026, at 14:00 UTC. The issuer and city records contradict the scheduled shutdown within their coverage. The notice's first uploader and intent remain unknown.
-Likelihood describes the assessment of the shutdown claim. Confidence describes the quality and coverage of the evidence behind that assessment. Record both in the report.
-Teams that apply [Estimative Language tags](../ic-analytic-standards/index.qmd#ic-standards-taxonomies) can attach the likelihood and confidence entries using `POST /eventReports/addTag/<report-id>/<tag-id>`{.text-wrap .text-break} with the IDs from their instance.
+The desk assesses a scheduled seven-day shutdown as **unlikely**, with **moderate confidence**.
+Both records cover the stated district and period.
+Confidence depends on the city log capturing schedule changes promptly.
+A delayed entry would weaken that check and trigger a review.
+Likelihood concerns the shutdown.
+Confidence concerns the evidence and reasoning behind that judgment.
+The analyst chooses both separately from the Admiralty grades.
+If using [Estimative Language tags](../ic-analytic-standards/index.qmd#ic-standards-taxonomies), apply them to a report focused on this judgment.
+With tagging permission, use `POST /eventReports/addTag/<report-id>/<tag-id>`{.text-wrap .text-break} for each tag using IDs from your instance.
 
-![The Event Report links the original notice, its copies, and two independent checks to a dated judgment and recheck plan.](figures/misp3-disinfo-source-report.png)
+![The 14:00 UTC Event Report links five records and explains why the desk considers the scheduled shutdown unlikely.](figures/misp3-disinfo-source-report.png)
 
-In the report's **Analyst Data** panel, add a **Note** that records the past grade, what changed, and what would trigger another review. The example changes F/6 to F/5 and schedules a recheck on November 12 or when new first-hand evidence appears.
-Check the Note's own distribution, keep the assessment within the review audience, and avoid copying personal details that the review does not need. See [Analyst Data](../analyst-data/index.qmd) and [Sharing and Synchronisation](../sharing/index.qmd).
+In the report's **Analyst Data** panel, add a dated **Note** recording the change from F/6 to F/5, the two checks and the planned review on November 12 or when new firsthand evidence arrives.
+If a reviewer disputes the log's independence, attach an **Opinion** to that Note and explain why.
+If new evidence changes this judgment, add a new Note and link it to the earlier one with `supersedes`.
+Keep the correction about the number of captures in its own thread.
 
-![A dated Analyst Data Note on the report explains the change from F/6 to F/5 and records when to recheck.](figures/misp3-disinfo-source-note.png)
+![The Note on the Event Report preserves the previous grade, the reason for the revision and the next review date.](figures/misp3-disinfo-source-note.png)
+
+Check the distribution of the [Analyst Data](../analyst-data/index.qmd), the report and each referenced record before sharing.
+A visible tag or quotation can reveal a judgment even if the recipient cannot open its source.
 
 The evaluation sequence draws on Obsidian Arc Training's *Is this source any good?* (OSINT Foundations F04, 2026) and [Mike Caulfield's SIFT method](https://hapgood.us/2019/06/19/sift-the-four-moves/).
 
@@ -165,6 +208,22 @@ Handling tags such as TLP communicate sharing expectations; configure distributi
 See [Taxonomies](../taxonomy/index.qmd) and [Galaxies](../galaxy/index.qmd).
 
 ![The installed DISARM cluster identifies organization impersonation and provides its external technique identifier and source context.](figures/misp3-disinfo-disarm.png)
+
+### Decide whether the evidence supports a FIMI classification {#disinfo-fimi-channel}
+
+Does the linked distribution establish foreign information manipulation and interference (FIMI)?
+A DISARM technique describes behavior.
+An [Information Manipulation Set](https://github.com/MISP/misp-galaxy/blob/main/clusters/fimi-ims.json) groups recurring behaviors and resources whose operator may be unknown.
+The Lydora PDF and domain link two distribution episodes.
+They give the desk no basis for selecting a particular set, identifying a sponsor or concluding foreign interference.
+
+Use the optional [FIMI Exposure Matrix taxonomy](https://github.com/MISP/misp-taxonomies/tree/main/fimi-exposure) on the attribute identifying a specific channel.
+Leave the Lydora channels **untagged in this taxonomy**.
+Repeated agreement with a state's messaging alone is insufficient.
+For the state-aligned category, the [EEAS criteria on page 18](https://euvsdisinfo.eu/uploads/2026/01/EEAS-3rd-ThreatReport-March-2025-05-Digital-HD.pdf#page=18) require technical and behavioral indicators that together show a strong, repeated pattern of interaction or alignment with infrastructure already attributed to FIMI activity.
+Even then, `fimi-exposure:channel="state-aligned-channel"`{.text-wrap .text-break} remains **unattributed**.
+Record the state under consideration, period, evidence, alternatives and limitations in a dated Note.
+Check who can see the channel tag separately from the Note.
 
 ## Write an assessment linked to the evidence {#disinfo-reporting}
 
@@ -187,8 +246,9 @@ Give notes, opinions, relationships, reports, and attachments appropriate distri
 
 ### Check whether two publications add a second observation {#disinfo-handover}
 
-The Lydora exercise continues the fictional notice case.
-It follows the [evidence questions raised by Gouliev and Spillane](https://doi.org/10.3389/fcomm.2026.2006858).
+Return to the morning of November 11, before the [14:00 UTC schedule check](#disinfo-source-evaluation).
+The question here is whether the two desks observed the page independently.
+This exercise follows the [evidence questions raised by Gouliev and Spillane](https://doi.org/10.3389/fcomm.2026.2006858).
 Use a private MISP 3.0 training instance with Event Reports and the current [object templates](https://github.com/MISP/misp-objects/tree/main/objects) for `page-capture`, `intelligence-report`, `intelligence-source-assessment` and `intelligence-judgment`.
 The event and intake form were checked against the definitions offline.
 Verify import and visibility on your instance before using them with other teams.
@@ -222,7 +282,7 @@ Verify import and visibility on your instance before using them with other teams
 
 ### Review the correction with Analyst Data {#disinfo-analyst-review}
 
-Try the same case in a separate, unpublished training event using only standard Attributes, Notes, Opinions and Relationships.
+Try a simplified version of the morning review in a separate, unpublished training event using only standard Attributes, Notes, Opinions and Relationships.
 Keep the event and every entry restricted to your organization.
 The example contains fictional data and uses distinct UUIDs from the structured exercise.
 
@@ -236,9 +296,11 @@ The example contains fictional data and uses distinct UUIDs from the structured 
 
 Import the JSON on a private training instance or use the following steps to build it by hand.
 Compare the result with the file, since import and export paths may omit links or change their source.
-Use the normal Analyst Data controls. If **Review evidence** is enabled, select each Note there to inspect its thread.
+Use the standard [Analyst Data controls](../analyst-data/index.qmd) to inspect each Note and its replies.
 
-1. Add two text Attributes with IDS and correlation disabled. C1 is the archive extract showing the notice at 09:20 UTC. R3 is the joint desk's 10:05 UTC correction identifying C1 as the source for both publications.
+1. Add two text Attributes with IDS and correlation disabled.
+   In this version, C1 is the archive extract marked 09:20 UTC.
+   R3 is the joint desk's 10:05 UTC correction identifying C1 as the source for both publications.
 2. On the event, add the 09:35 Note that R1 and R2 may independently confirm the appearance of the notice.
    On **that Note**, record an Opinion of 15 explaining that neither desk supplied a separate capture identifier.
    The score expresses disagreement with this particular inference.
@@ -251,16 +313,22 @@ Use the normal Analyst Data controls. If **Review evidence** is enabled, select 
 
 Use the [EEAS ABCDE framework](https://www.eeas.europa.eu/sites/default/files/documents/2023/EEAS-DataTeam-ThreatReport-2023..pdf#page=27) to write a short Event Report.
 **Actor** remains unknown. **Behaviour** is republication of a common extract. **Content** is the notice.
-For **Degree**, record two publications and the reported 120 views with their measurement limits.
+For **Degree**, record two publications.
+The [structured exercise](#disinfo-handover) also reports a counter of 120 views.
+The standalone Analyst Data example has no view count.
 **Effect** remains unknown. Record any response and its observed outcome separately.
-The [Exposure Matrix](https://euvsdisinfo.eu/uploads/2026/01/EEAS-3rd-ThreatReport-March-2025-05-Digital-HD.pdf#page=15) concerns a specific channel. This case provides insufficient evidence even for systematic alignment. Leave the channel unclassified.
+Use the [channel assessment criteria](#disinfo-fimi-channel) to explain why the desk leaves the channel unclassified.
 
 **Check the handover.** Compare an export with Analyst Data enabled, independent Analyst Data synchronization and any STIX conversion separately.
 Use authorized training copies and accounts for each audience. Inspect the recipient's actual records for UUIDs, direction, authors, times, distribution and the Opinion's subject.
 Repeat with C1 withheld. Check for revealing names, identifiers, text, counts and attachments, including the reference to C1 in R3.
 If a link is lost or a restriction fails, stop the handover and document the limitation. An administrator's preview alone cannot verify delivery.
 
-### Record a new claim
+### Record a new claim {#record-a-new-claim}
+
+For a new incident, the optional [FIMI incident review template](https://github.com/MISP/misp-event-templates/tree/main/templates/fimi-incident-review) prompts for an ABCDE Event Report.
+Add Notes, Opinions and Relationships after creation.
+For a structured judgment with a cited source, use the [intake template from the handover exercise](#disinfo-handover) instead.
 
 Import the **intake template** through [Event Templates](../event-templates/index.qmd) with template management permission.
 Review and activate it in the training instance.
@@ -270,11 +338,14 @@ After saving, review the relationship and use `supported-by` or `contradicted-by
 Add further sources individually and check their visibility and IDS flags.
 Keep the original judgment when revising an assessment and record the reason on the new `supersedes` link.
 
-Where the optional `fimi-evidence` taxonomy is installed, tag the judgment attribute with the unit of analysis and the question assessed.
-For example, use `fimi-evidence:scope="incident"` and `fimi-evidence:claim-type="appearance"` when assessing whether the notice appeared.
-A question about foreign direction needs a separate judgment.
+With the optional [FIMI evidence taxonomy](https://github.com/MISP/misp-taxonomies/tree/main/fimi-evidence), tag the `judgment` attribute of each `intelligence-judgment` object with the unit of analysis and the question assessed.
+Use `fimi-evidence:scope="incident"` for this notice.
+Use `fimi-evidence:claim-type="appearance"`{.text-wrap .text-break} for the observation of the page and `fimi-evidence:claim-type="authenticity"`{.text-wrap .text-break} on a separate judgment about the purported issuer.
+These tags identify questions.
+Keep the [F/5 grade](#disinfo-source-evaluation) on the publisher's shutdown claim.
+Foreign direction would require its own assessment and evidence.
 
-With the optional `evidence-use` template, create one record per contribution.
+With the optional [`evidence-use` template](https://github.com/MISP/misp-objects/blob/main/docs/evidence-use.md), create one record per contribution.
 Link it to the judgment with `describes`, to the report with `references` and to known original material with `based-on`.
 If two articles share a photograph but one adds an interview, evaluate the interview separately for the claim it addresses.
 Keep independence unknown until there is a basis for deciding.
