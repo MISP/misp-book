@@ -1005,5 +1005,32 @@
         "description": "The expanded Analyst Data Note on the Event Report records the previous and current grades, rationale, and recheck trigger."
       }
     ]
+  },
+  "event_review": {
+    "reference": "Alexandre Dulaunoy and Cédric Bonhomme, Analysing foreign information manipulation and interference (FIMI) and disinformation with MISP, Figure 5.",
+    "source": "https://github.com/adulau/fimi-misp-paper/blob/c0f25168a637a95bb404ed6537c185c70e3960f7/screenshots/review.md",
+    "misp_version": "3.0.2",
+    "branch": "develop",
+    "commit": "728a39298af766321467636aa48a60ff29471158",
+    "equivalent_release": {
+      "tag": "v3.0.2",
+      "commit": "316ebb14cc6af5c1dff134f94196f765f4d83c21"
+    },
+    "setting": "MISP.event_evidence_review enabled after database migrations",
+    "role": "Analyst with permission to add records",
+    "fixture": "disinformation/examples/lydora-analyst-data.json",
+    "license": "© 2026 Alexandre Dulaunoy and Cédric Bonhomme, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Reproduced unchanged.",
+    "screenshots": [
+      {
+        "file": "disinformation/figures/misp3-disinfo-review.png",
+        "source": "https://github.com/adulau/fimi-misp-paper/blob/c0f25168a637a95bb404ed6537c185c70e3960f7/screenshots/review-lydora-panel.png",
+        "sha256": "494193c52cd079a028e609f34394eb3d54dc938dc51be5b1e125790d415df5f5",
+        "image_size": {
+          "width": 1136,
+          "height": 730
+        },
+        "description": "N2 is pending with C1 and R3 under Supporting material and the reviewed N1 under Earlier versions."
+      }
+    ]
   }
 }

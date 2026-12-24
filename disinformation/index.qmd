@@ -14,10 +14,12 @@ It combines existing object templates, DISARM galaxy clusters, Event Reports, An
 MISP provides the evidence and collaboration layer; collection access, claim verification, and campaign attribution still require an analyst or an external analytical process.
 
 ::: {.callout-note}
-A site administrator captured the screenshots in light mode on an isolated early-access **MISP 3.0** instance.
+The [Review walkthrough](#disinfo-review-queue) covers the optional **Review** tab in [MISP 3.0.2](https://github.com/MISP/MISP/releases/tag/v3.0.2).
+A site administrator captured the other screenshots in light mode on an isolated early-access **MISP 3.0** instance.
 The [source evaluation](#disinfo-source-evaluation) figures use `3.0_wip` commit [`e579ba57`](https://github.com/MISP/MISP/tree/e579ba57ec1c109cb99156263a482e7cf773aa15).
-The other figures use [`99ebee729`](https://github.com/MISP/MISP/tree/99ebee729702c560528f9788953719bda68aa1c1).
-All campaign names, domains, accounts, documents, and observation times are synthetic; events remain organization-only and unpublished.
+The remaining early-access figures use [`99ebee729`](https://github.com/MISP/MISP/tree/99ebee729702c560528f9788953719bda68aa1c1).
+The Lydora campaign, accounts, documents, domains and observation times are fictional.
+Keep training events unpublished and restricted to your organization.
 Module contracts were reviewed on **November 16, 2026**, against [misp-modules `34821068`](https://github.com/MISP/misp-modules/tree/34821068f6dc2e3259b92ede81568bf766dc9091), a source snapshot whose modules may be newer than an installed release.
 The offline text-fingerprint example was executed separately; provider integrations were source-reviewed without making provider queries.
 Select a screenshot to enlarge it.
@@ -306,15 +308,67 @@ Use the standard [Analyst Data controls](../analyst-data/index.qmd) to inspect e
 1. Add two text Attributes with IDS and correlation disabled.
    In this version, C1 is the archive extract marked 09:20 UTC.
    R3 is the joint desk's 10:05 UTC correction identifying C1 as the source for both publications.
-2. On the event, add the 09:35 Note that R1 and R2 may independently confirm the appearance of the notice.
+2. On the event, add the 09:35 Note (N1) that R1 and R2 may independently confirm the appearance of the notice.
    On **that Note**, record an Opinion of 15 explaining that neither desk supplied a separate capture identifier.
    The score expresses disagreement with this particular inference.
-3. Add a second Note on the event at 10:15 explaining that only one acquisition is documented.
+3. Add a second Note (N2) on the event at 10:15 explaining that only one acquisition is documented.
    From this Note, add `supported-by` to C1 and R3 and `supersedes` to the first Note.
    Keep the first Note and the dissent. Two links still describe one acquisition.
 4. Ask a second analyst to start at the correction, recover the original claim and identify the statement the reviewer challenged.
    The expected result is two Notes, one Opinion on the earlier Note and three Relationships from the later Note.
    Follow explicit Relationships separately from automatic correlations.
+
+### Work through the Review queue {#disinfo-review-queue}
+
+You can mark N1 as reviewed even if you disagree with it.
+The mark records who last examined it for your organization on this instance and when.
+Use an Opinion to express disagreement and a new Note to correct the assessment.
+Neither action marks a record as reviewed.
+
+::: {.callout-note}
+## Enable Review in MISP 3.0.2
+
+[Review](https://github.com/MISP/MISP/blob/316ebb14cc6af5c1dff134f94196f765f4d83c21/docs/dev/event-evidence-review.md) is off by default.
+Ask an administrator to confirm that the database migration created the `reviews` table and to enable `MISP.event_evidence_review` in Server Settings.
+
+If the setting is missing, check the installed commit.
+The corrected [`v3.0.2` tag at `316ebb1`](https://github.com/MISP/MISP/tree/316ebb14cc6af5c1dff134f94196f765f4d83c21) includes Review and the Analyst Data export fix.
+An earlier checkout at `3d47489` also displayed 3.0.2 but lacked both changes.
+You can still use the [Analyst Data exercise](#disinfo-analyst-review) without the tab.
+:::
+
+1. Open **Review** on a fresh import of the Analyst Data exercise before adding an Event Report.
+   Five records start as **Pending**.
+   Count one row for the event, two for the standalone Attributes and two for the Notes.
+   The Opinion and Relationships appear in the discussion.
+2. Select **All** in the **Note** row and open N1.
+   Read the Opinion of 15.
+   What evidence would establish that each desk made its own capture?
+   Choose **Mark as reviewed**.
+   You need access to the record and permission to add records.
+3. The next pending Note, N2, opens.
+   Under **Supporting material**, follow C1 and R3.
+   C1 shows the notice on the page.
+   R3 explains why both publications point to that same capture.
+   Follow **Earlier versions** to N1 and check that the Opinion still disputes the original assessment.
+
+![The Review tab opens the correction with four records pending and one reviewed. Both supporting Attributes and the earlier Note are visible.](figures/misp3-disinfo-review.png)
+
+[Screenshot from the FIMI study](https://github.com/adulau/fimi-misp-paper/blob/c0f25168a637a95bb404ed6537c185c70e3960f7/screenshots/review.md) © 2026 Alexandre Dulaunoy and Cédric Bonhomme, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+Choose **Next pending** to skip ahead without marking the open record.
+Use **Mark as pending** to remove a direct mark.
+A read-only colleague in the same organization sees the same counts and can follow the discussion without changing marks.
+Review marks stay on this instance and are excluded from exports and synchronization.
+
+**What needs another look?**
+Marking the event covers only its row.
+An Object occupies one row and its mark covers its Attributes.
+An Attribute, Object or Event Report with a timestamp later than its review appears as **Changed** under **Pending**.
+An older edit received by synchronization can retain its reviewed status.
+Editing a Note clears its marks.
+
+### Prepare a handover and verify the correction {#disinfo-check-export}
 
 Use the [EEAS ABCDE framework](https://www.eeas.europa.eu/sites/default/files/documents/2023/EEAS-DataTeam-ThreatReport-2023..pdf#page=27) to write a short Event Report.
 **Actor** remains unknown. **Behaviour** is republication of a common extract. **Content** is the notice.
@@ -324,8 +378,26 @@ The standalone Analyst Data example has no view count.
 **Effect** remains unknown. Record any response and its observed outcome separately.
 Use the [channel assessment criteria](#disinfo-fimi-channel) to explain why the desk leaves the channel unclassified.
 
-**Check the handover.** Compare an export with Analyst Data enabled, independent Analyst Data synchronization and any STIX conversion separately.
-Use authorized training copies and accounts for each audience. Inspect the recipient's actual records for UUIDs, direction, authors, times, distribution and the Opinion's subject.
+**Export the event.**
+Request Event JSON with `POST /events/restSearch`, filtering by the training event's ID and setting `includeAnalystData` to `true`.
+With the [export fix](https://github.com/MISP/MISP/pull/11440) in MISP 3.0.2, expect all three outgoing Relationships on N2.
+In [the FIMI study](https://github.com/adulau/fimi-misp-paper#follow-the-lydora-correction), the authors recovered all three on the build that became the corrected release.
+If an older export shows only two reverse links on the Attributes and omits the link to N1, request a fresh export from the updated instance.
+
+**Check the recipient's copy.**
+Use authorized training copies and accounts for each audience.
+Start at N2 and compare each Relationship with the original event.
+Check its UUID, verb and the type and UUID at each end.
+Can the recipient open C1 and R3 through `supported-by`, reach N1 through `supersedes` and find the Opinion of 15 on N1?
+A reference can survive even when its target is missing.
+
+Check Analyst Data synchronization and any format conversion separately.
+In the [paper's round-trip tests](https://github.com/adulau/fimi-misp-paper#reproduce-table-4), PyMISP 3.0.0 retained three Relationships but changed their source to the event.
+The [PyMISP fix](https://github.com/MISP/PyMISP/commit/19175a081a4672c256d5b44afac301d4377d5ba6) preserved N2 as the source.
+The STIX 2.1 round trip with `misp-stix` 2026.12.10 lost all three links and moved the Opinion to the event with either client.
+
+**Check visibility.**
+Verify authors, times and distribution.
 Repeat with C1 withheld. Check for revealing names, identifiers, text, counts and attachments, including the reference to C1 in R3.
 If a link is lost or a restriction fails, stop the handover and document the limitation. An administrator's preview alone cannot verify delivery.
 
@@ -356,6 +428,26 @@ If two articles share a photograph but one adds an interview, evaluate the inter
 Keep independence unknown until there is a basis for deciding.
 Use a `collection-scope` record for each distinct search condition and link it to the judgment with `describes`.
 If these templates are unavailable, keep the same distinctions in the handover report.
+
+### Test the same evidence against two questions {#disinfo-rokh-solis}
+
+Open the paper's [Rokh Solis training event](https://github.com/adulau/fimi-misp-paper/blob/c0f25168a637a95bb404ed6537c185c70e3960f7/examples/rokh-solis.json) about the 2026 French municipal elections.
+Find the text Attribute containing “338 comments”.
+The [VIGINUM report](https://www.sgdsn.gouv.fr/files/files/viginum/SGDSN_VIGINUM_Technical-Report_Rokh-Solis.pdf#page=11) counted 138 accounts across three Facebook pages.
+Of these, 48 commented on at least two pages.
+Read the `collection-scope` Object to see which pages the count excludes.
+
+Follow the two `evidence-use` Objects that reference this Attribute to the judgments they describe.
+
+- **Coordination (J3).** The overlap provides `support` alongside the timing of comments on one video.
+  Nine of its 18 visible comments appeared in the same minute.
+  The report leaves open which accounts took part in both patterns.
+- **Electoral effect (J4).** The same count provides `context`.
+  It measures participation and leaves any change in voting behavior unknown.
+
+Both uses record `shared-origin`.
+Follow J4's `cites` link to the investigative finding F4.
+Only VIGINUM's finding of foreign digital interference carries the `established` conclusion.
 
 ## Track observations over time {#disinfo-tracking}
 
@@ -487,7 +579,10 @@ See [Automation](../automation/index.qmd) and [PyMISP](../pymisp/index.qmd).
 
 Before publishing, verify that the saved objects, report, markings, and authored relationships agree on the evidence and audience.
 Use a sharing group for the intended partner community, and verify attribute, object, report, attachment, and Analyst Data visibility within that scope.
-Publication makes reviewed data eligible for configured sharing; it does not override distribution or guarantee delivery.
+The [Review queue](#disinfo-review-queue) tracks local work.
+Marking a record as reviewed neither publishes it nor changes its distribution.
+Publication makes data eligible for configured sharing.
+[Verify delivery](#disinfo-check-export) with the recipient.
 See [Sharing and Synchronisation](../sharing/index.qmd) and [Using the System](../using-the-system/index.qmd).
 
 For each update, report the new activity, its evidence links, observation interval, supported techniques, confidence and rationale, and what remains unresolved.
