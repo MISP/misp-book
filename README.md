@@ -67,6 +67,10 @@ Then commit the updated `_freeze/` directory.
 
 ## Publishing
 
+The introduction’s **Publication details** show the Quarto render date and link
+to the checked-out misp-book commit. Builds from source archives without Git
+metadata show “Unavailable” for the commit.
+
 `quarto render` produces `_book/`, which is rsynced to the two CIRCL servers.
 Maintainers can run [`publish.sh`](publish.sh) locally, or let the
 [`quarto.yml`](.github/workflows/quarto.yml) GitHub Actions workflow build and
