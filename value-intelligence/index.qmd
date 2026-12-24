@@ -12,7 +12,7 @@ The event remains the source context; Value Intelligence brings those contexts t
 Trainers can use the [Value Intelligence slides and presenter notes](../training-materials/index.qmd#training-value-intelligence) alongside this chapter.
 
 ::: {.callout-note}
-The overview, parser and assessment captures use MISP 3.0.1 `develop` at [commit `c06a5a896`](https://github.com/MISP/MISP/commit/c06a5a896260cd41c07d44725ee623cc0233a342).
+The overview, parser and assessment captures use MISP `develop` at [commit `c06a5a896`](https://github.com/MISP/MISP/commit/c06a5a896260cd41c07d44725ee623cc0233a342).
 Other examples were recorded on early-access MISP 3.0 at [commit `dcfb4493`](https://github.com/MISP/MISP/commit/dcfb4493ef66509bd3bfd271b0adf8e7cdfb8f0a).
 Screenshots show the real interface with fictional, organization-only, unpublished exercise events and IDS disabled on every exercise attribute.
 Only the local URL parser was run; no external intelligence provider was queried.
@@ -287,6 +287,7 @@ In this constructed case, the false-positive report contributes to an **Asserted
 Investigate which occurrence and source it describes before generalizing to every use of the value.
 One organization repeating its own report is not independent corroboration.
 Similarly, a [warninglist](../warninglists/index.qmd) hit calls for context, while a miss means only that the checked lists did not match.
+In MISP 3.0.2, a single badge next to the value counts multiple warninglist hits. Hover over the badge to see the matching list names.
 
 Signal strength, stance and **shelf life** are related assessment outputs, not substitutes for a [decaying-model score](../decaying-models/index.qmd).
 An expired assessment needs review; expiry does not establish benignness.

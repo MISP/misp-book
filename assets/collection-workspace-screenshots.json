@@ -133,23 +133,27 @@
     },
     {
       "file": "pivoting/figures/misp3-pivot-review.png",
-      "url": "/events/view/12#tab-pivot-explorer",
-      "description": "The seed event has one domain-ip object. Pivot Explorer is reviewing its one fetched favicon attribute before ingesting it.",
-      "role": "Site administrator",
+      "url": "/events/view/4#tab-pivot-explorer",
+      "description": "In Structure, Event elements fetched one favicon-mmh3 candidate for Review. Verified Cards exposes Physics → Attack Path after ingestion.",
+      "role": "Site administrator, MISP Documentation organization",
       "selector": null,
       "clip": null,
       "viewport": {
-        "width": 1440,
-        "height": 1050
+        "width": 1570,
+        "height": 1240
       },
       "scale": 1,
-      "captured_at": "2026-11-25T15:48:36.417948+00:00",
+      "captured_at": "2026-12-24T10:26:52+00:00",
       "image_size": {
-        "width": 1440,
-        "height": 1050
+        "width": 1570,
+        "height": 1240
       },
-      "sha256": "4f4b9e0da9e7451bb71b67b409479566e582631e838e93869d11c844e80c3be5",
-      "commit": "200ca2b3114a7bdc7ae4a21abfdcb088319c800c"
+      "sha256": "10527f626c69fdb8e6063d0bcb3b65f5969a14cad3e8aa945cb00d766838c4f5",
+      "commit": "316ebb14cc6af5c1dff134f94196f765f4d83c21",
+      "misp_version": "3.0.2",
+      "tag": "v3.0.2",
+      "fixture": "Recreated events A, B and C from assets/pivoting-screenshots.json, including their domain-ip objects. Searched for 1357913579 on A.",
+      "capture_method": "Chromium 156 via Playwright in light mode on an isolated MISP 3.0.2 instance with unpublished, organization-only synthetic data. Native viewport capture."
     },
     {
       "file": "analyst-data/figures/misp3-saved-graph.png",

@@ -15,7 +15,8 @@ MISP provides the evidence and collaboration layer; collection access, claim ver
 
 ::: {.callout-note}
 The [Review walkthrough](#disinfo-review-queue) covers the optional **Review** tab in [MISP 3.0.2](https://github.com/MISP/MISP/releases/tag/v3.0.2).
-A site administrator captured the other screenshots in light mode on an isolated early-access **MISP 3.0** instance.
+The [Seen timeline](#disinfo-tracking) also uses MISP 3.0.2.
+A site administrator captured the timeline and the early-access figures in light mode on isolated instances.
 The [source evaluation](#disinfo-source-evaluation) figures use `3.0_wip` commit [`e579ba57`](https://github.com/MISP/MISP/tree/e579ba57ec1c109cb99156263a482e7cf773aa15).
 The remaining early-access figures use [`99ebee729`](https://github.com/MISP/MISP/tree/99ebee729702c560528f9788953719bda68aa1c1).
 The Lydora campaign, accounts, documents, domains and observation times are fictional.
@@ -452,12 +453,14 @@ Only VIGINUM's finding of foreign digital interference carries the `established`
 ## Track observations over time {#disinfo-tracking}
 
 Record separate publication and collection times where known, and update an observation's `first_seen` and `last_seen` as evidence changes.
-Open **Timeline** to inspect those observation windows.
+Open **Timeline → Seen** to inspect those observation windows.
+In the initial publication event, the domain and PDF hash share an observation window from 08:10 to 10:30 UTC on November 10.
+Choose **Show the whole span** for the wider context and **Fit seen dates** to return to this interval.
 For placement in this view, populate the attribute or object's seen metadata; a template property named `first-seen` is a separate stored datetime value.
 The event Correlation view also has a timeline, but its event dates serve a different purpose from precise attribute observation times.
 See [Correlation](../correlation/index.qmd#correlation-investigate).
 
-![The event timeline places the synthetic observed values in time using their seen dates.](figures/misp3-disinfo-timeline.png)
+![The domain and PDF hash have the same recorded observation interval.](figures/misp3-disinfo-timeline.png){fig-alt="The fitted Seen view shows matching bars for water-alert.example and the SHA-256 from 08:10 to 10:30 UTC. Four objects lack seen dates."}
 
 Add a positive **sighting** when a tracked attribute is observed again, including the observation time and source.
 In this example, two sightings record observations of the preserved PDF hash.

@@ -63,6 +63,10 @@ read as five bands:
 | 61–80  | Agree |
 | 81–100 | Strongly agree |
 
+In MISP 3.0.2, the [Analyst Data overview](#saved-graphs) still calls Opinions “Confidence ratings.”
+The **Add opinion** form asks how much you agree with the selected item.
+For example, a score of 15 expresses strong disagreement with a claim. Record your confidence in the evidence separately.
+
 In the interface the score is shown as a coloured gradient bar with the numeric value. Opinions
 are the natural way to signal (dis)agreement with a shared indicator or assessment without
 altering it — for example, to flag a suspected false positive or to endorse a high-value
