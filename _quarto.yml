@@ -145,6 +145,9 @@ book:
 execute:
   freeze: true
 
+shortcodes:
+  - assets/publication.lua
+
 # Vendored from lsbjordao/quarto-cite-this at 0525fbf (version 1.0.4).
 extensions:
   cite-this:
