@@ -1012,6 +1012,10 @@
     "misp_version": "3.0.2",
     "branch": "develop",
     "commit": "728a39298af766321467636aa48a60ff29471158",
+    "equivalent_release": {
+      "tag": "v3.0.2",
+      "commit": "316ebb14cc6af5c1dff134f94196f765f4d83c21"
+    },
     "setting": "MISP.event_evidence_review enabled after database migrations",
     "role": "Analyst with permission to add records",
     "fixture": "disinformation/examples/lydora-analyst-data.json",

@@ -14,7 +14,7 @@ It combines existing object templates, DISARM galaxy clusters, Event Reports, An
 MISP provides the evidence and collaboration layer; collection access, claim verification, and campaign attribution still require an analyst or an external analytical process.
 
 ::: {.callout-note}
-The [Review walkthrough](#disinfo-review-queue) uses a development build displaying **MISP 3.0.2**.
+The [Review walkthrough](#disinfo-review-queue) covers the optional **Review** tab in [MISP 3.0.2](https://github.com/MISP/MISP/releases/tag/v3.0.2).
 A site administrator captured the other screenshots in light mode on an isolated early-access **MISP 3.0** instance.
 The [source evaluation](#disinfo-source-evaluation) figures use `3.0_wip` commit [`e579ba57`](https://github.com/MISP/MISP/tree/e579ba57ec1c109cb99156263a482e7cf773aa15).
 The remaining early-access figures use [`99ebee729`](https://github.com/MISP/MISP/tree/99ebee729702c560528f9788953719bda68aa1c1).
@@ -326,14 +326,15 @@ Use an Opinion to express disagreement and a new Note to correct the assessment.
 Neither action marks a record as reviewed.
 
 ::: {.callout-note}
-## Check your MISP build
+## Enable Review in MISP 3.0.2
 
-The [MISP 3.0.2 release notes](https://github.com/MISP/MISP/releases/tag/v3.0.2) describe **Review**.
-In [their FIMI study](https://github.com/adulau/fimi-misp-paper), Alexandre Dulaunoy and Cédric Bonhomme tested two builds displaying 3.0.2.
-The [`v3.0.2` tag at `3d47489`](https://github.com/MISP/MISP/tree/3d474892e77037c234e23d0b4bd9afac4cbd884a) lacked the tab.
-On [`develop` at `728a392`](https://github.com/MISP/MISP/blob/728a39298af766321467636aa48a60ff29471158/docs/dev/event-evidence-review.md), have an administrator run the database migration that creates the `reviews` table and enable `MISP.event_evidence_review` in Server Settings.
-It defaults to off.
-If the tab is unavailable, use the [Analyst Data exercise](#disinfo-analyst-review) and [check the export](#disinfo-check-export) separately.
+[Review](https://github.com/MISP/MISP/blob/316ebb14cc6af5c1dff134f94196f765f4d83c21/docs/dev/event-evidence-review.md) is off by default.
+Ask an administrator to confirm that the database migration created the `reviews` table and to enable `MISP.event_evidence_review` in Server Settings.
+
+If the setting is missing, check the installed commit.
+The corrected [`v3.0.2` tag at `316ebb1`](https://github.com/MISP/MISP/tree/316ebb14cc6af5c1dff134f94196f765f4d83c21) includes Review and the Analyst Data export fix.
+An earlier checkout at `3d47489` also displayed 3.0.2 but lacked both changes.
+You can still use the [Analyst Data exercise](#disinfo-analyst-review) without the tab.
 :::
 
 1. Open **Review** on a fresh import of the Analyst Data exercise before adding an Event Report.
@@ -379,8 +380,9 @@ Use the [channel assessment criteria](#disinfo-fimi-channel) to explain why the 
 
 **Export the event.**
 Request Event JSON with `POST /events/restSearch`, filtering by the training event's ID and setting `includeAnalystData` to `true`.
-In the study, the tagged release returned two reverse links on the Attributes and omitted the link to N1.
-The [updated exporter](https://github.com/MISP/MISP/pull/11440) on the tested development build returned all three outgoing Relationships from N2.
+With the [export fix](https://github.com/MISP/MISP/pull/11440) in MISP 3.0.2, expect all three outgoing Relationships on N2.
+In [the FIMI study](https://github.com/adulau/fimi-misp-paper#follow-the-lydora-correction), the authors recovered all three on the build that became the corrected release.
+If an older export shows only two reverse links on the Attributes and omits the link to N1, request a fresh export from the updated instance.
 
 **Check the recipient's copy.**
 Use authorized training copies and accounts for each audience.
