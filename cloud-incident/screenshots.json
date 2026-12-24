@@ -29,12 +29,25 @@
     },
     {
       "file": "figures/misp3-seen-timeline.png",
-      "view": "Seen timeline after adding the judgment and Event Report",
+      "view": "Fitted Seen timeline from 09:14:11 to 09:16:05 UTC with three observations and four undated objects.",
       "pixels": [
-        1280,
-        645
+        1380,
+        680
       ],
-      "sha256": "77c0997a9e58bde7a60ab7d05ad4c8775196bfde9b93a8421f460226bc21e22d"
+      "sha256": "fb956e87fc39be854abbd1577463ea3987623948586bf99b1940d9babac4fc15",
+      "misp_version": "3.0.2",
+      "tag": "v3.0.2",
+      "commit": "316ebb14cc6af5c1dff134f94196f765f4d83c21",
+      "role": "Site administrator, MISP Documentation organization",
+      "viewport": {
+        "width": 1380,
+        "height": 680
+      },
+      "scale": 1,
+      "captured_at": "2026-12-24T10:25:45+00:00",
+      "url": "/events/view/2#tab-timeline",
+      "fixture": "cloud-incident/examples/investigation.json, imported with all seven objects and the Event Report.",
+      "capture_method": "Chromium 156 via Playwright in light mode on an isolated MISP 3.0.2 instance with unpublished, organization-only synthetic data. Native viewport capture."
     },
     {
       "file": "figures/misp3-event-report.png",

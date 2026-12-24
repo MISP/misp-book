@@ -61,5 +61,20 @@
     "Overview-strip activation, access/extension scoping and response caps were source-reviewed, not demonstrated with a large-event or multi-role fixture.",
     "The editor uses UTC; MISP creation/modification times depend on when the example is saved and will differ between instances.",
     "No imported ADTimeline or PCAP observations were edited for the native timeline exercise."
-  ]
+  ],
+  "seen_refresh_3_0_2": {
+    "commit": "316ebb14cc6af5c1dff134f94196f765f4d83c21",
+    "event_id": 1,
+    "fixture": "event-input.json",
+    "seen": {
+      "top_level_dated_rows": 3,
+      "file_children_with_own_dates": 2,
+      "file_children_inheriting_object_dates": [
+        "modification-time"
+      ],
+      "undated_standalone_rows": 1,
+      "file_filter_rows": 1
+    },
+    "verification": "Checked the expanded file, the file filter and Reset filters in the live UI. The stored modification-time has neither first_seen nor last_seen. On a separate synthetic event, selecting a date window reduced 12 rows to 3 and Reset window restored all 12."
+  }
 }

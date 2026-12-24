@@ -13,8 +13,9 @@ This use case applies Alexandre Dulaunoy's [*The Art of Pivoting*](https://githu
 It combines conventional infrastructure observations with uncommon selectors, then validates the results by context, time and provenance.
 
 ::: {.callout-note}
-The screenshots use early-access MISP 3.0. The Pivot Explorer figures were refreshed at commit [`200ca2b3`](https://github.com/MISP/MISP/commit/200ca2b3114a7bdc7ae4a21abfdcb088319c800c).
-The three captures below are constructed local examples, not observations of live sites.
+The Pivot Explorer **Review (1)** screenshot uses [MISP 3.0.2](https://github.com/MISP/MISP/tree/316ebb14cc6af5c1dff134f94196f765f4d83c21) in light mode with a site administrator account on an isolated instance.
+The other figures use early-access MISP 3.0, including the correlation graph at commit [`200ca2b3`](https://github.com/MISP/MISP/commit/200ca2b3114a7bdc7ae4a21abfdcb088319c800c).
+The three examples below use synthetic data.
 The exercise uses reserved names and addresses, organization-only data, and attributes with IDS off.
 Select an image to enlarge it.
 :::
@@ -129,14 +130,15 @@ Likewise, a search that returns either of two values is not an automatic conjunc
 
 ## Review a pivot in the graph {#pivot-graph}
 
-Open A's **Pivot Explorer** tab.
+Open A's **Pivot Explorer** tab and choose **Structure** above the canvas.
+The **Review** panel at the bottom of the graph is for fetched candidates. It works even when the optional [event Review tab](../disinformation/index.qmd#disinfo-review-queue) is off.
 If the canvas is empty, use **Browse event elements**, narrow the search to the favicon value, and choose **Fetch** to review the candidate before adding it.
 Choose **Ingest all 1** to add that single attribute to the canvas.
 Select the source attribute on the canvas, choose **Correlations**, and fetch the related occurrences for review.
 Only add the results useful to the current question.
 In this example, two matching attributes bring their two parent events as context, so the review contains four records rather than four independent observations.
 
-![Review (1) shows the seed event's favicon attribute, filtered by the value `1357913579`, before it is added to the canvas.](figures/misp3-pivot-review.png)
+![Review the single favicon match before adding it to the graph.](figures/misp3-pivot-review.png){fig-alt="Pivot Explorer shows Structure and Cards above the canvas. Event elements is narrowed to 1357913579. Review (1) lists one favicon-mmh3 attribute and offers Ingest all 1."}
 
 ![Two dashed correlation arrows lead from the seed favicon to the matching attributes in B and C. The two solid in-event links connect those attributes to their parent events.](figures/misp3-pivot-correlations.png)
 

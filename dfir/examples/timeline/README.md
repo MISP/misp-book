@@ -13,12 +13,13 @@ The invented observation times are:
 - Standalone teaching text: no seen dates.
 - File `modification-time` value: 12 November 08:00 UTC, with no seen metadata.
 
-This last field deliberately demonstrates that a datetime-valued attribute is
-not automatically placed in the Seen timeline. Object children with no seen
-dates are omitted from the Seen expansion; the top-level undated notice is not
-a count of every such child field.
+In MISP 3.0.2, expand `timeline-example.txt` on **Timeline → Seen**.
+The file shows three children. The `modification-time` row inherits the
+file's observation interval because the attribute has no seen dates of its
+own. Its stored value remains 12 November at 08:00 UTC. The undated
+notice counts the standalone text attribute.
 
-The event was created on 16 November 2026 in an isolated early-access MISP 3.0 instance,
+The original event was created on 16 November 2026 in an isolated early-access MISP 3.0 instance,
 with organization-only distribution and publication disabled. Its Seen response
 had three dated top-level rows, two dated children of the file and one undated
 standalone attribute. Modified and Created each had four top-level rows.

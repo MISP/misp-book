@@ -283,6 +283,7 @@ It is not a statement that its indicators are benign or independently verified; 
 | **Objects** | Browse modeled entities and expand their properties and references. |
 | **Attributes** | Inspect standalone values, tags, distribution, IDS flags, sightings, and available row actions. |
 | **Reports** | Open and manage the event's Markdown reports. |
+| **[Review](../disinformation/index.qmd#disinfo-review-queue)** (optional) | Work through event records and mark them reviewed for your organization on this instance. An administrator can enable `MISP.event_evidence_review` in 3.0.2. |
 | **Correlation** | Investigate other events sharing values with this one. |
 | **[Pivot Explorer](#pivot-explorer)** | Explore event records, review pivots and enrichment, and save a graph. |
 | **Timeline** | Compare Seen, Modified and Created clocks; see the [DFIR timeline exercise](../dfir/index.qmd#dfir-misp-timeline) for interpretation and screenshots. |
@@ -320,7 +321,7 @@ For a worked investigation using infrastructure, favicon, DOM and cookie-name se
 Open an event's **Pivot Explorer** tab to investigate its records on a graph. MISP uses
 Pivotick for the graph controls, selection, filters, and pivot review. You can start with one
 attribute, fetch related records or module results, and save the graph for another analyst.
-The Pivot Explorer examples use MISP 3.0.1 `develop` at [commit `c06a5a896`](https://github.com/MISP/MISP/commit/c06a5a896260cd41c07d44725ee623cc0233a342).
+The screenshots in this section use MISP `develop` at [commit `c06a5a896`](https://github.com/MISP/MISP/commit/c06a5a896260cd41c07d44725ee623cc0233a342).
 
 Trainers can use the [Pivot Explorer slides and trainer edition](../training-materials/index.qmd#training-pivot-explorer) to teach this exercise.
 
@@ -346,6 +347,7 @@ items later, clear the search and fetch and ingest the remaining two training at
 
 ![Event elements searches for the portal hostname and shows the matching URL in Review before it is added to the canvas.](figures/misp3-pivot-explorer-event-elements.png){fig-alt="The Event elements panel is narrowed to the portal URL. Review contains one matching attribute."}
 
+The graph's **Review** panel is separate from the optional [event Review tab](#content-toggles).
 A pivot has two steps. **Fetch** gathers candidates into Review. **Ingest** places the
 chosen candidates on the canvas. With several results, select the rows you need and use
 **Ingest selected**. Use the Review table's search and column filters when the result set
@@ -354,6 +356,12 @@ from a selected node. Check the matching occurrences and their source events bef
 interpreting a correlation.
 
 #### Navigate and filter with Pivotick {#pivot-explorer-filters}
+
+In MISP 3.0.2, choose **Structure** above the canvas and turn on **Cards** to show values on the nodes.
+See the [Pivot Explorer screenshot](../pivoting/index.qmd#pivot-graph) for the button location.
+With Cards on, open **Physics → Attack Path** to arrange linked `attack-step` objects as a sequence.
+The portal exercise uses standalone attributes, so keep the default layout.
+If you open a saved graph, return to **Structure** to see **Cards** again.
 
 Pan and zoom to inspect part of the graph. Use **Fit and center** to bring the visible
 nodes back into view. Select a node and expand the detail sidebar to see the underlying

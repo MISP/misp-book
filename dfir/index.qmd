@@ -16,7 +16,8 @@ It also covers memory, endpoint, network, email, mobile and cloud investigations
 Use the [DFIR classroom slides and presenter notes](../training-materials/index.qmd#training-dfir) to teach the worked examples from the screenshots or in an isolated lab.
 
 ::: {.callout-note}
-The screenshots show early-access MISP 3.0 from [commit `99ebee729`](https://github.com/MISP/MISP/commit/99ebee729702c560528f9788953719bda68aa1c1), with the light theme and a site-administrator account in an isolated documentation instance.
+A site administrator captured the **Seen** and **Filters** figures in the [timeline exercise](#dfir-misp-timeline) in light mode on an isolated instance running [MISP 3.0.2](https://github.com/MISP/MISP/tree/316ebb14cc6af5c1dff134f94196f765f4d83c21).
+The other screenshots use the same role and theme on early-access MISP 3.0 from [commit `99ebee729`](https://github.com/MISP/MISP/commit/99ebee729702c560528f9788953719bda68aa1c1).
 The Windows finding is synthetic: it does not demonstrate an intrusion or execution of Hayabusa against real EVTX evidence.
 The Windows, filesystem and PCAP exercises retain their recorded [misp-modules revision `d7ec3654`](https://github.com/MISP/misp-modules/tree/d7ec36544576f2523e320ce9200d0f18d12e11c7).
 The ADTimeline exercise and updated inventory follow [commit `f4899ad4`](https://github.com/MISP/misp-modules/tree/f4899ad42ac074de672ed32485223badb8680a45), which includes the new importer merged in [PR #1141](https://github.com/MISP/misp-modules/pull/1141).
@@ -541,7 +542,7 @@ Record the assessment and next scoping question in the Event Report before promo
 ## Explore observations with MISP's timeline {#dfir-misp-timeline}
 
 MISP's event **Timeline** tab helps compare observation windows, inspect an object's dated attributes, filter relevant items and return to their records for review.
-In the pinned MISP 3.0 Overmind interface, **Seen**, **Modified** and **Created** choose different clocks for placing rows.
+In MISP 3.0, **Seen**, **Modified** and **Created** choose different clocks for placing rows.
 The choice is remembered in the browser, so check the active button before interpreting a chart.
 This view uses the current event and, when viewing event extensions together, the accessible events in that extension view; it is not a search across every event in MISP.
 
@@ -558,18 +559,25 @@ This view uses the current event and, when viewing event extensions together, th
 ### Read ranges, endpoints and undated items {#dfir-misp-timeline-seen}
 
 The [timeline teaching event](examples/timeline/event-input.json) is a separate authored fixture, with fictional observations on **12–14 November 2026**.
-It was saved in an organization-only, unpublished event on **16 November**, so its Seen dates differ from its MISP creation/modification dates.
+The event date is **16 November**. Keep the exercise unpublished and restricted to your organization.
+Your **Created** and **Modified** dates depend on when you import and edit the event.
 No domain lookup, network connection or file collection produced these example intervals.
 
 Open the event and choose **Timeline → Seen**.
-The domain `updates.example` has both observation endpoints, the file object has a range with two dated children, and `203.0.113.25` has only a first-seen value.
+MISP 3.0.2 fits the initial view to the observations, from 09:00 UTC on November 12 to 10:00 UTC on November 14.
+The domain `updates.example` has both observation endpoints. The address `203.0.113.25` has only a first-seen value.
 An item with a missing endpoint displays **not recorded**; the one-sided marker does not supply an invented last observation.
 The standalone text observation has no seen dates, so MISP counts it in the undated notice and offers a link to list it.
 That notice counts undated top-level rows, not every undated attribute inside a dated object.
 
-![MISP's Seen timeline shows the authored domain interval, an expanded file with two dated children, a first-only IP observation and an undated-item notice.](figures/misp3-timeline-seen.png)
+Expand **timeline-example.txt** with the chevron. MISP uses an identifying value as the object title when available.
+The **file · 3** badge counts the three attributes shown under the file.
+The filename has its own interval and the path has a single observation.
+The `modification-time` attribute has no seen dates of its own, so it inherits the file's observation interval on this chart.
+Its stored value, **November 12 at 08:00 UTC**, falls outside that interval.
 
-Expand the file row with its chevron to compare the filename interval with the path's single-time observation.
+![The expanded file shows how three attributes fit into one observation window.](figures/misp3-timeline-seen.png){fig-alt="The filename and modification-time bars span November 13 at 10:00 to November 14 at 08:00 UTC. The path has one marker at 11:00 on November 13. One standalone attribute is undated."}
+
 Hover over a row or marker to inspect full UTC dates and its recorded metadata; the date columns may show only times of day when the selected window is short.
 The object envelope covers its own dates and the dated attributes visible to the reader, so it need not describe one continuous activity.
 A first/last-seen span also does not establish continuous traffic, execution or compromise throughout the gap.
@@ -577,15 +585,18 @@ Click a row to open the corresponding record in **Objects** or **Attributes**, w
 
 ### Filter and narrow the investigation window {#dfir-misp-timeline-filter}
 
-Use **Search values…** for a value of interest, or open **Filters** to select standalone attribute/object rows, a type or object name, and a category.
+Use **Search values…** to find a value, or open **Filters** to choose **Attributes**, **Objects** or **Analyst data**.
+This exercise has no analyst entries, so **Analyst data** is disabled.
 An extension view also offers a source-event filter.
-For this fixture, **Type or object → file** retains the file row and its dated children; the active filter chip and row count describe the reduced view.
-Reset filters when returning to the full set of dated rows.
+Choose **Type or object → file** and close the panel. One top-level row remains. Use its chevron to inspect all three file attributes.
+Choose **Filters → Reset filters** to restore the three top-level rows.
 
-![The native timeline Filters panel selects the file object type while retaining the Seen basis; the displayed row set is limited to that object and its dated children.](figures/misp3-timeline-filter.png)
+![Filter the Seen timeline by object type.](figures/misp3-timeline-filter.png){fig-alt="The Filters panel shows file (1) selected, one active filter and the Reset filters button. The Analyst data count is zero."}
 
 For longer spans or a capped result, MISP shows an **Activity across the event** overview strip.
-Drag across it to select a date window and inspect the rows beneath it; use **Show the whole span** or reset the strip to restore the full window.
+Drag across the strip to select a date range. Choose **Reset window** to clear that selection.
+In **Seen**, choose **Show the whole span** to include activity outside the observation interval, such as a later note when **Analyst data** is selected.
+Choose **Fit seen dates** to focus on the observations again.
 The overview uses buckets and a square-root height scale: it summarizes rows seen in a period, rather than proving a count of packets, logons or distinct incidents.
 At this revision, a response lists at most **2,000 top-level rows** and marks capped results; narrow the window or filters before drawing conclusions from missing rows.
 Counts, object children and dates also depend on the reader's access and current event/extension scope.
@@ -600,8 +611,8 @@ Use source-supported observation times and record the reason for a correction; t
 
 ![The Modified timeline places the teaching records on their MISP edit day and opens the native Seen dates editor for the domain's separate observation interval.](figures/misp3-timeline-edit-seen.png)
 
-The **Created** view places this fixture's attributes on their creation day in the documentation instance.
-Its file object still stores a separate datetime-valued `modification-time` of **12 November, 08:00 UTC**, which is not used to place that field in Seen without first/last-seen metadata.
+The **Created** view places the attributes on the day the fixture was imported.
+The **Modified** screenshot above comes from the original November 16 import. The 3.0.2 **Seen** screenshots use a fresh import of the same fixture.
 The UI exercise verified a temporary first-seen correction on the synthetic IP through the native editor, then restored the original value while leaving last-seen unset.
 The pictured domain editor was closed without saving.
 

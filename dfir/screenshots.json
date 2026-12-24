@@ -307,37 +307,53 @@
     },
     {
       "file": "dfir/figures/misp3-timeline-seen.png",
-      "url": "/events/view/21#tab-timeline",
-      "description": "Seen basis with a full interval, expanded file-object children, a one-sided observation and an undated-item notice.",
+      "url": "/events/view/1#tab-timeline",
+      "description": "Seen fitted to the observation interval. The expanded file shows two explicitly dated attributes and one that inherits the object dates.",
       "viewport": {
         "width": 1440,
-        "height": 900
+        "height": 770
       },
-      "captured_at": "2026-11-16T08:42:48.723203+00:00",
-      "capture_method": "Native viewport screenshot after normal timeline controls; no retouching or injected data/style.",
-      "sha256": "e0f26dcef9907a4bbcc6f2717e7e6ff1e743a4e952f642aff9fe8fba4f84f76d",
+      "captured_at": "2026-12-24T10:25:37+00:00",
+      "capture_method": "Chromium 156 via Playwright in light mode on an isolated MISP 3.0.2 instance with unpublished, organization-only synthetic data. Native viewport capture.",
+      "sha256": "b733c0f8957156ce8e914d7b2dbce9d1140994c905ba300e739d4b477b81dbe2",
       "image_size": {
         "width": 1440,
-        "height": 900
+        "height": 770
       },
-      "role": "Site administrator, MISP Documentation organization"
+      "role": "Site administrator, MISP Documentation organization",
+      "misp_version": "3.0.2",
+      "tag": "v3.0.2",
+      "commit": "316ebb14cc6af5c1dff134f94196f765f4d83c21",
+      "scale": 1,
+      "fixture": "dfir/examples/timeline/event-input.json"
     },
     {
       "file": "dfir/figures/misp3-timeline-filter.png",
-      "url": "/events/view/21#tab-timeline",
-      "description": "Native timeline filter limits the dated rows to the file object and its dated children; the observation basis remains Seen.",
+      "url": "/events/view/1#tab-timeline",
+      "description": "The open Filters panel on Seen with file (1) selected. Verified one top-level row, then three after Reset filters.",
       "viewport": {
-        "width": 1440,
-        "height": 900
+        "width": 1280,
+        "height": 715
       },
-      "captured_at": "2026-11-16T08:42:48.997049+00:00",
-      "capture_method": "Native viewport screenshot after normal timeline controls; no retouching or injected data/style.",
-      "sha256": "e98aa7468467c9d0c0a5de49982722a4b1ab6ebdadf75716477de8f3a9ec442b",
+      "captured_at": "2026-12-24T10:27:46+00:00",
+      "capture_method": "Chromium 156 via Playwright in light mode on an isolated MISP 3.0.2 instance with unpublished, organization-only synthetic data. Native viewport clip through the open panel.",
+      "sha256": "b4259b1467148e8027e82faf2ac510de3b28059fe267bd4423804c3574cbd4ab",
       "image_size": {
-        "width": 1440,
-        "height": 900
+        "width": 1280,
+        "height": 550
       },
-      "role": "Site administrator, MISP Documentation organization"
+      "role": "Site administrator, MISP Documentation organization",
+      "misp_version": "3.0.2",
+      "tag": "v3.0.2",
+      "commit": "316ebb14cc6af5c1dff134f94196f765f4d83c21",
+      "scale": 1,
+      "fixture": "dfir/examples/timeline/event-input.json",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 550
+      }
     },
     {
       "file": "dfir/figures/misp3-timeline-edit-seen.png",
@@ -806,7 +822,22 @@
       "Overview-strip activation, access/extension scoping and response caps were source-reviewed, not demonstrated with a large-event or multi-role fixture.",
       "The editor uses UTC; MISP creation/modification times depend on when the example is saved and will differ between instances.",
       "No imported ADTimeline or PCAP observations were edited for the native timeline exercise."
-    ]
+    ],
+    "seen_refresh_3_0_2": {
+      "commit": "316ebb14cc6af5c1dff134f94196f765f4d83c21",
+      "event_id": 1,
+      "fixture": "event-input.json",
+      "seen": {
+        "top_level_dated_rows": 3,
+        "file_children_with_own_dates": 2,
+        "file_children_inheriting_object_dates": [
+          "modification-time"
+        ],
+        "undated_standalone_rows": 1,
+        "file_filter_rows": 1
+      },
+      "verification": "Checked the expanded file, the file filter and Reset filters in the live UI. The stored modification-time has neither first_seen nor last_seen. On a separate synthetic event, selecting a date window reduced 12 rows to 3 and Reset window restored all 12."
+    }
   },
   "windows_handoff_capture": {
     "runtime": "Same core commit and theme as above. Ran the pinned evtx_findings_import handler locally on the authored JSONL and saved the resulting objects and linked report in a new private event via REST.",

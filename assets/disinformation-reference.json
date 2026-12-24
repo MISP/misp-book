@@ -177,15 +177,27 @@
     },
     {
       "file": "disinformation/figures/misp3-disinfo-timeline.png",
-      "url": "/events/view/17#tab-timeline",
-      "description": "Seen timeline with the synthetic observation windows.",
+      "url": "/events/view/3#tab-timeline",
+      "description": "Fitted Seen timeline for the domain and PDF hash from 08:10 to 10:30 UTC on November 10.",
       "viewport": {
-        "width": 1440,
-        "height": 1100
+        "width": 1280,
+        "height": 700
       },
       "element_capture": true,
-      "sha256": "fa07aa4182ddc7c11061b2e1f41ab88d7e816cfd0d188d78de1e2e9575ae9a1a",
-      "captured_at": "2026-11-16T21:23:51.781418+00:00"
+      "sha256": "74fc230e400ddd21af0269535682d120d49f45688bb540c9ead3128138c2808c",
+      "captured_at": "2026-12-24T10:25:58+00:00",
+      "misp_version": "3.0.2",
+      "tag": "v3.0.2",
+      "commit": "316ebb14cc6af5c1dff134f94196f765f4d83c21",
+      "role": "Site administrator, MISP Documentation organization",
+      "scale": 1,
+      "fixture": "Recreated the seed timeline with the documented domain and hash and four undated objects (narrative, forged-document, twitter-post and impersonation).",
+      "image_size": {
+        "width": 1256,
+        "height": 379
+      },
+      "capture_method": "Chromium 156 via Playwright in light mode on an isolated MISP 3.0.2 instance with unpublished, organization-only synthetic data. Native timeline element capture.",
+      "selector": "#tab-timeline .etl-index"
     },
     {
       "file": "disinformation/figures/misp3-disinfo-assessment.png",

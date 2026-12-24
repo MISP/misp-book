@@ -45,7 +45,8 @@ d6ab8e23d24d7dc8c9ec8a3df9b2c2aaaada55d3cad590503ed9cea843c90fd7  azure-activity
 
 ## Import into one investigation event
 
-The screenshots follow CLD-042 on an isolated early-access MISP 3.0 instance in light mode, signed in as a site administrator. [Capture revision `99ebee7`](https://github.com/MISP/MISP/commit/99ebee729702c560528f9788953719bda68aa1c1)
+A site administrator captured CLD-042 in light mode on isolated instances.
+The **Seen** timeline uses [MISP 3.0.2](https://github.com/MISP/MISP/tree/316ebb14cc6af5c1dff134f94196f765f4d83c21). The other screenshots use early-access MISP 3.0. [Capture revision `99ebee7`](https://github.com/MISP/MISP/commit/99ebee729702c560528f9788953719bda68aa1c1)
 Both provider imports and the cited Markdown download were tested in this interface with PyMISP 2.5.34.4 and [misp-modules revision `0803618`](https://github.com/MISP/misp-modules/tree/0803618b9a948246631e2755723836e9e9d2d2e3).
 The importers read files already collected from the providers. The exercise requires no cloud credentials.
 
@@ -89,7 +90,10 @@ Azure's later `submissionTimestamp` records when each entry became available for
 
 :::
 
-![The Seen timeline places the sign-in first. The two Azure records follow two seconds apart.](figures/misp3-seen-timeline.png){fig-alt="The Seen tab lists one Microsoft observation at 09:14:11 UTC and Azure observations at 09:16:03 and 09:16:05 UTC on November 20."}
+MISP 3.0.2 fits **Seen** to the 114 seconds between the sign-in and the completed request.
+Use the UTC column on the right to distinguish the two Azure markers.
+
+![The Azure request starts two seconds before it succeeds.](figures/misp3-seen-timeline.png){fig-alt="The November 20 timeline shows the Microsoft sign-in at 09:14:11 UTC and the two Azure records at 09:16:03 and 09:16:05. Four objects have no seen dates."}
 
 **Who made the change?** Compare the Entra `actor-id` with Azure's `caller-object-id`. Both are `7ad614f0-90cf-4e61-ad86-1c68e9d46021`.
 Check that Entra's reporting tenant matches Azure's `caller-tenant-id`. The username and IP also agree.
