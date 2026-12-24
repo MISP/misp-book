@@ -208,6 +208,9 @@ relation should be supported by the observation, not chosen for a visually pleas
 Object references differ from galaxy-cluster knowledge relationships and Analyst Data
 relationships; use the model appropriate to the statement.
 
+In [Working with Intelligence Reports (INTREP)](../intrep/index.qmd), two reports use the same row numbers for different pump models.
+Follow each report’s `includes` references to reconcile the counts.
+
 The event's **Pivot Explorer** can help explore connections, and a [saved graph](../analyst-data/index.qmd#saved-graphs) can keep the view.
 Preserve the source, timestamps, comments and assessment in the underlying records.
 

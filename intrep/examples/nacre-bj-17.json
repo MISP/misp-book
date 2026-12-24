@@ -1,0 +1,890 @@
+{
+  "Event": {
+    "uuid": "b488c72f-ee1c-57eb-a5a5-06ec1e67f657",
+    "info": "Exercise | Nacre flood relief | Consignment BJ-17",
+    "date": "2026-10-14",
+    "threat_level_id": "4",
+    "analysis": "1",
+    "distribution": "0",
+    "published": false,
+    "Object": [
+      {
+        "name": "intelligence-request",
+        "uuid": "0c2654ad-df0b-5e80-916c-9c182b7c5278",
+        "template_uuid": "fb0004f9-4bbb-4bde-a9c8-e18af3a131c7",
+        "template_version": "1",
+        "distribution": "5",
+        "comment": "Q-17 | Reconcile BJ-17",
+        "Attribute": [
+          {
+            "uuid": "2126f978-fb97-596c-ade2-717ef782091a",
+            "object_relation": "request-id",
+            "type": "text",
+            "category": "Other",
+            "value": "Q-17",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "4d1610a3-9610-5340-8f12-fab1939b51f2",
+            "object_relation": "originator",
+            "type": "text",
+            "category": "Other",
+            "value": "Nacre relief desk",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "701716fd-414b-5258-8db3-cc9db2411b5f",
+            "object_relation": "exercise-name",
+            "type": "text",
+            "category": "Other",
+            "value": "NACRE FLOOD RELIEF",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "4e141236-2d41-5aa7-9b33-bcaa5f29142a",
+            "object_relation": "date-time",
+            "type": "datetime",
+            "category": "Other",
+            "value": "2026-10-14T14:30:00Z",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "c0f20975-eec2-5020-b755-c078c4e30c81",
+            "object_relation": "desired-time",
+            "type": "datetime",
+            "category": "Other",
+            "value": "2026-10-14T15:00:00Z",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "738d60cf-d319-56dc-8cc6-333bf5f27230",
+            "object_relation": "latest-time-of-value",
+            "type": "datetime",
+            "category": "Other",
+            "value": "2026-10-14T16:00:00Z",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "2799bfcb-f15d-5dd9-9351-99641ac5a50a",
+            "object_relation": "narrative",
+            "type": "text",
+            "category": "Other",
+            "value": "Which pump models and quantities left Basin Junction on BJ-17? How many has Corridor Relief Depot acknowledged by model?",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "0d33b01f-cb9c-5641-89cf-011a0d70206b",
+            "object_relation": "remarks",
+            "type": "text",
+            "category": "Other",
+            "value": "Send an interim reply if the receipt is pending.",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          }
+        ],
+        "meta-category": "misc"
+      },
+      {
+        "name": "intelligence-report",
+        "uuid": "4dbcf974-762e-5d50-a5c9-a069fda24596",
+        "template_uuid": "a88289fe-9afb-54b7-97a6-f51c6a004942",
+        "template_version": "2",
+        "distribution": "5",
+        "comment": "V-17 | Basin Junction dispatch",
+        "Attribute": [
+          {
+            "uuid": "91fd2c0a-dc73-51c1-998b-e27391291203",
+            "object_relation": "report-id",
+            "type": "text",
+            "category": "Other",
+            "value": "V-17",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "d433c28e-ad52-59e8-816a-46ed7a31010c",
+            "object_relation": "report-type",
+            "type": "text",
+            "category": "Other",
+            "value": "INTREP",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "9dc46be5-0de8-53c0-8327-d68b854c8ec8",
+            "object_relation": "exercise-name",
+            "type": "text",
+            "category": "Other",
+            "value": "NACRE FLOOD RELIEF",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "622d1467-9d3b-52d7-8129-be5ee47166f0",
+            "object_relation": "heading",
+            "type": "text",
+            "category": "Other",
+            "value": "BJ-17 | Basin Junction dispatch",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "54f7d2d8-36ee-57b3-9b9d-0c4c09813d06",
+            "object_relation": "reporting-unit",
+            "type": "text",
+            "category": "Other",
+            "value": "Velkar Land Service",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "660fe42e-2939-50d0-a21c-cd54ad8e6cf8",
+            "object_relation": "source-type",
+            "type": "text",
+            "category": "Other",
+            "value": "Signed dispatch sheet",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "5402e324-82ec-5e91-b39f-ba0ddb50deb6",
+            "object_relation": "activity-dtg",
+            "type": "text",
+            "category": "Other",
+            "value": "140610Z OCT 26",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "62861894-2fe2-538d-afb2-8335ff389914",
+            "object_relation": "activity-time",
+            "type": "datetime",
+            "category": "Other",
+            "value": "2026-10-14T06:10:00Z",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "cece9a39-7fdc-5567-84b4-3bf50b565a22",
+            "object_relation": "message-dtg",
+            "type": "text",
+            "category": "Other",
+            "value": "140622Z OCT 26",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "55232935-b676-5166-8945-1e871c81d3b9",
+            "object_relation": "date-time",
+            "type": "datetime",
+            "category": "Other",
+            "value": "2026-10-14T06:22:00Z",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "9818e8d9-8c55-5fee-944a-de1c2a497065",
+            "object_relation": "narrative",
+            "type": "text",
+            "category": "Other",
+            "value": "Basin Junction released six pumps to the rail carrier under BJ-17 after the road closure.",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          }
+        ],
+        "meta-category": "misc",
+        "ObjectReference": [
+          {
+            "uuid": "46342290-ee4d-599d-90bf-9ea87b72ad6b",
+            "object_uuid": "4dbcf974-762e-5d50-a5c9-a069fda24596",
+            "relationship_type": "includes",
+            "referenced_uuid": "7932abde-4c16-5f23-96dd-b253d4d0b3e8",
+            "comment": "V-17 / 01"
+          },
+          {
+            "uuid": "2cd7fde1-5ca4-5f47-8d30-c22bbad2bba8",
+            "object_uuid": "4dbcf974-762e-5d50-a5c9-a069fda24596",
+            "relationship_type": "includes",
+            "referenced_uuid": "9cd1a082-2aa5-53d2-aacc-4cc4eb19b6b6",
+            "comment": "V-17 / 02"
+          }
+        ]
+      },
+      {
+        "name": "intelligence-report-item",
+        "uuid": "7932abde-4c16-5f23-96dd-b253d4d0b3e8",
+        "template_uuid": "a34d852a-fa77-43ce-8f9f-3cea6ab0574c",
+        "template_version": "1",
+        "distribution": "5",
+        "comment": "V-17 / 01 | DP-40",
+        "Attribute": [
+          {
+            "uuid": "1f99d15c-0a3e-5d19-871e-7da0b1ae8690",
+            "object_relation": "element-id",
+            "type": "text",
+            "category": "Other",
+            "value": "01",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "aa03aa09-d2a2-5b36-9b87-701699c9d53c",
+            "object_relation": "equipment-name",
+            "type": "text",
+            "category": "Other",
+            "value": "Drainage pump",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "491e56cc-d273-5d29-aacd-88e996781c54",
+            "object_relation": "equipment-model",
+            "type": "text",
+            "category": "Other",
+            "value": "DP-40",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "534fb144-d822-5779-8dce-c82e893c7e0f",
+            "object_relation": "quantity",
+            "type": "counter",
+            "category": "Other",
+            "value": "4",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          }
+        ],
+        "meta-category": "misc"
+      },
+      {
+        "name": "intelligence-report-item",
+        "uuid": "9cd1a082-2aa5-53d2-aacc-4cc4eb19b6b6",
+        "template_uuid": "a34d852a-fa77-43ce-8f9f-3cea6ab0574c",
+        "template_version": "1",
+        "distribution": "5",
+        "comment": "V-17 / 02 | DP-10",
+        "Attribute": [
+          {
+            "uuid": "5b376386-6414-5ba3-860f-06c78b5d799f",
+            "object_relation": "element-id",
+            "type": "text",
+            "category": "Other",
+            "value": "02",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "92074b81-393d-546a-84cb-093524c8b6d9",
+            "object_relation": "equipment-name",
+            "type": "text",
+            "category": "Other",
+            "value": "Drainage pump",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "5cc068e0-ee3f-58bd-ad63-885e1006d762",
+            "object_relation": "equipment-model",
+            "type": "text",
+            "category": "Other",
+            "value": "DP-10",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "90d3e5ac-4c11-5a20-9aeb-b91612cd2bc4",
+            "object_relation": "quantity",
+            "type": "counter",
+            "category": "Other",
+            "value": "2",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          }
+        ],
+        "meta-category": "misc"
+      },
+      {
+        "name": "intelligence-report",
+        "uuid": "bb9d7d20-272d-5ec8-8be7-1e343d7844aa",
+        "template_uuid": "a88289fe-9afb-54b7-97a6-f51c6a004942",
+        "template_version": "2",
+        "distribution": "5",
+        "comment": "I-17 | Corridor Relief Depot receipt",
+        "Attribute": [
+          {
+            "uuid": "097a26f9-3dd1-5c64-83c5-54b0decc7791",
+            "object_relation": "report-id",
+            "type": "text",
+            "category": "Other",
+            "value": "I-17",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "8a58fb1c-a37a-5346-b578-7df6cdd70f08",
+            "object_relation": "report-type",
+            "type": "text",
+            "category": "Other",
+            "value": "INTREP",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "71701139-bdcf-5e77-8a34-89009cb25ed9",
+            "object_relation": "exercise-name",
+            "type": "text",
+            "category": "Other",
+            "value": "NACRE FLOOD RELIEF",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "9c343ed7-c473-5e16-97a8-d93ef7293ff4",
+            "object_relation": "heading",
+            "type": "text",
+            "category": "Other",
+            "value": "BJ-17 | Corridor Relief Depot receipt",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "13f16e8c-4878-5d77-8941-aa5742b3e5c2",
+            "object_relation": "reporting-unit",
+            "type": "text",
+            "category": "Other",
+            "value": "Ilyndor Territorial Reserve",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "0637713e-f4d9-5926-b9d9-db3c3b3a750c",
+            "object_relation": "source-type",
+            "type": "text",
+            "category": "Other",
+            "value": "Depot receiving register",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "7c123da8-231b-594e-a6d8-9e5f4182f28d",
+            "object_relation": "activity-dtg",
+            "type": "text",
+            "category": "Other",
+            "value": "141510Z OCT 26",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "458f798a-0375-5300-bb40-8332dd481f3c",
+            "object_relation": "activity-time",
+            "type": "datetime",
+            "category": "Other",
+            "value": "2026-10-14T15:10:00Z",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "10de939f-f601-5d8f-89a3-1eb9ca6caf35",
+            "object_relation": "message-dtg",
+            "type": "text",
+            "category": "Other",
+            "value": "141518Z OCT 26",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "81ae3df6-fdaf-5280-b639-2032f7cbdff4",
+            "object_relation": "date-time",
+            "type": "datetime",
+            "category": "Other",
+            "value": "2026-10-14T15:18:00Z",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "a55cf48f-d8fa-58fe-8510-7cc54a74f3c5",
+            "object_relation": "narrative",
+            "type": "text",
+            "category": "Other",
+            "value": "Corridor Relief Depot signed for five pumps under BJ-17. The register lists no serial numbers.",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          }
+        ],
+        "meta-category": "misc",
+        "ObjectReference": [
+          {
+            "uuid": "18eee840-22b2-5905-9dba-fb64f248754f",
+            "object_uuid": "bb9d7d20-272d-5ec8-8be7-1e343d7844aa",
+            "relationship_type": "includes",
+            "referenced_uuid": "688e2a64-c21e-5845-a777-2522d690ced4",
+            "comment": "I-17 / 01"
+          },
+          {
+            "uuid": "43f853ed-b9ab-512a-b35a-ae8903cab0a4",
+            "object_uuid": "bb9d7d20-272d-5ec8-8be7-1e343d7844aa",
+            "relationship_type": "includes",
+            "referenced_uuid": "634de775-9d68-5387-b5de-47c5c9971a9a",
+            "comment": "I-17 / 02"
+          }
+        ]
+      },
+      {
+        "name": "intelligence-report-item",
+        "uuid": "688e2a64-c21e-5845-a777-2522d690ced4",
+        "template_uuid": "a34d852a-fa77-43ce-8f9f-3cea6ab0574c",
+        "template_version": "1",
+        "distribution": "5",
+        "comment": "I-17 / 01 | DP-10",
+        "Attribute": [
+          {
+            "uuid": "34379d3c-6e1e-5662-afc0-dc8b04098f8e",
+            "object_relation": "element-id",
+            "type": "text",
+            "category": "Other",
+            "value": "01",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "1448cfd6-8dd1-5212-b6dc-ea81ba6ae7e0",
+            "object_relation": "equipment-name",
+            "type": "text",
+            "category": "Other",
+            "value": "Drainage pump",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "16e7db55-00c5-57d6-830d-a18be0c4d1e2",
+            "object_relation": "equipment-model",
+            "type": "text",
+            "category": "Other",
+            "value": "DP-10",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "35863e24-72c8-532a-a39a-40dab7788d37",
+            "object_relation": "quantity",
+            "type": "counter",
+            "category": "Other",
+            "value": "1",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          }
+        ],
+        "meta-category": "misc"
+      },
+      {
+        "name": "intelligence-report-item",
+        "uuid": "634de775-9d68-5387-b5de-47c5c9971a9a",
+        "template_uuid": "a34d852a-fa77-43ce-8f9f-3cea6ab0574c",
+        "template_version": "1",
+        "distribution": "5",
+        "comment": "I-17 / 02 | DP-40",
+        "Attribute": [
+          {
+            "uuid": "0c19a905-34e4-5f04-8461-45ee41d7579a",
+            "object_relation": "element-id",
+            "type": "text",
+            "category": "Other",
+            "value": "02",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "202db8d4-6b7b-5735-a32b-dbddf29f8d1a",
+            "object_relation": "equipment-name",
+            "type": "text",
+            "category": "Other",
+            "value": "Drainage pump",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "45cbeed6-584e-5a74-9db5-ecba42816a21",
+            "object_relation": "equipment-model",
+            "type": "text",
+            "category": "Other",
+            "value": "DP-40",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "aac0b249-6eaf-5601-9c21-4cbdae7fff83",
+            "object_relation": "quantity",
+            "type": "counter",
+            "category": "Other",
+            "value": "4",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          }
+        ],
+        "meta-category": "misc"
+      },
+      {
+        "name": "intelligence-response",
+        "uuid": "e745d01a-a4a1-5fa4-a39e-f67e9baacc8e",
+        "template_uuid": "f9cce144-d7b4-4317-846f-8bdc3942269d",
+        "template_version": "1",
+        "distribution": "5",
+        "comment": "A-1 | 14:50 UTC",
+        "Attribute": [
+          {
+            "uuid": "cbbead5c-e21f-543b-a5b6-58b7aea7a7ab",
+            "object_relation": "response-id",
+            "type": "text",
+            "category": "Other",
+            "value": "A-1",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "c2878257-67c2-5e3b-b630-241eae6aae6a",
+            "object_relation": "originator",
+            "type": "text",
+            "category": "Other",
+            "value": "Freight liaison",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "6a2919ec-ae5e-5633-bea0-72759e7f0842",
+            "object_relation": "exercise-name",
+            "type": "text",
+            "category": "Other",
+            "value": "NACRE FLOOD RELIEF",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "f7c00a8a-c63a-5b4d-b727-5df811212765",
+            "object_relation": "date-time",
+            "type": "datetime",
+            "category": "Other",
+            "value": "2026-10-14T14:50:00Z",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "a0d60900-cd66-544d-b312-213bd46a333f",
+            "object_relation": "request-reference",
+            "type": "text",
+            "category": "Other",
+            "value": "Q-17",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "1fb1f365-0995-56c6-b768-dfc8145f1a3e",
+            "object_relation": "related-report",
+            "type": "text",
+            "category": "Other",
+            "value": "V-17",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "d887145d-59f1-5ccd-85b2-8f8dcfa13e61",
+            "object_relation": "narrative",
+            "type": "text",
+            "category": "Other",
+            "value": "BJ-17 left with four DP-40 and two DP-10 pumps. Awaiting the depot receipt.",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          }
+        ],
+        "meta-category": "misc",
+        "ObjectReference": [
+          {
+            "uuid": "a4378258-562b-52a0-9fc5-4612404ea05f",
+            "object_uuid": "e745d01a-a4a1-5fa4-a39e-f67e9baacc8e",
+            "relationship_type": "references",
+            "referenced_uuid": "0c2654ad-df0b-5e80-916c-9c182b7c5278",
+            "comment": "Q-17"
+          },
+          {
+            "uuid": "08b53e22-99ce-5e66-a3c8-2da3e06fb0fb",
+            "object_uuid": "e745d01a-a4a1-5fa4-a39e-f67e9baacc8e",
+            "relationship_type": "references",
+            "referenced_uuid": "4dbcf974-762e-5d50-a5c9-a069fda24596",
+            "comment": "V-17"
+          }
+        ]
+      },
+      {
+        "name": "intelligence-response",
+        "uuid": "f07656f7-b778-5ff6-a16f-9d463f3eacd7",
+        "template_uuid": "f9cce144-d7b4-4317-846f-8bdc3942269d",
+        "template_version": "1",
+        "distribution": "5",
+        "comment": "A-2 | 15:25 UTC",
+        "Attribute": [
+          {
+            "uuid": "f4709f85-7a75-549c-a836-7ca6e02f14ec",
+            "object_relation": "response-id",
+            "type": "text",
+            "category": "Other",
+            "value": "A-2",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "8753d738-afa6-59e0-9007-c80a8d063ca1",
+            "object_relation": "originator",
+            "type": "text",
+            "category": "Other",
+            "value": "Freight liaison",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "e49d2b70-d67c-5060-8093-e1df7c8d86a7",
+            "object_relation": "exercise-name",
+            "type": "text",
+            "category": "Other",
+            "value": "NACRE FLOOD RELIEF",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "3a941105-ecc4-5bde-9780-f0be14763af4",
+            "object_relation": "date-time",
+            "type": "datetime",
+            "category": "Other",
+            "value": "2026-10-14T15:25:00Z",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "b24fabdb-98c0-5382-a36b-88d564b2788a",
+            "object_relation": "request-reference",
+            "type": "text",
+            "category": "Other",
+            "value": "Q-17",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "f91c7861-9eb6-5a06-8e69-99b28a6321b2",
+            "object_relation": "related-report",
+            "type": "text",
+            "category": "Other",
+            "value": "V-17",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "26ff4ef8-b31e-5e64-8185-b7d89d8301ea",
+            "object_relation": "related-report",
+            "type": "text",
+            "category": "Other",
+            "value": "I-17",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "b59c1671-b343-5717-b847-478739e87cac",
+            "object_relation": "narrative",
+            "type": "text",
+            "category": "Other",
+            "value": "The depot acknowledged four DP-40 pumps and one DP-10. One DP-10 remains unconfirmed.",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          }
+        ],
+        "meta-category": "misc",
+        "ObjectReference": [
+          {
+            "uuid": "f035962f-667a-5751-9369-1c7e0d6dbed6",
+            "object_uuid": "f07656f7-b778-5ff6-a16f-9d463f3eacd7",
+            "relationship_type": "references",
+            "referenced_uuid": "0c2654ad-df0b-5e80-916c-9c182b7c5278",
+            "comment": "Q-17"
+          },
+          {
+            "uuid": "1da06b5f-4ca3-5b13-a711-885ceedd9cdc",
+            "object_uuid": "f07656f7-b778-5ff6-a16f-9d463f3eacd7",
+            "relationship_type": "references",
+            "referenced_uuid": "4dbcf974-762e-5d50-a5c9-a069fda24596",
+            "comment": "V-17"
+          },
+          {
+            "uuid": "a94d0463-b8b8-59e2-a8b8-2899c34d4964",
+            "object_uuid": "f07656f7-b778-5ff6-a16f-9d463f3eacd7",
+            "relationship_type": "references",
+            "referenced_uuid": "bb9d7d20-272d-5ec8-8be7-1e343d7844aa",
+            "comment": "I-17"
+          }
+        ]
+      },
+      {
+        "name": "intelligence-summary",
+        "uuid": "f6e60bbd-67a7-521e-93ae-58c1d4a80f5f",
+        "template_uuid": "35c62370-053e-47d0-96f0-1d33cd590c80",
+        "template_version": "1",
+        "distribution": "5",
+        "comment": "S-17 | Shift handover",
+        "Attribute": [
+          {
+            "uuid": "4f2e0e58-eb40-5285-bf11-23ff67df5bbc",
+            "object_relation": "report-id",
+            "type": "text",
+            "category": "Other",
+            "value": "S-17",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "9addd181-ee0f-5b3d-8e37-be0a1dea40b8",
+            "object_relation": "originator",
+            "type": "text",
+            "category": "Other",
+            "value": "Nacre relief desk",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "66f968ff-a36e-522c-9956-f8c315a5cfe4",
+            "object_relation": "exercise-name",
+            "type": "text",
+            "category": "Other",
+            "value": "NACRE FLOOD RELIEF",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "ba506c20-5346-5d35-9c78-5a11c0395860",
+            "object_relation": "period-start",
+            "type": "datetime",
+            "category": "Other",
+            "value": "2026-10-14T06:00:00Z",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "dd7b32c4-25dd-50f9-8f42-cd1a6dbb9b50",
+            "object_relation": "period-end",
+            "type": "datetime",
+            "category": "Other",
+            "value": "2026-10-14T16:00:00Z",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "978da2ee-84c6-5b78-b98a-76519db3c534",
+            "object_relation": "section",
+            "type": "text",
+            "category": "Other",
+            "value": "BJ-17 receipts | Four of four DP-40 and one of two DP-10 pumps acknowledged.",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          },
+          {
+            "uuid": "056c37eb-6a86-527e-8f5d-b9a00a9b06c7",
+            "object_relation": "section",
+            "type": "text",
+            "category": "Other",
+            "value": "Follow-up | Keep BJ-17 open. Ask the depot to check the DP-10 count against the signed carrier handover.",
+            "to_ids": false,
+            "disable_correlation": true,
+            "distribution": "5"
+          }
+        ],
+        "meta-category": "misc",
+        "ObjectReference": [
+          {
+            "uuid": "4ccaf4bb-ebb1-5025-a71e-985d5d143485",
+            "object_uuid": "f6e60bbd-67a7-521e-93ae-58c1d4a80f5f",
+            "relationship_type": "summarizes",
+            "referenced_uuid": "4dbcf974-762e-5d50-a5c9-a069fda24596",
+            "comment": "V-17"
+          },
+          {
+            "uuid": "72551542-b09a-5e24-9d5a-1a8a4d612499",
+            "object_uuid": "f6e60bbd-67a7-521e-93ae-58c1d4a80f5f",
+            "relationship_type": "summarizes",
+            "referenced_uuid": "bb9d7d20-272d-5ec8-8be7-1e343d7844aa",
+            "comment": "I-17"
+          }
+        ]
+      }
+    ]
+  }
+}
