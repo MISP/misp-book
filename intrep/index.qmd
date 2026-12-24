@@ -1,0 +1,155 @@
+---
+title: "Working with Intelligence Reports (INTREP)"
+format:
+  html:
+    lightbox: true
+---
+
+A flood closes the road out of Basin Junction on the fictional planet Nacre.
+The Velkar Land Service reports that six drainage pumps left by rail under consignment **BJ-17**.
+The Ilyndor Territorial Reserve reports that Corridor Relief Depot signed for five.
+At 16:00 the relief desk needs to know **which model to check and whether to close the consignment**.
+
+In this exercise you will follow two Intelligence Reports (INTREPs) from the original question to the shift handover.
+Each sender numbered its equipment rows independently.
+Matching the first row of one report to the first row of the other will give you the wrong answer.
+
+::: {.content-visible when-format="html" unless-format="epub"}
+[Download the BJ-17 MISP event (JSON)](examples/nacre-bj-17.json){download="nacre-bj-17.json"}
+:::
+
+::: {.content-hidden when-format="html" unless-format="epub"}
+[Get the BJ-17 MISP event (JSON)](https://github.com/MISP/misp-book/blob/main/intrep/examples/nacre-bj-17.json)
+:::
+
+## Open the exercise
+
+The procedure and screenshots use an isolated [MISP 3.0.2 instance](https://github.com/MISP/MISP/commit/316ebb14cc6af5c1dff134f94196f765f4d83c21) with a site administrator account.
+All times are UTC on October 14, 2026.
+
+1. Use a training instance where you can import and edit events.
+   Ask an administrator to [update the object templates](../misp-objects/index.qmd#objects-maintenance) from the [current catalogue](https://github.com/MISP/misp-objects/tree/main/objects).
+   Check for `intelligence-request`, `intelligence-report`, `intelligence-report-item`, `intelligence-response` and `intelligence-summary`.
+2. On the event list, open **More actions** beside **Add Event** and choose **Import Event → MISP Export File**.
+   Select `nacre-bj-17.json`, leave **Publish imported events** clear and choose **Import MISP file**.
+3. Open **Exercise | Nacre flood relief | Consignment BJ-17**.
+   On **General**, check **Your organisation only**, **Unpublished** and an event graph with **10 objects and 11 links**.
+   The 68 attributes belong to objects and have IDS and correlation disabled.
+
+Open **Objects** to read the messages.
+The **Reports** tab counts narrative [Event Reports](../event-reports/index.qmd) and stays at zero in this example.
+Both INTREPs are structured objects.
+
+## Start with the question
+
+Expand **Q-17** with the arrow beside `intelligence-request`.
+This Request for Intelligence Information (RII) asks for dispatch and receipt counts by model.
+The desk sent it at 14:30, wanted an answer by 15:00 (`desired-time`) and could still use an update until 16:00 (`latest-time-of-value`).
+It explicitly asked for an interim reply if the receipt was pending.
+
+**What could you say at 15:00?**
+Expand the `intelligence-report` with the comment **V-17 | Basin Junction dispatch**.
+The signed sheet records a transfer to the rail carrier at 06:10.
+Velkar sent the report twelve minutes later.
+At the first deadline you can report what left Basin Junction.
+Leave the quantity received unknown until the depot answers.
+
+![V-17 shows the dispatch at 06:10, the report at 06:22 and the signed dispatch sheet as the source.](figures/dispatch.png){fig-alt="Expanded intelligence-report with the activity-time and date-time fields above the narrative, sender and original date-time groups."}
+
+When entering a report yourself, choose **Objects → Add object** and select `intelligence-report`.
+On **Attributes**, keep the sender's identifier in `report-id` and put `INTREP` in `report-type`.
+Map the exercise name to `exercise-name`, the originator to `reporting-unit` and the subject to `heading`.
+Use `narrative` for details that apply to the whole consignment.
+
+Preserve each original date-time group (DTG) even when you can resolve it.
+For V-17, `140610Z OCT 26` goes in `activity-dtg` and `140622Z OCT 26` in `message-dtg`.
+Their resolved timestamps go in `activity-time` and `date-time`, respectively.
+If a message omits the month and you cannot establish it, keep the original text and leave the corresponding timestamp empty.
+
+## Compare the equipment rows
+
+At 15:18, the Ilyndor Territorial Reserve issues **I-17** with the depot's 15:10 count.
+In **Objects**, select the **References** count on each INTREP.
+Follow its two outgoing `includes` links to the `intelligence-report-item` objects.
+Each item keeps a model, quantity and local row number together.
+
+::: {.table-responsive}
+
+| Report | Row | Model | Pumps |
+|:-------|:----|:------|------:|
+| V-17 dispatch | `01` | DP-40 | 4 |
+| V-17 dispatch | `02` | DP-10 | 2 |
+| I-17 receipt | `01` | DP-10 | 1 |
+| I-17 receipt | `02` | DP-40 | 4 |
+
+:::
+
+Enter `DP-10` in **Filter objects** and press **Enter**.
+Expand the two `intelligence-report-item` results.
+Other matches include messages that quote the counts.
+Counting those messages again would inflate the totals.
+
+![The DP-10 is row 02 on the dispatch sheet and row 01 in the depot register. Two left and one was acknowledged.](figures/pumps.png){fig-alt="Two expanded DP-10 items show quantity 2 under V-17 and quantity 1 under I-17, with different element IDs." width=85%}
+
+To build these links in a new event, save one item per source row.
+Enter `Drainage pump` in `equipment-name`, the model in `equipment-model` and the count in `quantity`.
+Keep `element-id` as text so the leading zero survives.
+If the sender gives a range, preserve it in `details` and leave the counter empty.
+
+On the parent report, choose **References → Add relationship**.
+Select `includes`, choose the item as **Target** and identify the row in the comment, for example `V-17 / 02`.
+[Check the direction](../misp-objects/index.qmd#object-references-and-relationships) before saving.
+The link uses the item's UUID, so two rows labeled `02` can belong to different reports.
+
+## Check the replies and hand over the open question
+
+Choose **Clear all**, filter for `intelligence-response` and press **Enter**.
+Each Response to Request for Intelligence Information (RRII) has its own `response-id`.
+Both carry Q-17 in `request-reference`.
+Compare their outgoing **References** counts.
+
+- **A-1 at 14:50** references Q-17 and V-17.
+  It answers the dispatch question while the depot receipt is pending.
+- **A-2 at 15:25** references Q-17, V-17 and I-17.
+  It retains both report IDs as separate `related-report` values.
+
+![A-2 has three outgoing references. The comments identify the request and both reports.](figures/replies.png){fig-alt="The References menu for A-2 lists Q-17, V-17 and I-17. The earlier reply A-1 has two references."}
+
+Clear the filter and expand **S-17**, the `intelligence-summary` object for the shift's Intelligence Summary (INTSUM).
+Its `period-start` and `period-end` cover 06:00–16:00.
+Its two `summarizes` links point to the source INTREPs.
+The first `section` records the counts and the second assigns a follow-up.
+
+> **Keep BJ-17 open.** The depot acknowledged all four DP-40 pumps and one of the two DP-10 pumps.
+> Ask the depot to compare the DP-10 count with the signed carrier handover.
+
+The register lacks serial numbers.
+The records establish a difference of one DP-10, but they cannot identify a particular pump or establish that it was lost.
+If a corrected receipt arrives, preserve I-17 and add a new report and dated reply so the next shift can reconstruct the earlier answer.
+For a separate assessment of the sources, see [Applying IC Analytic Standards in MISP](../ic-analytic-standards/index.qmd).
+
+## Add Nacre's Army Galaxy (optional)
+
+The download works without custom Galaxies.
+To find other exercise events involving either service, have an administrator [load Nacre's base Galaxy](https://github.com/MISP/Synthetic-Exercise-World-Format/tree/main/misp-exercise#load-the-nacre-galaxy-and-clusters) and the [Army extension](https://github.com/MISP/Synthetic-Exercise-World-Format/tree/main/extensions/army#misp-galaxy).
+Include the linked Transport and Logistics and Civil and Humanitarian Services Galaxies.
+
+With permission to attach clusters, open **General → Context → Galaxy → Edit Galaxy Clusters**.
+Under **Synthetic Exercise World - Army**, select **Velkar Land Service** and **Ilyndor Territorial Reserve**.
+Check the [attachment scope](../galaxy/index.qmd#galaxy-attachments) and choose **Save Clusters**.
+The exercise uses global attachments on an organization-only event.
+The clusters identify participating services.
+The reports record which service supplied each count.
+
+![The Army Galaxy picker lists both liaison services under Global Clusters before saving.](figures/army.png){fig-alt="Edit Galaxy Clusters with Ilyndor Territorial Reserve and Velkar Land Service selected from Nacre’s five Army services."}
+
+Before sharing, review the distribution of the event, objects, attributes and any attached source documents.
+A classification field or a reference to a restricted record does not control access to a reply that repeats its contents.
+
+## Sources
+
+The [MISP reporting templates](https://github.com/MISP/misp-objects/blob/main/docs/intelligence-reporting.md) map the INTREP, INTSUM, RII and RRII to figures C-2, C-3, C-6 and C-7 of FM 34-35 (1990).
+The [discussion in misp-taxonomies issue 179](https://github.com/MISP/misp-taxonomies/issues/179) explains why linked objects preserve equipment rows and multiple replies to one request.
+
+This exercise adapts [Supplies at Basin Junction](https://github.com/MISP/Synthetic-Exercise-World-Format/tree/main/extensions/army#exercise-case--supplies-at-basin-junction) by the MISP Project under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The consignment, messages, times, pump models and counts were created for this chapter.

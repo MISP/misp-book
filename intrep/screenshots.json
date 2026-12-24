@@ -1,0 +1,32 @@
+{
+  "misp_version": "3.0.2",
+  "misp_branch": "3.0",
+  "misp_commit": "316ebb14cc6af5c1dff134f94196f765f4d83c21",
+  "misp_objects_commit": "0dd684906e9c2a06abd6339f0d068e60fb3c65d1",
+  "synthetic_exercise_world_commit": "b0db574093a8d78edc611aa167278bd8d1b45701",
+  "misp_galaxy_base_commit": "779b780a13f67288d9b1a031b064fb140cdacaae",
+  "event_uuid": "b488c72f-ee1c-57eb-a5a5-06ec1e67f657",
+  "capture_method": "Chromium screenshots from an isolated MISP instance using a site administrator account. Imported examples/nacre-bj-17.json through Import Event with publication disabled. The Army picker shows optional selections before saving. Object table crops show the relevant columns.",
+  "screenshots": [
+    {
+      "file": "figures/dispatch.png",
+      "view": "Objects, expanded V-17 intelligence-report",
+      "sha256": "94cc904cb9090d5deb8178c32656389b1c9c687c64cb91e9bdb712d831e3ee41"
+    },
+    {
+      "file": "figures/pumps.png",
+      "view": "Objects filtered by DP-10, expanded dispatch and receipt items",
+      "sha256": "edc65a27a622aa87c3461f773659019b808899cde09072de974677e74cfa9429"
+    },
+    {
+      "file": "figures/replies.png",
+      "view": "Objects filtered by intelligence-response, References menu on A-2",
+      "sha256": "9667ab127b629bde98c4c19f9c05ee2c3afedd7b20cb8f9f4dd5336758f8af1e"
+    },
+    {
+      "file": "figures/army.png",
+      "view": "General, Context, Edit Galaxy Clusters with two Synthetic Exercise World - Army services selected",
+      "sha256": "cd889d8e0fbce5e2177c9aa89e743c642fa3f245bd2861159d81a36b308416c5"
+    }
+  ]
+}

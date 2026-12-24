@@ -94,6 +94,7 @@ book:
         - false-positives/index.qmd
         - pivoting/index.qmd
         - geolocation/index.qmd
+        - intrep/index.qmd
         - ic-analytic-standards/index.qmd
     - part: "Sharing & Synchronisation"
       chapters:
