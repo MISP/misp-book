@@ -100,7 +100,9 @@ every REST parameter has an identically named Python argument. Check the install
 
 ## Create private exercise data {#pymisp-create-data}
 
-Build an event locally, choose its audience and add context before sending it:
+Use a lab account with tagging permission and enable the [SEWF exercise tags](../taxonomy/index.qmd#sewf-exercises).
+Keep sync off and verify the tags on the saved event.
+Build the exercise event locally before sending it.
 
 ```python
 from pymisp import MISPEvent
@@ -111,6 +113,15 @@ draft.distribution = 0
 draft.threat_level_id = 4
 draft.analysis = 0
 draft.published = False
+for name in [
+    'sewf:scope="exercise-only"',
+    'sewf:handover="hold"',
+    'sewf:mode="hands-on"',
+    'sewf:level="technical"',
+    'sewf:role="inject"',
+    'sewf:scenario="custom"',
+]:
+    draft.add_tag(name)
 draft.add_attribute("domain", "automation.example.org", to_ids=False)
 
 created = misp.add_event(draft, pythonify=True)

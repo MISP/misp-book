@@ -32,6 +32,7 @@ Get the [note and rules from the book repository](https://github.com/MISP/misp-b
 ## Open the case and collect defensible evidence {#ransomware-intake}
 
 Create an event such as **RWC-031 | Suspected ransomware at Quarry Fabrication**. Set **Your organisation only**, **Ongoing**, and leave the event unpublished while investigating. Use an Event Report to record the incident owner, a UTC cutoff, the affected asset scope, evidence references, actions already taken, and the next questions. Use [the DFIR chapter](../dfir/index.qmd) for evidence import and timeline workflows.
+Use the [SEWF exercise tags](../taxonomy/index.qmd#sewf-exercises) for the fictional case and keep it on hold during the handoff rehearsal.
 
 | UTC on 24 November 2026 | Evidence label | What the fictional record supports |
 |---|---|---|

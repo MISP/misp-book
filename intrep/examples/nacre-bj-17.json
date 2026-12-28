@@ -6,6 +6,20 @@
     "threat_level_id": "4",
     "analysis": "1",
     "distribution": "0",
+    "Tag": [
+      {"name": "sewf:scope=\"exercise-only\"", "exportable": true},
+      {"name": "sewf:handover=\"hold\"", "exportable": true},
+      {"name": "sewf:mode=\"hands-on\"", "exportable": true},
+      {"name": "sewf:level=\"tactical\"", "exportable": true},
+      {"name": "sewf:role=\"assessment\"", "exportable": true},
+      {"name": "sewf:scenario=\"bj-17\"", "exportable": true},
+      {"name": "exercise:synthetic-model=\"nacre\"", "exportable": true},
+      {"name": "sewf:setting=\"nacre\"", "exportable": true},
+      {"name": "sewf:depth=\"entities\"", "exportable": true},
+      {"name": "sewf:extension=\"army\"", "exportable": true},
+      {"name": "sewf:extension=\"transport\"", "exportable": true},
+      {"name": "sewf:extension=\"civil-humanitarian\"", "exportable": true}
+    ],
     "published": false,
     "Object": [
       {

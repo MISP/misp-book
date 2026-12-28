@@ -136,6 +136,47 @@ See [Automation & API](../automation/index.qmd#api-authentication) for authentic
 <a id="exclusive-taxonomies"></a>
 <a id="more-options-to-configure-taxonomies"></a>
 
+## Mark training events with SEWF {#sewf-exercises}
+
+Use an isolated MISP instance for exercises.
+Keep production peers, feeds, notifications and detection integrations disconnected.
+Before importing the book's examples, [enable the vocabulary and its tags](#taxonomy-management) for [Synthetic Exercise World Format (SEWF)](https://github.com/MISP/misp-taxonomies/tree/main/sewf).
+Use an account that can attach global tags.
+Enable **exercise** as well for the [Basin Junction case](../intrep/index.qmd#bj-17-tags).
+
+Check the **event** after import or creation.
+Start with **Your organisation only**, **Unpublished** and these two global, exportable tags.
+
+```text
+sewf:scope="exercise-only"
+sewf:handover="hold"
+```
+
+The scope stays on the event through debrief.
+Hold tells the reviewer to keep the event out of peer exchange.
+If either tag is missing, check the tagger's permissions and restore it before continuing.
+Repeat the check for every new event, including an event extension.
+A local tag or a tag on a single attribute cannot mark the whole event for a receiving peer.
+
+For example, the [DFIR timeline](../dfir/index.qmd#dfir-misp-timeline-seen) supplies observations for hands-on analysis.
+Its additional tags describe the exercise, the highest decision level and the role of the event.
+
+```text
+sewf:scenario="custom"
+sewf:mode="hands-on"
+sewf:level="technical"
+sewf:role="inject"
+```
+
+Keep the local case identifier in **Event Info** so you can distinguish custom scenarios.
+Use `sewf:role="assessment"` for an event that records conclusions, such as the [Greyhaven briefing](../ic-analytic-standards/index.qmd).
+Select one decision level and, when using a world model, one depth of use.
+Add only the settings and world extensions that supplied context.
+A local training case can use SEWF without claiming a Nacre setting.
+
+These tags do not enforce distribution.
+[Configure and test sync exclusions](../first-synchronization/index.qmd#sewf-sync) separately, and check API users, exports and downstream consumers.
+
 ## Highlighting, required classification and exclusivity {#taxonomy-consistency}
 
 ::: {.table-responsive}

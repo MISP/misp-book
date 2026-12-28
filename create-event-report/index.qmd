@@ -47,6 +47,8 @@ Open **Data points → Events → Add event** and enter:
 | **Extends** | Leave empty. |
 
 Choose **Create Event Entry**.
+Apply the [SEWF exercise tags](../taxonomy/index.qmd#sewf-exercises) before adding the fictional observations.
+Keep the exercise event on hold.
 The [event-creation reference](../using-the-system/index.qmd#creating-an-event) shows the form and explains each field.
 Use the event's UUID for durable references; its numeric ID depends on your instance.
 

@@ -81,6 +81,11 @@ may belong to another exercise event, so compare on an isolated instance.
 
 ## Lab B · One private write, three visibility checks
 
+Before the exercise, enable the [SEWF taxonomy and its tags](https://www.circl.lu/doc/misp/taxonomy/#sewf-exercises) on the isolated instance.
+Give the writer permission to attach global tags and keep synchronization off.
+Check the saved event for `sewf:scope="exercise-only"` and `sewf:handover="hold"` after each write.
+Use the same tags on manually created workshop events.
+
 Read the writer key. Allocate the event UUID before sending the request.
 Keep the UUID if the response is lost, and verify state before another write.
 

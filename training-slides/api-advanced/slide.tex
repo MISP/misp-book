@@ -343,15 +343,20 @@ MISP_ACCEPT=text/plain misp_api POST /attributes/restSearch \
 \end{frame}
 
 \begin{frame}[fragile]{Create a private draft and retain its identity}
-    \VerbatimInput{examples/create-event.json}
+    From the examples directory, check the private event and its global SEWF tags before sending it.
+\begin{Code}
+jq '.Event | {info, distribution, published,
+              tags: [.Tag[].name]}' create-event.json
+\end{Code}
+    Look for \texttt{sewf:scope="exercise-only"} and \texttt{sewf:handover="hold"}.
 \begin{Code}
 misp_api POST /events/add --data-binary @create-event.json |
   jq -er '.Event.uuid'
 \end{Code}
-    Verify the returned UUID, organisation, distribution and publication state before adding children.
+    Check the saved tags, UUID, owner, distribution and publication state before adding children.
     \sourcefootnote{\api{api-create-event}{Create an event} \enspace\textbullet\enspace \lab}
     \note{\textbf{Make the first write (3 minutes).}
-        The workshop uses a client-assigned UUID so learners know what to look up if the write times out. The slide's shortened example prints the server-returned UUID. Use the README sequence for the full check.
+        Enable SEWF and its tags on the isolated instance. Give the writer tagging permission and keep synchronization off. The workshop uses a client-assigned UUID so learners know what to look up if the write times out. The slide's shortened example prints the server-returned UUID. Use the README sequence for the full check.
         Distribution zero means Your organisation only. An unpublished event can be readable to its intended audience. Ask what would happen if the job used a different organisation.}
 \end{frame}
 
@@ -469,18 +474,16 @@ if not isinstance(rows, list) or not all(
 \begin{frame}[fragile]{Assemble a PyMISP event offline before sending}
 \begin{Code}
 draft = MISPEvent()
+draft.load_file("create-event.json")
 draft.info = "API Advanced: offline draft"
-draft.distribution = 0
-draft.threat_level_id = 4
-draft.analysis = 0
-draft.published = False
+print([tag.name for tag in draft.tags])
 draft.add_attribute("domain", "api-draft.example", to_ids=False)
 
 created = client.add_event(draft, pythonify=True)
 if not isinstance(created, MISPEvent):
     raise RuntimeError("MISP did not return a created event")
 \end{Code}
-    Inspect the draft before sending it. Verify the stored record and retain its UUID.
+    Run from the examples directory. Verify the SEWF tags before sending and on the stored event.
     \sourcefootnote{\booklink{pymisp/\#pymisp-create-data}{Build PyMISP models} \enspace\textbullet\enspace \pymispcourse}
     \note{\textbf{Explain model construction (2 minutes).}
         Everything up to \texttt{add\_event} runs offline. Have learners review the model before sending. The live write is optional and creates another unpublished exercise event. Use MISPObject for template-backed data. Use raw REST when a new endpoint or value target is not wrapped by the installed client.}

@@ -560,6 +560,8 @@ This view uses the current event and, when viewing event extensions together, th
 
 The [timeline teaching event](examples/timeline/event-input.json) is a separate authored fixture, with fictional observations on **12–14 November 2026**.
 The event date is **16 November**. Keep the exercise unpublished and restricted to your organization.
+Check the [global SEWF tags](../taxonomy/index.qmd#sewf-exercises) on the event, including `sewf:role="inject"` and `sewf:handover="hold"`.
+Leave synchronization off.
 Your **Created** and **Modified** dates depend on when you import and edit the event.
 No domain lookup, network connection or file collection produced these example intervals.
 

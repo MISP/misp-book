@@ -136,6 +136,34 @@ For **Push all**, a blocked tag on a standalone attribute can also omit that att
 
 ![The MISP 3.0 Push rules tab with an export tag allowed and a hold tag blocked.](figures/push-rules.png){fig-alt="Push rules allow sync:partner-export and block sync:hold. Both organization lists are empty."}
 
+### Keep exercise events off production peers {#sewf-sync}
+
+Keep the lab disconnected from production and leave **Push** and **Pull** off for individual exercises.
+On any route that could carry training data out of the lab, add `sewf:scope="exercise-only"` to **Tags → Blockedlist** in the sender's **Push rules** and the receiver's **Pull rules**.
+Apply the [scope tag globally to the event](../taxonomy/index.qmd#sewf-exercises).
+This exclusion applies even after an exercise reviewer approves a handover.
+It cannot catch a missing tag or recall a delivered copy.
+
+To rehearse an exchange between two isolated exercise instances, use a dedicated sharing group for the run.
+Limit it to the participating organizations and servers.
+Use fresh synthetic controls and keep the downloaded book examples on hold.
+
+1. On the receiving exercise instance enable **Events → Pull** only for the test peer.
+   Set **Pull rules → Tags → Allowedlist** to `sewf:handover="approved"` alone and **Tags → Blockedlist** to `sewf:handover="hold"`.
+   Allow the producer's creator organization UUID under **Organisations → Allowedlist**.
+2. Keep handover tags on events.
+   An allowed tag on a visible attribute can qualify a MISP 3.0 pull.
+   Adding scope or scenario to the allowedlist would let either match without approval.
+3. Give three test events the same creator, group and exercise-only scope.
+   Have the reviewer replace hold with approved on one, keep another held and leave the third without a handover tag.
+   Publish the controls with notifications off.
+4. Run [Test Pull Rules and Pull all](#test-the-rules-and-run-a-pilot).
+   Compare the actual UUIDs with the approved event.
+   Only that event should arrive.
+   Repeat with an isolated stand-in for an external peer using the scope exclusion and otherwise eligible records.
+   Test each configured direction and expect no exercise UUIDs.
+   Stop the exchange if any control fails.
+
 ### Optional attribute and object type filters
 
 If the local administrator has enabled `MISP.enable_synchronisation_filtering_on_type`, both rule tabs show **Enable type filtering**.

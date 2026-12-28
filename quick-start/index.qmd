@@ -25,6 +25,7 @@ An event groups the observations and context for one investigation. Keep this pr
 
 1. **[Create an event](#create-an-event).** Open **Data points → Events → Add Event**. In **Event Info**, enter `Quick-start exercise: suspicious email investigation`{.text-wrap .text-break}.
    Set **Distribution** to **Your organisation only**, use today's date, set **Analysis level** to **Initial** and **Threat level** to **Undefined**, then select **Create Event Entry**.
+   On an isolated training instance, apply the [SEWF scope and hold tags](../taxonomy/index.qmd#sewf-exercises) and leave sync off.
 2. **[Add an attribute](#describe-event).** On the event's **Attributes** tab, select **Add Attribute**. Choose **Network activity** as the category and `domain` as the type.
    Enter `example.org`, select **Inherit event** for distribution, and turn off **For IDS**. Add a comment such as `Fictional example for training`, then save.
 3. **[Find your event](#browsing-events).** Return to **Data points → Events** and search for `Quick-start exercise`.
