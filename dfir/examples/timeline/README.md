@@ -30,6 +30,10 @@ IP's first_seen to 10:01 and restored 10:00, preserving the missing last_seen.
 The domain editor pictured in the chapter was cancelled. Imported ADTimeline
 and PCAP observations were not modified for this exercise.
 
+The download adds SEWF event tags to the original screenshot input. The
+`sha256` field identifies the download and `screenshot_input_sha256` identifies
+the original input. The observation data is unchanged.
+
 `provenance.json` records input hashes, API verification, source implementation
 hashes and the screenshot checks. A separate view of the ADTimeline fixture
 confirms three undated objects under Seen despite its preserved source dates.

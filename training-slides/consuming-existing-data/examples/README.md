@@ -5,6 +5,11 @@ You can teach from the slide screenshots if the classroom has no instance. A liv
 needs Bash, cURL, jq, and a user authorized to create and modify their organization's
 events. The feed and workflow demonstrations use a site administrator.
 
+Before the exercise, enable the [SEWF taxonomy and its tags](https://www.circl.lu/doc/misp/taxonomy/#sewf-exercises) on the isolated instance.
+Give the writer permission to attach global tags and keep synchronization off.
+Check the saved event for `sewf:scope="exercise-only"` and `sewf:handover="hold"` after each write.
+Use the same tags on manually created workshop events.
+
 ## Manual entry and pasted text
 
 1. Create an unpublished event called **Intake workshop: manual observations**.

@@ -46,10 +46,12 @@ The sixth shows the reviewed Markdown downloaded from that instance.
    In the [server's module settings](../modules/index.qmd#modules-configuration), enable `Plugin.Export_services_enable`, point the export URL and port at the service, and enable `Plugin.Export_intelligence_briefing_export_enabled`.
    The service advertises `intelligence_briefing_export` at `GET /modules`.
    [Module and version details](https://github.com/MISP/misp-modules/pull/1160)
-3. To import the example tags with a tagger account, first have an administrator enable the three [taxonomies and entries used in the event](#ic-standards-taxonomies).
+3. To import the example tags with a tagger account, first have an administrator enable the [analytic taxonomies](#ic-standards-taxonomies), TLP and [SEWF exercise tags](../taxonomy/index.qmd#sewf-exercises).
    From the event list, choose **Import Event → MISP Export File**, select `greyhaven-event.json`, leave **Publish imported events** clear, and submit **Import MISP file**.
    Open **Exercise | Greyhaven archive receipt gap**.
    The event uses **Your organisation only**, carries `tlp:clear`, and contains contextual attributes with IDS disabled.
+   Verify `sewf:role="assessment"` and `sewf:handover="hold"` on the event.
+   TLP:CLEAR does not authorize synchronization. Keep this exercise offline.
    Local numeric IDs will differ from the screenshots.
 4. Open the **Reports** tab.
    Read **09:25 watch assessment | Initial coverage** first, **Receipt reconciliation | 09:50 UTC** second, and **Greyhaven archive | 10:00 duty briefing** last.
@@ -263,6 +265,7 @@ A reviewer can use the following questions before the 10:00 handover.
    On **Greyhaven archive | 10:00 duty briefing**, choose **Add an opinion** in the Analyst Data panel.
    Supply an author, set the agreement score to express the reviewer's view, and put exactly `Approve briefing sha256:<digest>` in the comment, replacing `<digest>` with the 64 hex characters.
    The approval belongs to this Event Report.
+   Keep the event on `sewf:handover="hold"` even when the briefing is reviewed.
    The separate agreement score on J2 continues to express dissent.
    The Event Report screenshot above shows both the editor's Note and the training reviewer's later approval.
 3. Download again.

@@ -27,7 +27,8 @@ Matching the first row of one report to the first row of the other will give you
 The procedure and screenshots use an isolated [MISP 3.0.2 instance](https://github.com/MISP/MISP/commit/316ebb14cc6af5c1dff134f94196f765f4d83c21) with a site administrator account.
 All times are UTC on October 14, 2026.
 
-1. Use a training instance where you can import and edit events.
+1. Use a training instance where you can import, edit and tag events.
+   Enable [SEWF and exercise](../taxonomy/index.qmd#sewf-exercises) before importing.
    Ask an administrator to [update the object templates](../misp-objects/index.qmd#objects-maintenance) from the [current catalogue](https://github.com/MISP/misp-objects/tree/main/objects).
    Check for `intelligence-request`, `intelligence-report`, `intelligence-report-item`, `intelligence-response` and `intelligence-summary`.
 2. On the event list, open **More actions** beside **Add Event** and choose **Import Event → MISP Export File**.
@@ -39,6 +40,34 @@ All times are UTC on October 14, 2026.
 Open **Objects** to read the messages.
 The **Reports** tab counts narrative [Event Reports](../event-reports/index.qmd) and stays at zero in this example.
 Both INTREPs are structured objects.
+
+## Check the BJ-17 tags {#bj-17-tags}
+
+After import, check the [global exercise tags](../taxonomy/index.qmd#sewf-exercises).
+Keep Push and Pull off for this desk exercise.
+The JSON includes these event tags.
+
+```text
+sewf:scope="exercise-only"
+sewf:handover="hold"
+sewf:mode="hands-on"
+sewf:level="tactical"
+sewf:role="assessment"
+sewf:scenario="bj-17"
+exercise:synthetic-model="nacre"
+sewf:setting="nacre"
+sewf:depth="entities"
+sewf:extension="army"
+sewf:extension="transport"
+sewf:extension="civil-humanitarian"
+```
+
+The desk makes a tactical decision about closing one consignment.
+The exercise uses named entities from three collections.
+The Army provides the reporting services, Transport provides Basin Junction and Civil and Humanitarian Services provides Corridor Relief Depot.
+These tags describe the source of the names.
+You can [attach the individual service clusters](#add-nacres-army-galaxy-optional) separately.
+Keep the event on hold when you add a reply or a corrected receipt.
 
 ## Start with the question
 
@@ -128,7 +157,7 @@ The records establish a difference of one DP-10, but they cannot identify a part
 If a corrected receipt arrives, preserve I-17 and add a new report and dated reply so the next shift can reconstruct the earlier answer.
 For a separate assessment of the sources, see [Applying IC Analytic Standards in MISP](../ic-analytic-standards/index.qmd).
 
-## Add Nacre's Army Galaxy (optional)
+## Add Nacre's Army Galaxy (optional) {#add-nacres-army-galaxy-optional}
 
 The download works without custom Galaxies.
 To find other exercise events involving either service, have an administrator [load Nacre's base Galaxy](https://github.com/MISP/Synthetic-Exercise-World-Format/tree/main/misp-exercise#load-the-nacre-galaxy-and-clusters) and the [Army extension](https://github.com/MISP/Synthetic-Exercise-World-Format/tree/main/extensions/army#misp-galaxy).

@@ -57,6 +57,9 @@ The importers read files already collected from the providers. The exercise requ
    Load the latest `file`, `cloud-account`, `microsoft-audit-event`, `azure-activity-log-event`, and `intelligence-judgment` definitions.
    [Module configuration](../modules/index.qmd#modules-configuration) · [Update the MISP object catalogue](../misp-objects/index.qmd#objects-maintenance)
 2. As an analyst who can add events, objects, and reports, create **CLD-042 | Unexpected blob reader assignment**. Set the event date to 20 November, distribution to **Your organisation only**, and analysis to **Ongoing**. Leave the event unpublished.
+   Apply the [SEWF exercise tags](../taxonomy/index.qmd#sewf-exercises) to the event and leave sync off.
+   The completed investigation uses `sewf:role="assessment"` at the technical level.
+   Keep the provider logs unchanged.
 3. In the event, open **Import from** (or **Import**) and select **Microsoft Audit Import** (`microsoft_audit_import`). Upload `entra-signins.json`, enter the reporting tenant above in **Optional reporting tenant UUID**, and leave **Attach the exact source log** off. Run the module. In the preview expect one `microsoft-audit-event`, one `cloud-account`, and one `file`. Check the tenant, hash, and sign-in time, then choose **Import** to save all three objects. [Microsoft import formats and settings](https://github.com/MISP/misp-modules/blob/0803618b9a948246631e2755723836e9e9d2d2e3/documentation/import_mod/microsoft_audit_import.md)
 
    ![E1 omits the reporting tenant. Enter its UUID from the collection record and leave the source attachment unchecked.](figures/misp3-entra-import.png){fig-alt="Microsoft Audit Import with the reporting tenant UUID entered, Include_source unchecked, and entra-signins.json selected."}

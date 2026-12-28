@@ -363,12 +363,22 @@ corresponding permissions and ownership; administrator credentials should not be
 
 ### Create an event {#api-create-event}
 
+Enable the [SEWF exercise tags](../taxonomy/index.qmd#sewf-exercises) for the lab and use a writer with tagging permission.
+Keep sync off and verify the saved event tags after the request.
 POST to `/events/add`:
 
 ```json
 {
   "Event": {
     "info": "Integration exercise: private observations",
+    "Tag": [
+      {"name": "sewf:scope=\"exercise-only\"", "exportable": true},
+      {"name": "sewf:handover=\"hold\"", "exportable": true},
+      {"name": "sewf:mode=\"hands-on\"", "exportable": true},
+      {"name": "sewf:level=\"technical\"", "exportable": true},
+      {"name": "sewf:role=\"inject\"", "exportable": true},
+      {"name": "sewf:scenario=\"custom\"", "exportable": true}
+    ],
     "date": "2026-11-06",
     "distribution": 0,
     "threat_level_id": 4,

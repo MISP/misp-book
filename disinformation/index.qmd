@@ -270,6 +270,9 @@ Verify import and visibility on your instance before using them with other teams
 :::
 
 1. Import the **training event** as MISP JSON.
+   Verify the [SEWF exercise tags](../taxonomy/index.qmd#sewf-exercises) on this event and the separate Analyst Data example.
+   Both are custom tactical assessments on hold.
+   Keep synchronization off.
    Keep the event unpublished and restricted to your organization.
    Read only the 09:35 UTC report first.
    Two desks published similar wording.
@@ -303,6 +306,7 @@ The example contains fictional data and uses distinct UUIDs from the structured 
 :::
 
 Import the JSON on a private training instance or use the following steps to build it by hand.
+If you build it by hand, apply the same global event tags as in the download before adding the Notes.
 Compare the result with the file, since import and export paths may omit links or change their source.
 Use the standard [Analyst Data controls](../analyst-data/index.qmd) to inspect each Note and its replies.
 

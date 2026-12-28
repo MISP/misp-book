@@ -8,6 +8,12 @@
     "distribution": "0",
     "published": false,
     "Tag": [
+      {"name": "sewf:scope=\"exercise-only\"", "exportable": true},
+      {"name": "sewf:handover=\"hold\"", "exportable": true},
+      {"name": "sewf:mode=\"hands-on\"", "exportable": true},
+      {"name": "sewf:level=\"tactical\"", "exportable": true},
+      {"name": "sewf:role=\"assessment\"", "exportable": true},
+      {"name": "sewf:scenario=\"custom\"", "exportable": true},
       {
         "name": "tlp:clear",
         "colour": "#ffffff",

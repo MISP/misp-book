@@ -242,6 +242,8 @@ Save before previewing a change; preview is not an unsaved live version of the b
 
 Before enabling a template for colleagues, try a complete example, a minimal example, missing mandatory values, an invalid typed value, an empty optional object and repeated objects.
 Check the resulting event, relationship direction, IDS flags, distribution, reports and template provenance as an ordinary reporter.
+Apply the [SEWF scope and hold tags](../taxonomy/index.qmd#sewf-exercises) to events created during testing.
+Keep these lab labels out of reusable production defaults.
 Report/audit creation occurs after the event's main transaction on this branch; if a report is missing, investigate it rather than repeatedly submitting and creating more events.
 
 ## Reuse, maintain and exchange templates {#templates-maintenance}

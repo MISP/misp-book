@@ -5,6 +5,10 @@ title: "Training Materials"
 These modules accompany the **MISP 3.0** User Guide and can be taught without a live instance.
 Use the 16:9 classroom slides for projection and the trainer PDFs for timings, discussion prompts, and presenter notes beside each slide.
 
+For hands-on sessions, [set up the SEWF exercise tags](../taxonomy/index.qmd#sewf-exercises) before distributing the examples.
+Check `sewf:scope="exercise-only"` and `sewf:handover="hold"` on every imported or manually created training event.
+Keep synchronization off unless you are running the [isolated peer exercise](../first-synchronization/index.qmd#sewf-sync).
+
 ## Printable MISP 3.0 cheat sheets {#training-cheatsheets}
 
 Five A4 landscape pages cover MISP navigation and shortcuts, sharing and synchronization, and API and administration tasks. Two pages use examples to help you choose the right data model for evidence, context, and collaboration. Both editions use the menu labels from the English interface.

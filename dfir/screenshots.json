@@ -762,7 +762,9 @@
   "native_timeline_example": {
     "fixture": "Authored MISP event; observation times are fictional. No collection, traffic or file acquisition.",
     "file": "event-input.json",
-    "sha256": "4cafd3513c57dc26d309c4b08f5764c0e837e22c1d98fe0741a337cbfa4cffe2",
+    "sha256": "44bb3c3c7a442d630a4b5791eea54aebf81b166bca18a9dbb9c211f64e781797",
+    "screenshot_input_sha256": "4cafd3513c57dc26d309c4b08f5764c0e837e22c1d98fe0741a337cbfa4cffe2",
+    "change": "Added SEWF event tags after the recorded timeline checks.",
     "MISP": {
       "branch": "3.0_wip",
       "commit": "99ebee729702c560528f9788953719bda68aa1c1",
