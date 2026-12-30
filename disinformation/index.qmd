@@ -13,6 +13,10 @@ This use case follows a **synthetic forged public-service notice** from initial 
 It combines existing object templates, DISARM galaxy clusters, Event Reports, Analyst Data, sightings, and native correlation with selected enrichment modules.
 MISP provides the evidence and collaboration layer; collection access, claim verification, and campaign attribution still require an analyst or an external analytical process.
 
+For the analysis behind this exercise, see Alexandre Dulaunoy and Cédric Bonhomme (2026), [Analysing foreign information manipulation and interference (FIMI) and disinformation with MISP](https://arxiv.org/abs/2612.44631) (arXiv:2612.44631).
+In Table 4, a PyMISP 3.0.0 round trip returned all three Relationships but changed their source from the correction to the event.
+Use the [handover checks](#disinfo-check-export) to verify each link in the recipient's copy.
+
 ::: {.callout-note}
 The [Review walkthrough](#disinfo-review-queue) covers the optional **Review** tab in [MISP 3.0.2](https://github.com/MISP/MISP/releases/tag/v3.0.2).
 The [Seen timeline](#disinfo-tracking) also uses MISP 3.0.2.
